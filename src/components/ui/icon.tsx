@@ -1,0 +1,62 @@
+import {
+  Blend,
+  Droplet,
+  Droplets,
+  Flame,
+  FlaskConical,
+  Layers,
+  Leaf,
+  type LucideIcon,
+  type LucideProps,
+  MessageCircle,
+  Mountain,
+  Nut,
+  Package,
+  Pill,
+  Pipette,
+  Scale,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  Sun,
+  TestTube,
+  Waves,
+  Wind,
+} from "lucide-react";
+
+/**
+ * Icons that content and catalog files can reference by name (e.g. `"icon": "leaf"`).
+ * Add an entry here to make a new icon available to content editors.
+ */
+const registry: Record<string, LucideIcon> = {
+  blend: Blend,
+  droplet: Droplet,
+  droplets: Droplets,
+  flame: Flame,
+  "flask-conical": FlaskConical,
+  layers: Layers,
+  leaf: Leaf,
+  "message-circle": MessageCircle,
+  mountain: Mountain,
+  nut: Nut,
+  package: Package,
+  pill: Pill,
+  pipette: Pipette,
+  scale: Scale,
+  search: Search,
+  "shield-check": ShieldCheck,
+  sparkles: Sparkles,
+  sun: Sun,
+  "test-tube": TestTube,
+  waves: Waves,
+  wind: Wind,
+};
+
+export function hasIcon(name: string): boolean {
+  return name in registry;
+}
+
+export function Icon({ name, ...props }: { name: string } & LucideProps) {
+  const Component = registry[name] ?? FlaskConical;
+  return <Component aria-hidden="true" {...props} />;
+}

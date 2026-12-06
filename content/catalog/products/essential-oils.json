@@ -1,0 +1,473 @@
+{
+  "category": "essential-oils",
+  "products": [
+    {
+      "slug": "ajwain-oil",
+      "name": "Ajwain Oil",
+      "aka": [
+        "Ajowan Oil",
+        "Ajowain Oil"
+      ]
+    },
+    {
+      "slug": "amyris-oil",
+      "name": "Amyris Oil"
+    },
+    {
+      "slug": "anise-oil",
+      "name": "Anise Oil"
+    },
+    {
+      "slug": "artemisia-oil",
+      "name": "Artemisia Oil"
+    },
+    {
+      "slug": "astrofolia-oil",
+      "name": "Astrofolia Oil"
+    },
+    {
+      "slug": "basil-oil",
+      "name": "Basil Oil"
+    },
+    {
+      "slug": "bay-oil",
+      "name": "Bay Oil"
+    },
+    {
+      "slug": "bergamot-oil",
+      "name": "Bergamot Oil"
+    },
+    {
+      "slug": "betel-leaf-oil",
+      "name": "Betel Leaf Oil"
+    },
+    {
+      "slug": "betel-nut-oil",
+      "name": "Betel Nut Oil"
+    },
+    {
+      "slug": "bitter-orange-oil",
+      "name": "Bitter Orange Oil",
+      "aka": [
+        "Orange Oil Bitter"
+      ]
+    },
+    {
+      "slug": "blue-chamomile-oil",
+      "name": "Blue Chamomile Oil"
+    },
+    {
+      "slug": "cade-oil",
+      "name": "Cade Oil"
+    },
+    {
+      "slug": "cajeput-oil",
+      "name": "Cajeput Oil"
+    },
+    {
+      "slug": "calamus-oil",
+      "name": "Calamus Oil"
+    },
+    {
+      "slug": "calendula-oil",
+      "name": "Calendula Oil"
+    },
+    {
+      "slug": "caraway-oil",
+      "name": "Caraway Oil"
+    },
+    {
+      "slug": "carrot-seed-oil",
+      "name": "Carrot Seed Oil"
+    },
+    {
+      "slug": "cassia-oil",
+      "name": "Cassia Oil"
+    },
+    {
+      "slug": "cedarwood-oil",
+      "name": "Cedarwood Oil"
+    },
+    {
+      "slug": "celery-seed-oil",
+      "name": "Celery Seed Oil"
+    },
+    {
+      "slug": "champaca-oil",
+      "name": "Champaca Oil",
+      "aka": [
+        "Chempaka Oil",
+        "Champa Oil"
+      ]
+    },
+    {
+      "slug": "cinnamon-bark-oil",
+      "name": "Cinnamon Bark Oil"
+    },
+    {
+      "slug": "cinnamon-leaf-oil",
+      "name": "Cinnamon Leaf Oil"
+    },
+    {
+      "slug": "citronella-oil",
+      "name": "Citronella Oil"
+    },
+    {
+      "slug": "clary-sage-oil",
+      "name": "Clary Sage Oil"
+    },
+    {
+      "slug": "clove-bud-oil",
+      "name": "Clove Bud Oil",
+      "options": {
+        "label": "Grade",
+        "values": [
+          "BP"
+        ]
+      }
+    },
+    {
+      "slug": "clove-leaf-oil",
+      "name": "Clove Leaf Oil"
+    },
+    {
+      "slug": "cumin-oil",
+      "name": "Cumin Oil"
+    },
+    {
+      "slug": "curry-leaf-oil",
+      "name": "Curry Leaf Oil"
+    },
+    {
+      "slug": "cypress-oil",
+      "name": "Cypress Oil"
+    },
+    {
+      "slug": "cypriol-oil",
+      "name": "Cypriol Oil",
+      "aka": [
+        "Nagarmotha Oil",
+        "Cyperiol Oil"
+      ]
+    },
+    {
+      "slug": "davana-oil",
+      "name": "Davana Oil"
+    },
+    {
+      "slug": "dill-oil",
+      "name": "Dill Oil",
+      "aka": [
+        "Dill Seed Oil"
+      ],
+      "options": {
+        "label": "Type",
+        "values": [
+          "Dill Seed Oil (BP)",
+          "Extra Distilled"
+        ]
+      }
+    },
+    {
+      "slug": "elemi-oil",
+      "name": "Elemi Oil"
+    },
+    {
+      "slug": "eucalyptus-citriodora-oil",
+      "name": "Eucalyptus Citriodora Oil",
+      "aka": [
+        "Eucalyptus Citrodora Oil",
+        "Lemon Eucalyptus Oil"
+      ]
+    },
+    {
+      "slug": "eucalyptus-oil",
+      "name": "Eucalyptus Oil",
+      "aka": [
+        "Nilgiri Oil",
+        "Cineole",
+        "Eucalyptol"
+      ],
+      "options": {
+        "label": "Cineole content",
+        "values": [
+          "60%",
+          "70%",
+          "99%"
+        ]
+      }
+    },
+    {
+      "slug": "fengchong-oil",
+      "name": "Fengchong Oil"
+    },
+    {
+      "slug": "fennel-oil",
+      "name": "Fennel Oil",
+      "options": {
+        "label": "Type",
+        "values": [
+          "Sweet",
+          "Bitter",
+          "USP"
+        ]
+      }
+    },
+    {
+      "slug": "fenugreek-oil",
+      "name": "Fenugreek Oil"
+    },
+    {
+      "slug": "frankincense-oil",
+      "name": "Frankincense Oil",
+      "aka": [
+        "Olibanum Oil"
+      ]
+    },
+    {
+      "slug": "galangal-oil",
+      "name": "Galangal Oil"
+    },
+    {
+      "slug": "geranium-oil",
+      "name": "Geranium Oil"
+    },
+    {
+      "slug": "ginger-grass-oil",
+      "name": "Ginger Grass Oil"
+    },
+    {
+      "slug": "ginger-lily-oil",
+      "name": "Ginger Lily Oil"
+    },
+    {
+      "slug": "grapefruit-oil",
+      "name": "Grapefruit Oil"
+    },
+    {
+      "slug": "holy-basil-oil",
+      "name": "Holy Basil Oil",
+      "aka": [
+        "Tulsi Oil"
+      ]
+    },
+    {
+      "slug": "jasmine-absolute",
+      "name": "Jasmine Absolute"
+    },
+    {
+      "slug": "jasmine-oil",
+      "name": "Jasmine Oil"
+    },
+    {
+      "slug": "juniper-berry-oil",
+      "name": "Juniper Berry Oil"
+    },
+    {
+      "slug": "kapoor-kachri-oil",
+      "name": "Kapoor Kachri Oil"
+    },
+    {
+      "slug": "laurel-leaf-oil",
+      "name": "Laurel Leaf Oil"
+    },
+    {
+      "slug": "lavender-oil",
+      "name": "Lavender Oil"
+    },
+    {
+      "slug": "lemon-balm-oil",
+      "name": "Lemon Balm (Melissa) Oil",
+      "aka": [
+        "Melissa Oil"
+      ]
+    },
+    {
+      "slug": "lemon-oil",
+      "name": "Lemon Oil",
+      "options": {
+        "label": "Grade",
+        "values": [
+          "Standard",
+          "BP"
+        ]
+      }
+    },
+    {
+      "slug": "lime-oil",
+      "name": "Lime Oil"
+    },
+    {
+      "slug": "malkangani-oil",
+      "name": "Malkangani Oil",
+      "aka": [
+        "Jyotishmati Oil",
+        "Jyotismati Oil"
+      ]
+    },
+    {
+      "slug": "mandarin-oil",
+      "name": "Mandarin Oil"
+    },
+    {
+      "slug": "marjoram-oil",
+      "name": "Marjoram Oil"
+    },
+    {
+      "slug": "mimosa-absolute",
+      "name": "Mimosa Absolute"
+    },
+    {
+      "slug": "myrrh-oil",
+      "name": "Myrrh Oil"
+    },
+    {
+      "slug": "myrtle-oil",
+      "name": "Myrtle Oil"
+    },
+    {
+      "slug": "neroli-oil",
+      "name": "Neroli Oil"
+    },
+    {
+      "slug": "niaouli-oil",
+      "name": "Niaouli Oil"
+    },
+    {
+      "slug": "oregano-oil",
+      "name": "Oregano Oil"
+    },
+    {
+      "slug": "parsley-seed-oil",
+      "name": "Parsley Seed Oil"
+    },
+    {
+      "slug": "patchouli-oil",
+      "name": "Patchouli Oil"
+    },
+    {
+      "slug": "peru-balsam-oil",
+      "name": "Peru Balsam Oil"
+    },
+    {
+      "slug": "petitgrain-oil",
+      "name": "Petitgrain Oil"
+    },
+    {
+      "slug": "roman-chamomile-oil",
+      "name": "Roman Chamomile Oil"
+    },
+    {
+      "slug": "rose-geranium-oil",
+      "name": "Rose Geranium Oil"
+    },
+    {
+      "slug": "rose-oil",
+      "name": "Rose Oil"
+    },
+    {
+      "slug": "rosemary-oil",
+      "name": "Rosemary Oil"
+    },
+    {
+      "slug": "rosewood-oil",
+      "name": "Rosewood Oil"
+    },
+    {
+      "slug": "sage-oil",
+      "name": "Sage Oil"
+    },
+    {
+      "slug": "spike-lavender-oil",
+      "name": "Spike Lavender Oil"
+    },
+    {
+      "slug": "spikenard-oil",
+      "name": "Spikenard Oil",
+      "aka": [
+        "Jatamansi Oil"
+      ]
+    },
+    {
+      "slug": "star-anise-oil",
+      "name": "Star Anise Oil"
+    },
+    {
+      "slug": "sugandh-kokila-oil",
+      "name": "Sugandh Kokila Oil"
+    },
+    {
+      "slug": "sugandhmantri-oil",
+      "name": "Sugandhmantri Oil"
+    },
+    {
+      "slug": "sweet-orange-oil",
+      "name": "Sweet Orange Oil",
+      "aka": [
+        "Orange Oil Sweet"
+      ]
+    },
+    {
+      "slug": "tagetes-oil",
+      "name": "Tagetes Oil"
+    },
+    {
+      "slug": "tarragon-oil",
+      "name": "Tarragon Oil"
+    },
+    {
+      "slug": "tea-tree-oil",
+      "name": "Tea Tree Oil"
+    },
+    {
+      "slug": "thyme-oil",
+      "name": "Thyme Oil"
+    },
+    {
+      "slug": "tolu-balsam-oil",
+      "name": "Tolu Balsam Oil"
+    },
+    {
+      "slug": "tuberose-oil",
+      "name": "Tuberose Oil"
+    },
+    {
+      "slug": "turmeric-oil",
+      "name": "Turmeric Oil",
+      "aka": [
+        "Turmeric Root Oil"
+      ]
+    },
+    {
+      "slug": "valerian-root-oil",
+      "name": "Valerian Root Oil",
+      "aka": [
+        "Sugandhbala Oil"
+      ]
+    },
+    {
+      "slug": "vanilla-oil",
+      "name": "Vanilla Oil"
+    },
+    {
+      "slug": "verbena-oil",
+      "name": "Verbena Oil"
+    },
+    {
+      "slug": "vetiver-oil",
+      "name": "Vetiver Oil",
+      "aka": [
+        "Khus Oil",
+        "Vertiver Oil"
+      ]
+    },
+    {
+      "slug": "wintergreen-oil",
+      "name": "Wintergreen Oil"
+    },
+    {
+      "slug": "ylang-ylang-oil",
+      "name": "Ylang Ylang Oil"
+    }
+  ]
+}

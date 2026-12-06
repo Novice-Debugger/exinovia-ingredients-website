@@ -1,0 +1,46 @@
+{
+  "category": "lab-supplies",
+  "products": [
+    {
+      "slug": "digital-weighing-scale",
+      "name": "Digital Weighing Scale",
+      "options": {
+        "label": "Range",
+        "values": [
+          "0.1 g - 2 kg"
+        ]
+      }
+    },
+    {
+      "slug": "eco-friendly-disinfectant",
+      "name": "Eco-friendly Disinfectant (Chlorine & Aldehyde Free)",
+      "options": {
+        "label": "Variant",
+        "values": [
+          "Standard",
+          "With Aloe Vera Extract"
+        ]
+      }
+    },
+    {
+      "slug": "ph-indicator-paper",
+      "name": "pH Indicator Paper"
+    },
+    {
+      "slug": "ph-indicator-solution",
+      "name": "pH Indicator Solution"
+    },
+    {
+      "slug": "ph-meter",
+      "name": "pH Meter"
+    },
+    {
+      "slug": "phenolphthalein-solution",
+      "name": "Phenolphthalein Solution"
+    },
+    {
+      "slug": "plaster-of-paris",
+      "name": "Plaster of Paris"
+    }
+  ]
+}

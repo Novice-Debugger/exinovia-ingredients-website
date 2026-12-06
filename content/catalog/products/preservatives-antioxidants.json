@@ -1,0 +1,124 @@
+{
+  "category": "preservatives-antioxidants",
+  "products": [
+    {
+      "slug": "benzalkonium-chloride",
+      "name": "Benzalkonium Chloride"
+    },
+    {
+      "slug": "benzoic-acid",
+      "name": "Benzoic Acid"
+    },
+    {
+      "slug": "bha",
+      "name": "BHA (Butylated Hydroxyanisole)",
+      "aka": [
+        "BHA"
+      ]
+    },
+    {
+      "slug": "bht",
+      "name": "BHT (Butylated Hydroxytoluene)",
+      "aka": [
+        "BHT"
+      ]
+    },
+    {
+      "slug": "disodium-edta",
+      "name": "Disodium EDTA",
+      "aka": [
+        "EDTA"
+      ]
+    },
+    {
+      "slug": "dmdm-hydantoin",
+      "name": "DMDM Hydantoin"
+    },
+    {
+      "slug": "euxyl-pe-9010",
+      "name": "Euxyl PE 9010",
+      "aka": [
+        "Phenoxyethanol + Ethylhexylglycerin"
+      ]
+    },
+    {
+      "slug": "geogard-ect",
+      "name": "Geogard ECT",
+      "aka": [
+        "Broad Spectrum Preservative"
+      ]
+    },
+    {
+      "slug": "imidazolidinyl-urea",
+      "name": "Imidazolidinyl Urea",
+      "aka": [
+        "Imid Urea"
+      ]
+    },
+    {
+      "slug": "iscaguard-peg",
+      "name": "Iscaguard PEG (Water-based)",
+      "aka": [
+        "Iscaguard PEG",
+        "Paraben-free Preservative"
+      ]
+    },
+    {
+      "slug": "iscaguard-pfa",
+      "name": "Iscaguard PFA (Oil-based)",
+      "aka": [
+        "Iscaguard PFA",
+        "Paraben-free Preservative"
+      ]
+    },
+    {
+      "slug": "methylparaben-sodium",
+      "name": "Methylparaben Sodium",
+      "aka": [
+        "Methyl Paraben Sodium"
+      ]
+    },
+    {
+      "slug": "phenonip",
+      "name": "Phenonip"
+    },
+    {
+      "slug": "phenoxyethanol",
+      "name": "Phenoxyethanol"
+    },
+    {
+      "slug": "potassium-metabisulphite",
+      "name": "Potassium Metabisulphite"
+    },
+    {
+      "slug": "potassium-sorbate",
+      "name": "Potassium Sorbate"
+    },
+    {
+      "slug": "propylparaben-sodium",
+      "name": "Propylparaben Sodium",
+      "aka": [
+        "Propyl Paraben Sodium"
+      ]
+    },
+    {
+      "slug": "sodium-benzoate",
+      "name": "Sodium Benzoate"
+    },
+    {
+      "slug": "sodium-metabisulphite",
+      "name": "Sodium Metabisulphite"
+    },
+    {
+      "slug": "sorbic-acid",
+      "name": "Sorbic Acid"
+    },
+    {
+      "slug": "tbhq",
+      "name": "TBHQ",
+      "aka": [
+        "Tertiary Butylhydroquinone"
+      ]
+    }
+  ]
+}

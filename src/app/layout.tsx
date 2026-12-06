@@ -1,0 +1,50 @@
+import { company } from "@content/company";
+import type { Metadata, Viewport } from "next";
+import { AnnouncementBar } from "@/components/layout/announcement-bar";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
+import { WhatsAppButton } from "@/components/layout/whatsapp-button";
+import { JsonLd } from "@/components/seo/json-ld";
+import { siteConfig } from "@/config/site";
+import { organizationJsonLd } from "@/lib/seo";
+import { bodyFont, headingFont } from "@/styles/fonts";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  title: { default: `${company.name}: ${company.tagline}`, template: `%s | ${company.name}` },
+  description: company.description,
+  applicationName: company.name,
+  openGraph: { siteName: company.name, locale: siteConfig.locale, type: "website" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#224587",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${headingFont.variable} ${bodyFont.variable}`}
+    >
+      <body className="flex min-h-dvh flex-col">
+        <a
+          href="#main"
+          className="sr-only z-50 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
+          Skip to content
+        </a>
+        <AnnouncementBar />
+        <SiteHeader />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <SiteFooter />
+        <WhatsAppButton />
+        <JsonLd data={organizationJsonLd()} />
+      </body>
+    </html>
+  );
+}

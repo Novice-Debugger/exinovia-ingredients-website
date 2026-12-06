@@ -1,0 +1,193 @@
+{
+  "category": "emulsifiers-conditioners",
+  "products": [
+    {
+      "slug": "armocare-70",
+      "name": "Armocare 70",
+      "aka": [
+        "Cationic Emulsifier Conditioner"
+      ]
+    },
+    {
+      "slug": "btms",
+      "name": "BTMS (Conditioning Emulsifier)",
+      "options": {
+        "label": "Grade",
+        "values": [
+          "BTMS-25",
+          "BTMS-50"
+        ]
+      }
+    },
+    {
+      "slug": "cetostearyl-alcohol",
+      "name": "Cetostearyl Alcohol",
+      "aka": [
+        "Cetearyl Alcohol",
+        "Ceto Stearyl Alcohol"
+      ]
+    },
+    {
+      "slug": "cetrimide",
+      "name": "Cetrimide"
+    },
+    {
+      "slug": "cetrimonium-chloride",
+      "name": "Cetrimonium Chloride"
+    },
+    {
+      "slug": "cetyl-alcohol",
+      "name": "Cetyl Alcohol"
+    },
+    {
+      "slug": "cm-1000",
+      "name": "CM-1000",
+      "aka": [
+        "C.M-1000"
+      ]
+    },
+    {
+      "slug": "emulsense-sc",
+      "name": "Emulsense SC",
+      "aka": [
+        "Natural Emulsifier"
+      ]
+    },
+    {
+      "slug": "emulsifying-wax",
+      "name": "Emulsifying Wax"
+    },
+    {
+      "slug": "ethoxylated-lanolin",
+      "name": "Ethoxylated Lanolin",
+      "aka": [
+        "Lanolin Ethoxylated"
+      ]
+    },
+    {
+      "slug": "ethylene-glycol-distearate",
+      "name": "Ethylene Glycol Distearate (EGDS)",
+      "aka": [
+        "EGDS"
+      ]
+    },
+    {
+      "slug": "ethylene-glycol-monostearate",
+      "name": "Ethylene Glycol Monostearate (EGMS)",
+      "aka": [
+        "EGMS"
+      ]
+    },
+    {
+      "slug": "glycerol-monostearate-se",
+      "name": "Glycerol Monostearate SE (GMS)",
+      "aka": [
+        "GMS",
+        "Glyceryl Monostearate"
+      ],
+      "options": {
+        "label": "Grade",
+        "values": [
+          "Cosmetic Grade"
+        ]
+      }
+    },
+    {
+      "slug": "guar-hydroxypropyltrimonium-chloride",
+      "name": "Guar Hydroxypropyltrimonium Chloride (GHTC)",
+      "aka": [
+        "GHTC"
+      ]
+    },
+    {
+      "slug": "lecithin",
+      "name": "Lecithin",
+      "options": {
+        "label": "Type",
+        "values": [
+          "Soya (Liquid)",
+          "Sunflower (Powder)"
+        ]
+      }
+    },
+    {
+      "slug": "olivem-1000",
+      "name": "Olivem 1000"
+    },
+    {
+      "slug": "peg-150-distearate",
+      "name": "PEG-150 Distearate"
+    },
+    {
+      "slug": "peg-40-hydrogenated-castor-oil",
+      "name": "PEG-40 Hydrogenated Castor Oil"
+    },
+    {
+      "slug": "polyquaternium-10",
+      "name": "Polyquaternium-10",
+      "aka": [
+        "Polyquaternium 10"
+      ]
+    },
+    {
+      "slug": "polyquaternium-7",
+      "name": "Polyquaternium-7",
+      "aka": [
+        "Polyquaternium 7"
+      ]
+    },
+    {
+      "slug": "polysorbate",
+      "name": "Polysorbate (Tween)",
+      "aka": [
+        "Tween",
+        "Polysorbate 20",
+        "Polysorbate 60",
+        "Polysorbate 80"
+      ],
+      "options": {
+        "label": "Grade",
+        "values": [
+          "Tween 20",
+          "Tween 60",
+          "Tween 80"
+        ]
+      }
+    },
+    {
+      "slug": "propylene-glycol-monostearate",
+      "name": "Propylene Glycol Monostearate (PGMS)",
+      "aka": [
+        "PGMS"
+      ]
+    },
+    {
+      "slug": "sodium-stearoyl-glutamate",
+      "name": "Sodium Stearoyl Glutamate"
+    },
+    {
+      "slug": "sorbitan-esters",
+      "name": "Sorbitan Esters (Span)",
+      "aka": [
+        "Span",
+        "Sorbitan Monolaurate",
+        "Sorbitan Monopalmitate",
+        "Sorbitan Monostearate",
+        "Sorbitan Monooleate"
+      ],
+      "options": {
+        "label": "Grade",
+        "values": [
+          "Span 20 (Sorbitan Monolaurate)",
+          "Span 40 (Sorbitan Monopalmitate)",
+          "Span 60 (Sorbitan Monostearate)",
+          "Span 80 (Sorbitan Monooleate)"
+        ]
+      }
+    },
+    {
+      "slug": "stearyl-alcohol",
+      "name": "Stearyl Alcohol"
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "category": "mint-aroma-chemicals",
+  "products": [
+    {
+      "slug": "alpha-terpineol",
+      "name": "Alpha Terpineol"
+    },
+    {
+      "slug": "anethole",
+      "name": "Anethole",
+      "options": {
+        "label": "Type",
+        "values": [
+          "Ex-Basil",
+          "Ex-Anise"
+        ]
+      }
+    },
+    {
+      "slug": "camphor",
+      "name": "Camphor",
+      "options": {
+        "label": "Variant",
+        "values": [
+          "BP/USP",
+          "Powder"
+        ]
+      }
+    },
+    {
+      "slug": "camphor-oil",
+      "name": "Camphor Oil"
+    },
+    {
+      "slug": "chlorothymol",
+      "name": "Chlorothymol",
+      "options": {
+        "label": "Grade",
+        "values": [
+          "USP"
+        ]
+      }
+    },
+    {
+      "slug": "cis-3-hexenol",
+      "name": "Cis-3-Hexenol",
+      "aka": [
+        "Leaf Alcohol"
+      ]
+    },
+    {
+      "slug": "cis-3-hexenyl-acetate",
+      "name": "Cis-3-Hexenyl Acetate"
+    },
+    {
+      "slug": "d-limonene",
+      "name": "D-Limonene",
+      "aka": [
+        "Limonene-D"
+      ]
+    },
+    {
+      "slug": "delta-3-carene",
+      "name": "Delta-3-Carene"
+    },
+    {
+      "slug": "dementholised-mint-oil",
+      "name": "Dementholised Mint Oil",
+      "aka": [
+        "DMO"
+      ],
+      "options": {
+        "label": "Grade",
+        "values": [
+          "BP"
+        ]
+      }
+    },
+    {
+      "slug": "dwarf-pine-oil",
+      "name": "Dwarf Pine Oil (Pumilio)",
+      "aka": [
+        "Pine Oil Pumilio"
+      ]
+    },
+    {
+      "slug": "indian-piperita-oil",
+      "name": "Indian Piperita Oil"
+    },
+    {
+      "slug": "l-limonene",
+      "name": "L-Limonene (Natural)",
+      "aka": [
+        "Limonene-L"
+      ]
+    },
+    {
+      "slug": "mentha-arvensis-oil",
+      "name": "Mentha Arvensis Oil",
+      "aka": [
+        "Corn Mint Oil"
+      ],
+      "options": {
+        "label": "Grade",
+        "values": [
+          "IP"
+        ]
+      }
+    },
+    {
+      "slug": "mentha-citrata-oil",
+      "name": "Mentha Citrata Oil",
+      "aka": [
+        "Mentha Citrate Oil"
+      ]
+    },
+    {
+      "slug": "menthol-crystals",
+      "name": "Menthol Crystals",
+      "aka": [
+        "Menthol",
+        "Menthol (Peppermint)"
+      ],
+      "options": {
+        "label": "Grade",
+        "values": [
+          "IP",
+          "BP",
+          "USP"
+        ]
+      }
+    },
+    {
+      "slug": "methyl-chavicol",
+      "name": "Methyl Chavicol (Ex-Basil)",
+      "aka": [
+        "Estragole",
+        "Methyle Chavicol"
+      ]
+    },
+    {
+      "slug": "methyl-salicylate",
+      "name": "Methyl Salicylate"
+    },
+    {
+      "slug": "mint-terpene",
+      "name": "Mint Terpene"
+    },
+    {
+      "slug": "natural-linalool",
+      "name": "Natural Linalool (Ex-Basil)",
+      "aka": [
+        "Linalool",
+        "Linalool Ex-Basil"
+      ]
+    },
+    {
+      "slug": "peppermint-oil",
+      "name": "Peppermint Oil",
+      "options": {
+        "label": "Grade",
+        "values": [
+          "IP",
+          "BP/EP",
+          "USP"
+        ]
+      }
+    },
+    {
+      "slug": "pine-oil",
+      "name": "Pine Oil"
+    },
+    {
+      "slug": "spearmint-oil",
+      "name": "Spearmint Oil",
+      "options": {
+        "label": "Strength",
+        "values": [
+          "60%",
+          "70%",
+          "80%",
+          "99%"
+        ]
+      }
+    },
+    {
+      "slug": "terpin-hydrate",
+      "name": "Terpin Hydrate",
+      "options": {
+        "label": "Grade",
+        "values": [
+          "USP"
+        ]
+      }
+    },
+    {
+      "slug": "terpineol",
+      "name": "Terpineol",
+      "options": {
+        "label": "Grade",
+        "values": [
+          "BP"
+        ]
+      }
+    },
+    {
+      "slug": "thymol",
+      "name": "Thymol",
+      "options": {
+        "label": "Grade",
+        "values": [
+          "BP"
+        ]
+      }
+    },
+    {
+      "slug": "turpentine-oil",
+      "name": "Turpentine Oil",
+      "aka": [
+        "Terpentine Oil"
+      ],
+      "options": {
+        "label": "Grade",
+        "values": [
+          "Standard",
+          "BP (Pinus pinaster)",
+          "Double Distilled"
+        ]
+      }
+    },
+    {
+      "slug": "water-soluble-menthol",
+      "name": "Water Soluble Menthol",
+      "aka": [
+        "Menthol Water Soluble"
+      ]
+    }
+  ]
+}

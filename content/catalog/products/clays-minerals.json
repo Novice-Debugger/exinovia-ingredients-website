@@ -1,0 +1,192 @@
+{
+  "category": "clays-minerals",
+  "products": [
+    {
+      "slug": "activated-charcoal-powder",
+      "name": "Activated Charcoal Powder",
+      "aka": [
+        "Activated Carbon"
+      ],
+      "attributes": {
+        "source": "Coconut shell"
+      }
+    },
+    {
+      "slug": "bentonite-clay",
+      "name": "Bentonite Clay",
+      "options": {
+        "label": "Form",
+        "values": [
+          "Powder"
+        ]
+      }
+    },
+    {
+      "slug": "brazilian-clay",
+      "name": "Brazilian Clay",
+      "options": {
+        "label": "Colour",
+        "values": [
+          "Yellow",
+          "Purple"
+        ]
+      }
+    },
+    {
+      "slug": "calamine-powder",
+      "name": "Calamine Powder"
+    },
+    {
+      "slug": "calcium-carbonate",
+      "name": "Calcium Carbonate",
+      "options": {
+        "label": "Grade",
+        "values": [
+          "Light"
+        ]
+      }
+    },
+    {
+      "slug": "chocolate-clay",
+      "name": "Chocolate Clay"
+    },
+    {
+      "slug": "dead-sea-mud-powder",
+      "name": "Dead Sea Mud Powder",
+      "aka": [
+        "Dead Sea Mud Clay"
+      ]
+    },
+    {
+      "slug": "french-clay",
+      "name": "French Clay",
+      "options": {
+        "label": "Colour",
+        "values": [
+          "Green",
+          "Red",
+          "Pink",
+          "Blue (Eco-certified)"
+        ]
+      }
+    },
+    {
+      "slug": "fullers-earth",
+      "name": "Fuller's Earth",
+      "aka": [
+        "Multani Mitti"
+      ]
+    },
+    {
+      "slug": "glacial-marine-clay",
+      "name": "Glacial Marine Clay"
+    },
+    {
+      "slug": "kaolin-clay",
+      "name": "Kaolin Clay",
+      "aka": [
+        "China Clay",
+        "Kaolin"
+      ]
+    },
+    {
+      "slug": "magnesium-carbonate",
+      "name": "Magnesium Carbonate"
+    },
+    {
+      "slug": "magnesium-chloride",
+      "name": "Magnesium Chloride",
+      "options": {
+        "label": "Form",
+        "values": [
+          "Flakes"
+        ]
+      }
+    },
+    {
+      "slug": "magnesium-oxide",
+      "name": "Magnesium Oxide",
+      "options": {
+        "label": "Grade",
+        "values": [
+          "Light"
+        ]
+      }
+    },
+    {
+      "slug": "magnesium-stearate",
+      "name": "Magnesium Stearate"
+    },
+    {
+      "slug": "magnesium-sulphate",
+      "name": "Magnesium Sulphate (Epsom Salt)",
+      "aka": [
+        "Epsom Salt"
+      ]
+    },
+    {
+      "slug": "pumice-stone-powder",
+      "name": "Pumice Stone Powder"
+    },
+    {
+      "slug": "rhassoul-clay",
+      "name": "Rhassoul Clay",
+      "options": {
+        "label": "Type",
+        "values": [
+          "Light",
+          "Dark"
+        ]
+      }
+    },
+    {
+      "slug": "rose-clay",
+      "name": "Rose Clay"
+    },
+    {
+      "slug": "silicon-dioxide",
+      "name": "Silicon Dioxide",
+      "aka": [
+        "Silica"
+      ]
+    },
+    {
+      "slug": "talc-powder",
+      "name": "Talc Powder",
+      "options": {
+        "label": "Grade",
+        "values": [
+          "Extra Fine"
+        ]
+      }
+    },
+    {
+      "slug": "volcanic-sand-exfoliant",
+      "name": "Volcanic Sand Exfoliant",
+      "aka": [
+        "Exfoliant Volcanic Sand"
+      ]
+    },
+    {
+      "slug": "walnut-shell-granules",
+      "name": "Walnut Shell Granules",
+      "options": {
+        "label": "Size",
+        "values": [
+          "Medium"
+        ]
+      }
+    },
+    {
+      "slug": "yellow-clay",
+      "name": "Yellow Clay",
+      "aka": [
+        "Yellow Ochre"
+      ]
+    },
+    {
+      "slug": "zeolite-clay",
+      "name": "Zeolite Clay"
+    }
+  ]
+}
