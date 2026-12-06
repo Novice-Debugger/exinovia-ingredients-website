@@ -1,0 +1,111 @@
+{
+  "category": "butters-waxes",
+  "products": [
+    {
+      "slug": "beeswax",
+      "name": "Beeswax",
+      "aka": [
+        "Bees Wax"
+      ],
+      "options": {
+        "label": "Type",
+        "values": [
+          "White Refined - Chunks",
+          "White Refined - Slabs",
+          "White Refined - Beads",
+          "Yellow"
+        ]
+      }
+    },
+    {
+      "slug": "candelilla-wax",
+      "name": "Candelilla Wax"
+    },
+    {
+      "slug": "carnauba-wax",
+      "name": "Carnauba Wax",
+      "options": {
+        "label": "Type",
+        "values": [
+          "White"
+        ]
+      }
+    },
+    {
+      "slug": "cocoa-butter",
+      "name": "Cocoa Butter",
+      "options": {
+        "label": "Refinement",
+        "values": [
+          "Deodorised",
+          "Ultra Refined",
+          "Unrefined"
+        ]
+      }
+    },
+    {
+      "slug": "kokum-butter",
+      "name": "Kokum Butter",
+      "options": {
+        "label": "Refinement",
+        "values": [
+          "Standard",
+          "Refined",
+          "Ultra Refined"
+        ]
+      }
+    },
+    {
+      "slug": "mango-butter",
+      "name": "Mango Butter",
+      "options": {
+        "label": "Refinement",
+        "values": [
+          "Refined",
+          "Ultra Refined",
+          "Unrefined"
+        ]
+      }
+    },
+    {
+      "slug": "paraffin-wax",
+      "name": "Paraffin Wax"
+    },
+    {
+      "slug": "sal-butter",
+      "name": "Sal Butter",
+      "options": {
+        "label": "Refinement",
+        "values": [
+          "Unrefined"
+        ]
+      }
+    },
+    {
+      "slug": "shea-butter",
+      "name": "Shea Butter",
+      "options": {
+        "label": "Refinement",
+        "values": [
+          "Refined",
+          "Unrefined"
+        ]
+      }
+    },
+    {
+      "slug": "soy-wax",
+      "name": "Soy Wax",
+      "aka": [
+        "Soya Wax"
+      ]
+    },
+    {
+      "slug": "spermaceti",
+      "name": "Spermaceti"
+    },
+    {
+      "slug": "sunflower-wax",
+      "name": "Sunflower Wax"
+    }
+  ]
+}

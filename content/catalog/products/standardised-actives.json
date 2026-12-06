@@ -1,0 +1,204 @@
+{
+  "category": "standardised-actives",
+  "products": [
+    {
+      "slug": "astaxanthin",
+      "name": "Astaxanthin",
+      "options": {
+        "label": "Strength",
+        "values": [
+          "1.5% Powder",
+          "5% Oleoresin",
+          "10% Oleoresin"
+        ]
+      },
+      "attributes": {
+        "botanicalName": "Haematococcus pluvialis",
+        "partUsed": "Whole algae",
+        "standardisedFor": "1.5% (powder); 5% and 10% (oleoresin)"
+      }
+    },
+    {
+      "slug": "beta-carotene",
+      "name": "Beta Carotene",
+      "options": {
+        "label": "Form",
+        "values": [
+          "Oil (up to 30%)",
+          "Powder (up to 40%)"
+        ]
+      },
+      "attributes": {
+        "standardisedFor": "Up to 30% (oil) / 40% (powder)"
+      }
+    },
+    {
+      "slug": "curcumin",
+      "name": "Curcumin",
+      "aka": [
+        "Curcumin 95%",
+        "Curcuminoids"
+      ],
+      "attributes": {
+        "botanicalName": "Curcuma longa",
+        "partUsed": "Rhizome",
+        "standardisedFor": "95% curcuminoids"
+      }
+    },
+    {
+      "slug": "dha",
+      "name": "DHA (Algal)",
+      "aka": [
+        "Docosahexaenoic Acid"
+      ],
+      "options": {
+        "label": "Form",
+        "values": [
+          "40% Oil",
+          "10% Powder"
+        ]
+      },
+      "attributes": {
+        "botanicalName": "Schizochytrium sp.",
+        "source": "Algae",
+        "standardisedFor": "40% (oil) / 10% (powder)"
+      }
+    },
+    {
+      "slug": "gingerol",
+      "name": "Gingerol",
+      "attributes": {
+        "botanicalName": "Zingiber officinale",
+        "partUsed": "Rhizome",
+        "standardisedFor": "Up to 40% (oleoresin) and 25%"
+      }
+    },
+    {
+      "slug": "lutein",
+      "name": "Lutein",
+      "options": {
+        "label": "Form",
+        "values": [
+          "Oil (up to 40%)",
+          "Powder (up to 20%)"
+        ]
+      },
+      "attributes": {
+        "botanicalName": "Tagetes erecta",
+        "partUsed": "Marigold flower",
+        "standardisedFor": "Up to 40% (oil) / 20% (powder)"
+      }
+    },
+    {
+      "slug": "lycopene",
+      "name": "Lycopene",
+      "options": {
+        "label": "Strength",
+        "values": [
+          "6%",
+          "10%"
+        ]
+      },
+      "attributes": {
+        "source": "Tomato",
+        "form": "Oil / Powder",
+        "standardisedFor": "6% and 10% (oil / powder)"
+      }
+    },
+    {
+      "slug": "monoammonium-glycyrrhizinate",
+      "name": "Monoammonium Glycyrrhizinate (MAG)",
+      "aka": [
+        "MAG"
+      ],
+      "attributes": {
+        "partUsed": "Rhizome",
+        "standardisedFor": "95% (powder)"
+      }
+    },
+    {
+      "slug": "piperine",
+      "name": "Piperine",
+      "attributes": {
+        "botanicalName": "Piper nigrum",
+        "partUsed": "Dried fruit",
+        "standardisedFor": "98% (powder)"
+      }
+    },
+    {
+      "slug": "policosanol",
+      "name": "Policosanol",
+      "attributes": {
+        "botanicalName": "Saccharum officinarum",
+        "partUsed": "Wax",
+        "standardisedFor": "90% (powder)"
+      }
+    },
+    {
+      "slug": "protodioscin",
+      "name": "Protodioscin",
+      "aka": [
+        "Tribulus Extract"
+      ],
+      "options": {
+        "label": "Strength",
+        "values": [
+          "20%",
+          "40%"
+        ]
+      },
+      "attributes": {
+        "botanicalName": "Tribulus terrestris",
+        "partUsed": "Fruit",
+        "standardisedFor": "Protodioscin 20% and 40%"
+      }
+    },
+    {
+      "slug": "saw-palmetto",
+      "name": "Saw Palmetto",
+      "aka": [
+        "Saw Palmetto Oil",
+        "Saw Palmetto Extract"
+      ],
+      "options": {
+        "label": "Form",
+        "values": [
+          "Oil 90%",
+          "Powder 45%"
+        ]
+      },
+      "attributes": {
+        "botanicalName": "Serenoa repens",
+        "partUsed": "Ripe fruit",
+        "standardisedFor": "90% (oil) / 45% (powder)"
+      }
+    },
+    {
+      "slug": "soy-isoflavones",
+      "name": "Soy Isoflavones",
+      "aka": [
+        "Soy Isoflavone"
+      ],
+      "attributes": {
+        "botanicalName": "Glycine max (L.)",
+        "partUsed": "Soybeans",
+        "standardisedFor": "40% isoflavones"
+      }
+    },
+    {
+      "slug": "zeaxanthin",
+      "name": "Zeaxanthin",
+      "options": {
+        "label": "Form",
+        "values": [
+          "10% Powder",
+          "20% Oleoresin"
+        ]
+      },
+      "attributes": {
+        "source": "Marigold flower",
+        "standardisedFor": "10% (powder) / 20% (oleoresin)"
+      }
+    }
+  ]
+}

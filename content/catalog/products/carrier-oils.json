@@ -1,0 +1,277 @@
+{
+  "category": "carrier-oils",
+  "products": [
+    {
+      "slug": "amla-oil",
+      "name": "Amla Oil"
+    },
+    {
+      "slug": "apricot-oil",
+      "name": "Apricot Oil",
+      "aka": [
+        "Apricot Kernel Oil"
+      ]
+    },
+    {
+      "slug": "arachis-oil",
+      "name": "Arachis Oil",
+      "aka": [
+        "Peanut Oil",
+        "Groundnut Oil"
+      ],
+      "options": {
+        "label": "Grade",
+        "values": [
+          "BP",
+          "USP"
+        ]
+      }
+    },
+    {
+      "slug": "argan-oil",
+      "name": "Argan Oil"
+    },
+    {
+      "slug": "ashwagandha-oil",
+      "name": "Ashwagandha Oil"
+    },
+    {
+      "slug": "avocado-oil",
+      "name": "Avocado Oil"
+    },
+    {
+      "slug": "bhringraj-oil",
+      "name": "Bhringraj Oil"
+    },
+    {
+      "slug": "black-seed-oil",
+      "name": "Black Seed Oil",
+      "aka": [
+        "Kalonji Oil"
+      ]
+    },
+    {
+      "slug": "borage-seed-oil",
+      "name": "Borage Seed Oil",
+      "attributes": {
+        "standardisedFor": "20% GLA"
+      }
+    },
+    {
+      "slug": "brahmi-oil",
+      "name": "Brahmi Oil"
+    },
+    {
+      "slug": "cashew-nut-oil",
+      "name": "Cashew Nut Oil"
+    },
+    {
+      "slug": "castor-oil",
+      "name": "Castor Oil",
+      "options": {
+        "label": "Grade",
+        "values": [
+          "Cold Pressed",
+          "Refined",
+          "USP"
+        ]
+      }
+    },
+    {
+      "slug": "coconut-oil",
+      "name": "Coconut Oil",
+      "options": {
+        "label": "Type",
+        "values": [
+          "Standard",
+          "Virgin Cold Pressed"
+        ]
+      }
+    },
+    {
+      "slug": "corn-oil",
+      "name": "Corn Oil"
+    },
+    {
+      "slug": "cucumber-oil",
+      "name": "Cucumber Oil"
+    },
+    {
+      "slug": "custard-apple-seed-oil",
+      "name": "Custard Apple Seed Oil"
+    },
+    {
+      "slug": "evening-primrose-oil",
+      "name": "Evening Primrose Oil"
+    },
+    {
+      "slug": "flaxseed-oil",
+      "name": "Flaxseed (Linseed) Oil",
+      "aka": [
+        "Flax Seed Oil",
+        "Linseed Oil"
+      ],
+      "options": {
+        "label": "Grade",
+        "values": [
+          "Standard",
+          "BP"
+        ]
+      }
+    },
+    {
+      "slug": "grapeseed-oil",
+      "name": "Grapeseed Oil"
+    },
+    {
+      "slug": "hazelnut-oil",
+      "name": "Hazelnut Oil"
+    },
+    {
+      "slug": "hemp-seed-oil",
+      "name": "Hemp Seed Oil"
+    },
+    {
+      "slug": "jojoba-oil",
+      "name": "Jojoba Oil",
+      "options": {
+        "label": "Type",
+        "values": [
+          "Golden",
+          "Colourless"
+        ]
+      }
+    },
+    {
+      "slug": "karanj-oil",
+      "name": "Karanj Oil",
+      "aka": [
+        "Pongamia Oil"
+      ]
+    },
+    {
+      "slug": "laurel-berry-oil",
+      "name": "Laurel Berry Oil"
+    },
+    {
+      "slug": "moringa-oil",
+      "name": "Moringa Oil"
+    },
+    {
+      "slug": "musk-melon-oil",
+      "name": "Musk Melon Oil",
+      "aka": [
+        "Muskmelon Seed Oil"
+      ]
+    },
+    {
+      "slug": "neem-oil",
+      "name": "Neem Oil"
+    },
+    {
+      "slug": "olive-oil",
+      "name": "Olive Oil",
+      "options": {
+        "label": "Grade",
+        "values": [
+          "Extra Virgin",
+          "Virgin",
+          "BP/USP"
+        ]
+      }
+    },
+    {
+      "slug": "palm-oil",
+      "name": "Palm Oil",
+      "options": {
+        "label": "Refinement",
+        "values": [
+          "Refined"
+        ]
+      }
+    },
+    {
+      "slug": "papaya-seed-oil",
+      "name": "Papaya Seed Oil"
+    },
+    {
+      "slug": "peach-kernel-oil",
+      "name": "Peach Kernel Oil"
+    },
+    {
+      "slug": "pomegranate-seed-oil",
+      "name": "Pomegranate Seed Oil"
+    },
+    {
+      "slug": "rosehip-seed-oil",
+      "name": "Rosehip Seed Oil",
+      "aka": [
+        "Rose Hip Seed Oil"
+      ]
+    },
+    {
+      "slug": "safflower-oil",
+      "name": "Safflower Oil"
+    },
+    {
+      "slug": "sea-buckthorn-oil",
+      "name": "Sea Buckthorn Oil",
+      "aka": [
+        "Seabuckthorn Oil"
+      ]
+    },
+    {
+      "slug": "sesame-oil",
+      "name": "Sesame Oil",
+      "aka": [
+        "Til Oil",
+        "Sesame Seed Oil",
+        "Gingelly Oil"
+      ],
+      "options": {
+        "label": "Grade",
+        "values": [
+          "Standard",
+          "BP/USP"
+        ]
+      }
+    },
+    {
+      "slug": "sunflower-oil",
+      "name": "Sunflower Oil"
+    },
+    {
+      "slug": "sweet-almond-oil",
+      "name": "Sweet Almond Oil",
+      "aka": [
+        "Almond Oil"
+      ],
+      "options": {
+        "label": "Grade",
+        "values": [
+          "Standard",
+          "BP"
+        ]
+      }
+    },
+    {
+      "slug": "walnut-oil",
+      "name": "Walnut Oil"
+    },
+    {
+      "slug": "watermelon-seed-oil",
+      "name": "Watermelon Seed Oil"
+    },
+    {
+      "slug": "wheat-germ-oil",
+      "name": "Wheat Germ Oil",
+      "options": {
+        "label": "Grade",
+        "values": [
+          "Standard",
+          "BP"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "groups": [
+    {
+      "id": "naturals",
+      "name": "Naturals & Botanicals",
+      "description": "Essential oils, carrier oils, butters and plant extracts."
+    },
+    {
+      "id": "formulation",
+      "name": "Formulation Chemicals",
+      "description": "Actives, emulsifiers, surfactants, preservatives and other building blocks."
+    },
+    {
+      "id": "bases-supplies",
+      "name": "Ready Bases & Supplies",
+      "description": "Ready-to-use bases and lab essentials for small-batch makers."
+    }
+  ],
+  "categories": [
+    {
+      "slug": "essential-oils",
+      "name": "Essential Oils",
+      "group": "naturals",
+      "icon": "droplet",
+      "summary": "Pure essential oils and absolutes for fragrance, aromatherapy, soaps and skincare.",
+      "description": "Steam-distilled, cold-pressed and solvent-extracted essential oils and absolutes. Used to add natural fragrance and functional benefits to soaps, candles, skincare, haircare and aromatherapy blends.",
+      "listingAttributes": []
+    },
+    {
+      "slug": "mint-aroma-chemicals",
+      "name": "Mint Products & Aroma Chemicals",
+      "group": "naturals",
+      "icon": "wind",
+      "summary": "Menthol, mint oils, natural isolates and pine-derived aroma chemicals.",
+      "description": "Menthol crystals, peppermint and spearmint oils, natural isolates such as linalool and anethole, and pine derivatives such as terpineol, camphor and thymol, for cooling, fragrance and oral-care formulations.",
+      "listingAttributes": []
+    },
+    {
+      "slug": "spice-oils-oleoresins",
+      "name": "Spice Oils & Oleoresins",
+      "group": "naturals",
+      "icon": "flame",
+      "summary": "Concentrated spice oils and oleoresins with strong aroma and colour.",
+      "description": "Essential oils and oleoresins from black pepper, cardamom, ginger, nutmeg, capsicum and other spices, for warming balms, fragrances and natural colour.",
+      "listingAttributes": []
+    },
+    {
+      "slug": "carrier-oils",
+      "name": "Carrier & Base Oils",
+      "group": "naturals",
+      "icon": "droplets",
+      "summary": "Cold-pressed, virgin and refined vegetable oils plus herbal infused oils.",
+      "description": "Base oils for soap making, massage oils, serums, creams and hair oils, from everyday coconut and olive to argan, jojoba, rosehip and herbal infusions.",
+      "listingAttributes": []
+    },
+    {
+      "slug": "butters-waxes",
+      "name": "Butters & Waxes",
+      "group": "naturals",
+      "icon": "nut",
+      "summary": "Shea, cocoa, kokum and mango butters, plus natural and mineral waxes.",
+      "description": "Refined and unrefined plant butters and waxes that give body, richness and structure to lip balms, body butters, creams, soaps and candles.",
+      "listingAttributes": []
+    },
+    {
+      "slug": "herbal-extracts",
+      "name": "Herbal Extracts & Botanicals",
+      "group": "naturals",
+      "icon": "leaf",
+      "summary": "Plant extracts and powders with botanical name, part used and marker compounds.",
+      "description": "Herbal extracts, powders and aloe vera products for skincare, haircare, Ayurvedic and herbal formulations. Each extract lists its botanical source, the plant part used and its key marker compounds.",
+      "listingAttributes": ["botanicalName", "partUsed", "marker"]
+    },
+    {
+      "slug": "standardised-actives",
+      "name": "Standardised Actives & Nutraceuticals",
+      "group": "naturals",
+      "icon": "pill",
+      "summary": "High-assay botanical actives such as curcumin, astaxanthin and lutein.",
+      "description": "Botanical and algal ingredients standardised to a defined percentage of active compound, supplied as powders, oils or oleoresins.",
+      "listingAttributes": ["botanicalName", "standardisedFor"]
+    },
+    {
+      "slug": "skin-hair-actives",
+      "name": "Skin & Hair Actives",
+      "group": "formulation",
+      "icon": "sparkles",
+      "summary": "Vitamins, brightening agents, hydrators and proteins.",
+      "description": "Performance ingredients such as hyaluronic acid, niacinamide, panthenol, vitamin C derivatives, kojic acid, arbutin and hydrolysed proteins for serums, creams and haircare.",
+      "listingAttributes": []
+    },
+    {
+      "slug": "emulsifiers-conditioners",
+      "name": "Emulsifiers & Conditioners",
+      "group": "formulation",
+      "icon": "blend",
+      "summary": "Emulsifiers, fatty alcohols, solubilisers and hair conditioning agents.",
+      "description": "Ingredients that hold oil and water together, solubilise fragrance oils and condition hair, for creams, lotions, conditioners and hair masks.",
+      "listingAttributes": []
+    },
+    {
+      "slug": "surfactants",
+      "name": "Surfactants & Cleansing Agents",
+      "group": "formulation",
+      "icon": "waves",
+      "summary": "Mild, sulphate-free and classic surfactants for washes and shampoos.",
+      "description": "Foaming and cleansing agents, from gentle glucosides, isethionates and glutamates to classic SLS and SLES, for face washes, shampoos, body washes and syndet bars.",
+      "listingAttributes": []
+    },
+    {
+      "slug": "preservatives-antioxidants",
+      "name": "Preservatives & Antioxidants",
+      "group": "formulation",
+      "icon": "shield-check",
+      "summary": "Broad-spectrum, paraben-free and natural preservatives and antioxidants.",
+      "description": "Preservative systems that protect water-based products from microbial growth, plus antioxidants and chelating agents that slow rancidity and discolouration.",
+      "listingAttributes": []
+    },
+    {
+      "slug": "thickeners-gums",
+      "name": "Thickeners, Gums & Polymers",
+      "group": "formulation",
+      "icon": "layers",
+      "summary": "Natural gums, cellulose derivatives, carbomers and film formers.",
+      "description": "Ingredients that build viscosity, suspend particles and form gels or films: xanthan and guar gums, carbomers, cellulose derivatives, starches and polymers.",
+      "listingAttributes": []
+    },
+    {
+      "slug": "emollients-humectants",
+      "name": "Emollients, Humectants & Fatty Acids",
+      "group": "formulation",
+      "icon": "pipette",
+      "summary": "Moisturisers, silicones, esters, mineral oils and fatty acids.",
+      "description": "Ingredients that soften, smooth and hydrate the skin, including glycerine, esters, silicones, lanolin, squalane and fatty acids for soaps and creams.",
+      "listingAttributes": []
+    },
+    {
+      "slug": "solvents",
+      "name": "Solvents & Process Liquids",
+      "group": "formulation",
+      "icon": "flask-conical",
+      "summary": "Alcohols, solvents and demineralised water.",
+      "description": "Process liquids for extraction, cleaning, dilution and formulation, including isopropyl alcohol, acetone and demineralised water.",
+      "listingAttributes": []
+    },
+    {
+      "slug": "clays-minerals",
+      "name": "Clays, Minerals & Exfoliants",
+      "group": "formulation",
+      "icon": "mountain",
+      "summary": "Cosmetic clays, muds, mineral powders and natural exfoliants.",
+      "description": "Kaolin, bentonite, French and rhassoul clays, Dead Sea mud, mineral powders and exfoliating granules for face packs, masks, scrubs and soaps.",
+      "listingAttributes": []
+    },
+    {
+      "slug": "uv-filters-pigments",
+      "name": "UV Filters & Pigments",
+      "group": "formulation",
+      "icon": "sun",
+      "summary": "Sunscreen agents and mineral pigments.",
+      "description": "Organic UV filters and mineral pigments such as titanium dioxide and zinc oxide for sun care and colour cosmetics.",
+      "listingAttributes": []
+    },
+    {
+      "slug": "acids-alkalis-salts",
+      "name": "Acids, Alkalis & Salts",
+      "group": "formulation",
+      "icon": "test-tube",
+      "summary": "pH adjusters, lye for soap making, AHAs and inorganic salts.",
+      "description": "Caustic soda and potash for soap making, citric and lactic acids for pH adjustment, AHAs for exfoliation, and other salts and minerals used in formulation.",
+      "listingAttributes": []
+    },
+    {
+      "slug": "ready-bases",
+      "name": "Ready Bases",
+      "group": "bases-supplies",
+      "icon": "package",
+      "summary": "Melt-and-pour soap bases and ready cream, lotion and shampoo bases.",
+      "description": "Ready-made bases you can customise with your own oils, actives, colours and fragrances. A quick way to launch soaps, creams, lotions and shampoos.",
+      "listingAttributes": []
+    },
+    {
+      "slug": "lab-supplies",
+      "name": "Lab Supplies & Others",
+      "group": "bases-supplies",
+      "icon": "scale",
+      "summary": "pH testing, weighing and other formulation-room essentials.",
+      "description": "pH papers, indicator solutions, pH meters, digital scales and other supplies for small formulation labs and home makers.",
+      "listingAttributes": []
+    }
+  ]
+}

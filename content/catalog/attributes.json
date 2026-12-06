@@ -1,0 +1,12 @@
+{
+  "botanicalName": { "label": "Botanical name", "format": "italic" },
+  "commonName": { "label": "Common name", "format": "text" },
+  "partUsed": { "label": "Part used", "format": "text" },
+  "activity": { "label": "Traditional use / activity", "format": "text" },
+  "marker": { "label": "Chemical marker", "format": "text" },
+  "standardisedFor": { "label": "Standardised for", "format": "text" },
+  "source": { "label": "Source", "format": "text" },
+  "inci": { "label": "INCI name", "format": "text" },
+  "cas": { "label": "CAS number", "format": "text" },
+  "form": { "label": "Form", "format": "text" }
+}

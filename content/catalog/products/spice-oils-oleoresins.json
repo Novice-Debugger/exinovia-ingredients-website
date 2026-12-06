@@ -1,0 +1,59 @@
+{
+  "category": "spice-oils-oleoresins",
+  "products": [
+    {
+      "slug": "black-pepper-oil",
+      "name": "Black Pepper Oil"
+    },
+    {
+      "slug": "black-pepper-oleoresin",
+      "name": "Black Pepper Oleoresin"
+    },
+    {
+      "slug": "capsaicin",
+      "name": "Capsaicin",
+      "options": {
+        "label": "Grade",
+        "values": [
+          "USP"
+        ]
+      }
+    },
+    {
+      "slug": "capsicum-oleoresin",
+      "name": "Capsicum Oleoresin"
+    },
+    {
+      "slug": "cardamom-oil",
+      "name": "Cardamom Oil"
+    },
+    {
+      "slug": "cardamom-oleoresin",
+      "name": "Cardamom Oleoresin"
+    },
+    {
+      "slug": "coriander-oil",
+      "name": "Coriander Oil"
+    },
+    {
+      "slug": "ginger-oil",
+      "name": "Ginger Oil"
+    },
+    {
+      "slug": "ginger-oleoresin",
+      "name": "Ginger Oleoresin"
+    },
+    {
+      "slug": "mace-oil",
+      "name": "Mace Oil"
+    },
+    {
+      "slug": "nutmeg-oil",
+      "name": "Nutmeg Oil"
+    },
+    {
+      "slug": "nutmeg-oleoresin",
+      "name": "Nutmeg Oleoresin"
+    }
+  ]
+}

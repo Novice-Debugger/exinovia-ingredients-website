@@ -1,0 +1,1651 @@
+{
+  "category": "herbal-extracts",
+  "products": [
+    {
+      "slug": "adulsa-extract",
+      "name": "Adulsa Extract",
+      "aka": [
+        "Adhatoda vasica",
+        "Vasaka"
+      ],
+      "attributes": {
+        "botanicalName": "Adhatoda vasica",
+        "partUsed": "Leaf",
+        "activity": "Expectorant",
+        "marker": "Alkaloids"
+      }
+    },
+    {
+      "slug": "ajwain-extract",
+      "name": "Ajwain Extract",
+      "aka": [
+        "Trachyspermum ammi",
+        "Ajowan"
+      ],
+      "attributes": {
+        "botanicalName": "Trachyspermum ammi",
+        "partUsed": "Fruit",
+        "commonName": "Ajowan",
+        "activity": "Carminative",
+        "marker": "Volatile oil"
+      }
+    },
+    {
+      "slug": "akarkara-extract",
+      "name": "Akarkara Extract",
+      "aka": [
+        "Anacyclus pyrethrum"
+      ],
+      "attributes": {
+        "botanicalName": "Anacyclus pyrethrum",
+        "partUsed": "Flower",
+        "activity": "Stimulant, Sialogogue",
+        "marker": "Alkaloids"
+      }
+    },
+    {
+      "slug": "aloe-vera-extract",
+      "name": "Aloe Vera Extract",
+      "aka": [
+        "Aloe vera",
+        "Ghritkumari",
+        "Aloe Extract"
+      ],
+      "options": {
+        "label": "Concentration",
+        "values": [
+          "100X Dried",
+          "200X Dried"
+        ]
+      },
+      "attributes": {
+        "botanicalName": "Aloe vera",
+        "partUsed": "Leaf",
+        "commonName": "Ghritkumari",
+        "activity": "Polysaccharides, Anticancer, Purgative",
+        "marker": "Aloin"
+      }
+    },
+    {
+      "slug": "aloe-vera-gel",
+      "name": "Aloe Vera Gel"
+    },
+    {
+      "slug": "aloe-vera-leaf-powder",
+      "name": "Aloe Vera Leaf Powder",
+      "aka": [
+        "Aloe Leaf Powder"
+      ]
+    },
+    {
+      "slug": "amba-haldi-extract",
+      "name": "Amba Haldi Extract",
+      "aka": [
+        "Curcuma amada",
+        "Mango Ginger"
+      ],
+      "attributes": {
+        "botanicalName": "Curcuma amada",
+        "partUsed": "Rhizome",
+        "activity": "Carminative, Stomachic",
+        "marker": "Volatile oil"
+      }
+    },
+    {
+      "slug": "amla-extract",
+      "name": "Amla Extract",
+      "aka": [
+        "Emblica officinalis",
+        "Indian Gooseberry"
+      ],
+      "attributes": {
+        "botanicalName": "Emblica officinalis",
+        "partUsed": "Fruit",
+        "activity": "Antioxidant, Tonic",
+        "marker": "Tannins"
+      }
+    },
+    {
+      "slug": "anantmul-extract",
+      "name": "Anantmul Extract",
+      "aka": [
+        "Hemidesmus indicus"
+      ],
+      "attributes": {
+        "botanicalName": "Hemidesmus indicus",
+        "partUsed": "Root",
+        "activity": "Diaphoretic, Demulcent",
+        "marker": "Saponins"
+      }
+    },
+    {
+      "slug": "angurshefa-extract",
+      "name": "Angurshefa Extract",
+      "aka": [
+        "Atropa belladonna",
+        "Belladonna"
+      ],
+      "attributes": {
+        "botanicalName": "Atropa belladonna",
+        "partUsed": "Root",
+        "activity": "Antispasmodic, Sedative",
+        "marker": "Alkaloids"
+      }
+    },
+    {
+      "slug": "antamul-extract",
+      "name": "Antamul Extract",
+      "aka": [
+        "Tylophora indica"
+      ],
+      "attributes": {
+        "botanicalName": "Tylophora indica",
+        "partUsed": "Leaf",
+        "activity": "Antiasthmatic",
+        "marker": "Alkaloids"
+      }
+    },
+    {
+      "slug": "apamarga-extract",
+      "name": "Apamarga Extract",
+      "aka": [
+        "Achyranthes aspera"
+      ],
+      "attributes": {
+        "botanicalName": "Achyranthes aspera",
+        "partUsed": "Whole plant",
+        "activity": "Alterative, Diuretic",
+        "marker": "Saponins"
+      }
+    },
+    {
+      "slug": "apple-extract",
+      "name": "Apple Extract",
+      "aka": [
+        "Pyrus malus"
+      ],
+      "attributes": {
+        "botanicalName": "Pyrus malus",
+        "partUsed": "Fruit",
+        "activity": "Nutritive, Natural source of iron",
+        "marker": "Iron"
+      }
+    },
+    {
+      "slug": "arjuna-extract",
+      "name": "Arjuna Extract",
+      "aka": [
+        "Terminalia arjuna"
+      ],
+      "attributes": {
+        "botanicalName": "Terminalia arjuna",
+        "partUsed": "Bark",
+        "activity": "Cardiovascular support, Antiarrhythmic",
+        "marker": "Tannins, Arjunic acid"
+      }
+    },
+    {
+      "slug": "ashoka-extract",
+      "name": "Ashoka Extract",
+      "aka": [
+        "Saraca indica"
+      ],
+      "attributes": {
+        "botanicalName": "Saraca indica",
+        "partUsed": "Bark",
+        "activity": "Urinary tonic",
+        "marker": "Tannins"
+      }
+    },
+    {
+      "slug": "ashwagandha-extract",
+      "name": "Ashwagandha Extract",
+      "aka": [
+        "Withania somnifera"
+      ],
+      "attributes": {
+        "botanicalName": "Withania somnifera",
+        "partUsed": "Root",
+        "activity": "Immunomodulator, Antioxidant",
+        "marker": "Withanolides"
+      }
+    },
+    {
+      "slug": "babchi-extract",
+      "name": "Babchi Extract",
+      "aka": [
+        "Psoralea corylifolia",
+        "Bakuchi"
+      ],
+      "attributes": {
+        "botanicalName": "Psoralea corylifolia",
+        "partUsed": "Seed",
+        "activity": "Antipsoriatic",
+        "marker": "Psoralen"
+      }
+    },
+    {
+      "slug": "babul-extract",
+      "name": "Babul Extract",
+      "aka": [
+        "Acacia arabica"
+      ],
+      "attributes": {
+        "botanicalName": "Acacia arabica",
+        "partUsed": "Bark",
+        "activity": "Astringent",
+        "marker": "Tannins"
+      }
+    },
+    {
+      "slug": "bach-extract",
+      "name": "Bach Extract",
+      "aka": [
+        "Acorus calamus",
+        "Calamus",
+        "Sweet Flag",
+        "Vacha"
+      ],
+      "attributes": {
+        "botanicalName": "Acorus calamus",
+        "partUsed": "Rhizome",
+        "activity": "Antispasmodic",
+        "marker": "Glycosides"
+      }
+    },
+    {
+      "slug": "bachnag-extract",
+      "name": "Bachnag Extract",
+      "aka": [
+        "Aconitum spp.",
+        "Aconite"
+      ],
+      "attributes": {
+        "botanicalName": "Aconitum spp.",
+        "partUsed": "Root",
+        "activity": "Antipyretic",
+        "marker": "Alkaloids"
+      }
+    },
+    {
+      "slug": "badi-elaichi-extract",
+      "name": "Badi Elaichi Extract",
+      "aka": [
+        "Amomum subulatum",
+        "Black Cardamom"
+      ],
+      "attributes": {
+        "botanicalName": "Amomum subulatum",
+        "partUsed": "Seed",
+        "activity": "Stomachic, Carminative",
+        "marker": "Volatile oil"
+      }
+    },
+    {
+      "slug": "bael-extract",
+      "name": "Bael Extract",
+      "aka": [
+        "Aegle marmelos"
+      ],
+      "attributes": {
+        "botanicalName": "Aegle marmelos",
+        "partUsed": "Leaf",
+        "activity": "Antidiabetic",
+        "marker": "Tannins"
+      }
+    },
+    {
+      "slug": "baheda-extract",
+      "name": "Baheda Extract",
+      "aka": [
+        "Terminalia belerica",
+        "Bibhitaki"
+      ],
+      "attributes": {
+        "botanicalName": "Terminalia belerica",
+        "partUsed": "Fruit",
+        "activity": "Detoxificant",
+        "marker": "Tannins"
+      }
+    },
+    {
+      "slug": "bhringaraj-extract",
+      "name": "Bhringaraj Extract",
+      "aka": [
+        "Eclipta alba",
+        "Bhringraj"
+      ],
+      "attributes": {
+        "botanicalName": "Eclipta alba",
+        "partUsed": "Whole plant",
+        "activity": "Anti-hepatotoxic",
+        "marker": "Nor-wedelolactone"
+      }
+    },
+    {
+      "slug": "bhuiamla-extract",
+      "name": "Bhuiamla Extract",
+      "aka": [
+        "Phyllanthus niruri",
+        "Bhumi Amla"
+      ],
+      "attributes": {
+        "botanicalName": "Phyllanthus niruri",
+        "partUsed": "Herb",
+        "activity": "Antihepatotoxic",
+        "marker": "Bitters"
+      }
+    },
+    {
+      "slug": "bijora-extract",
+      "name": "Bijora Extract",
+      "aka": [
+        "Citrus medica",
+        "Nimbu",
+        "Bijora",
+        "Citron"
+      ],
+      "attributes": {
+        "botanicalName": "Citrus medica",
+        "partUsed": "Peel",
+        "commonName": "Nimbu / Bijora",
+        "activity": "Antiscurvy",
+        "marker": "Flavones"
+      }
+    },
+    {
+      "slug": "carrot-seed-extract",
+      "name": "Carrot Seed Extract",
+      "aka": [
+        "Daucus carota",
+        "Carrot"
+      ],
+      "attributes": {
+        "botanicalName": "Daucus carota",
+        "partUsed": "Seed",
+        "commonName": "Carrot",
+        "activity": "Abortifacient",
+        "marker": "Alkaloids, Flavones"
+      }
+    },
+    {
+      "slug": "chamomile-extract",
+      "name": "Chamomile Extract",
+      "aka": [
+        "Matricaria chamomilla"
+      ],
+      "attributes": {
+        "botanicalName": "Matricaria chamomilla",
+        "partUsed": "Flower",
+        "activity": "Antiseptic",
+        "marker": "Volatile oil"
+      }
+    },
+    {
+      "slug": "choti-elaichi-extract",
+      "name": "Choti Elaichi Extract",
+      "aka": [
+        "Elettaria cardamomum",
+        "Green Cardamom"
+      ],
+      "attributes": {
+        "botanicalName": "Elettaria cardamomum",
+        "partUsed": "Seed",
+        "activity": "Aromatic",
+        "marker": "Volatile oil"
+      }
+    },
+    {
+      "slug": "cinchona-extract",
+      "name": "Cinchona Extract",
+      "aka": [
+        "Cinchona ledgeriana"
+      ],
+      "attributes": {
+        "botanicalName": "Cinchona ledgeriana",
+        "partUsed": "Bark",
+        "activity": "Antimalarial",
+        "marker": "Alkaloids"
+      }
+    },
+    {
+      "slug": "coleus-extract",
+      "name": "Coleus Extract",
+      "aka": [
+        "Coleus forskohlii",
+        "Forskolin"
+      ],
+      "attributes": {
+        "botanicalName": "Coleus forskohlii",
+        "partUsed": "Root",
+        "activity": "cAMP stimulator, Hypotensive",
+        "marker": "Forskolin"
+      }
+    },
+    {
+      "slug": "cotton-root-extract",
+      "name": "Cotton Root Extract",
+      "aka": [
+        "Gossypium herbaceum",
+        "Kapas"
+      ],
+      "attributes": {
+        "botanicalName": "Gossypium herbaceum",
+        "partUsed": "Root",
+        "commonName": "Kapas",
+        "activity": "Emmenagogue, Galactagogue",
+        "marker": "Alkaloids, Flavones"
+      }
+    },
+    {
+      "slug": "dalchini-extract",
+      "name": "Dalchini Extract",
+      "aka": [
+        "Cinnamomum zeylanicum",
+        "Cinnamon"
+      ],
+      "attributes": {
+        "botanicalName": "Cinnamomum zeylanicum",
+        "partUsed": "Bark",
+        "activity": "Carminative, Stimulant",
+        "marker": "Volatile oil"
+      }
+    },
+    {
+      "slug": "dashmool-extract",
+      "name": "Dashmool Extract",
+      "aka": [
+        "Dashamool"
+      ],
+      "attributes": {
+        "source": "Polyherbal combination",
+        "activity": "Antirheumatic",
+        "marker": "Tannins"
+      }
+    },
+    {
+      "slug": "dgl-extract",
+      "name": "DGL (Deglycyrrhizinated Liquorice) Extract",
+      "aka": [
+        "DGL",
+        "Deglycyrrhizinated Licorice"
+      ],
+      "attributes": {
+        "commonName": "Liquorice",
+        "activity": "Anti-ulcer, Antacid",
+        "marker": "Flavones, Glycyrrhizin"
+      }
+    },
+    {
+      "slug": "dhai-phul-extract",
+      "name": "Dhai Phul Extract",
+      "aka": [
+        "Woodfordia floribunda",
+        "Dhai-phul"
+      ],
+      "attributes": {
+        "botanicalName": "Woodfordia floribunda",
+        "partUsed": "Flower",
+        "activity": "For leukorrhea",
+        "marker": "Tannins"
+      }
+    },
+    {
+      "slug": "gandana-extract",
+      "name": "Gandana Extract",
+      "aka": [
+        "Achillea millefolium",
+        "Yarrow"
+      ],
+      "attributes": {
+        "botanicalName": "Achillea millefolium",
+        "partUsed": "Seed",
+        "activity": "Stimulant, Tonic",
+        "marker": "Bitters"
+      }
+    },
+    {
+      "slug": "garlic-extract",
+      "name": "Garlic Extract",
+      "aka": [
+        "Allium sativum"
+      ],
+      "attributes": {
+        "botanicalName": "Allium sativum",
+        "partUsed": "Bulb",
+        "activity": "Antilipemic, Anticholesteremic",
+        "marker": "Alliin"
+      }
+    },
+    {
+      "slug": "ginger-extract",
+      "name": "Ginger Extract",
+      "aka": [
+        "Zingiber officinale"
+      ],
+      "attributes": {
+        "botanicalName": "Zingiber officinale",
+        "partUsed": "Rhizome",
+        "activity": "Antiarthritic, Antinauseant",
+        "marker": "Gingerol"
+      }
+    },
+    {
+      "slug": "gokhru-extract",
+      "name": "Gokhru Extract",
+      "aka": [
+        "Tribulus terrestris",
+        "Tribulus"
+      ],
+      "attributes": {
+        "botanicalName": "Tribulus terrestris",
+        "partUsed": "Fruit",
+        "activity": "Spermatogenic, Ovagenesis stimulator",
+        "marker": "Saponins"
+      }
+    },
+    {
+      "slug": "gudmar-extract",
+      "name": "Gudmar Extract",
+      "aka": [
+        "Gymnema sylvestre",
+        "Gymnema"
+      ],
+      "attributes": {
+        "botanicalName": "Gymnema sylvestre",
+        "partUsed": "Leaf",
+        "activity": "Antidiabetic, Diuretic",
+        "marker": "Gymnemic acids"
+      }
+    },
+    {
+      "slug": "guduchi-extract",
+      "name": "Guduchi Extract",
+      "aka": [
+        "Tinospora cordifolia",
+        "Giloy"
+      ],
+      "attributes": {
+        "botanicalName": "Tinospora cordifolia",
+        "partUsed": "Root",
+        "activity": "Febrifuge",
+        "marker": "Bitters"
+      }
+    },
+    {
+      "slug": "guggul-extract",
+      "name": "Guggul Extract",
+      "aka": [
+        "Commiphora mukul"
+      ],
+      "attributes": {
+        "botanicalName": "Commiphora mukul",
+        "partUsed": "Gum",
+        "activity": "Antiarthritic, Antilipemic, Anticholesteremic",
+        "marker": "Guggulsterones"
+      }
+    },
+    {
+      "slug": "gul-banafsha-extract",
+      "name": "Gul Banafsha Extract",
+      "aka": [
+        "Viola odorata",
+        "Sweet Violet"
+      ],
+      "attributes": {
+        "botanicalName": "Viola odorata",
+        "partUsed": "Flower / Leaf",
+        "activity": "Astringent, Diaphoretic",
+        "marker": "Saponins"
+      }
+    },
+    {
+      "slug": "gular-extract",
+      "name": "Gular Extract",
+      "aka": [
+        "Ficus racemosa"
+      ],
+      "attributes": {
+        "botanicalName": "Ficus racemosa",
+        "partUsed": "Leaf",
+        "activity": "Astringent",
+        "marker": "Tannins"
+      }
+    },
+    {
+      "slug": "hadjod-extract",
+      "name": "Hadjod Extract",
+      "aka": [
+        "Cissus quadrangularis",
+        "Cissus"
+      ],
+      "attributes": {
+        "botanicalName": "Cissus quadrangularis",
+        "partUsed": "Stem",
+        "activity": "Bone healing",
+        "marker": "Ketosterones"
+      }
+    },
+    {
+      "slug": "harir-extract",
+      "name": "Harir Extract",
+      "aka": [
+        "Terminalia chebula",
+        "Haritaki",
+        "Harad"
+      ],
+      "attributes": {
+        "botanicalName": "Terminalia chebula",
+        "partUsed": "Fruit",
+        "activity": "Detoxificant",
+        "marker": "Tannins"
+      }
+    },
+    {
+      "slug": "harsinghar-extract",
+      "name": "Harsinghar Extract",
+      "aka": [
+        "Nyctanthes arbor-tristis",
+        "Parijat"
+      ],
+      "attributes": {
+        "botanicalName": "Nyctanthes arbor-tristis",
+        "partUsed": "Leaf",
+        "activity": "Antirheumatic, Anthelmintic",
+        "marker": "Alkaloids"
+      }
+    },
+    {
+      "slug": "henna-extract",
+      "name": "Henna Extract",
+      "aka": [
+        "Lawsonia alba",
+        "Mehndi"
+      ],
+      "attributes": {
+        "botanicalName": "Lawsonia alba",
+        "partUsed": "Leaf",
+        "activity": "Astringent, Anti-inflammatory",
+        "marker": "Tannins"
+      }
+    },
+    {
+      "slug": "hing-extract",
+      "name": "Hing Extract",
+      "aka": [
+        "Ferula foetida",
+        "Asafoetida"
+      ],
+      "attributes": {
+        "botanicalName": "Ferula foetida",
+        "partUsed": "Resin",
+        "activity": "Carminative, Stimulant",
+        "marker": "Volatile oil"
+      }
+    },
+    {
+      "slug": "jaiphal-extract",
+      "name": "Jaiphal Extract",
+      "aka": [
+        "Myristica fragrans",
+        "Nutmeg"
+      ],
+      "attributes": {
+        "botanicalName": "Myristica fragrans",
+        "partUsed": "Fruit",
+        "activity": "Stimulant, Carminative",
+        "marker": "Volatile oil"
+      }
+    },
+    {
+      "slug": "jamun-seed-extract",
+      "name": "Jamun Seed Extract",
+      "aka": [
+        "Eugenia jambolana",
+        "Jamun"
+      ],
+      "attributes": {
+        "botanicalName": "Eugenia jambolana",
+        "partUsed": "Seed",
+        "commonName": "Jamun",
+        "activity": "Antidiabetic",
+        "marker": "Saponins"
+      }
+    },
+    {
+      "slug": "jasund-extract",
+      "name": "Jasund Extract",
+      "aka": [
+        "Hibiscus rosa-sinensis",
+        "Hibiscus"
+      ],
+      "attributes": {
+        "botanicalName": "Hibiscus rosa-sinensis",
+        "partUsed": "Flower",
+        "activity": "Poultice, Rich in iron",
+        "marker": "Anthraquinones"
+      }
+    },
+    {
+      "slug": "jatamansi-extract",
+      "name": "Jatamansi Extract",
+      "aka": [
+        "Nardostachys jatamansi",
+        "Spikenard"
+      ],
+      "attributes": {
+        "botanicalName": "Nardostachys jatamansi",
+        "partUsed": "Root",
+        "activity": "Sedative",
+        "marker": "Volatile oil"
+      }
+    },
+    {
+      "slug": "jethimadhu-extract",
+      "name": "Jethimadhu Extract",
+      "aka": [
+        "Glycyrrhiza glabra",
+        "Liquorice",
+        "Licorice",
+        "Mulethi"
+      ],
+      "attributes": {
+        "botanicalName": "Glycyrrhiza glabra",
+        "partUsed": "Root",
+        "activity": "Expectorant, Diuretic",
+        "marker": "Glycyrrhizin"
+      }
+    },
+    {
+      "slug": "jiwanti-extract",
+      "name": "Jiwanti Extract",
+      "aka": [
+        "Leptadenia reticulata"
+      ],
+      "attributes": {
+        "botanicalName": "Leptadenia reticulata",
+        "partUsed": "Herb",
+        "activity": "Spermatogenic, Galactagogue",
+        "marker": "Alkaloids"
+      }
+    },
+    {
+      "slug": "kaiphal-extract",
+      "name": "Kaiphal Extract",
+      "aka": [
+        "Myrica nagi"
+      ],
+      "attributes": {
+        "botanicalName": "Myrica nagi",
+        "partUsed": "Bark",
+        "activity": "Astringent, Carminative",
+        "marker": "Tannins"
+      }
+    },
+    {
+      "slug": "kakrashingi-extract",
+      "name": "Kakrashingi Extract",
+      "aka": [
+        "Pistacia integerrima"
+      ],
+      "attributes": {
+        "botanicalName": "Pistacia integerrima",
+        "partUsed": "Gall",
+        "activity": "In bronchitis",
+        "marker": "Tannins"
+      }
+    },
+    {
+      "slug": "kali-musli-extract",
+      "name": "Kali Musli Extract",
+      "aka": [
+        "Curculigo orchioides"
+      ],
+      "attributes": {
+        "botanicalName": "Curculigo orchioides",
+        "partUsed": "Root",
+        "activity": "Tonic",
+        "marker": "Saponins, Mucilage"
+      }
+    },
+    {
+      "slug": "kalihari-extract",
+      "name": "Kalihari Extract",
+      "aka": [
+        "Gloriosa superba"
+      ],
+      "attributes": {
+        "botanicalName": "Gloriosa superba",
+        "partUsed": "Root",
+        "activity": "Abortifacient, Cholagogue",
+        "marker": "Alkaloids"
+      }
+    },
+    {
+      "slug": "kalimirch-extract",
+      "name": "Kalimirch Extract",
+      "aka": [
+        "Piper nigrum",
+        "Black Pepper"
+      ],
+      "attributes": {
+        "botanicalName": "Piper nigrum",
+        "partUsed": "Fruit",
+        "activity": "Carminative, Antiperiodic",
+        "marker": "Piperine"
+      }
+    },
+    {
+      "slug": "kalmegh-extract",
+      "name": "Kalmegh Extract",
+      "aka": [
+        "Andrographis paniculata",
+        "Andrographis"
+      ],
+      "attributes": {
+        "botanicalName": "Andrographis paniculata",
+        "partUsed": "Whole plant",
+        "activity": "Hepatoprotectant, Antiviral",
+        "marker": "Andrographolides"
+      }
+    },
+    {
+      "slug": "kanphul-extract",
+      "name": "Kanphul Extract",
+      "aka": [
+        "Taraxacum officinale",
+        "Dandelion"
+      ],
+      "attributes": {
+        "botanicalName": "Taraxacum officinale",
+        "partUsed": "Herb",
+        "activity": "Hepatic stimulant",
+        "marker": "Bitters, Alkaloids"
+      }
+    },
+    {
+      "slug": "kapoor-kachri-extract",
+      "name": "Kapoor Kachri Extract",
+      "aka": [
+        "Hedychium spicatum",
+        "Kapoor Kachari"
+      ],
+      "attributes": {
+        "botanicalName": "Hedychium spicatum",
+        "partUsed": "Root",
+        "commonName": "Kapoor Kachari",
+        "activity": "Carminative, Digestive",
+        "marker": "Volatile oil"
+      }
+    },
+    {
+      "slug": "karanj-extract",
+      "name": "Karanj Extract",
+      "aka": [
+        "Pongamia glabra",
+        "Pongamia"
+      ],
+      "attributes": {
+        "botanicalName": "Pongamia glabra",
+        "partUsed": "Seed",
+        "activity": "Skin disease",
+        "marker": "Fixed oil, Bitters"
+      }
+    },
+    {
+      "slug": "karela-extract",
+      "name": "Karela Extract",
+      "aka": [
+        "Momordica charantia",
+        "Bitter Gourd"
+      ],
+      "attributes": {
+        "botanicalName": "Momordica charantia",
+        "partUsed": "Fruit",
+        "activity": "Antidiabetic",
+        "marker": "Bitters"
+      }
+    },
+    {
+      "slug": "kasni-extract",
+      "name": "Kasni Extract",
+      "aka": [
+        "Cichorium intybus",
+        "Chicory"
+      ],
+      "attributes": {
+        "botanicalName": "Cichorium intybus",
+        "partUsed": "Seed",
+        "activity": "In enlarged spleen",
+        "marker": "Bitters"
+      }
+    },
+    {
+      "slug": "kawanch-extract",
+      "name": "Kawanch Extract",
+      "aka": [
+        "Mucuna pruriens",
+        "Kaunch",
+        "Mucuna"
+      ],
+      "attributes": {
+        "botanicalName": "Mucuna pruriens",
+        "partUsed": "Seed",
+        "activity": "Antiparkinsonian",
+        "marker": "L-Dopa (by IP method)"
+      }
+    },
+    {
+      "slug": "khadir-extract",
+      "name": "Khadir Extract",
+      "aka": [
+        "Acacia catechu"
+      ],
+      "attributes": {
+        "botanicalName": "Acacia catechu",
+        "activity": "Astringent",
+        "marker": "Tannins, Catechins"
+      }
+    },
+    {
+      "slug": "kulanjan-extract",
+      "name": "Kulanjan Extract",
+      "aka": [
+        "Alpinia galanga",
+        "Galangal"
+      ],
+      "attributes": {
+        "botanicalName": "Alpinia galanga",
+        "partUsed": "Rhizome",
+        "activity": "In bronchial catarrh",
+        "marker": "Shogaol"
+      }
+    },
+    {
+      "slug": "lavang-extract",
+      "name": "Lavang Extract",
+      "aka": [
+        "Myrtus caryophyllus",
+        "Clove"
+      ],
+      "attributes": {
+        "botanicalName": "Myrtus caryophyllus",
+        "partUsed": "Fruit",
+        "activity": "Expectorant, Toothache",
+        "marker": "Volatile oil"
+      }
+    },
+    {
+      "slug": "lemon-peel-powder",
+      "name": "Lemon Peel Powder"
+    },
+    {
+      "slug": "licorice-powder",
+      "name": "Licorice Powder",
+      "aka": [
+        "Liquorice Powder",
+        "Mulethi Powder"
+      ]
+    },
+    {
+      "slug": "lodhra-extract",
+      "name": "Lodhra Extract",
+      "aka": [
+        "Symplocos racemosa"
+      ],
+      "attributes": {
+        "botanicalName": "Symplocos racemosa",
+        "partUsed": "Bark",
+        "activity": "Urinary tonic",
+        "marker": "Alkaloids"
+      }
+    },
+    {
+      "slug": "malkangni-extract",
+      "name": "Malkangni Extract",
+      "aka": [
+        "Celastrus paniculatus",
+        "Jyotishmati"
+      ],
+      "attributes": {
+        "botanicalName": "Celastrus paniculatus",
+        "partUsed": "Seed",
+        "activity": "Antirheumatic",
+        "marker": "Alkaloids"
+      }
+    },
+    {
+      "slug": "mamijava-extract",
+      "name": "Mamijava Extract",
+      "aka": [
+        "Enicostemma littorale"
+      ],
+      "attributes": {
+        "botanicalName": "Enicostemma littorale",
+        "partUsed": "Herb",
+        "activity": "Bitter tonic, Laxative",
+        "marker": "Bitters"
+      }
+    },
+    {
+      "slug": "mandukparni-extract",
+      "name": "Mandukparni Extract",
+      "aka": [
+        "Centella asiatica",
+        "Gotu Kola",
+        "Centella"
+      ],
+      "attributes": {
+        "botanicalName": "Centella asiatica",
+        "partUsed": "Herb",
+        "activity": "Memory enhancer, Leprostatic",
+        "marker": "Asiaticosides, Asiatic acid"
+      }
+    },
+    {
+      "slug": "manjistha-extract",
+      "name": "Manjistha Extract",
+      "aka": [
+        "Rubia cordifolia"
+      ],
+      "attributes": {
+        "botanicalName": "Rubia cordifolia",
+        "partUsed": "Root",
+        "activity": "In skin disease",
+        "marker": "Tannins"
+      }
+    },
+    {
+      "slug": "methi-extract",
+      "name": "Methi Extract",
+      "aka": [
+        "Trigonella foenum-graecum",
+        "Fenugreek"
+      ],
+      "attributes": {
+        "botanicalName": "Trigonella foenum-graecum",
+        "partUsed": "Seed",
+        "activity": "Antilipemic, Anticholesteremic",
+        "marker": "Saponins"
+      }
+    },
+    {
+      "slug": "moringa-bark-extract",
+      "name": "Moringa Bark Extract",
+      "aka": [
+        "Moringa oleifera",
+        "Soanjina"
+      ],
+      "attributes": {
+        "botanicalName": "Moringa oleifera",
+        "partUsed": "Bark",
+        "commonName": "Soanjina",
+        "activity": "Emmenagogue, Abortifacient",
+        "marker": "Glycosides"
+      }
+    },
+    {
+      "slug": "moringa-leaf-extract",
+      "name": "Moringa Leaf Extract",
+      "aka": [
+        "Moringa oleifera",
+        "Soanjina"
+      ],
+      "attributes": {
+        "botanicalName": "Moringa oleifera",
+        "partUsed": "Leaf",
+        "commonName": "Soanjina",
+        "activity": "Anti-inflammatory",
+        "marker": "Alkaloids"
+      }
+    },
+    {
+      "slug": "myrrh-extract",
+      "name": "Myrrh Extract",
+      "aka": [
+        "Commiphora myrrha"
+      ],
+      "attributes": {
+        "botanicalName": "Commiphora myrrha",
+        "partUsed": "Gum",
+        "activity": "Mouthwash, Astringent",
+        "marker": "Organic acid"
+      }
+    },
+    {
+      "slug": "nagarmotha-extract",
+      "name": "Nagarmotha Extract",
+      "aka": [
+        "Cyperus scariosus"
+      ],
+      "attributes": {
+        "botanicalName": "Cyperus scariosus",
+        "partUsed": "Root",
+        "activity": "Intestinal disorders",
+        "marker": "Alkaloids"
+      }
+    },
+    {
+      "slug": "nagkesar-extract",
+      "name": "Nagkesar Extract",
+      "aka": [
+        "Mesua ferrea"
+      ],
+      "attributes": {
+        "botanicalName": "Mesua ferrea",
+        "partUsed": "Fruit & flower bud",
+        "activity": "Astringent, Carminative",
+        "marker": "Bitters"
+      }
+    },
+    {
+      "slug": "nilgiri-extract",
+      "name": "Nilgiri Extract",
+      "aka": [
+        "Eucalyptus globulus",
+        "Eucalyptus Leaf"
+      ],
+      "attributes": {
+        "botanicalName": "Eucalyptus globulus",
+        "partUsed": "Leaf",
+        "activity": "Muscle toner, Expectorant",
+        "marker": "Tannins"
+      }
+    },
+    {
+      "slug": "nirgundi-extract",
+      "name": "Nirgundi Extract",
+      "aka": [
+        "Vitex negundo"
+      ],
+      "attributes": {
+        "botanicalName": "Vitex negundo",
+        "partUsed": "Leaf",
+        "activity": "Vermifuge, Antirheumatic",
+        "marker": "Alkaloids"
+      }
+    },
+    {
+      "slug": "noni-extract",
+      "name": "Noni Extract",
+      "aka": [
+        "Morinda citrifolia"
+      ],
+      "attributes": {
+        "botanicalName": "Morinda citrifolia",
+        "partUsed": "Fruit",
+        "activity": "Stimulant",
+        "marker": "Morindin"
+      }
+    },
+    {
+      "slug": "onion-extract",
+      "name": "Onion Extract",
+      "aka": [
+        "Allium cepa"
+      ],
+      "attributes": {
+        "botanicalName": "Allium cepa",
+        "partUsed": "Bulb",
+        "activity": "Hypolipidemic, Anticholesteremic",
+        "marker": "Quercetin"
+      }
+    },
+    {
+      "slug": "orange-peel-extract",
+      "name": "Orange Peel Extract",
+      "aka": [
+        "Citrus aurantium",
+        "Common orange"
+      ],
+      "attributes": {
+        "botanicalName": "Citrus aurantium",
+        "partUsed": "Peel",
+        "commonName": "Common orange",
+        "activity": "Antioxidant",
+        "marker": "Flavones, Volatile oil"
+      }
+    },
+    {
+      "slug": "orange-peel-powder",
+      "name": "Orange Peel Powder"
+    },
+    {
+      "slug": "patol-patra-extract",
+      "name": "Patol Patra Extract",
+      "aka": [
+        "Trichosanthes dioica"
+      ],
+      "attributes": {
+        "botanicalName": "Trichosanthes dioica",
+        "partUsed": "Leaf",
+        "activity": "Antidiabetic",
+        "marker": "Saponins"
+      }
+    },
+    {
+      "slug": "pomegranate-rind-extract",
+      "name": "Pomegranate Rind Extract",
+      "aka": [
+        "Punica granatum",
+        "Anar"
+      ],
+      "attributes": {
+        "botanicalName": "Punica granatum",
+        "partUsed": "Rind",
+        "commonName": "Anar",
+        "activity": "Antioxidant",
+        "marker": "Ellagic acid, Tannins"
+      }
+    },
+    {
+      "slug": "pomegranate-seed-extract",
+      "name": "Pomegranate Seed Extract",
+      "aka": [
+        "Punica granatum",
+        "Anar"
+      ],
+      "attributes": {
+        "botanicalName": "Punica granatum",
+        "partUsed": "Seed",
+        "commonName": "Anar",
+        "activity": "Estrogen regulator",
+        "marker": "Punicic acid"
+      }
+    },
+    {
+      "slug": "pudina-extract",
+      "name": "Pudina Extract",
+      "aka": [
+        "Mentha spicata",
+        "Spearmint",
+        "Mint"
+      ],
+      "attributes": {
+        "botanicalName": "Mentha spicata",
+        "partUsed": "Herb",
+        "activity": "Carminative, Stomachic",
+        "marker": "Flavones"
+      }
+    },
+    {
+      "slug": "pushkarmool-extract",
+      "name": "Pushkarmool Extract",
+      "aka": [
+        "Inula racemosa"
+      ],
+      "attributes": {
+        "botanicalName": "Inula racemosa",
+        "partUsed": "Root",
+        "activity": "Antirheumatic, In chronic bronchitis",
+        "marker": "Alantolactone"
+      }
+    },
+    {
+      "slug": "putranjiva-extract",
+      "name": "Putranjiva Extract",
+      "aka": [
+        "Putranjiva roxburghii"
+      ],
+      "attributes": {
+        "botanicalName": "Putranjiva roxburghii",
+        "partUsed": "Berry",
+        "activity": "Antipyretic",
+        "marker": "Alkaloids"
+      }
+    },
+    {
+      "slug": "red-sandalwood-extract",
+      "name": "Red Sandalwood Extract",
+      "aka": [
+        "Pterocarpus santalinus"
+      ],
+      "attributes": {
+        "botanicalName": "Pterocarpus santalinus",
+        "partUsed": "Bark",
+        "activity": "Astringent, Antidiarrheal",
+        "marker": "Santalin"
+      }
+    },
+    {
+      "slug": "revandchini-extract",
+      "name": "Revandchini Extract",
+      "aka": [
+        "Rheum emodi",
+        "Revendchini",
+        "Himalayan Rhubarb"
+      ],
+      "attributes": {
+        "botanicalName": "Rheum emodi",
+        "partUsed": "Root",
+        "activity": "Depurative, Hepatoprotective",
+        "marker": "Oxymethyl-anthraquinones"
+      }
+    },
+    {
+      "slug": "ritha-extract",
+      "name": "Ritha Extract",
+      "aka": [
+        "Sapindus trifoliatus",
+        "Soapnut",
+        "Reetha"
+      ],
+      "attributes": {
+        "botanicalName": "Sapindus trifoliatus",
+        "partUsed": "Fruit cortex",
+        "activity": "Detergent",
+        "marker": "Saponins"
+      }
+    },
+    {
+      "slug": "rohida-extract",
+      "name": "Rohida Extract",
+      "aka": [
+        "Tecomella undulata",
+        "Ragad Rohida"
+      ],
+      "attributes": {
+        "botanicalName": "Tecomella undulata",
+        "partUsed": "Bark",
+        "commonName": "Ragad Rohida",
+        "activity": "Astringent",
+        "marker": "Tannins"
+      }
+    },
+    {
+      "slug": "safed-musli-extract",
+      "name": "Safed Musli Extract",
+      "aka": [
+        "Asparagus adscendens"
+      ],
+      "attributes": {
+        "botanicalName": "Asparagus adscendens",
+        "partUsed": "Root",
+        "activity": "Tonic, Galactagogue",
+        "marker": "Saponins"
+      }
+    },
+    {
+      "slug": "sankhapushpi-extract",
+      "name": "Sankhapushpi Extract",
+      "aka": [
+        "Evolvulus alsinoides",
+        "Shankhpushpi"
+      ],
+      "attributes": {
+        "botanicalName": "Evolvulus alsinoides",
+        "partUsed": "Whole plant",
+        "activity": "Memory tonic",
+        "marker": "Bitters"
+      }
+    },
+    {
+      "slug": "sarpagandha-extract",
+      "name": "Sarpagandha Extract",
+      "aka": [
+        "Rauwolfia serpentina"
+      ],
+      "attributes": {
+        "botanicalName": "Rauwolfia serpentina",
+        "partUsed": "Root",
+        "activity": "Hypotensive",
+        "marker": "Alkaloids"
+      }
+    },
+    {
+      "slug": "sarphunkha-extract",
+      "name": "Sarphunkha Extract",
+      "aka": [
+        "Tephrosia purpurea"
+      ],
+      "attributes": {
+        "botanicalName": "Tephrosia purpurea",
+        "partUsed": "Whole plant",
+        "activity": "Antioxidant",
+        "marker": "Rutin"
+      }
+    },
+    {
+      "slug": "saunf-extract",
+      "name": "Saunf Extract",
+      "aka": [
+        "Foeniculum vulgare",
+        "Fennel"
+      ],
+      "attributes": {
+        "botanicalName": "Foeniculum vulgare",
+        "partUsed": "Fruit",
+        "activity": "Carminative",
+        "marker": "Volatile oil"
+      }
+    },
+    {
+      "slug": "shatavari-extract",
+      "name": "Shatavari Extract",
+      "aka": [
+        "Asparagus racemosus"
+      ],
+      "attributes": {
+        "botanicalName": "Asparagus racemosus",
+        "partUsed": "Root",
+        "activity": "Galactagogue, Aphrodisiac",
+        "marker": "Saponins"
+      }
+    },
+    {
+      "slug": "shikakai-extract",
+      "name": "Shikakai Extract",
+      "aka": [
+        "Acacia concinna"
+      ],
+      "attributes": {
+        "botanicalName": "Acacia concinna",
+        "partUsed": "Pod",
+        "activity": "Detergent",
+        "marker": "Saponins"
+      }
+    },
+    {
+      "slug": "shilajit-extract",
+      "name": "Shilajit Extract",
+      "aka": [
+        "Asphaltum",
+        "Shilajit"
+      ],
+      "attributes": {
+        "source": "Asphaltum",
+        "activity": "Detoxificant",
+        "marker": "Fulvic acid & Benzopyrones"
+      }
+    },
+    {
+      "slug": "suranjan-extract",
+      "name": "Suranjan Extract",
+      "aka": [
+        "Colchicum luteum",
+        "Suranjane"
+      ],
+      "attributes": {
+        "botanicalName": "Colchicum luteum",
+        "partUsed": "Corm",
+        "activity": "For gout",
+        "marker": "Alkaloids"
+      }
+    },
+    {
+      "slug": "suwa-extract",
+      "name": "Suwa Extract",
+      "aka": [
+        "Anethum sowa",
+        "Indian Dill"
+      ],
+      "attributes": {
+        "botanicalName": "Anethum sowa",
+        "partUsed": "Seed",
+        "activity": "Carminative",
+        "marker": "Volatile oil"
+      }
+    },
+    {
+      "slug": "tagar-extract",
+      "name": "Tagar Extract",
+      "aka": [
+        "Valeriana wallichii",
+        "Indian Valerian"
+      ],
+      "attributes": {
+        "botanicalName": "Valeriana wallichii",
+        "partUsed": "Root",
+        "activity": "Sedative",
+        "marker": "Valeric acid"
+      }
+    },
+    {
+      "slug": "tejpatta-extract",
+      "name": "Tejpatta Extract",
+      "aka": [
+        "Cinnamomum tamala",
+        "Tejpan",
+        "Tejpat",
+        "Indian Bay Leaf"
+      ],
+      "attributes": {
+        "botanicalName": "Cinnamomum tamala",
+        "partUsed": "Leaf",
+        "activity": "Carminative, Expectorant",
+        "marker": "Volatile oil"
+      }
+    },
+    {
+      "slug": "trikatu-extract",
+      "name": "Trikatu Extract",
+      "attributes": {
+        "source": "Polyherbal combination",
+        "activity": "Increases bioavailability of drugs",
+        "marker": "Volatile oil, Piperine"
+      }
+    },
+    {
+      "slug": "triphala-extract",
+      "name": "Triphala Extract",
+      "attributes": {
+        "source": "Polyherbal combination",
+        "activity": "Detoxificant",
+        "marker": "Tannins"
+      }
+    },
+    {
+      "slug": "tulsi-extract",
+      "name": "Tulsi Extract",
+      "aka": [
+        "Ocimum sanctum",
+        "Holy Basil"
+      ],
+      "attributes": {
+        "botanicalName": "Ocimum sanctum",
+        "partUsed": "Herb / Leaf",
+        "activity": "Stimulant, Immunomodulator",
+        "marker": "Tannins, Ursolic acid"
+      }
+    },
+    {
+      "slug": "turmeric-extract",
+      "name": "Turmeric Extract",
+      "aka": [
+        "Curcuma longa",
+        "Haldi"
+      ],
+      "attributes": {
+        "botanicalName": "Curcuma longa",
+        "partUsed": "Rhizome",
+        "activity": "Anti-inflammatory",
+        "marker": "Volatile oil, Curcumin"
+      }
+    },
+    {
+      "slug": "varuna-extract",
+      "name": "Varuna Extract",
+      "aka": [
+        "Crataeva nurvala"
+      ],
+      "attributes": {
+        "botanicalName": "Crataeva nurvala",
+        "partUsed": "Bark",
+        "activity": "Lithotriptic",
+        "marker": "Saponins"
+      }
+    },
+    {
+      "slug": "vidang-extract",
+      "name": "Vidang Extract",
+      "aka": [
+        "Embelia ribes"
+      ],
+      "attributes": {
+        "botanicalName": "Embelia ribes",
+        "partUsed": "Seed",
+        "activity": "Anthelmintic",
+        "marker": "Tannins, Embelin"
+      }
+    },
+    {
+      "slug": "vidarikand-extract",
+      "name": "Vidarikand Extract",
+      "aka": [
+        "Pueraria tuberosa"
+      ],
+      "attributes": {
+        "botanicalName": "Pueraria tuberosa",
+        "partUsed": "Root",
+        "activity": "Demulcent, Tonic",
+        "marker": "Flavones"
+      }
+    },
+    {
+      "slug": "vijaysar-extract",
+      "name": "Vijaysar Extract",
+      "aka": [
+        "Pterocarpus marsupium"
+      ],
+      "attributes": {
+        "botanicalName": "Pterocarpus marsupium",
+        "partUsed": "Wood",
+        "activity": "Antidiabetic",
+        "marker": "Alkaloids, Flavones, Pterostilbene"
+      }
+    },
+    {
+      "slug": "vilayti-imli-extract",
+      "name": "Vilayti Imli Extract",
+      "aka": [
+        "Garcinia cambogia",
+        "Garcinia"
+      ],
+      "attributes": {
+        "botanicalName": "Garcinia cambogia",
+        "partUsed": "Rind",
+        "activity": "Anti-obesity",
+        "marker": "HCA"
+      }
+    },
+    {
+      "slug": "witch-hazel",
+      "name": "Witch Hazel"
+    },
+    {
+      "slug": "zeera-extract",
+      "name": "Zeera Extract",
+      "aka": [
+        "Cuminum cyminum",
+        "Cumin",
+        "Jeera"
+      ],
+      "attributes": {
+        "botanicalName": "Cuminum cyminum",
+        "partUsed": "Fruit",
+        "activity": "Carminative, Stimulant",
+        "marker": "Volatile oil"
+      }
+    }
+  ]
+}

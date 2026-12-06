@@ -1,0 +1,143 @@
+{
+  "category": "acids-alkalis-salts",
+  "products": [
+    {
+      "slug": "ammonium-bicarbonate",
+      "name": "Ammonium Bicarbonate"
+    },
+    {
+      "slug": "ammonium-chloride",
+      "name": "Ammonium Chloride"
+    },
+    {
+      "slug": "borax",
+      "name": "Borax"
+    },
+    {
+      "slug": "boric-acid",
+      "name": "Boric Acid",
+      "options": {
+        "label": "Form",
+        "values": [
+          "Powder"
+        ]
+      }
+    },
+    {
+      "slug": "calcium-hydroxide",
+      "name": "Calcium Hydroxide",
+      "aka": [
+        "Hydrated Lime"
+      ],
+      "attributes": {
+        "standardisedFor": "90-95%"
+      }
+    },
+    {
+      "slug": "citric-acid",
+      "name": "Citric Acid",
+      "options": {
+        "label": "Form",
+        "values": [
+          "Anhydrous Powder",
+          "Monohydrate Crystals"
+        ]
+      }
+    },
+    {
+      "slug": "glycolic-acid",
+      "name": "Glycolic Acid",
+      "options": {
+        "label": "Strength",
+        "values": [
+          "70%"
+        ]
+      }
+    },
+    {
+      "slug": "lactic-acid",
+      "name": "Lactic Acid"
+    },
+    {
+      "slug": "malic-acid",
+      "name": "Malic Acid"
+    },
+    {
+      "slug": "potassium-carbonate",
+      "name": "Potassium Carbonate"
+    },
+    {
+      "slug": "potassium-chloride",
+      "name": "Potassium Chloride"
+    },
+    {
+      "slug": "potassium-hydroxide",
+      "name": "Potassium Hydroxide",
+      "aka": [
+        "Caustic Potash",
+        "KOH"
+      ],
+      "options": {
+        "label": "Form",
+        "values": [
+          "Pellets"
+        ]
+      }
+    },
+    {
+      "slug": "potassium-iodide",
+      "name": "Potassium Iodide"
+    },
+    {
+      "slug": "sodium-bicarbonate",
+      "name": "Sodium Bicarbonate",
+      "aka": [
+        "Baking Soda"
+      ]
+    },
+    {
+      "slug": "sodium-carbonate",
+      "name": "Sodium Carbonate",
+      "aka": [
+        "Soda Ash"
+      ]
+    },
+    {
+      "slug": "sodium-chloride",
+      "name": "Sodium Chloride"
+    },
+    {
+      "slug": "sodium-hydroxide",
+      "name": "Sodium Hydroxide (Caustic Soda)",
+      "aka": [
+        "Caustic Soda",
+        "Lye",
+        "NaOH"
+      ],
+      "options": {
+        "label": "Form",
+        "values": [
+          "Flakes (98%)",
+          "Pellets (98%)"
+        ]
+      }
+    },
+    {
+      "slug": "tartaric-acid",
+      "name": "Tartaric Acid",
+      "options": {
+        "label": "Form",
+        "values": [
+          "Powder"
+        ]
+      }
+    },
+    {
+      "slug": "triethanolamine",
+      "name": "Triethanolamine (TEA)",
+      "aka": [
+        "TEA"
+      ]
+    }
+  ]
+}

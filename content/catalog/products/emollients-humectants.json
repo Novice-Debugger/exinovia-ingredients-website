@@ -1,0 +1,167 @@
+{
+  "category": "emollients-humectants",
+  "products": [
+    {
+      "slug": "caprylic-capric-triglyceride",
+      "name": "Caprylic/Capric Triglyceride (CCTG)",
+      "aka": [
+        "CCTG",
+        "Capric Caprylic Triglyceride",
+        "MCT Oil"
+      ]
+    },
+    {
+      "slug": "cyclomethicone",
+      "name": "Cyclomethicone"
+    },
+    {
+      "slug": "dextrose",
+      "name": "Dextrose",
+      "options": {
+        "label": "Form",
+        "values": [
+          "Anhydrous"
+        ]
+      }
+    },
+    {
+      "slug": "dimethicone",
+      "name": "Dimethicone"
+    },
+    {
+      "slug": "glycerine",
+      "name": "Glycerine",
+      "aka": [
+        "Glycerin",
+        "Glycerol"
+      ]
+    },
+    {
+      "slug": "hydrogenated-castor-oil-flakes",
+      "name": "Hydrogenated Castor Oil Flakes"
+    },
+    {
+      "slug": "isopropyl-myristate",
+      "name": "Isopropyl Myristate (IPM)",
+      "aka": [
+        "IPM"
+      ]
+    },
+    {
+      "slug": "lanolin-anhydrous",
+      "name": "Lanolin Anhydrous"
+    },
+    {
+      "slug": "lauric-acid",
+      "name": "Lauric Acid"
+    },
+    {
+      "slug": "liquid-paraffin",
+      "name": "Liquid Paraffin",
+      "aka": [
+        "Mineral Oil",
+        "Paraffin Liquid"
+      ],
+      "options": {
+        "label": "Grade",
+        "values": [
+          "Light",
+          "Heavy"
+        ]
+      }
+    },
+    {
+      "slug": "myristic-acid",
+      "name": "Myristic Acid"
+    },
+    {
+      "slug": "oleic-acid",
+      "name": "Oleic Acid",
+      "options": {
+        "label": "Grade",
+        "values": [
+          "Distilled"
+        ]
+      }
+    },
+    {
+      "slug": "palmitic-acid",
+      "name": "Palmitic Acid"
+    },
+    {
+      "slug": "polyethylene-glycol",
+      "name": "Polyethylene Glycol (PEG)",
+      "aka": [
+        "PEG 400",
+        "PEG 4000",
+        "PEG 6000"
+      ],
+      "options": {
+        "label": "Grade",
+        "values": [
+          "PEG 400",
+          "PEG 4000",
+          "PEG 6000"
+        ]
+      }
+    },
+    {
+      "slug": "propylene-glycol",
+      "name": "Propylene Glycol"
+    },
+    {
+      "slug": "silicone-oil-350",
+      "name": "Silicone Oil 350",
+      "aka": [
+        "Silicon Oil 350"
+      ]
+    },
+    {
+      "slug": "sodium-lactate",
+      "name": "Sodium Lactate",
+      "options": {
+        "label": "Strength",
+        "values": [
+          "60%"
+        ]
+      }
+    },
+    {
+      "slug": "sodium-pca",
+      "name": "Sodium PCA"
+    },
+    {
+      "slug": "sorbitol",
+      "name": "Sorbitol",
+      "options": {
+        "label": "Form",
+        "values": [
+          "Liquid"
+        ]
+      }
+    },
+    {
+      "slug": "squalane",
+      "name": "Squalane"
+    },
+    {
+      "slug": "squalene",
+      "name": "Squalene",
+      "attributes": {
+        "source": "Sunflower"
+      }
+    },
+    {
+      "slug": "stearic-acid",
+      "name": "Stearic Acid"
+    },
+    {
+      "slug": "white-petroleum-jelly",
+      "name": "White Petroleum Jelly",
+      "aka": [
+        "Petrolatum",
+        "Vaseline"
+      ]
+    }
+  ]
+}

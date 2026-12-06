@@ -1,0 +1,47 @@
+{
+  "category": "uv-filters-pigments",
+  "products": [
+    {
+      "slug": "avobenzone",
+      "name": "Avobenzone"
+    },
+    {
+      "slug": "benzophenone-3",
+      "name": "Benzophenone-3",
+      "aka": [
+        "Benzophenone 3",
+        "Oxybenzone"
+      ]
+    },
+    {
+      "slug": "benzophenone-4",
+      "name": "Benzophenone-4 (Water Soluble)",
+      "aka": [
+        "Benzophenone 4",
+        "Sulisobenzone"
+      ]
+    },
+    {
+      "slug": "octyl-methoxycinnamate",
+      "name": "Octyl Methoxycinnamate (OMC)",
+      "aka": [
+        "OMC",
+        "Octinoxate"
+      ]
+    },
+    {
+      "slug": "titanium-dioxide",
+      "name": "Titanium Dioxide",
+      "options": {
+        "label": "Grade",
+        "values": [
+          "Rutile"
+        ]
+      }
+    },
+    {
+      "slug": "zinc-oxide",
+      "name": "Zinc Oxide"
+    }
+  ]
+}

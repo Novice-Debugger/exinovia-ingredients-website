@@ -1,0 +1,31 @@
+{
+  "category": "solvents",
+  "products": [
+    {
+      "slug": "acetone",
+      "name": "Acetone"
+    },
+    {
+      "slug": "dm-water",
+      "name": "DM Water (Demineralised Water)",
+      "aka": [
+        "Distilled Water",
+        "Demineralised Water",
+        "D.M. Water"
+      ]
+    },
+    {
+      "slug": "ethyl-acetate",
+      "name": "Ethyl Acetate"
+    },
+    {
+      "slug": "isopropyl-alcohol",
+      "name": "Isopropyl Alcohol (IPA)",
+      "aka": [
+        "IPA",
+        "Rubbing Alcohol",
+        "Isopropanol"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "category": "thickeners-gums",
+  "products": [
+    {
+      "slug": "acrylate-copolymer",
+      "name": "Acrylate Copolymer",
+      "aka": [
+        "Gel Aqua"
+      ]
+    },
+    {
+      "slug": "agar-agar",
+      "name": "Agar Agar"
+    },
+    {
+      "slug": "carbopol-940",
+      "name": "Carbopol 940 (Carbomer)",
+      "aka": [
+        "Carbomer",
+        "Gel Powder"
+      ]
+    },
+    {
+      "slug": "dehydroxanthan-gum",
+      "name": "Dehydroxanthan Gum"
+    },
+    {
+      "slug": "dextrin",
+      "name": "Dextrin",
+      "aka": [
+        "Dextrine"
+      ],
+      "options": {
+        "label": "Type",
+        "values": [
+          "White"
+        ]
+      }
+    },
+    {
+      "slug": "fumed-silica",
+      "name": "Fumed Silica"
+    },
+    {
+      "slug": "gelatine",
+      "name": "Gelatine",
+      "options": {
+        "label": "Form",
+        "values": [
+          "Powder"
+        ]
+      }
+    },
+    {
+      "slug": "guar-gum",
+      "name": "Guar Gum",
+      "aka": [
+        "Gum Guar"
+      ]
+    },
+    {
+      "slug": "gum-acacia",
+      "name": "Gum Acacia",
+      "aka": [
+        "Gum Arabic"
+      ]
+    },
+    {
+      "slug": "gum-carrageenan",
+      "name": "Gum Carrageenan",
+      "aka": [
+        "Carrageenan"
+      ]
+    },
+    {
+      "slug": "gum-ester",
+      "name": "Gum Ester"
+    },
+    {
+      "slug": "hydroxyethyl-cellulose",
+      "name": "Hydroxyethyl Cellulose (HEC)",
+      "aka": [
+        "HEC"
+      ]
+    },
+    {
+      "slug": "hydroxypropyl-methylcellulose",
+      "name": "Hydroxypropyl Methylcellulose (HPMC)",
+      "aka": [
+        "HPMC"
+      ]
+    },
+    {
+      "slug": "locust-bean-gum",
+      "name": "Locust Bean Gum"
+    },
+    {
+      "slug": "methyl-cellulose",
+      "name": "Methyl Cellulose"
+    },
+    {
+      "slug": "pectin",
+      "name": "Pectin"
+    },
+    {
+      "slug": "polyvinyl-alcohol",
+      "name": "Polyvinyl Alcohol (PVA)",
+      "aka": [
+        "PVA"
+      ],
+      "options": {
+        "label": "Type",
+        "values": [
+          "Cold",
+          "Hot"
+        ]
+      }
+    },
+    {
+      "slug": "polyvinylpyrrolidone",
+      "name": "Polyvinylpyrrolidone (PVP)",
+      "aka": [
+        "PVP"
+      ],
+      "options": {
+        "label": "Grade",
+        "values": [
+          "K-30",
+          "K-90"
+        ]
+      }
+    },
+    {
+      "slug": "sepimax-zen",
+      "name": "Sepimax Zen (Polyacrylate Crosspolymer-6)",
+      "aka": [
+        "Polyacrylate Crosspolymer-6"
+      ]
+    },
+    {
+      "slug": "sodium-alginate",
+      "name": "Sodium Alginate"
+    },
+    {
+      "slug": "sodium-carboxymethyl-cellulose",
+      "name": "Sodium Carboxymethyl Cellulose (CMC)",
+      "aka": [
+        "CMC",
+        "Carboxy Methyl Cellulose Sodium"
+      ]
+    },
+    {
+      "slug": "solagum-ax",
+      "name": "Solagum AX"
+    },
+    {
+      "slug": "starch",
+      "name": "Starch",
+      "options": {
+        "label": "Type",
+        "values": [
+          "Maize (Corn)",
+          "Tapioca"
+        ]
+      }
+    },
+    {
+      "slug": "xanthan-gum",
+      "name": "Xanthan Gum"
+    }
+  ]
+}

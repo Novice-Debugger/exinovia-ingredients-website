@@ -1,0 +1,172 @@
+{
+  "category": "skin-hair-actives",
+  "products": [
+    {
+      "slug": "allantoin",
+      "name": "Allantoin"
+    },
+    {
+      "slug": "anti-acne-liposome-active",
+      "name": "Anti-Acne Liposome Active",
+      "aka": [
+        "Liposome Anti-Acne"
+      ]
+    },
+    {
+      "slug": "arbutin",
+      "name": "Arbutin",
+      "options": {
+        "label": "Type",
+        "values": [
+          "Alpha",
+          "Beta"
+        ]
+      }
+    },
+    {
+      "slug": "ascorbic-acid",
+      "name": "Ascorbic Acid (Vitamin C)",
+      "aka": [
+        "Vitamin C",
+        "Vitamin C Powder"
+      ]
+    },
+    {
+      "slug": "ascorbyl-palmitate",
+      "name": "Ascorbyl Palmitate",
+      "aka": [
+        "Vitamin C (Oil Soluble)",
+        "Vitamin C Ester"
+      ]
+    },
+    {
+      "slug": "ethyl-ascorbic-acid",
+      "name": "Ethyl Ascorbic Acid",
+      "aka": [
+        "Ascorbic Acid Ethyl",
+        "Vitamin C (Stable Form)"
+      ]
+    },
+    {
+      "slug": "hyaluronic-acid",
+      "name": "Hyaluronic Acid",
+      "aka": [
+        "HA"
+      ],
+      "attributes": {
+        "source": "Non-animal (medium molecular weight)"
+      }
+    },
+    {
+      "slug": "hydrolysed-keratin",
+      "name": "Hydrolysed Keratin",
+      "aka": [
+        "Keratin Hydrolysed",
+        "Keratin Protein"
+      ]
+    },
+    {
+      "slug": "hydrolysed-pea-protein",
+      "name": "Hydrolysed Pea Protein",
+      "aka": [
+        "Pea Protein Hydrolysed",
+        "Vegan Pea Protein"
+      ]
+    },
+    {
+      "slug": "hydroquinone",
+      "name": "Hydroquinone"
+    },
+    {
+      "slug": "hydrovance",
+      "name": "Hydrovance (Hydroxyethyl Urea)",
+      "aka": [
+        "Hydroxyethyl Urea"
+      ]
+    },
+    {
+      "slug": "kojic-acid",
+      "name": "Kojic Acid"
+    },
+    {
+      "slug": "l-arginine",
+      "name": "L-Arginine",
+      "aka": [
+        "Arginine"
+      ]
+    },
+    {
+      "slug": "l-glutathione",
+      "name": "L-Glutathione",
+      "aka": [
+        "Glutathione"
+      ]
+    },
+    {
+      "slug": "niacinamide",
+      "name": "Niacinamide (Vitamin B3)",
+      "aka": [
+        "Vitamin B3"
+      ]
+    },
+    {
+      "slug": "panthenol",
+      "name": "Panthenol (Provitamin B5)",
+      "aka": [
+        "Vitamin B5",
+        "DL-Panthenol",
+        "D-Panthenol"
+      ],
+      "options": {
+        "label": "Form",
+        "values": [
+          "DL-Panthenol Powder",
+          "D-Panthenol Liquid"
+        ]
+      }
+    },
+    {
+      "slug": "papain",
+      "name": "Papain"
+    },
+    {
+      "slug": "plant-based-skin-brightening-active",
+      "name": "Plant-Based Skin Brightening Active",
+      "aka": [
+        "Skin Whitening Active",
+        "Skin Whitener"
+      ]
+    },
+    {
+      "slug": "resorcinol",
+      "name": "Resorcinol"
+    },
+    {
+      "slug": "salicylic-acid",
+      "name": "Salicylic Acid"
+    },
+    {
+      "slug": "vitamin-a-oil",
+      "name": "Vitamin A Oil (Retinyl Palmitate)",
+      "aka": [
+        "Retinyl Palmitate"
+      ]
+    },
+    {
+      "slug": "vitamin-e-oil",
+      "name": "Vitamin E Oil (Natural Tocopherol)",
+      "aka": [
+        "Tocopherol",
+        "Natural Vitamin E"
+      ]
+    },
+    {
+      "slug": "zpto",
+      "name": "ZPTO (Zinc Pyrithione)",
+      "aka": [
+        "Zinc Pyrithione",
+        "Anti-Dandruff Active"
+      ]
+    }
+  ]
+}

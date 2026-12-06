@@ -1,0 +1,119 @@
+{
+  "category": "ready-bases",
+  "products": [
+    {
+      "slug": "castile-body-wash-base",
+      "name": "Castile Body Wash Base (Transparent)",
+      "aka": [
+        "Castile Body Wash Soap Base"
+      ]
+    },
+    {
+      "slug": "cream-base",
+      "name": "Cream Base"
+    },
+    {
+      "slug": "extra-clear-soap-base",
+      "name": "Extra Clear Soap Base",
+      "aka": [
+        "Melt & Pour Soap Base",
+        "SLS & Paraben Free"
+      ]
+    },
+    {
+      "slug": "foaming-whip-soap-base",
+      "name": "Foaming Whip Soap Base",
+      "aka": [
+        "Melt & Pour Soap Base",
+        "SLS & Paraben Free"
+      ]
+    },
+    {
+      "slug": "goat-milk-soap-base",
+      "name": "Goat Milk Soap Base",
+      "aka": [
+        "Melt & Pour Soap Base",
+        "SLS & Paraben Free"
+      ]
+    },
+    {
+      "slug": "lotion-base",
+      "name": "Lotion Base"
+    },
+    {
+      "slug": "melt-pour-soap-base",
+      "name": "Melt & Pour Soap Base",
+      "aka": [
+        "MNP Soap Base",
+        "SLS & Paraben Free"
+      ],
+      "options": {
+        "label": "Type",
+        "values": [
+          "Opaque",
+          "Transparent"
+        ]
+      }
+    },
+    {
+      "slug": "sles-free-camel-milk-soap-base",
+      "name": "SLES-Free Camel Milk Soap Base",
+      "aka": [
+        "Melt & Pour Soap Base",
+        "SLS & Paraben Free"
+      ]
+    },
+    {
+      "slug": "sles-free-shea-butter-soap-base",
+      "name": "SLES-Free Shea Butter Soap Base",
+      "aka": [
+        "Melt & Pour Soap Base",
+        "SLS & Paraben Free"
+      ]
+    },
+    {
+      "slug": "sles-free-soap-base",
+      "name": "SLES-Free Soap Base",
+      "aka": [
+        "Melt & Pour Soap Base",
+        "SLS & Paraben Free"
+      ],
+      "options": {
+        "label": "Type",
+        "values": [
+          "Transparent",
+          "Opaque"
+        ]
+      }
+    },
+    {
+      "slug": "slow-set-soap-base",
+      "name": "Slow Set Soap Base",
+      "aka": [
+        "Melt & Pour Soap Base",
+        "SLS & Paraben Free"
+      ]
+    },
+    {
+      "slug": "sls-free-shampoo-base",
+      "name": "SLS-Free Shampoo Base"
+    },
+    {
+      "slug": "speciality-soap-base",
+      "name": "Speciality Soap Base",
+      "aka": [
+        "Melt & Pour Soap Base",
+        "SLS & Paraben Free"
+      ],
+      "options": {
+        "label": "Variant",
+        "values": [
+          "Honey",
+          "Aloe Vera",
+          "Activated Charcoal",
+          "Castile"
+        ]
+      }
+    }
+  ]
+}

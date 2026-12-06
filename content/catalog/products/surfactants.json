@@ -1,0 +1,129 @@
+{
+  "category": "surfactants",
+  "products": [
+    {
+      "slug": "caprylyl-capryl-glucoside",
+      "name": "Caprylyl/Capryl Glucoside"
+    },
+    {
+      "slug": "cocamidopropyl-betaine",
+      "name": "Cocamidopropyl Betaine (CAPB)",
+      "aka": [
+        "CAPB"
+      ]
+    },
+    {
+      "slug": "coco-betaine",
+      "name": "Coco Betaine"
+    },
+    {
+      "slug": "coco-diethanolamide",
+      "name": "Coco Diethanolamide",
+      "aka": [
+        "Cocamide DEA",
+        "Coco DEA"
+      ]
+    },
+    {
+      "slug": "coco-glucoside",
+      "name": "Coco Glucoside",
+      "aka": [
+        "Glucoside Coco"
+      ]
+    },
+    {
+      "slug": "coco-monoethanolamide",
+      "name": "Coco Monoethanolamide",
+      "aka": [
+        "Cocamide MEA",
+        "Coco MEA"
+      ]
+    },
+    {
+      "slug": "decyl-glucoside",
+      "name": "Decyl Glucoside",
+      "aka": [
+        "Glucoside Decyl"
+      ]
+    },
+    {
+      "slug": "lauryl-glucoside",
+      "name": "Lauryl Glucoside",
+      "aka": [
+        "Glucoside Lauryl"
+      ]
+    },
+    {
+      "slug": "nonyl-phenol",
+      "name": "Nonyl Phenol"
+    },
+    {
+      "slug": "sodium-cocoyl-glutamate",
+      "name": "Sodium Cocoyl Glutamate",
+      "options": {
+        "label": "Form",
+        "values": [
+          "Liquid",
+          "Powder"
+        ]
+      }
+    },
+    {
+      "slug": "sodium-cocoyl-isethionate",
+      "name": "Sodium Cocoyl Isethionate (SCI)",
+      "aka": [
+        "SCI"
+      ],
+      "options": {
+        "label": "Form",
+        "values": [
+          "Powder",
+          "Flakes"
+        ]
+      }
+    },
+    {
+      "slug": "sodium-lauroyl-sarcosinate",
+      "name": "Sodium Lauroyl Sarcosinate",
+      "aka": [
+        "Sodium Lauryl Sarcosinate"
+      ],
+      "options": {
+        "label": "Form",
+        "values": [
+          "Liquid"
+        ]
+      }
+    },
+    {
+      "slug": "sodium-lauryl-ether-sulphate",
+      "name": "Sodium Lauryl Ether Sulphate (SLES)",
+      "aka": [
+        "SLES",
+        "Sodium Laureth Sulfate"
+      ]
+    },
+    {
+      "slug": "sodium-lauryl-sulphate",
+      "name": "Sodium Lauryl Sulphate (SLS)",
+      "aka": [
+        "SLS",
+        "Sodium Lauryl Sulfate"
+      ],
+      "options": {
+        "label": "Form",
+        "values": [
+          "Powder",
+          "Liquid"
+        ]
+      }
+    },
+    {
+      "slug": "tea-lauryl-sulphate",
+      "name": "TEA Lauryl Sulphate (No-Tear)",
+      "aka": [
+        "Triethanolamine Lauryl Sulphate"
+      ]
+    }
+  ]
+}
