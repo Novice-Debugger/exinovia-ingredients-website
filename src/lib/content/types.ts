@@ -93,7 +93,13 @@ export interface HomeContent {
   };
   highlights: { value: string; label: string }[];
   portfolio: { eyebrow: string; title: string; subtitle: string };
-  differentiators: { eyebrow: string; title: string; subtitle: string };
+  capabilities: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: { icon: string; pillar: string; headline: string; body: string; link: Link }[];
+  };
+  corporate: { eyebrow: string; link: Link };
   lifecycle: { eyebrow: string; title: string; subtitle: string };
   approach: { eyebrow: string; title: string; subtitle: string; link: Link };
   customers: { eyebrow: string; title: string; subtitle: string };

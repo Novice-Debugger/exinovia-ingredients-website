@@ -8,8 +8,24 @@ const base = (): CatalogSource => ({
   },
   categories: {
     segments: [
-      { id: "naturals", name: "Naturals", icon: "leaf", summary: "s", description: "d" },
-      { id: "vitamins", name: "Vitamins", icon: "atom", summary: "s", description: "d" },
+      {
+        id: "naturals",
+        name: "Naturals",
+        headline: "h",
+        icon: "leaf",
+        accent: "#123456",
+        summary: "s",
+        description: "d",
+      },
+      {
+        id: "vitamins",
+        name: "Vitamins",
+        headline: "h",
+        icon: "atom",
+        accent: "#123456",
+        summary: "s",
+        description: "d",
+      },
     ],
     categories: [
       {

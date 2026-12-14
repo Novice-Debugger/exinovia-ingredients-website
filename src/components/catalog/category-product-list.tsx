@@ -1,9 +1,8 @@
 "use client";
 
-import { Search } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
-import { QuickAddButton } from "@/components/quote/quick-add-button";
 import { controlStyles } from "@/components/ui/form-controls";
 import type { ListingColumn, ListingRow } from "@/lib/catalog/view-models";
 import { normalize } from "@/lib/catalog/search";
@@ -82,9 +81,12 @@ export function CategoryProductList({
 
       {visible.length === 0 ? (
         <p className="rounded-card border border-dashed border-line p-8 text-center text-ink-muted">
-          No ingredients match &ldquo;{query}&rdquo;. If your requirement is not listed,{" "}
-          <Link href="/custom-sourcing" className="font-semibold text-primary underline">
-            explore custom sourcing
+          No ingredients match &ldquo;{query}&rdquo;. Looking for something beyond our catalogue?{" "}
+          <Link
+            href={`/custom-sourcing?q=${encodeURIComponent(query)}`}
+            className="font-semibold text-primary underline"
+          >
+            Share your ingredient requirements
           </Link>
           .
         </p>
@@ -101,8 +103,8 @@ export function CategoryProductList({
                     {column.label}
                   </th>
                 ))}
-                <th scope="col" className="w-28 px-4 py-3 text-right">
-                  <span className="sr-only">Add to your requirements</span>
+                <th scope="col" className="w-48 px-4 py-3 text-right">
+                  <span className="sr-only">Actions</span>
                 </th>
               </tr>
             </thead>
@@ -152,7 +154,12 @@ export function CategoryProductList({
                     </td>
                   ))}
                   <td className="md:px-4 md:py-3 md:text-right">
-                    <QuickAddButton product={row} />
+                    <Link
+                      href={`/products/${row.slug}#enquire`}
+                      className="inline-flex h-9 items-center gap-1 rounded-control border border-primary/25 px-3 text-sm font-semibold whitespace-nowrap text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                    >
+                      Request a Quotation <ArrowRight className="size-3.5" aria-hidden="true" />
+                    </Link>
                   </td>
                 </tr>
               ))}

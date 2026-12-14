@@ -2,7 +2,9 @@ import { brand } from "@content/brand";
 import { pageContent } from "@content/pages/pages";
 import { CircleCheck } from "lucide-react";
 import type { Metadata } from "next";
-import { EnquiryForm } from "@/components/forms/enquiry-form";
+import { Suspense } from "react";
+import { EnquiryForm } from "@/components/enquiry/enquiry-form";
+import { SourcingFormFromUrl } from "@/components/enquiry/prefilled-forms";
 import { PageHeader } from "@/components/layout/page-header";
 import { ProcessSteps } from "@/components/sections/process-steps";
 import { Container } from "@/components/ui/container";
@@ -54,7 +56,9 @@ export default function CustomSourcingPage() {
         <div className="rounded-card border border-line p-6 shadow-card sm:p-8">
           <h2 className="text-xl font-bold text-ink">{copy.formTitle}</h2>
           <p className="mt-1 mb-6 text-sm text-ink-muted">{copy.formIntro}</p>
-          <EnquiryForm formId="sourcing" />
+          <Suspense fallback={<EnquiryForm kind="sourcing" />}>
+            <SourcingFormFromUrl />
+          </Suspense>
         </div>
       </Container>
     </>

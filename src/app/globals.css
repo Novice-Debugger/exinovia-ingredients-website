@@ -6,24 +6,25 @@
  * never raw colour values. Colours are sampled from the Exinovia logo.
  */
 @theme {
-  --color-primary: #224587; /* logo navy */
-  --color-primary-hover: #1a3770;
-  --color-primary-soft: #eaf0fa;
+  /* Master digital colours (Website Blueprint WS06): white-led, blue expressive, cyan accent. */
+  --color-primary: #204b8a; /* Exinovia Blue */
+  --color-primary-hover: #1a3d72;
+  --color-primary-soft: #e8eef7;
   --color-primary-foreground: #ffffff;
 
-  --color-accent: #03b8cb; /* logo cyan (centre of the mark) */
-  --color-accent-strong: #0b7f94; /* teal dark enough for text on white */
-  --color-accent-soft: #e2f6f8;
+  --color-accent: #21a8c1; /* Exinovia Cyan: decorative, large or on-dark use only (2.8:1 on white) */
+  --color-accent-strong: #0f7a90; /* cyan for text on white (5:1) */
+  --color-accent-soft: #e3f5f8;
 
-  --color-ink: #0f1b33;
-  --color-ink-muted: #4a5874;
-  --color-ink-subtle: #6b7890;
+  --color-ink: #1f2328; /* headings and strong text */
+  --color-ink-muted: #4b4b4b; /* Exinovia Graphite: body text */
+  --color-ink-subtle: #6b6b6b;
 
-  --color-canvas: #ffffff;
-  --color-surface: #f5f8fc;
-  --color-surface-strong: #e9eff7;
-  --color-line: #dce3ee;
-  --color-line-strong: #c5d0e0;
+  --color-canvas: #ffffff; /* Exinovia White */
+  --color-surface: #f6f8fb;
+  --color-surface-strong: #eaeff6;
+  --color-line: #dde3ec;
+  --color-line-strong: #c6cfdc;
 
   --color-success: #0f7a4f;
   --color-success-soft: #e6f5ee;
@@ -31,8 +32,12 @@
   --color-danger-soft: #fdecea;
   --color-whatsapp: #1fa855;
 
+  /* Typography (WS06): Red Hat Display headings, Red Hat Text body, Red Hat Mono identifiers,
+     Fraunces italic for selective editorial expression only. */
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-heading), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-technical), ui-monospace, SFMono-Regular, monospace;
+  --font-accent: var(--font-editorial), Georgia, serif;
 
   --radius-card: 0.875rem;
   --radius-control: 0.5rem; /* buttons and pills: square-ish reads more corporate than round */
@@ -45,7 +50,7 @@
   background-image: linear-gradient(
     135deg,
     var(--color-primary) 0%,
-    #1b5f99 55%,
+    #1d6aa0 55%,
     var(--color-accent) 130%
   );
 }

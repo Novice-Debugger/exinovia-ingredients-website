@@ -1,26 +1,25 @@
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { QuickAddButton } from "@/components/quote/quick-add-button";
-import type { QuoteProductSummary } from "@/components/quote/product-summary";
+import type { ProductSummary } from "@/lib/catalog/view-models";
 
-export function ProductCard({
-  product,
-  subtitle,
-}: {
-  product: QuoteProductSummary;
-  subtitle?: string;
-}) {
+/** Compact related-ingredient card. Related ingredients are discovery aids, never equivalents. */
+export function ProductCard({ product, subtitle }: { product: ProductSummary; subtitle?: string }) {
   return (
-    <div className="flex items-center justify-between gap-3 rounded-card border border-line bg-canvas p-4 transition-colors hover:border-primary/30">
-      <div className="min-w-0">
-        <Link
-          href={`/products/${product.slug}`}
-          className="line-clamp-2 font-semibold text-ink hover:text-primary"
-        >
+    <Link
+      href={`/products/${product.slug}`}
+      className="group flex items-center justify-between gap-3 rounded-card border border-line bg-canvas p-4 transition-colors hover:border-primary/30"
+    >
+      <span className="min-w-0">
+        <span className="line-clamp-2 font-semibold text-ink group-hover:text-primary">
           {product.name}
-        </Link>
-        {subtitle && <p className="mt-0.5 truncate text-xs text-ink-subtle">{subtitle}</p>}
-      </div>
-      <QuickAddButton product={product} />
-    </div>
+        </span>
+        {subtitle && (
+          <span className="mt-0.5 block truncate text-xs text-ink-subtle">{subtitle}</span>
+        )}
+      </span>
+      <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary">
+        View details <ArrowRight className="size-4" aria-hidden="true" />
+      </span>
+    </Link>
   );
 }

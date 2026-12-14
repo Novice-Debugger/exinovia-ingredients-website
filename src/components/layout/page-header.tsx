@@ -21,7 +21,7 @@ export function PageHeader({
       <Container className="py-10 sm:py-14">
         {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
         {eyebrow && <div className="mt-6">{eyebrow}</div>}
-        <h1 className="mt-4 max-w-3xl text-3xl font-bold text-ink sm:text-4xl">{title}</h1>
+        <h1 className="mt-4 max-w-3xl text-[2rem] font-bold text-ink sm:text-5xl">{title}</h1>
         {description && (
           <p className="mt-4 max-w-2xl text-base text-ink-muted sm:text-lg">{description}</p>
         )}

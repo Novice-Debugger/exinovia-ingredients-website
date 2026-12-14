@@ -1,27 +1,26 @@
+import { company } from "@content/company";
+import { microcopy } from "@content/microcopy";
 import { NextResponse } from "next/server";
-import type { SubmissionResponse, SubmissionResult } from "@/lib/forms/submission";
-import {
-  createMailer,
-  MailConfigError,
-  readMailSettings,
-  type MailSettings,
-  type Mailer,
-} from "@/lib/mail";
+import { siteConfig } from "@/config/site";
+import { getCatalog } from "@/lib/catalog";
+import { hashClientIp } from "@/lib/enquiry/client-hash";
+import { submitEnquiry } from "@/lib/enquiry/service";
+import { getEnquiryStore, StoreConfigError, type EnquiryStore } from "@/lib/enquiry/store";
+import type { SubmissionResponse } from "@/lib/forms/submission";
+import { createMailer, MailConfigError, readMailSettings, type Mailer } from "@/lib/mail";
 
 const MAX_BODY_BYTES = 64 * 1024;
 
 const json = (body: SubmissionResponse, status: number) => NextResponse.json(body, { status });
 
 /**
- * Shared HTTP plumbing for form endpoints: body size limit, JSON parsing, mail configuration,
- * and mapping service results/failures to status codes. Route handlers stay one-liners.
+ * HTTP plumbing for every enquiry family: body limit, JSON parsing, storage and mail configuration,
+ * and mapping service outcomes to status codes. Missing email configuration does not block
+ * registration; a missing database does (enquiries must never exist only in an email).
  */
-export async function handleSubmission(
+export async function handleEnquiryRequest(
   request: Request,
-  submit: (
-    body: unknown,
-    mail: { mailer: Mailer; settings: MailSettings },
-  ) => Promise<SubmissionResult>,
+  kindId: string,
 ): Promise<NextResponse> {
   const length = Number(request.headers.get("content-length") ?? 0);
   if (length > MAX_BODY_BYTES) return json({ ok: false, message: "Request is too large." }, 413);
@@ -33,30 +32,56 @@ export async function handleSubmission(
     return json({ ok: false, message: "Invalid request body." }, 400);
   }
 
-  let settings: MailSettings;
+  let store: EnquiryStore;
   try {
-    settings = readMailSettings();
+    store = getEnquiryStore();
   } catch (error) {
-    if (error instanceof MailConfigError) {
-      console.error(`[forms] Mail is not configured: ${error.message}`);
-      return json({ ok: false, message: "We couldn't send your request right now." }, 503);
+    if (error instanceof StoreConfigError) {
+      console.error(`[enquiry] ${error.message}`);
+      return json({ ok: false, message: microcopy.errorTitle }, 503);
     }
     throw error;
   }
 
+  let mailer: Mailer | null = null;
+  let mail = { from: "", recipients: [] as string[] };
   try {
-    const result = await submit(body, { mailer: createMailer(settings.provider), settings });
-    if (result.ok) return json({ ok: true, reference: result.reference }, 200);
-    return json(
-      {
-        ok: false,
-        message: "Please check the highlighted fields.",
-        fieldErrors: result.fieldErrors,
-      },
-      400,
-    );
+    const settings = readMailSettings();
+    mailer = createMailer(settings.provider);
+    mail = settings;
   } catch (error) {
-    console.error("[forms] Failed to deliver submission", error);
-    return json({ ok: false, message: "We couldn't send your request right now." }, 502);
+    if (!(error instanceof MailConfigError)) throw error;
+    console.error(`[enquiry] Mail is not configured: ${error.message}`);
+  }
+
+  try {
+    const result = await submitEnquiry(kindId, body, {
+      catalog: getCatalog(),
+      store,
+      mailer,
+      mail,
+      company: { name: company.name, email: company.contact.email, phone: company.contact.phone },
+      siteUrl: siteConfig.url,
+      ipHash: hashClientIp(request.headers, process.env.IP_HASH_SALT ?? "exinovia-enquiries"),
+    });
+    if (result.ok) return json({ ok: true, reference: result.reference }, 200);
+    switch (result.reason) {
+      case "invalid":
+        return json(
+          {
+            ok: false,
+            message: "Please check the highlighted fields.",
+            fieldErrors: result.fieldErrors,
+          },
+          400,
+        );
+      case "rate_limited":
+        return json({ ok: false, message: microcopy.rateLimited }, 429);
+      case "unknown_kind":
+        return json({ ok: false, message: "Unknown enquiry type." }, 404);
+    }
+  } catch (error) {
+    console.error("[enquiry] registration failed", error);
+    return json({ ok: false, message: microcopy.errorTitle }, 500);
   }
 }

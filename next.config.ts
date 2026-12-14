@@ -20,7 +20,12 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    // Until ALLOW_INDEXING=true (founder release authorisation), every response carries noindex.
+    const indexing =
+      process.env.ALLOW_INDEXING === "true"
+        ? []
+        : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
+    return [{ source: "/:path*", headers: [...securityHeaders, ...indexing] }];
   },
 };
 

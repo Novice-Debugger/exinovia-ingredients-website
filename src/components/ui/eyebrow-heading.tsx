@@ -23,7 +23,7 @@ export function EyebrowHeading({
           {eyebrow}
         </p>
       )}
-      <Heading className="mt-2 text-2xl font-bold text-ink sm:text-3xl">{title}</Heading>
+      <Heading className="mt-2 text-[1.75rem] font-bold text-ink sm:text-4xl">{title}</Heading>
       {subtitle && (
         <p className="mt-3 text-base leading-relaxed text-ink-muted sm:text-lg">{subtitle}</p>
       )}

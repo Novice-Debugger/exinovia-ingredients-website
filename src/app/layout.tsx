@@ -8,7 +8,7 @@ import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { JsonLd } from "@/components/seo/json-ld";
 import { siteConfig } from "@/config/site";
 import { organizationJsonLd } from "@/lib/seo";
-import { bodyFont, headingFont } from "@/styles/fonts";
+import { fontVariables } from "@/styles/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   description: company.description,
   applicationName: company.name,
   openGraph: { siteName: company.name, locale: siteConfig.locale, type: "website" },
+  // Until the founder authorises public release (Blueprint gate RG07), keep the site out of search.
+  robots: siteConfig.allowIndexing ? undefined : { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
@@ -25,11 +27,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      data-scroll-behavior="smooth"
-      className={`${headingFont.variable} ${bodyFont.variable}`}
-    >
+    <html lang="en" data-scroll-behavior="smooth" className={fontVariables}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

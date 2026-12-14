@@ -1,10 +1,18 @@
-import type { QuoteProductSummary } from "@/components/quote/product-summary";
 import type { Catalog, Product } from "./catalog";
 import type { SearchDocument } from "./search";
 
-/** Converters from catalog entities to the small, serializable shapes client components need. */
+/** Converters from catalogue entities to the small, serializable shapes client components need. */
 
-export function toQuoteSummary(catalog: Catalog, product: Product): QuoteProductSummary {
+/** Serializable product info for client components (enquiry forms, listings). */
+export interface ProductSummary {
+  slug: string;
+  name: string;
+  categoryName?: string;
+  optionLabel?: string;
+  optionValues?: string[];
+}
+
+export function toProductSummary(catalog: Catalog, product: Product): ProductSummary {
   return {
     slug: product.slug,
     name: product.name,
@@ -31,7 +39,7 @@ export interface ListingColumn {
   italic: boolean;
 }
 
-export interface ListingRow extends QuoteProductSummary {
+export interface ListingRow extends ProductSummary {
   aka: string[];
   values: Record<string, string>;
 }
@@ -44,7 +52,7 @@ export function toListing(catalog: Catalog, categorySlug: string) {
     italic: catalog.attributeDefinitions[key]?.format === "italic",
   }));
   const rows: ListingRow[] = catalog.getProductsInCategory(categorySlug).map((product) => ({
-    ...toQuoteSummary(catalog, product),
+    ...toProductSummary(catalog, product),
     aka: product.aka ?? [],
     values: Object.fromEntries(columns.map((c) => [c.key, product.attributes?.[c.key] ?? ""])),
   }));

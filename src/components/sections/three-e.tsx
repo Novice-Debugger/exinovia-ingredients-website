@@ -17,7 +17,7 @@ export function ThreeE({ eyebrow, subtitle }: { eyebrow: string; subtitle: strin
               key={item.word}
               className="relative rounded-card border border-white/15 bg-white/[0.06] p-6 backdrop-blur-sm"
             >
-              <p className="font-display text-2xl font-bold text-white">{item.word}</p>
+              <p className="font-accent text-3xl text-white">{item.word}</p>
               <p className="mt-1 text-sm font-semibold text-accent">
                 {item.theme} · {item.value}
               </p>

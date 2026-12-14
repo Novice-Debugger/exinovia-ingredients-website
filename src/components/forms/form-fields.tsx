@@ -1,11 +1,21 @@
 "use client";
 
 import { controlStyles } from "@/components/ui/form-controls";
-import { HONEYPOT_FIELD } from "@/config/forms";
-import type { FieldDefinition, FieldErrors } from "@/lib/forms/fields";
+import { HONEYPOT_FIELD } from "@/config/enquiries";
+import { CHECKBOX_SEPARATOR, type FieldDefinition, type FieldErrors } from "@/lib/forms/fields";
 import { cn } from "@/lib/utils";
 
 export type FormValues = Record<string, string>;
+
+const labelClass = "text-ink mb-1.5 block text-sm font-medium";
+
+function RequiredMark() {
+  return (
+    <span className="ml-0.5 text-danger" aria-hidden="true">
+      *
+    </span>
+  );
+}
 
 /** Renders inputs for config-defined fields. Errors are keyed `${errorPrefix}${field.name}`. */
 export function FormFields({
@@ -24,33 +34,86 @@ export function FormFields({
   errorPrefix?: string;
 }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
+    <div className="grid gap-4 @md:grid-cols-2">
       {fields.map((field) => {
         const id = `${idPrefix}-${field.name}`;
         const error = errors[`${errorPrefix}${field.name}`];
         const describedBy = error ? `${id}-error` : field.helpText ? `${id}-help` : undefined;
+        const value = values[field.name] ?? "";
         const common = {
           id,
           name: field.name,
-          value: values[field.name] ?? "",
+          value,
           required: field.required,
           "aria-invalid": error ? true : undefined,
           "aria-describedby": describedBy,
           autoComplete: field.autoComplete,
         } as const;
+        const feedback = error ? (
+          <p id={`${id}-error`} className="mt-1.5 text-sm text-danger">
+            {error}
+          </p>
+        ) : (
+          field.helpText && (
+            <p id={`${id}-help`} className="mt-1.5 text-xs text-ink-subtle">
+              {field.helpText}
+            </p>
+          )
+        );
+
+        if (field.type === "checkboxes") {
+          const selected = value ? value.split(CHECKBOX_SEPARATOR) : [];
+          const toggle = (option: string, checked: boolean) => {
+            const next = checked
+              ? [...selected, option]
+              : selected.filter((item) => item !== option);
+            onChange(
+              field.name,
+              field.options.filter((o) => next.includes(o)).join(CHECKBOX_SEPARATOR),
+            );
+          };
+          return (
+            <fieldset
+              key={field.name}
+              aria-describedby={describedBy}
+              aria-invalid={error ? true : undefined}
+              className="@md:col-span-2"
+            >
+              <legend className={labelClass}>
+                {field.label}
+                {field.required && <RequiredMark />}
+              </legend>
+              <div className="grid gap-2 @md:grid-cols-2">
+                {field.options.map((option, index) => (
+                  <label
+                    key={option}
+                    htmlFor={`${id}-${index}`}
+                    className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-line-strong px-3 py-2.5 text-sm hover:border-primary/40"
+                  >
+                    <input
+                      id={`${id}-${index}`}
+                      type="checkbox"
+                      checked={selected.includes(option)}
+                      onChange={(e) => toggle(option, e.target.checked)}
+                      className="mt-0.5 size-4 accent-primary"
+                    />
+                    <span className="text-ink">{option}</span>
+                  </label>
+                ))}
+              </div>
+              {feedback}
+            </fieldset>
+          );
+        }
 
         return (
           <div
             key={field.name}
-            className={cn(field.width === "half" ? "sm:col-span-1" : "sm:col-span-2")}
+            className={cn(field.width === "half" ? "@md:col-span-1" : "@md:col-span-2")}
           >
-            <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-ink">
+            <label htmlFor={id} className={labelClass}>
               {field.label}
-              {field.required && (
-                <span className="ml-0.5 text-danger" aria-hidden="true">
-                  *
-                </span>
-              )}
+              {field.required && <RequiredMark />}
             </label>
             {field.type === "textarea" ? (
               <textarea
@@ -84,17 +147,7 @@ export function FormFields({
                 className={controlStyles(!!error, "h-11 w-full")}
               />
             )}
-            {error ? (
-              <p id={`${id}-error`} className="mt-1.5 text-sm text-danger">
-                {error}
-              </p>
-            ) : (
-              field.helpText && (
-                <p id={`${id}-help`} className="mt-1.5 text-xs text-ink-subtle">
-                  {field.helpText}
-                </p>
-              )
-            )}
+            {feedback}
           </div>
         );
       })}

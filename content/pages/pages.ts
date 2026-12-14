@@ -23,6 +23,10 @@ export const pageContent = {
     lifecycleTitle: "Supporting every stage of development",
     charterEyebrow: "Our promise to you",
     charterTitle: "The Exinovia Customer Commitment Charter",
+    sampleEyebrow: "Samples & development",
+    sampleTitle: "Discuss your sample requirements",
+    sampleBody:
+      "From evaluation and formulation trials to pilot and scale-up, share the ingredient and the purpose of your sample. Sample availability and any applicable charges are confirmed individually.",
   },
   customSourcing: {
     title: "Custom ingredient sourcing",
@@ -65,13 +69,21 @@ export const pageContent = {
     checklistTitle: "To help us prepare a quotation, please share:",
     formTitle: "Send us a message",
     formIntro:
-      "For quotations, you can also add ingredients to your requirements list and submit them together.",
+      "For quotations, use Submit Your Requirements or the enquiry panel on any ingredient page.",
   },
   quote: {
-    title: "Request a Quotation",
+    title: "Submit Your Requirements",
     description:
-      "Review your ingredient requirements, add grade, quantity and packaging details, and share your contact information. There is no obligation.",
+      "Several ingredients. One enquiry. List each ingredient with its grade, quantity and packaging, or paste a prepared list. There is no obligation.",
+    asideTitle: "What happens next",
+    asidePoints: [
+      "You receive a reference number as soon as your requirements are registered.",
+      "We review each ingredient for suitability, availability and feasibility.",
+      "We respond with the relevant commercial details. An enquiry is not a quotation or an order.",
+      "One enquiry does not guarantee a single source, shipment or lead time for every ingredient.",
+    ],
   },
+
   product: {
     // Tokens: {name} {segment} {category} plus the site-wide tokens. Used when a product has no
     // description of its own, so every product page carries its own introduction.

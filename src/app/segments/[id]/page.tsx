@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Suspense } from "react";
 import { CategoryCard } from "@/components/catalog/category-card";
+import { SegmentEyebrow } from "@/components/catalog/segment-eyebrow";
 import { CtaBand } from "@/components/layout/cta-band";
 import { PageHeader, PageHeaderSkeleton } from "@/components/layout/page-header";
 import { CatalogueNotice } from "@/components/sections/catalogue-notice";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
-import { Icon } from "@/components/ui/icon";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getCatalog } from "@/lib/catalog";
 import { segmentHref } from "@/lib/catalog/links";
@@ -75,11 +75,7 @@ async function SegmentHeader({ params }: { params: Params }) {
         { label: "Ingredients", href: "/products" },
         { label: segment.name, href: `/segments/${segment.id}` },
       ]}
-      eyebrow={
-        <span className="inline-flex size-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-          <Icon name={segment.icon} className="size-5" />
-        </span>
-      }
+      eyebrow={<SegmentEyebrow segment={segment} />}
     >
       <div className="mt-6 flex flex-wrap gap-2">
         <Badge tone="primary">{segment.categoryCount} categories</Badge>
