@@ -75,6 +75,7 @@ export const pageContent = {
     title: "Submit Your Requirements",
     description:
       "Several ingredients. One enquiry. List each ingredient with its grade, quantity and packaging, or paste a prepared list. There is no obligation.",
+    formTitle: "Your requirements",
     asideTitle: "What happens next",
     asidePoints: [
       "You receive a reference number as soon as your requirements are registered.",
@@ -89,11 +90,69 @@ export const pageContent = {
     // description of its own, so every product page carries its own introduction.
     introTemplate:
       "{name} is part of the {companyName} {segment} portfolio, listed under {category}. It is available for requirement-driven supply in customisable quantities and adaptable packaging, from formulation trials to commercial production. Share your grade, specification, quantity and packaging requirements to receive a commercial quotation.",
-    assurances: [
-      "Customisable quantities",
-      "Adaptable packaging",
-      "Requirement-specific quotation",
-    ],
+    // The three information depths of an ingredient profile (Blueprint WS06).
+    profile: {
+      identify: { step: "01 Identify", title: "Ingredient identity" },
+      understand: {
+        step: "02 Understand",
+        title: "Characteristics and context",
+        contextLabel: "Category context",
+      },
+      evaluate: {
+        step: "03 Evaluate",
+        title: "Specification and quotation",
+        intro:
+          "Grade, specification and documentation are confirmed for your specific requirement at quotation.",
+        // `tab` opens that form in the enquiry panel: rfq, sample or documentation.
+        items: [
+          {
+            icon: "clipboard-check",
+            title: "Specification",
+            body: "Share the grade, specification or standard you require, and we will confirm what can be supplied.",
+            action: { label: "Request a Quotation", tab: "rfq" },
+          },
+          {
+            icon: "file-text",
+            title: "Documentation",
+            body: "Request a technical data sheet, safety data sheet or certificate of analysis for this ingredient.",
+            action: { label: "Request Documents", tab: "documentation" },
+          },
+          {
+            icon: "test-tube",
+            title: "Samples",
+            body: "Discuss sample requirements for formulation trials and product development.",
+            action: { label: "Discuss Samples", tab: "sample" },
+          },
+          {
+            icon: "package",
+            title: "Quantity and packaging",
+            body: "Customisable quantities and adaptable packaging, from development to commercial supply.",
+            action: { label: "Request a Quotation", tab: "rfq" },
+          },
+        ],
+      },
+    },
+  },
+  // Category and segment landing pages (Blueprint WS06 category content).
+  catalogue: {
+    capabilities: {
+      eyebrow: "Arranged around your requirement",
+      // Pillars from the homepage capabilities (content/pages/home.ts), matched by `pillar`.
+      pillars: [
+        "Customisable quantities",
+        "Customised packaging",
+        "Consolidated procurement",
+        "Custom ingredient sourcing",
+      ],
+    },
+    segmentCategories: { title: "Categories" },
+    segmentListing: { title: "All {segment}" },
+    sourcingInvite: {
+      title: "Requirement not listed?",
+      body: "Explore ingredient possibilities beyond the catalogue. Share the ingredient, specification and quantity, and we will evaluate suitable sourcing options.",
+      primary: { label: "Explore Custom Sourcing", href: "/custom-sourcing" },
+      secondary: { label: "Submit Your Requirements", href: "/quote" },
+    },
   },
   products: {
     title: "Ingredient portfolio",

@@ -31,6 +31,7 @@ export interface PublicAttribute {
   label: string;
   value: string;
   italic: boolean;
+  group: "identity" | "characteristics";
 }
 
 export interface Catalog {
@@ -113,6 +114,13 @@ export function createCatalog(source: CatalogSource): Catalog {
       if (!definition) problems.push(`${where} lists unknown attribute "${key}"`);
       else if (definition.visibility === "internal") {
         problems.push(`${where} lists internal attribute "${key}" as a public column`);
+      }
+    }
+    for (const key of category.filterAttributes) {
+      const definition = attributeDefinitions[key];
+      if (!definition) problems.push(`${where} filters by unknown attribute "${key}"`);
+      else if (definition.visibility === "internal") {
+        problems.push(`${where} filters by internal attribute "${key}"`);
       }
     }
   }
@@ -221,7 +229,15 @@ export function createCatalog(source: CatalogSource): Catalog {
       return Object.entries(product.attributes ?? {}).flatMap(([key, value]) => {
         const definition = attributeDefinitions[key];
         if (!definition || definition.visibility === "internal") return [];
-        return [{ key, value, label: definition.label, italic: definition.format === "italic" }];
+        return [
+          {
+            key,
+            value,
+            label: definition.label,
+            italic: definition.format === "italic",
+            group: definition.group,
+          },
+        ];
       });
     },
   };

@@ -14,7 +14,8 @@ export function pageMetadata({
   path: string;
 }): Metadata {
   return {
-    title,
+    // An explicit `title: undefined` would erase the layout's default title, so omit the key.
+    ...(title ? { title } : {}),
     description,
     alternates: { canonical: path },
     openGraph: {

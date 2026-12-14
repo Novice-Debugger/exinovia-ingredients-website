@@ -73,5 +73,7 @@ export interface EnquiryListFilter {
   kind?: string;
   /** Matches reference, name, organisation, email or phone. */
   query?: string;
+  /** `failed`: only enquiries whose team notification or customer acknowledgement failed. */
+  delivery?: "failed";
   limit?: number;
 }

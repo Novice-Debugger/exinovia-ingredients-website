@@ -75,13 +75,14 @@ export function createMemoryStore(): EnquiryStore {
       return [...records.values()].filter((r) => r.ipHash === ipHash && r.createdAt >= since)
         .length;
     },
-    async list({ status, kind, query, limit = 200 }) {
+    async list({ status, kind, query, delivery, limit = 200 }) {
       return [...records.values()]
         .filter(
           (r) =>
             (!status || r.status === status) &&
             (!kind || r.kind === kind) &&
-            (!query || matches(r, query)),
+            (!query || matches(r, query)) &&
+            (delivery !== "failed" || deliveryFailed(r)),
         )
         .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
         .slice(0, limit)
@@ -112,3 +113,6 @@ export function createMemoryStore(): EnquiryStore {
     },
   };
 }
+
+const deliveryFailed = (record: EnquiryRecord) =>
+  record.teamNotification === "failed" || record.customerAcknowledgement === "failed";

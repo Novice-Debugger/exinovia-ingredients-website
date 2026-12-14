@@ -87,11 +87,14 @@ export function createPostgresStore(databaseUrl: string): EnquiryStore {
         await sql`SELECT count(*)::int AS n FROM enquiries WHERE ip_hash = ${ipHash} AND created_at >= ${since.toISOString()}`;
       return (rows[0]?.n as number) ?? 0;
     },
-    async list({ status, kind, query, limit = 200 }) {
+    async list({ status, kind, query, delivery, limit = 200 }) {
       const conditions: string[] = [];
       const params: unknown[] = [];
       if (status) conditions.push(`status = $${params.push(status)}`);
       if (kind) conditions.push(`kind = $${params.push(kind)}`);
+      if (delivery === "failed") {
+        conditions.push(`(team_notification = 'failed' OR customer_acknowledgement = 'failed')`);
+      }
       if (query) {
         const p = `$${params.push(`%${query}%`)}`;
         conditions.push(

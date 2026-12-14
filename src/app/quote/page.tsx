@@ -28,6 +28,7 @@ export default function SubmitRequirementsPage() {
       />
       <Container className="grid gap-10 py-10 sm:py-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="rounded-card border border-line bg-canvas p-5 shadow-card sm:p-8">
+          <h2 className="mb-6 text-xl font-bold text-ink">{copy.formTitle}</h2>
           <Suspense fallback={<EnquiryForm kind="requirements" catalogue={catalogue} />}>
             <RequirementsFormFromUrl catalogue={catalogue} />
           </Suspense>

@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { CatalogValidationError, createCatalog, type CatalogSource } from "./catalog";
+import { toListing, toSegmentListing } from "./view-models";
 
 const base = (): CatalogSource => ({
   attributes: {
-    botanicalName: { label: "Botanical name", format: "italic" },
+    botanicalName: { label: "Botanical name", format: "italic", group: "identity" },
+    partUsed: { label: "Part used" },
     activity: { label: "Traditional use", visibility: "internal" },
   },
   categories: {
@@ -56,14 +58,18 @@ const base = (): CatalogSource => ({
           {
             slug: "rose-oil",
             name: "Rose Oil",
-            attributes: { botanicalName: "Rosa damascena", activity: "Cures everything" },
+            attributes: {
+              botanicalName: "Rosa damascena",
+              partUsed: "Flower",
+              activity: "Cures everything",
+            },
           },
           {
             slug: "almond-oil",
             name: "Almond Oil",
             options: { label: "Grade", values: ["BP", "Food"] },
           },
-          { slug: "neem-oil", name: "Neem Oil" },
+          { slug: "neem-oil", name: "Neem Oil", attributes: { partUsed: "Seed" } },
         ],
       },
     },
@@ -130,7 +136,20 @@ describe("createCatalog", () => {
     const catalog = createCatalog(base());
     const attributes = catalog.getPublicAttributes(catalog.getProduct("rose-oil")!);
     expect(attributes).toEqual([
-      { key: "botanicalName", label: "Botanical name", value: "Rosa damascena", italic: true },
+      {
+        key: "botanicalName",
+        label: "Botanical name",
+        value: "Rosa damascena",
+        italic: true,
+        group: "identity",
+      },
+      {
+        key: "partUsed",
+        label: "Part used",
+        value: "Flower",
+        italic: false,
+        group: "characteristics",
+      },
     ]);
   });
 
@@ -138,6 +157,14 @@ describe("createCatalog", () => {
     const source = base();
     categoriesOf(source).categories[0]!.listingAttributes = ["activity"];
     expect(problemsOf(source).join("\n")).toMatch(/internal attribute "activity"/);
+  });
+
+  it("rejects unknown or internal filter attributes", () => {
+    const source = base();
+    categoriesOf(source).categories[0]!.filterAttributes = ["activity", "colour"];
+    const problems = problemsOf(source).join("\n");
+    expect(problems).toMatch(/filters by internal attribute "activity"/);
+    expect(problems).toMatch(/filters by unknown attribute "colour"/);
   });
 
   it("returns neighbouring products as related, excluding the product itself", () => {
@@ -186,5 +213,50 @@ describe("createCatalog", () => {
     const source = base();
     data(source).products[1]!.options = { label: "Grade", values: ["BP", "bp"] };
     expect(problemsOf(source).join("\n")).toMatch(/duplicate option values/);
+  });
+});
+
+describe("listing view models", () => {
+  it("derives category filters from the data, most common value first", () => {
+    const source = base();
+    const products = data(source).products;
+    products.push({ slug: "sesame-oil", name: "Sesame Oil", attributes: { partUsed: "Seed" } });
+    categoriesOf(source).categories[0]!.filterAttributes = ["partUsed"];
+    const listing = toListing(createCatalog(source), "oils");
+    expect(listing.facets).toEqual([
+      {
+        key: "partUsed",
+        label: "Part used",
+        options: [
+          { value: "Seed", count: 2 },
+          { value: "Flower", count: 1 },
+        ],
+      },
+    ]);
+    // Filter values are carried on every row even when the attribute is not a column.
+    expect(listing.rows.find((r) => r.slug === "neem-oil")?.values.partUsed).toBe("Seed");
+    expect(listing.columns.map((c) => c.key)).toEqual(["botanicalName"]);
+  });
+
+  it("omits a filter that cannot narrow the list", () => {
+    const source = base();
+    categoriesOf(source).categories[0]!.filterAttributes = ["botanicalName"];
+    expect(toListing(createCatalog(source), "oils").facets).toEqual([]);
+  });
+
+  it("lists every ingredient of a segment once, under its own category", () => {
+    const source = base();
+    categoriesOf(source).categories[1]!.segment = "naturals";
+    const listing = toSegmentListing(createCatalog(source), "naturals");
+    expect(listing.rows.map((r) => [r.slug, r.values.category])).toEqual([
+      ["almond-oil", "Oils"],
+      ["neem-oil", "Oils"],
+      ["rose-oil", "Oils"],
+      ["vitamin-e-oil", "Vitamins"],
+    ]);
+    expect(listing.facets[0]?.options).toEqual([
+      { value: "Oils", count: 3 },
+      { value: "Vitamins", count: 1 },
+    ]);
   });
 });

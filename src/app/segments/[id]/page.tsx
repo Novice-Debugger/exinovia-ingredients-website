@@ -1,16 +1,20 @@
+import { pageContent } from "@content/pages/pages";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
-import { Suspense } from "react";
 import { CategoryCard } from "@/components/catalog/category-card";
+import { CategoryProductList } from "@/components/catalog/category-product-list";
 import { SegmentEyebrow } from "@/components/catalog/segment-eyebrow";
 import { CtaBand } from "@/components/layout/cta-band";
-import { PageHeader, PageHeaderSkeleton } from "@/components/layout/page-header";
+import { PageHeader } from "@/components/layout/page-header";
+import { CatalogueCapabilities } from "@/components/sections/catalogue-capabilities";
 import { CatalogueNotice } from "@/components/sections/catalogue-notice";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
-import { Skeleton } from "@/components/ui/skeleton";
 import { getCatalog } from "@/lib/catalog";
+import type { Segment } from "@/lib/catalog/catalog";
 import { segmentHref } from "@/lib/catalog/links";
+import { toSegmentListing } from "@/lib/catalog/view-models";
+import { interpolate } from "@/lib/content/interpolate";
 import { pageMetadata } from "@/lib/seo";
 
 type Params = PageProps<"/segments/[id]">["params"];
@@ -42,31 +46,48 @@ export async function generateMetadata({ params }: PageProps<"/segments/[id]">):
   });
 }
 
-/** Segment overview: the segment's categories. Only the segment-specific parts read `params`. */
-export default function SegmentPage({ params }: PageProps<"/segments/[id]">) {
+/**
+ * Segment landing page (Blueprint WS06 category content): introduction, categories, a searchable
+ * listing of every ingredient in the segment, capabilities and the sourcing invitation.
+ * Every segment is prerendered, so the page renders in one pass with no Suspense fallbacks: a
+ * header skeleton revealed after first paint made the page jump on phones (CLS).
+ */
+export const instant = false;
+
+export default async function SegmentPage({ params }: PageProps<"/segments/[id]">) {
+  const segment = await resolveSegment(params);
+  const catalog = getCatalog();
   return (
     <>
-      <Suspense fallback={<PageHeaderSkeleton />}>
-        <SegmentHeader params={params} />
-      </Suspense>
+      <SegmentHeader segment={segment} />
       <Container className="py-12">
-        <Suspense fallback={<CategoryGridSkeleton />}>
-          <SegmentCategories params={params} />
-        </Suspense>
-        <CatalogueNotice className="mt-10" />
+        <section aria-labelledby="segment-categories">
+          <h2 id="segment-categories" className="mb-5 text-xl font-bold text-ink">
+            {pageContent.catalogue.segmentCategories.title}
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {catalog.getCategoriesInSegment(segment.id).map((category) => (
+              <CategoryCard key={category.slug} category={category} />
+            ))}
+          </div>
+        </section>
+        <section aria-labelledby="segment-ingredients" className="mt-16">
+          <h2 id="segment-ingredients" className="mb-5 text-xl font-bold text-ink">
+            {interpolate(pageContent.catalogue.segmentListing.title, {
+              segment: segment.name.toLowerCase(),
+            })}
+          </h2>
+          <CategoryProductList {...toSegmentListing(catalog, segment.id)} label={segment.name} />
+        </section>
+        <CatalogueNotice className="mt-6" />
+        <CatalogueCapabilities />
       </Container>
-      <CtaBand
-        title="Discuss your ingredient requirements"
-        body="Share the ingredients, grades, quantities and packaging you need, or explore custom sourcing for requirements beyond the catalogue."
-        primary={{ label: "Request a Quotation", href: "/quote" }}
-        secondary={{ label: "Explore Custom Sourcing", href: "/custom-sourcing" }}
-      />
+      <CtaBand {...pageContent.catalogue.sourcingInvite} />
     </>
   );
 }
 
-async function SegmentHeader({ params }: { params: Params }) {
-  const segment = await resolveSegment(params);
+function SegmentHeader({ segment }: { segment: Segment }) {
   return (
     <PageHeader
       title={segment.name}
@@ -82,28 +103,5 @@ async function SegmentHeader({ params }: { params: Params }) {
         <Badge tone="accent">{segment.productCount} ingredients</Badge>
       </div>
     </PageHeader>
-  );
-}
-
-async function SegmentCategories({ params }: { params: Params }) {
-  const segment = await resolveSegment(params);
-  return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {getCatalog()
-        .getCategoriesInSegment(segment.id)
-        .map((category) => (
-          <CategoryCard key={category.slug} category={category} />
-        ))}
-    </div>
-  );
-}
-
-function CategoryGridSkeleton() {
-  return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {Array.from({ length: 6 }, (_, i) => (
-        <Skeleton key={i} className="h-48 rounded-card" />
-      ))}
-    </div>
   );
 }

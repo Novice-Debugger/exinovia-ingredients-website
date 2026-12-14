@@ -1,16 +1,13 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import type { EnquiryKindId } from "@/config/enquiries";
 import type { ProductSummary } from "@/lib/catalog/view-models";
 import { cn } from "@/lib/utils";
 import { EnquiryForm } from "./enquiry-form";
+import { productEnquiryTabs } from "./product-tabs";
 
-const tabs: { kind: EnquiryKindId; label: string }[] = [
-  { kind: "rfq", label: "Quotation" },
-  { kind: "sample", label: "Samples" },
-  { kind: "documentation", label: "Documents" },
-];
+const tabs = productEnquiryTabs;
 
 /**
  * Product-page enquiry actions (Blueprint RF01, RF04, RF05). All three forms stay mounted so
@@ -19,6 +16,26 @@ const tabs: { kind: EnquiryKindId; label: string }[] = [
 export function ProductEnquiryPanel({ product }: { product: ProductSummary }) {
   const [active, setActive] = useState<EnquiryKindId>("rfq");
   const id = useId().replace(/:/g, "");
+
+  // Follow `#enquire-…` links from elsewhere on the page (and on arrival from another page).
+  useEffect(() => {
+    const followHash = () => {
+      const tab = tabs.find((t) => `#${t.anchor}` === window.location.hash);
+      if (tab) setActive(tab.kind);
+    };
+    const frame = requestAnimationFrame(followHash);
+    window.addEventListener("hashchange", followHash);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", followHash);
+    };
+  }, []);
+
+  const select = (tab: (typeof tabs)[number]) => {
+    setActive(tab.kind);
+    // Keep the address in step so a later link to another tab fires `hashchange`.
+    window.history.replaceState(window.history.state, "", `#${tab.anchor}`);
+  };
 
   return (
     <div>
@@ -32,12 +49,12 @@ export function ProductEnquiryPanel({ product }: { product: ProductSummary }) {
             key={tab.kind}
             type="button"
             role="tab"
-            id={`${id}-tab-${tab.kind}`}
+            id={tab.anchor}
             aria-selected={active === tab.kind}
             aria-controls={`${id}-panel-${tab.kind}`}
-            onClick={() => setActive(tab.kind)}
+            onClick={() => select(tab)}
             className={cn(
-              "rounded-md px-2 py-2 text-sm font-semibold transition-colors",
+              "scroll-mt-32 rounded-md px-2 py-2 text-sm font-semibold transition-colors",
               active === tab.kind
                 ? "bg-canvas text-primary shadow-sm"
                 : "text-ink-muted hover:text-ink",
@@ -52,7 +69,7 @@ export function ProductEnquiryPanel({ product }: { product: ProductSummary }) {
           key={tab.kind}
           role="tabpanel"
           id={`${id}-panel-${tab.kind}`}
-          aria-labelledby={`${id}-tab-${tab.kind}`}
+          aria-labelledby={tab.anchor}
           hidden={active !== tab.kind}
           className="mt-5"
         >

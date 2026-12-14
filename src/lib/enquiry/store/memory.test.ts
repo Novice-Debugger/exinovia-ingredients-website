@@ -47,6 +47,20 @@ describe("memory enquiry store", () => {
     expect((await store.list({ query: "00002" })).map((r) => r.contact.name)).toEqual(["Ravi"]);
   });
 
+  it("filters enquiries whose team email or customer acknowledgement failed", async () => {
+    const store = createMemoryStore();
+    const ok = await store.register(enquiry("a"), now);
+    const teamFailed = await store.register(enquiry("b"), now);
+    const ackFailed = await store.register(enquiry("c"), now);
+    await store.recordDelivery(ok.reference, "team", "sent");
+    await store.recordDelivery(teamFailed.reference, "team", "failed", "SMTP timeout");
+    await store.recordDelivery(ackFailed.reference, "customer", "failed", "Mailbox full");
+    expect((await store.list({ delivery: "failed" })).map((r) => r.reference).sort()).toEqual([
+      teamFailed.reference,
+      ackFailed.reference,
+    ]);
+  });
+
   it("records status changes, notes and deliveries as history", async () => {
     const store = createMemoryStore();
     const { reference } = await store.register(enquiry("a"), now);

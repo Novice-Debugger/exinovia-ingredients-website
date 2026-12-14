@@ -44,7 +44,6 @@ content/                     ← business content (edit freely)
     products/<category>.json products, one file per category
     index.ts                 registry of product files
 src/config/                  ← site behaviour
-  quote.ts                   units, minimum quantities, reference format
   enquiries.ts               enquiry families (RFQ, requirements, sourcing, sample, documents, contact), statuses
   quantities.ts              units, minimums, max rows
   navigation.ts              header/footer links
@@ -64,21 +63,23 @@ src/app/                     ← routes and API endpoints
 
 ### Common changes
 
-| Change                               | Edit                                                                                                                                      |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Add or edit a product                | `content/catalog/products/<category>.json`                                                                                                |
-| Add a category                       | Add it to `categories.json` (with its `segment`), create `products/<slug>.json`, register it in `content/catalog/index.ts`                |
-| Rename, reorder or move categories   | `categories.json` (product URLs don't include the category, so links keep working)                                                        |
-| List a product in a second category  | `"alsoListedIn": ["other-category"]` on the product (its file's category stays the primary one)                                           |
-| Hide an attribute from the website   | `"visibility": "internal"` in `attributes.json` (data stays in the files; never rendered, searched or published)                          |
-| Brand statements (tagline, values…)  | `content/brand.ts`, only against an approved version of the brand foundation document                                                     |
-| Add a product field (e.g. INCI, CAS) | Define it in `attributes.json`, set it on products under `attributes`; list it in a category's `listingAttributes` to show it as a column |
-| Company name, phone, address, GSTIN  | `content/company.ts`                                                                                                                      |
-| Page copy, FAQ                       | `content/pages/*`. Copy can use tokens such as `{productCount}`, `{segmentCount}`, `{companyEmail}`                                       |
-| Colours / branding                   | Tokens in `src/app/globals.css`, fonts in `src/styles/fonts.ts`, logo in `src/components/brand/`                                          |
-| Form fields / new enquiry form       | `src/config/forms.ts`. Rendering, validation (browser and server), the `/api/enquiries/<id>` endpoint and the email follow automatically  |
-| Units or minimum quantity            | `src/config/quote.ts`                                                                                                                     |
-| Where enquiries are emailed          | `NOTIFY_EMAIL_TO` environment variable                                                                                                    |
+| Change                               | Edit                                                                                                                                                        |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Add or edit a product                | `content/catalog/products/<category>.json`                                                                                                                  |
+| Add a category                       | Add it to `categories.json` (with its `segment`), create `products/<slug>.json`, register it in `content/catalog/index.ts`                                  |
+| Rename, reorder or move categories   | `categories.json` (product URLs don't include the category, so links keep working)                                                                          |
+| List a product in a second category  | `"alsoListedIn": ["other-category"]` on the product (its file's category stays the primary one)                                                             |
+| Hide an attribute from the website   | `"visibility": "internal"` in `attributes.json` (data stays in the files; never rendered, searched or published)                                            |
+| Brand statements (tagline, values…)  | `content/brand.ts`, only against an approved version of the brand foundation document                                                                       |
+| Add a product field (e.g. INCI, CAS) | Define it in `attributes.json`, set it on products under `attributes`; list it in a category's `listingAttributes` to show it as a column                   |
+| Group a field on the product page    | `"group": "identity"` (01 Identify: names and identifiers) or `"characteristics"` (02 Understand, the default) in `attributes.json`                         |
+| Add a filter to a category page      | List attribute keys in the category's `filterAttributes` (`categories.json`). Options and counts come from the data; a filter with only one value is hidden |
+| Company name, phone, address, GSTIN  | `content/company.ts`                                                                                                                                        |
+| Page copy, FAQ                       | `content/pages/*`. Copy can use tokens such as `{productCount}`, `{segmentCount}`, `{companyEmail}`                                                         |
+| Colours / branding                   | Tokens in `src/app/globals.css`, fonts in `src/styles/fonts.ts`, logo in `src/components/brand/`                                                            |
+| Form fields / new enquiry form       | `src/config/enquiries.ts`. Rendering, validation (browser and server), the `/api/enquiries/<kind>` endpoint and the emails follow automatically             |
+| Units or minimum quantity            | `src/config/quantities.ts`                                                                                                                                  |
+| Where enquiries are emailed          | `NOTIFY_EMAIL_TO` environment variable                                                                                                                      |
 
 Catalogue files are validated with Zod when the site builds and in `npm test`. A typo, a duplicate slug, an unknown attribute or an unregistered file fails with a message that names the file and the field.
 
@@ -101,7 +102,7 @@ Catalogue files are validated with Zod when the site builds and in `npm test`. A
 }
 ```
 
-`slug` must be unique across all files and is the product's URL (`/products/shea-butter`), so avoid changing it once the site is live. `options` become the grade picker on the requirements list.
+`slug` must be unique across all files and is the product's URL (`/products/shea-butter`), so avoid changing it once the site is live. `options` become the grade picker in the product page's enquiry form.
 
 ## How an enquiry flows
 
@@ -111,7 +112,9 @@ Catalogue files are validated with Zod when the site builds and in `npm test`. A
 4. Each form attempt carries a submission id, so a retry after a network drop never creates a duplicate.
 5. The team works enquiries at `/admin/enquiries`: status lifecycle, internal notes, history and CSV export.
 
-Storage: Postgres when `DATABASE_URL` is set; otherwise an in-memory store for development (refused in production). Run `npm run db:migrate` once after creating the database.
+Storage: Postgres when `DATABASE_URL` is set; otherwise an in-memory store for development (refused in production). Run `npm run db:migrate` once after creating the database, and `npm run db:backup` for a full JSON copy.
+
+Running the inbox, rotating secrets, backups and troubleshooting are covered in the [administrator guide](docs/ADMIN_GUIDE.md).
 
 ## Brand rules
 
@@ -123,7 +126,7 @@ From the brand foundation document. Check new copy against them before publishin
 - **Claims:** no response-time, availability, lowest-price, certification or therapeutic claims; no blanket "any quantity" promises (the 10 g minimum is a quiet form rule only). Catalogue listings are distinguished from confirmed supply (`CatalogueNotice`).
 - **Herbal activity claims** stay in the data but are `internal` and never shown.
 - **Tagline** "Explore. Evolve. Empower." is approved subject to trademark clearance; it is defined once in `content/brand.ts`.
-- **Visual system** follows Blueprint WS06: Red Hat Display/Text/Mono with a Fraunces italic accent, Exinovia Blue `#204B8A`, Cyan `#21A8C1` (decorative; text uses `#0F7A90`), Graphite `#4B4B4B` and six category accents in `categories.json`. Final logo artwork is still to be validated.
+- **Visual system** follows Blueprint WS06: Red Hat Display/Text/Mono with a Fraunces italic accent, Exinovia Blue `#204B8A`, Cyan `#21A8C1` (decorative; text and focus rings use `#0E7286` for contrast), Graphite `#4B4B4B` and six category accents in `categories.json`. Final logo artwork is still to be validated.
 - **Search engines:** every page is `noindex` until `ALLOW_INDEXING=true` (founder release authorisation, gate RG07).
 
 ## Email setup
@@ -134,7 +137,7 @@ From the brand foundation document. Check new copy against them before publishin
 | `smtp`          | Any SMTP server. For Gmail: turn on 2-Step Verification, create an App Password, then set `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_USER=<gmail>`, `SMTP_PASSWORD=<app password>`, `MAIL_FROM=<same gmail>` |
 | `resend`        | [Resend](https://resend.com) API. Needs a verified sending domain (e.g. exinovia.com) for `MAIL_FROM`.                                                                                                               |
 
-Set `NOTIFY_EMAIL_TO` to the inbox that should receive enquiries (comma-separate several). It currently points at a personal Gmail; switch it to `contact@exinovia.com` once that mailbox works. No code change is needed.
+Set `NOTIFY_EMAIL_TO` to the inbox that should receive enquiries (comma-separate several). Production sends through Google Workspace SMTP as `contact@exinovia.com`. No code change is needed to change either.
 
 ## Deployment
 
