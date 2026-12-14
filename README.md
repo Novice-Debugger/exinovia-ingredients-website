@@ -131,7 +131,7 @@ Set `NOTIFY_EMAIL_TO` to the inbox that should receive enquiries (comma-separate
 
 The site is designed for [Vercel](https://vercel.com): import the repo, set the environment variables from `.env.example` (with `NEXT_PUBLIC_SITE_URL` set to the real domain), and deploy. Every catalogue and content page is prerendered as static HTML; only the form endpoints run on the server.
 
-To connect the domain later, add `exinovia.com` in Vercel → Domains, update the DNS records it shows, then set `NEXT_PUBLIC_SITE_URL=https://www.exinovia.com` and redeploy.
+Canonical URLs, the sitemap and robots.txt use `NEXT_PUBLIC_SITE_URL` if set, otherwise Vercel's production domain (`VERCEL_PROJECT_PRODUCTION_URL`), which Vercel switches to the custom domain automatically once one is attached. To connect the domain, add `exinovia.com` in Vercel → Domains, update the DNS records it shows and redeploy.
 
 ## Quality gates
 
