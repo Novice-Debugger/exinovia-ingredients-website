@@ -3,8 +3,8 @@ import categories from "@content/catalog/categories.json";
 import { legacyCategoryRedirects } from "./legacy-redirects";
 
 describe("legacyCategoryRedirects", () => {
-  it("sends every former category page to its segment page", () => {
-    const redirects = legacyCategoryRedirects(categories);
+  it("sends every former category page to an existing segment page", () => {
+    const redirects = legacyCategoryRedirects();
     expect(redirects).toContainEqual({
       source: "/categories/surfactants",
       destination: "/segments/cosmetics-personal-care",
@@ -15,7 +15,7 @@ describe("legacyCategoryRedirects", () => {
       destination: "/products",
       permanent: true,
     });
-    expect(redirects).toHaveLength(categories.categories.length + 1);
+    expect(redirects).toHaveLength(23);
     const segmentIds = new Set(categories.segments.map((s) => s.id));
     for (const r of redirects.slice(1)) {
       expect(segmentIds.has(r.destination.replace("/segments/", ""))).toBe(true);

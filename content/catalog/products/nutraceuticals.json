@@ -1,0 +1,211 @@
+{
+  "category": "nutraceuticals",
+  "products": [
+    {
+      "slug": "alpha-lipoic-acid-99",
+      "name": "Alpha Lipoic Acid (99%)",
+      "attributes": {
+        "inci": "Thioctic Acid"
+      }
+    },
+    {
+      "slug": "astaxanthin-1-5-powder-5-and-10-oleoresin",
+      "name": "Astaxanthin – 1.5% powder, 5% & 10% oleoresin",
+      "attributes": {
+        "inci": "Astaxanthin"
+      }
+    },
+    {
+      "slug": "astaxanthin-10",
+      "name": "Astaxanthin (10%)",
+      "attributes": {
+        "inci": "Astaxanthin"
+      }
+    },
+    {
+      "slug": "bromelain-2400-gdu-g",
+      "name": "Bromelain (2400 GDU/g)",
+      "attributes": {
+        "inci": "Bromelain"
+      }
+    },
+    {
+      "slug": "chondroitin-sulphate-90-sodium",
+      "name": "Chondroitin Sulphate (90% Sodium)",
+      "attributes": {
+        "inci": "Sodium Chondroitin Sulfate"
+      }
+    },
+    {
+      "slug": "citrus-bioflavonoids-90",
+      "name": "Citrus Bioflavonoids (90%)"
+    },
+    {
+      "slug": "coenzyme-q10-98",
+      "name": "Coenzyme Q10 (98%)",
+      "attributes": {
+        "inci": "Ubiquinone"
+      }
+    },
+    {
+      "slug": "dha-algal-source-40-oil-and-10-powder",
+      "name": "DHA (Algal Source) – 40% oil & 10% powder"
+    },
+    {
+      "slug": "docosahexaenoic-acid-10",
+      "name": "Docosahexaenoic Acid (10%)",
+      "attributes": {
+        "inci": "Docosahexaenoic Acid"
+      }
+    },
+    {
+      "slug": "glucosamine-98",
+      "name": "Glucosamine (98%)"
+    },
+    {
+      "slug": "glutathione-97",
+      "name": "Glutathione (97%)",
+      "attributes": {
+        "inci": "Glutathione"
+      }
+    },
+    {
+      "slug": "l-arginine",
+      "name": "L-Arginine",
+      "attributes": {
+        "inci": "Arginine"
+      }
+    },
+    {
+      "slug": "l-glutathione",
+      "name": "L-Glutathione",
+      "attributes": {
+        "inci": "Glutathione"
+      }
+    },
+    {
+      "slug": "liposomal-coenzyme-q10-10-25",
+      "name": "Liposomal Coenzyme Q10 (10–25%)"
+    },
+    {
+      "slug": "liposomal-curcumin-10-40",
+      "name": "Liposomal Curcumin (10–40%)"
+    },
+    {
+      "slug": "liposomal-dha-10",
+      "name": "Liposomal DHA (10%)"
+    },
+    {
+      "slug": "liposomal-glutathione-40-50",
+      "name": "Liposomal Glutathione (40–50%)"
+    },
+    {
+      "slug": "lutein-up-to-40-oil-20-powder",
+      "name": "Lutein – Up to 40% oil / 20% powder"
+    },
+    {
+      "slug": "lutein-esters-10-70",
+      "name": "Lutein Esters (10–70%)",
+      "attributes": {
+        "inci": "Lutein Esters; exact INCI to confirm"
+      }
+    },
+    {
+      "slug": "lycopene-6-and-10-oil-powder",
+      "name": "Lycopene – 6% & 10% oil/powder",
+      "attributes": {
+        "inci": "Lycopene / CI 75125"
+      }
+    },
+    {
+      "slug": "lycopene-10",
+      "name": "Lycopene (10%)",
+      "attributes": {
+        "inci": "Lycopene"
+      }
+    },
+    {
+      "slug": "natural-caffeine-98",
+      "name": "Natural Caffeine (98%)",
+      "attributes": {
+        "inci": "Caffeine"
+      }
+    },
+    {
+      "slug": "natural-caffeine-extract-98",
+      "name": "Natural Caffeine Extract (98%)",
+      "attributes": {
+        "inci": "Caffeine"
+      }
+    },
+    {
+      "slug": "papain-extract-1000-iu",
+      "name": "Papain Extract (1000 IU)",
+      "attributes": {
+        "inci": "Papain"
+      }
+    },
+    {
+      "slug": "piperine-98-powder",
+      "name": "Piperine – 98% powder"
+    },
+    {
+      "slug": "policosanol-90-powder",
+      "name": "Policosanol – 90% powder"
+    },
+    {
+      "slug": "policosanol-90",
+      "name": "Policosanol (90%)",
+      "attributes": {
+        "inci": "Policosanol; exact composition required"
+      }
+    },
+    {
+      "slug": "quercetin-90",
+      "name": "Quercetin (90%)",
+      "attributes": {
+        "inci": "Quercetin"
+      }
+    },
+    {
+      "slug": "resveratrol-98",
+      "name": "Resveratrol (98%)",
+      "attributes": {
+        "inci": "Resveratrol"
+      }
+    },
+    {
+      "slug": "spirulina-60-protein",
+      "name": "Spirulina (60% Protein)"
+    },
+    {
+      "slug": "spirulina-extract-60-protein",
+      "name": "Spirulina Extract (60% Protein)",
+      "attributes": {
+        "inci": "Spirulina Platensis Extract"
+      }
+    },
+    {
+      "slug": "vegetarian-dha-oil-40",
+      "name": "Vegetarian DHA Oil (40%)",
+      "attributes": {
+        "inci": "Docosahexaenoic Acid; oil composition required"
+      }
+    },
+    {
+      "slug": "white-kidney-bean-extract-10-000-iu",
+      "name": "White Kidney Bean Extract (10,000 IU)",
+      "attributes": {
+        "inci": "Phaseolus Vulgaris Seed Extract"
+      }
+    },
+    {
+      "slug": "zeaxanthin-10-powder",
+      "name": "Zeaxanthin – 10% powder"
+    },
+    {
+      "slug": "zeaxanthin-20-oleoresin",
+      "name": "Zeaxanthin – 20% oleoresin"
+    }
+  ]
+}

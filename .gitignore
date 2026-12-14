@@ -45,3 +45,6 @@ next-env.d.ts
 
 # Database backups (customer data)
 /backups/
+
+# Ingredient master workbooks contain internal research notes
+*.xlsx

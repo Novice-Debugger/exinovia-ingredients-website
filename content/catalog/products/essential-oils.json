@@ -3,31 +3,32 @@
   "products": [
     {
       "slug": "ajwain-oil",
-      "name": "Ajwain Oil",
-      "aka": [
-        "Ajowan Oil",
-        "Ajowain Oil"
-      ]
+      "name": "Ajwain Oil"
     },
     {
       "slug": "amyris-oil",
-      "name": "Amyris Oil"
+      "name": "Amyris Oil",
+      "attributes": {
+        "inci": "Amyris Balsamifera Bark Oil"
+      }
     },
     {
       "slug": "anise-oil",
-      "name": "Anise Oil"
+      "name": "Anise Oil",
+      "attributes": {
+        "inci": "Pimpinella Anisum (Anise) Seed Oil"
+      }
     },
     {
       "slug": "artemisia-oil",
       "name": "Artemisia Oil"
     },
     {
-      "slug": "astrofolia-oil",
-      "name": "Astrofolia Oil"
-    },
-    {
       "slug": "basil-oil",
-      "name": "Basil Oil"
+      "name": "Basil Oil",
+      "attributes": {
+        "inci": "Ocimum Basilicum (Basil) Oil"
+      }
     },
     {
       "slug": "bay-oil",
@@ -35,26 +36,38 @@
     },
     {
       "slug": "bergamot-oil",
-      "name": "Bergamot Oil"
+      "name": "Bergamot Oil",
+      "attributes": {
+        "inci": "Citrus Aurantium Bergamia (Bergamot) Peel Oil"
+      }
     },
     {
       "slug": "betel-leaf-oil",
-      "name": "Betel Leaf Oil"
-    },
-    {
-      "slug": "betel-nut-oil",
-      "name": "Betel Nut Oil"
+      "name": "Betel Leaf Oil",
+      "attributes": {
+        "inci": "Piper Betle Leaf Oil"
+      }
     },
     {
       "slug": "bitter-orange-oil",
       "name": "Bitter Orange Oil",
-      "aka": [
-        "Orange Oil Bitter"
-      ]
+      "attributes": {
+        "inci": "Citrus Aurantium Amara (Bitter Orange) Peel Oil"
+      }
+    },
+    {
+      "slug": "black-pepper-oil",
+      "name": "Black Pepper Oil",
+      "attributes": {
+        "inci": "Piper Nigrum (Pepper) Fruit Oil"
+      }
     },
     {
       "slug": "blue-chamomile-oil",
-      "name": "Blue Chamomile Oil"
+      "name": "Blue Chamomile Oil",
+      "attributes": {
+        "inci": "Chamomilla Recutita (Matricaria) Flower Oil"
+      }
     },
     {
       "slug": "cade-oil",
@@ -65,20 +78,40 @@
       "name": "Cajeput Oil"
     },
     {
-      "slug": "calamus-oil",
-      "name": "Calamus Oil"
+      "slug": "cajuput-oil",
+      "name": "Cajuput Oil"
     },
     {
-      "slug": "calendula-oil",
-      "name": "Calendula Oil"
+      "slug": "calamus-oil",
+      "name": "Calamus Oil",
+      "attributes": {
+        "inci": "Acorus Calamus Root Oil"
+      }
+    },
+    {
+      "slug": "camphor-oil",
+      "name": "Camphor Oil"
     },
     {
       "slug": "caraway-oil",
-      "name": "Caraway Oil"
+      "name": "Caraway Oil",
+      "attributes": {
+        "inci": "Carum Carvi (Caraway) Seed Oil"
+      }
+    },
+    {
+      "slug": "cardamom-oil",
+      "name": "Cardamom Oil",
+      "attributes": {
+        "inci": "Elettaria Cardamomum Seed Oil"
+      }
     },
     {
       "slug": "carrot-seed-oil",
-      "name": "Carrot Seed Oil"
+      "name": "Carrot Seed Oil",
+      "attributes": {
+        "inci": "Daucus Carota Sativa (Carrot) Seed Oil"
+      }
     },
     {
       "slug": "cassia-oil",
@@ -90,23 +123,32 @@
     },
     {
       "slug": "celery-seed-oil",
-      "name": "Celery Seed Oil"
+      "name": "Celery Seed Oil",
+      "attributes": {
+        "inci": "Apium Graveolens (Celery) Seed Oil"
+      }
     },
     {
-      "slug": "champaca-oil",
-      "name": "Champaca Oil",
-      "aka": [
-        "Chempaka Oil",
-        "Champa Oil"
-      ]
+      "slug": "chempaka-oil",
+      "name": "Chempaka Oil"
     },
     {
       "slug": "cinnamon-bark-oil",
-      "name": "Cinnamon Bark Oil"
+      "name": "Cinnamon Bark Oil",
+      "attributes": {
+        "inci": "Cinnamomum Zeylanicum Bark Oil"
+      }
     },
     {
       "slug": "cinnamon-leaf-oil",
-      "name": "Cinnamon Leaf Oil"
+      "name": "Cinnamon Leaf Oil",
+      "attributes": {
+        "inci": "Cinnamomum Zeylanicum Leaf Oil"
+      }
+    },
+    {
+      "slug": "cinnamon-oil",
+      "name": "Cinnamon Oil"
     },
     {
       "slug": "citronella-oil",
@@ -114,123 +156,142 @@
     },
     {
       "slug": "clary-sage-oil",
-      "name": "Clary Sage Oil"
+      "name": "Clary Sage Oil",
+      "attributes": {
+        "inci": "Salvia Sclarea (Clary) Oil"
+      }
     },
     {
-      "slug": "clove-bud-oil",
-      "name": "Clove Bud Oil",
-      "options": {
-        "label": "Grade",
-        "values": [
-          "BP"
-        ]
+      "slug": "clove-bud-oil-bp",
+      "name": "Clove Bud Oil (BP)",
+      "attributes": {
+        "inci": "Eugenia Caryophyllus (Clove) Bud Oil"
       }
     },
     {
       "slug": "clove-leaf-oil",
-      "name": "Clove Leaf Oil"
+      "name": "Clove Leaf Oil",
+      "attributes": {
+        "inci": "Eugenia Caryophyllus (Clove) Leaf Oil"
+      }
+    },
+    {
+      "slug": "clove-seed-oil",
+      "name": "Clove Seed Oil"
+    },
+    {
+      "slug": "coriander-oil",
+      "name": "Coriander Oil",
+      "attributes": {
+        "inci": "Coriandrum Sativum (Coriander) Seed Oil"
+      }
     },
     {
       "slug": "cumin-oil",
-      "name": "Cumin Oil"
+      "name": "Cumin Oil",
+      "attributes": {
+        "inci": "Cuminum Cyminum Seed Oil"
+      }
     },
     {
       "slug": "curry-leaf-oil",
-      "name": "Curry Leaf Oil"
+      "name": "Curry Leaf Oil",
+      "attributes": {
+        "inci": "Murraya Koenigii Leaf Oil"
+      }
+    },
+    {
+      "slug": "cyperiol-oil-nagarmotha",
+      "name": "Cyperiol Oil (Nagarmotha)",
+      "attributes": {
+        "inci": "Cyperus Scariosus Root Oil"
+      }
     },
     {
       "slug": "cypress-oil",
-      "name": "Cypress Oil"
-    },
-    {
-      "slug": "cypriol-oil",
-      "name": "Cypriol Oil",
-      "aka": [
-        "Nagarmotha Oil",
-        "Cyperiol Oil"
-      ]
+      "name": "Cypress Oil",
+      "attributes": {
+        "inci": "Cupressus Sempervirens Oil"
+      }
     },
     {
       "slug": "davana-oil",
       "name": "Davana Oil"
     },
     {
-      "slug": "dill-oil",
-      "name": "Dill Oil",
-      "aka": [
-        "Dill Seed Oil"
-      ],
-      "options": {
-        "label": "Type",
-        "values": [
-          "Dill Seed Oil (BP)",
-          "Extra Distilled"
-        ]
+      "slug": "dementholised-mint-oil-bp",
+      "name": "Dementholised Mint Oil (BP)"
+    },
+    {
+      "slug": "dill-oil-extra-distilled",
+      "name": "Dill Oil (Extra Distilled)"
+    },
+    {
+      "slug": "dill-seed-oil-bp",
+      "name": "Dill Seed Oil (BP)",
+      "attributes": {
+        "inci": "Anethum Graveolens (Dill) Seed Oil"
       }
     },
     {
+      "slug": "double-distilled-turpentine-oil",
+      "name": "Double-Distilled Turpentine Oil"
+    },
+    {
       "slug": "elemi-oil",
-      "name": "Elemi Oil"
+      "name": "Elemi Oil",
+      "attributes": {
+        "inci": "Canarium Luzonicum Gum Oil"
+      }
     },
     {
       "slug": "eucalyptus-citriodora-oil",
       "name": "Eucalyptus Citriodora Oil",
-      "aka": [
-        "Eucalyptus Citrodora Oil",
-        "Lemon Eucalyptus Oil"
-      ]
+      "attributes": {
+        "inci": "Eucalyptus Citriodora Oil"
+      }
     },
     {
       "slug": "eucalyptus-oil",
-      "name": "Eucalyptus Oil",
-      "aka": [
-        "Nilgiri Oil",
-        "Cineole",
-        "Eucalyptol"
-      ],
-      "options": {
-        "label": "Cineole content",
-        "values": [
-          "60%",
-          "70%",
-          "99%"
-        ]
-      }
+      "name": "Eucalyptus Oil"
     },
     {
-      "slug": "fengchong-oil",
-      "name": "Fengchong Oil"
+      "slug": "eucalyptus-oil-nilgiri-cineole-60-70-99",
+      "name": "Eucalyptus Oil (Nilgiri), Cineole 60%, 70%, 99%"
     },
     {
-      "slug": "fennel-oil",
-      "name": "Fennel Oil",
-      "options": {
-        "label": "Type",
-        "values": [
-          "Sweet",
-          "Bitter",
-          "USP"
-        ]
-      }
+      "slug": "fennel-oil-usp",
+      "name": "Fennel Oil (USP)"
     },
     {
-      "slug": "fenugreek-oil",
-      "name": "Fenugreek Oil"
+      "slug": "fennel-oil-bitter",
+      "name": "Fennel Oil Bitter"
+    },
+    {
+      "slug": "fennel-oil-sweet",
+      "name": "Fennel Oil Sweet"
     },
     {
       "slug": "frankincense-oil",
-      "name": "Frankincense Oil",
-      "aka": [
-        "Olibanum Oil"
-      ]
+      "name": "Frankincense Oil"
     },
     {
       "slug": "galangal-oil",
       "name": "Galangal Oil"
     },
     {
+      "slug": "garlic-oil",
+      "name": "Garlic Oil",
+      "attributes": {
+        "inci": "Allium Sativum Bulb Oil"
+      }
+    },
+    {
       "slug": "geranium-oil",
-      "name": "Geranium Oil"
+      "name": "Geranium Oil",
+      "attributes": {
+        "inci": "Pelargonium Graveolens Flower Oil"
+      }
     },
     {
       "slug": "ginger-grass-oil",
@@ -241,19 +302,26 @@
       "name": "Ginger Lily Oil"
     },
     {
+      "slug": "ginger-oil",
+      "name": "Ginger Oil",
+      "attributes": {
+        "inci": "Zingiber Officinale (Ginger) Root Oil"
+      }
+    },
+    {
       "slug": "grapefruit-oil",
-      "name": "Grapefruit Oil"
+      "name": "Grapefruit Oil",
+      "attributes": {
+        "inci": "Citrus Paradisi (Grapefruit) Peel Oil"
+      }
     },
     {
       "slug": "holy-basil-oil",
-      "name": "Holy Basil Oil",
-      "aka": [
-        "Tulsi Oil"
-      ]
+      "name": "Holy Basil Oil"
     },
     {
-      "slug": "jasmine-absolute",
-      "name": "Jasmine Absolute"
+      "slug": "indian-piperita-oil",
+      "name": "Indian Piperita Oil"
     },
     {
       "slug": "jasmine-oil",
@@ -261,49 +329,65 @@
     },
     {
       "slug": "juniper-berry-oil",
-      "name": "Juniper Berry Oil"
+      "name": "Juniper Berry Oil",
+      "attributes": {
+        "inci": "Juniperus Communis Fruit Oil"
+      }
     },
     {
-      "slug": "kapoor-kachri-oil",
-      "name": "Kapoor Kachri Oil"
+      "slug": "juniper-oil",
+      "name": "Juniper Oil"
+    },
+    {
+      "slug": "kapoor-kachrai-oil",
+      "name": "Kapoor Kachrai Oil"
     },
     {
       "slug": "laurel-leaf-oil",
-      "name": "Laurel Leaf Oil"
+      "name": "Laurel Leaf Oil",
+      "attributes": {
+        "inci": "Laurus Nobilis Leaf Oil"
+      }
     },
     {
       "slug": "lavender-oil",
-      "name": "Lavender Oil"
-    },
-    {
-      "slug": "lemon-balm-oil",
-      "name": "Lemon Balm (Melissa) Oil",
-      "aka": [
-        "Melissa Oil"
-      ]
-    },
-    {
-      "slug": "lemon-oil",
-      "name": "Lemon Oil",
-      "options": {
-        "label": "Grade",
-        "values": [
-          "Standard",
-          "BP"
-        ]
+      "name": "Lavender Oil",
+      "attributes": {
+        "inci": "Lavandula Angustifolia (Lavender) Oil"
       }
+    },
+    {
+      "slug": "lemon-balm-melissa-oil",
+      "name": "Lemon Balm (Melissa) Oil",
+      "attributes": {
+        "inci": "Melissa Officinalis Leaf Oil"
+      }
+    },
+    {
+      "slug": "lemon-oil-lemon-oil-bp",
+      "name": "Lemon Oil / Lemon Oil (BP)",
+      "attributes": {
+        "inci": "Citrus Limon (Lemon) Peel Oil"
+      }
+    },
+    {
+      "slug": "lemon-peel-oil",
+      "name": "Lemon Peel Oil",
+      "attributes": {
+        "inci": "Citrus Limon Peel Oil"
+      }
+    },
+    {
+      "slug": "lemongrass-oil",
+      "name": "Lemongrass Oil"
     },
     {
       "slug": "lime-oil",
       "name": "Lime Oil"
     },
     {
-      "slug": "malkangani-oil",
-      "name": "Malkangani Oil",
-      "aka": [
-        "Jyotishmati Oil",
-        "Jyotismati Oil"
-      ]
+      "slug": "mace-oil",
+      "name": "Mace Oil"
     },
     {
       "slug": "mandarin-oil",
@@ -314,36 +398,105 @@
       "name": "Marjoram Oil"
     },
     {
-      "slug": "mimosa-absolute",
-      "name": "Mimosa Absolute"
+      "slug": "melissa-oil",
+      "name": "Melissa Oil",
+      "attributes": {
+        "inci": "Melissa Officinalis Leaf Oil"
+      }
+    },
+    {
+      "slug": "mentha-arvensis-oil-ip",
+      "name": "Mentha Arvensis Oil (IP)"
+    },
+    {
+      "slug": "mentha-citrate-oil",
+      "name": "Mentha Citrate Oil"
     },
     {
       "slug": "myrrh-oil",
-      "name": "Myrrh Oil"
+      "name": "Myrrh Oil",
+      "attributes": {
+        "inci": "Commiphora Myrrha Oil"
+      }
     },
     {
       "slug": "myrtle-oil",
-      "name": "Myrtle Oil"
+      "name": "Myrtle Oil",
+      "attributes": {
+        "inci": "Myrtus Communis Oil"
+      }
     },
     {
       "slug": "neroli-oil",
-      "name": "Neroli Oil"
+      "name": "Neroli Oil",
+      "attributes": {
+        "inci": "Citrus Aurantium Amara (Bitter Orange) Flower Oil"
+      }
     },
     {
       "slug": "niaouli-oil",
       "name": "Niaouli Oil"
     },
     {
+      "slug": "nutmeg-oil",
+      "name": "Nutmeg Oil"
+    },
+    {
+      "slug": "olibanum-oil",
+      "name": "Olibanum Oil"
+    },
+    {
+      "slug": "onion-oil",
+      "name": "Onion Oil"
+    },
+    {
       "slug": "oregano-oil",
-      "name": "Oregano Oil"
+      "name": "Oregano Oil",
+      "attributes": {
+        "inci": "Origanum Vulgare Leaf Oil"
+      }
     },
     {
       "slug": "parsley-seed-oil",
-      "name": "Parsley Seed Oil"
+      "name": "Parsley Seed Oil",
+      "attributes": {
+        "inci": "Petroselinum Crispum (Parsley) Seed Oil"
+      }
     },
     {
       "slug": "patchouli-oil",
-      "name": "Patchouli Oil"
+      "name": "Patchouli Oil",
+      "attributes": {
+        "inci": "Pogostemon Cablin Oil"
+      }
+    },
+    {
+      "slug": "peppermint-oil",
+      "name": "Peppermint Oil",
+      "attributes": {
+        "inci": "Mentha Piperita Oil"
+      }
+    },
+    {
+      "slug": "peppermint-oil-bp-ep",
+      "name": "Peppermint Oil BP/EP",
+      "attributes": {
+        "inci": "Mentha Piperita (Peppermint) Oil"
+      }
+    },
+    {
+      "slug": "peppermint-oil-ip",
+      "name": "Peppermint Oil IP",
+      "attributes": {
+        "inci": "Mentha Piperita (Peppermint) Oil"
+      }
+    },
+    {
+      "slug": "peppermint-oil-usp",
+      "name": "Peppermint Oil USP",
+      "attributes": {
+        "inci": "Mentha Piperita (Peppermint) Oil"
+      }
     },
     {
       "slug": "peru-balsam-oil",
@@ -351,11 +504,25 @@
     },
     {
       "slug": "petitgrain-oil",
-      "name": "Petitgrain Oil"
+      "name": "Petitgrain Oil",
+      "attributes": {
+        "inci": "Citrus Aurantium Amara (Bitter Orange) Leaf/Twig Oil"
+      }
+    },
+    {
+      "slug": "pine-oil",
+      "name": "Pine Oil"
+    },
+    {
+      "slug": "pine-oil-pumilio",
+      "name": "Pine Oil (Pumilio)"
     },
     {
       "slug": "roman-chamomile-oil",
-      "name": "Roman Chamomile Oil"
+      "name": "Roman Chamomile Oil",
+      "attributes": {
+        "inci": "Anthemis Nobilis Flower Oil"
+      }
     },
     {
       "slug": "rose-geranium-oil",
@@ -367,30 +534,46 @@
     },
     {
       "slug": "rosemary-oil",
-      "name": "Rosemary Oil"
+      "name": "Rosemary Oil",
+      "attributes": {
+        "inci": "Rosmarinus Officinalis (Rosemary) Leaf Oil"
+      }
     },
     {
       "slug": "rosewood-oil",
-      "name": "Rosewood Oil"
+      "name": "Rosewood Oil",
+      "attributes": {
+        "inci": "Aniba Rosaeodora (Rosewood) Wood Oil"
+      }
     },
     {
       "slug": "sage-oil",
-      "name": "Sage Oil"
+      "name": "Sage Oil",
+      "attributes": {
+        "inci": "Salvia Officinalis (Sage) Oil"
+      }
+    },
+    {
+      "slug": "spearmint-oil-60-70-80-99",
+      "name": "Spearmint Oil (60%, 70%, 80%, 99%)"
     },
     {
       "slug": "spike-lavender-oil",
       "name": "Spike Lavender Oil"
     },
     {
-      "slug": "spikenard-oil",
-      "name": "Spikenard Oil",
-      "aka": [
-        "Jatamansi Oil"
-      ]
+      "slug": "spikenard-oil-jatamansi",
+      "name": "Spikenard Oil (Jatamansi)",
+      "attributes": {
+        "inci": "Nardostachys Jatamansi Root Oil"
+      }
     },
     {
       "slug": "star-anise-oil",
-      "name": "Star Anise Oil"
+      "name": "Star Anise Oil",
+      "attributes": {
+        "inci": "Illicium Verum (Anise) Fruit Oil"
+      }
     },
     {
       "slug": "sugandh-kokila-oil",
@@ -403,9 +586,9 @@
     {
       "slug": "sweet-orange-oil",
       "name": "Sweet Orange Oil",
-      "aka": [
-        "Orange Oil Sweet"
-      ]
+      "attributes": {
+        "inci": "Citrus Aurantium Dulcis (Orange) Peel Oil"
+      }
     },
     {
       "slug": "tagetes-oil",
@@ -413,41 +596,54 @@
     },
     {
       "slug": "tarragon-oil",
-      "name": "Tarragon Oil"
+      "name": "Tarragon Oil",
+      "attributes": {
+        "inci": "Artemisia Dracunculus (Tarragon) Oil"
+      }
     },
     {
       "slug": "tea-tree-oil",
-      "name": "Tea Tree Oil"
+      "name": "Tea Tree Oil",
+      "attributes": {
+        "inci": "Melaleuca Alternifolia (Tea Tree) Leaf Oil"
+      }
     },
     {
       "slug": "thyme-oil",
-      "name": "Thyme Oil"
+      "name": "Thyme Oil",
+      "attributes": {
+        "inci": "Thymus Vulgaris (Thyme) Oil"
+      }
     },
     {
       "slug": "tolu-balsam-oil",
       "name": "Tolu Balsam Oil"
     },
     {
-      "slug": "tuberose-oil",
-      "name": "Tuberose Oil"
-    },
-    {
       "slug": "turmeric-oil",
-      "name": "Turmeric Oil",
-      "aka": [
-        "Turmeric Root Oil"
-      ]
+      "name": "Turmeric Oil"
     },
     {
-      "slug": "valerian-root-oil",
-      "name": "Valerian Root Oil",
-      "aka": [
-        "Sugandhbala Oil"
-      ]
+      "slug": "turmeric-root-oil",
+      "name": "Turmeric Root Oil",
+      "attributes": {
+        "inci": "Curcuma Longa (Turmeric) Root Oil"
+      }
     },
     {
-      "slug": "vanilla-oil",
-      "name": "Vanilla Oil"
+      "slug": "turpentine-oil",
+      "name": "Turpentine Oil",
+      "attributes": {
+        "inci": "Turpentine"
+      }
+    },
+    {
+      "slug": "turpentine-oil-bp-pinus-pinaster",
+      "name": "Turpentine Oil (BP), Pinus Pinaster"
+    },
+    {
+      "slug": "valerian-root-oil-sugandhbala",
+      "name": "Valerian Root Oil (Sugandhbala)"
     },
     {
       "slug": "verbena-oil",
@@ -456,18 +652,23 @@
     {
       "slug": "vetiver-oil",
       "name": "Vetiver Oil",
-      "aka": [
-        "Khus Oil",
-        "Vertiver Oil"
-      ]
+      "attributes": {
+        "inci": "Vetiveria Zizanoides Root Oil"
+      }
     },
     {
       "slug": "wintergreen-oil",
-      "name": "Wintergreen Oil"
+      "name": "Wintergreen Oil",
+      "attributes": {
+        "inci": "Gaultheria Procumbens (Wintergreen) Leaf Oil"
+      }
     },
     {
       "slug": "ylang-ylang-oil",
-      "name": "Ylang Ylang Oil"
+      "name": "Ylang Ylang Oil",
+      "attributes": {
+        "inci": "Cananga Odorata Flower Oil"
+      }
     }
   ]
 }

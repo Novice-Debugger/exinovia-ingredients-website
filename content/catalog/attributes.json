@@ -1,51 +1,6 @@
 {
-  "botanicalName": {
-    "label": "Botanical name",
-    "format": "italic",
-    "group": "identity"
-  },
-  "commonName": {
-    "label": "Common name",
-    "format": "text",
-    "group": "identity"
-  },
-  "partUsed": {
-    "label": "Part used",
-    "format": "text",
-    "group": "characteristics"
-  },
-  "activity": {
-    "label": "Traditional use / activity",
-    "format": "text",
-    "visibility": "internal"
-  },
-  "marker": {
-    "label": "Chemical marker",
-    "format": "text",
-    "group": "characteristics"
-  },
-  "standardisedFor": {
-    "label": "Standardised for",
-    "format": "text",
-    "group": "characteristics"
-  },
-  "source": {
-    "label": "Source",
-    "format": "text",
-    "group": "characteristics"
-  },
   "inci": {
     "label": "INCI name",
-    "format": "text",
-    "group": "identity"
-  },
-  "cas": {
-    "label": "CAS number",
-    "format": "text",
-    "group": "identity"
-  },
-  "form": {
-    "label": "Form",
     "format": "text",
     "group": "identity"
   }

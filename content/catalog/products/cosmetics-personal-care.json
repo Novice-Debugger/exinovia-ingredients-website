@@ -1,0 +1,1806 @@
+{
+  "category": "cosmetics-personal-care",
+  "products": [
+    {
+      "slug": "acetone",
+      "name": "Acetone",
+      "attributes": {
+        "inci": "Acetone"
+      }
+    },
+    {
+      "slug": "acrylate-copolymer-gel-aqua",
+      "name": "Acrylate Copolymer (Gel Aqua)"
+    },
+    {
+      "slug": "activated-charcoal-powder-coconut-shell",
+      "name": "Activated Charcoal Powder – Coconut Shell",
+      "attributes": {
+        "inci": "Charcoal Powder"
+      }
+    },
+    {
+      "slug": "agar-agar",
+      "name": "Agar Agar",
+      "attributes": {
+        "inci": "Agar"
+      }
+    },
+    {
+      "slug": "allantoin",
+      "name": "Allantoin",
+      "attributes": {
+        "inci": "Allantoin"
+      }
+    },
+    {
+      "slug": "almond-oil-bp",
+      "name": "Almond Oil (BP)",
+      "attributes": {
+        "inci": "Prunus Amygdalus Dulcis (Sweet Almond) Oil"
+      }
+    },
+    {
+      "slug": "aloe-vera-gel",
+      "name": "Aloe Vera Gel"
+    },
+    {
+      "slug": "alpha-arbutin",
+      "name": "Alpha Arbutin",
+      "attributes": {
+        "inci": "Alpha-Arbutin"
+      }
+    },
+    {
+      "slug": "alpha-terpineol",
+      "name": "Alpha Terpineol"
+    },
+    {
+      "slug": "ammonium-bicarbonate",
+      "name": "Ammonium Bicarbonate",
+      "attributes": {
+        "inci": "Ammonium Bicarbonate"
+      }
+    },
+    {
+      "slug": "ammonium-chloride",
+      "name": "Ammonium Chloride",
+      "attributes": {
+        "inci": "Ammonium Chloride"
+      }
+    },
+    {
+      "slug": "anethole-ex-basil-ex-anise",
+      "name": "Anethole (Ex-Basil/Ex-Anise)",
+      "attributes": {
+        "inci": "Anethole"
+      }
+    },
+    {
+      "slug": "anhydrous-lanolin",
+      "name": "Anhydrous Lanolin",
+      "attributes": {
+        "inci": "Lanolin"
+      }
+    },
+    {
+      "slug": "apricot-oil",
+      "name": "Apricot Oil",
+      "attributes": {
+        "inci": "Prunus Armeniaca (Apricot) Kernel Oil"
+      }
+    },
+    {
+      "slug": "arachis-oil-bp-usp",
+      "name": "Arachis Oil (BP/USP)",
+      "attributes": {
+        "inci": "Arachis Hypogaea (Peanut) Oil"
+      }
+    },
+    {
+      "slug": "argan-oil",
+      "name": "Argan Oil",
+      "attributes": {
+        "inci": "Argania Spinosa Kernel Oil"
+      }
+    },
+    {
+      "slug": "armocare-70",
+      "name": "Armocare 70",
+      "attributes": {
+        "inci": "Dipalmitoylethyl Dimonium Chloride (if Armocare VGH-70; confirm grade)"
+      }
+    },
+    {
+      "slug": "avocado-oil",
+      "name": "Avocado Oil",
+      "attributes": {
+        "inci": "Persea Gratissima (Avocado) Oil"
+      }
+    },
+    {
+      "slug": "benzalkonium-chloride",
+      "name": "Benzalkonium Chloride",
+      "attributes": {
+        "inci": "Benzalkonium Chloride"
+      }
+    },
+    {
+      "slug": "benzoic-acid",
+      "name": "Benzoic Acid",
+      "attributes": {
+        "inci": "Benzoic Acid"
+      }
+    },
+    {
+      "slug": "benzophenone-3",
+      "name": "Benzophenone-3",
+      "attributes": {
+        "inci": "Benzophenone-3"
+      }
+    },
+    {
+      "slug": "benzophenone-4",
+      "name": "Benzophenone-4",
+      "attributes": {
+        "inci": "Benzophenone-4"
+      }
+    },
+    {
+      "slug": "beta-arbutin",
+      "name": "Beta Arbutin",
+      "attributes": {
+        "inci": "Arbutin"
+      }
+    },
+    {
+      "slug": "betel-nut-oil",
+      "name": "Betel Nut Oil"
+    },
+    {
+      "slug": "bha-butylated-hydroxyanisole",
+      "name": "BHA – Butylated Hydroxyanisole",
+      "attributes": {
+        "inci": "BHA"
+      }
+    },
+    {
+      "slug": "bht-butylated-hydroxytoluene",
+      "name": "BHT – Butylated Hydroxytoluene",
+      "attributes": {
+        "inci": "BHT"
+      }
+    },
+    {
+      "slug": "bilberry-oil",
+      "name": "Bilberry Oil"
+    },
+    {
+      "slug": "black-seed-oil",
+      "name": "Black Seed Oil",
+      "attributes": {
+        "inci": "Nigella Sativa Seed Oil"
+      }
+    },
+    {
+      "slug": "borage-seed-oil-gla-20",
+      "name": "Borage Seed Oil (GLA 20%)",
+      "attributes": {
+        "inci": "Borago Officinalis Seed Oil"
+      }
+    },
+    {
+      "slug": "btms-25",
+      "name": "BTMS-25"
+    },
+    {
+      "slug": "btms-50",
+      "name": "BTMS-50"
+    },
+    {
+      "slug": "camphor",
+      "name": "Camphor",
+      "attributes": {
+        "inci": "Camphor"
+      }
+    },
+    {
+      "slug": "camphor-bp-usp",
+      "name": "Camphor (BP/USP)",
+      "attributes": {
+        "inci": "Camphor"
+      }
+    },
+    {
+      "slug": "camphor-powder",
+      "name": "Camphor Powder",
+      "attributes": {
+        "inci": "Camphor"
+      }
+    },
+    {
+      "slug": "candelilla-wax",
+      "name": "Candelilla Wax",
+      "attributes": {
+        "inci": "Euphorbia Cerifera (Candelilla) Wax"
+      }
+    },
+    {
+      "slug": "capb-cocamidopropyl-betaine",
+      "name": "CAPB – Cocamidopropyl Betaine",
+      "attributes": {
+        "inci": "Cocamidopropyl Betaine"
+      }
+    },
+    {
+      "slug": "caprylic-capric-triglyceride-cctg",
+      "name": "Caprylic Capric Triglyceride (CCTG)",
+      "attributes": {
+        "inci": "Caprylic/Capric Triglyceride"
+      }
+    },
+    {
+      "slug": "caprylyl-capryl-glucoside",
+      "name": "Caprylyl/Capryl Glucoside",
+      "attributes": {
+        "inci": "Caprylyl/Capryl Glucoside"
+      }
+    },
+    {
+      "slug": "capsaicin-usp",
+      "name": "Capsaicin USP",
+      "attributes": {
+        "inci": "Capsaicin"
+      }
+    },
+    {
+      "slug": "carbopol-940",
+      "name": "Carbopol 940",
+      "attributes": {
+        "inci": "Carbomer"
+      }
+    },
+    {
+      "slug": "carboxymethyl-cellulose-sodium",
+      "name": "Carboxymethyl Cellulose Sodium",
+      "attributes": {
+        "inci": "Cellulose Gum"
+      }
+    },
+    {
+      "slug": "cashew-nut-oil",
+      "name": "Cashew Nut Oil"
+    },
+    {
+      "slug": "castile-body-wash-base-transparent",
+      "name": "Castile Body Wash Base – Transparent"
+    },
+    {
+      "slug": "castor-oil-cold-pressed",
+      "name": "Castor Oil (Cold Pressed)",
+      "attributes": {
+        "inci": "Ricinus Communis (Castor) Seed Oil"
+      }
+    },
+    {
+      "slug": "castor-oil-usp",
+      "name": "Castor Oil (USP)",
+      "attributes": {
+        "inci": "Ricinus Communis (Castor) Seed Oil"
+      }
+    },
+    {
+      "slug": "ceto-stearyl-alcohol",
+      "name": "Ceto Stearyl Alcohol",
+      "attributes": {
+        "inci": "Cetearyl Alcohol"
+      }
+    },
+    {
+      "slug": "cetrimide",
+      "name": "Cetrimide"
+    },
+    {
+      "slug": "cetrimonium-chloride",
+      "name": "Cetrimonium Chloride",
+      "attributes": {
+        "inci": "Cetrimonium Chloride"
+      }
+    },
+    {
+      "slug": "cetyl-alcohol",
+      "name": "Cetyl Alcohol",
+      "attributes": {
+        "inci": "Cetyl Alcohol"
+      }
+    },
+    {
+      "slug": "chlorothymol-usp",
+      "name": "Chlorothymol USP",
+      "attributes": {
+        "inci": "Chlorothymol"
+      }
+    },
+    {
+      "slug": "cis-3-hexenol",
+      "name": "Cis-3-Hexenol"
+    },
+    {
+      "slug": "cis-3-hexenyl-acetate",
+      "name": "Cis-3-Hexenyl Acetate"
+    },
+    {
+      "slug": "citric-acid-anhydrous-powder",
+      "name": "Citric Acid Anhydrous Powder",
+      "attributes": {
+        "inci": "Citric Acid"
+      }
+    },
+    {
+      "slug": "citric-acid-monohydrate-crystals",
+      "name": "Citric Acid Monohydrate Crystals",
+      "attributes": {
+        "inci": "Citric Acid"
+      }
+    },
+    {
+      "slug": "coco-betaine",
+      "name": "Coco Betaine",
+      "attributes": {
+        "inci": "Coco-Betaine"
+      }
+    },
+    {
+      "slug": "coco-diethanolamide",
+      "name": "Coco Diethanolamide",
+      "attributes": {
+        "inci": "Cocamide DEA"
+      }
+    },
+    {
+      "slug": "coco-glucoside",
+      "name": "Coco Glucoside",
+      "attributes": {
+        "inci": "Coco-Glucoside"
+      }
+    },
+    {
+      "slug": "coco-monoethanolamide",
+      "name": "Coco Monoethanolamide",
+      "attributes": {
+        "inci": "Cocamide MEA"
+      }
+    },
+    {
+      "slug": "cocoa-butter-deodorised",
+      "name": "Cocoa Butter – Deodorised",
+      "attributes": {
+        "inci": "Theobroma Cacao (Cocoa) Seed Butter"
+      }
+    },
+    {
+      "slug": "cocoa-butter-unrefined",
+      "name": "Cocoa Butter – Unrefined",
+      "attributes": {
+        "inci": "Theobroma Cacao (Cocoa) Seed Butter"
+      }
+    },
+    {
+      "slug": "cocoa-butter-deodorized",
+      "name": "Cocoa Butter (Deodorized)",
+      "attributes": {
+        "inci": "Theobroma Cacao (Cocoa) Seed Butter"
+      }
+    },
+    {
+      "slug": "cocoa-butter-ultra-refined",
+      "name": "Cocoa Butter (Ultra Refined)",
+      "attributes": {
+        "inci": "Theobroma Cacao (Cocoa) Seed Butter"
+      }
+    },
+    {
+      "slug": "coconut-oil",
+      "name": "Coconut Oil",
+      "attributes": {
+        "inci": "Cocos Nucifera (Coconut) Oil"
+      }
+    },
+    {
+      "slug": "corn-oil",
+      "name": "Corn Oil",
+      "attributes": {
+        "inci": "Zea Mays (Corn) Oil"
+      }
+    },
+    {
+      "slug": "cream-base",
+      "name": "Cream Base"
+    },
+    {
+      "slug": "cucumber-oil",
+      "name": "Cucumber Oil"
+    },
+    {
+      "slug": "custard-apple-seed-oil",
+      "name": "Custard Apple Seed Oil"
+    },
+    {
+      "slug": "cyclomethicone",
+      "name": "Cyclomethicone"
+    },
+    {
+      "slug": "dead-sea-mud-clay-powder",
+      "name": "Dead Sea Mud Clay Powder"
+    },
+    {
+      "slug": "decyl-glucoside",
+      "name": "Decyl Glucoside",
+      "attributes": {
+        "inci": "Decyl Glucoside"
+      }
+    },
+    {
+      "slug": "dehydroxanthan-gum",
+      "name": "Dehydroxanthan Gum",
+      "attributes": {
+        "inci": "Dehydroxanthan Gum"
+      }
+    },
+    {
+      "slug": "delta-3-carene",
+      "name": "Delta-3-Carene"
+    },
+    {
+      "slug": "demineralised-water",
+      "name": "Demineralised Water",
+      "attributes": {
+        "inci": "Aqua (Water)"
+      }
+    },
+    {
+      "slug": "dextrose-anhydrous",
+      "name": "Dextrose Anhydrous",
+      "attributes": {
+        "inci": "Glucose"
+      }
+    },
+    {
+      "slug": "dimethicone",
+      "name": "Dimethicone",
+      "attributes": {
+        "inci": "Dimethicone"
+      }
+    },
+    {
+      "slug": "disodium-edta",
+      "name": "Disodium EDTA",
+      "attributes": {
+        "inci": "Disodium EDTA"
+      }
+    },
+    {
+      "slug": "distilled-oleic-acid",
+      "name": "Distilled Oleic Acid",
+      "attributes": {
+        "inci": "Oleic Acid"
+      }
+    },
+    {
+      "slug": "distilled-water",
+      "name": "Distilled Water",
+      "attributes": {
+        "inci": "Aqua (Water)"
+      }
+    },
+    {
+      "slug": "dmdm-hydantoin",
+      "name": "DMDM Hydantoin",
+      "attributes": {
+        "inci": "DMDM Hydantoin"
+      }
+    },
+    {
+      "slug": "egds-ethylene-glycol-distearate",
+      "name": "EGDS – Ethylene Glycol Distearate",
+      "attributes": {
+        "inci": "Glycol Distearate"
+      }
+    },
+    {
+      "slug": "egms-ethylene-glycol-monostearate",
+      "name": "EGMS – Ethylene Glycol Monostearate",
+      "attributes": {
+        "inci": "Glycol Stearate"
+      }
+    },
+    {
+      "slug": "emulsense-sc",
+      "name": "Emulsense SC",
+      "attributes": {
+        "inci": "Supplier INCI required; do not assume Emulsense HC/SC equivalence"
+      }
+    },
+    {
+      "slug": "emulsifying-wax",
+      "name": "Emulsifying Wax"
+    },
+    {
+      "slug": "ethoxylated-lanolin",
+      "name": "Ethoxylated Lanolin"
+    },
+    {
+      "slug": "ethyl-acetate",
+      "name": "Ethyl Acetate",
+      "attributes": {
+        "inci": "Ethyl Acetate"
+      }
+    },
+    {
+      "slug": "ethyl-ascorbic-acid",
+      "name": "Ethyl Ascorbic Acid",
+      "attributes": {
+        "inci": "3-O-Ethyl Ascorbic Acid"
+      }
+    },
+    {
+      "slug": "euxyl-pe-9010",
+      "name": "Euxyl PE 9010",
+      "attributes": {
+        "inci": "Phenoxyethanol and Ethylhexylglycerin"
+      }
+    },
+    {
+      "slug": "evening-primrose-oil",
+      "name": "Evening Primrose Oil",
+      "attributes": {
+        "inci": "Oenothera Biennis (Evening Primrose) Oil"
+      }
+    },
+    {
+      "slug": "evening-primrose-oil-nlt-10",
+      "name": "Evening Primrose Oil (NLT 10%)",
+      "attributes": {
+        "inci": "Oenothera Biennis Oil"
+      }
+    },
+    {
+      "slug": "extra-clear-soap-base",
+      "name": "Extra Clear Soap Base"
+    },
+    {
+      "slug": "extra-virgin-olive-oil",
+      "name": "Extra Virgin Olive Oil",
+      "attributes": {
+        "inci": "Olea Europaea (Olive) Fruit Oil"
+      }
+    },
+    {
+      "slug": "fenugreek-oil",
+      "name": "Fenugreek Oil"
+    },
+    {
+      "slug": "flax-seed-oil",
+      "name": "Flax Seed Oil",
+      "attributes": {
+        "inci": "Linum Usitatissimum (Linseed) Seed Oil"
+      }
+    },
+    {
+      "slug": "foaming-whip-soap-base",
+      "name": "Foaming Whip Soap Base"
+    },
+    {
+      "slug": "gel-aqua",
+      "name": "Gel Aqua"
+    },
+    {
+      "slug": "gelatine-powder",
+      "name": "Gelatine Powder",
+      "attributes": {
+        "inci": "Gelatin"
+      }
+    },
+    {
+      "slug": "geogard-ect",
+      "name": "Geogard ECT",
+      "attributes": {
+        "inci": "Benzyl Alcohol, Salicylic Acid, Glycerin and Sorbic Acid"
+      }
+    },
+    {
+      "slug": "glycerine",
+      "name": "Glycerine",
+      "attributes": {
+        "inci": "Glycerin"
+      }
+    },
+    {
+      "slug": "glycolic-acid-70",
+      "name": "Glycolic Acid 70%",
+      "attributes": {
+        "inci": "Glycolic Acid"
+      }
+    },
+    {
+      "slug": "gms-se-glycerol-monostearate",
+      "name": "GMS SE – Glycerol Monostearate",
+      "attributes": {
+        "inci": "Glyceryl Stearate SE"
+      }
+    },
+    {
+      "slug": "goat-milk-soap-base",
+      "name": "Goat Milk Soap Base"
+    },
+    {
+      "slug": "grapeseed-oil",
+      "name": "Grapeseed Oil",
+      "attributes": {
+        "inci": "Vitis Vinifera (Grape) Seed Oil"
+      }
+    },
+    {
+      "slug": "guar-gum",
+      "name": "Guar Gum",
+      "attributes": {
+        "inci": "Cyamopsis Tetragonoloba (Guar) Gum"
+      }
+    },
+    {
+      "slug": "guar-hydroxypropyltrimonium-chloride",
+      "name": "Guar Hydroxypropyltrimonium Chloride",
+      "attributes": {
+        "inci": "Guar Hydroxypropyltrimonium Chloride"
+      }
+    },
+    {
+      "slug": "gum-acacia",
+      "name": "Gum Acacia"
+    },
+    {
+      "slug": "gum-carrageenan",
+      "name": "Gum Carrageenan",
+      "attributes": {
+        "inci": "Carrageenan"
+      }
+    },
+    {
+      "slug": "gum-ester",
+      "name": "Gum Ester"
+    },
+    {
+      "slug": "hazelnut-oil",
+      "name": "Hazelnut Oil",
+      "attributes": {
+        "inci": "Corylus Avellana (Hazel) Seed Oil"
+      }
+    },
+    {
+      "slug": "heavy-liquid-paraffin",
+      "name": "Heavy Liquid Paraffin",
+      "attributes": {
+        "inci": "Paraffinum Liquidum / Mineral Oil"
+      }
+    },
+    {
+      "slug": "hemp-seed-oil",
+      "name": "Hemp Seed Oil",
+      "attributes": {
+        "inci": "Cannabis Sativa Seed Oil"
+      }
+    },
+    {
+      "slug": "honey-aloe-activated-charcoal-castile-soap-base",
+      "name": "Honey / Aloe / Activated Charcoal / Castile Soap Base"
+    },
+    {
+      "slug": "hpmc",
+      "name": "HPMC",
+      "attributes": {
+        "inci": "Hydroxypropyl Methylcellulose"
+      }
+    },
+    {
+      "slug": "hyaluronic-acid-non-animal",
+      "name": "Hyaluronic Acid – Non-Animal"
+    },
+    {
+      "slug": "hydrogenated-castor-oil-flakes",
+      "name": "Hydrogenated Castor Oil Flakes",
+      "attributes": {
+        "inci": "Hydrogenated Castor Oil"
+      }
+    },
+    {
+      "slug": "hydrolysed-keratin",
+      "name": "Hydrolysed Keratin",
+      "attributes": {
+        "inci": "Hydrolyzed Keratin"
+      }
+    },
+    {
+      "slug": "hydrolysed-pea-protein",
+      "name": "Hydrolysed Pea Protein",
+      "attributes": {
+        "inci": "Hydrolyzed Pea Protein"
+      }
+    },
+    {
+      "slug": "hydroquinone",
+      "name": "Hydroquinone",
+      "attributes": {
+        "inci": "Hydroquinone"
+      }
+    },
+    {
+      "slug": "hydrovance",
+      "name": "Hydrovance",
+      "attributes": {
+        "inci": "Hydroxyethyl Urea (aqueous commercial grade; confirm full declaration)"
+      }
+    },
+    {
+      "slug": "hydroxyethyl-cellulose",
+      "name": "Hydroxyethyl Cellulose",
+      "attributes": {
+        "inci": "Hydroxyethylcellulose"
+      }
+    },
+    {
+      "slug": "imid-urea",
+      "name": "Imid Urea",
+      "attributes": {
+        "inci": "Imidazolidinyl Urea"
+      }
+    },
+    {
+      "slug": "iscaguard-peg",
+      "name": "Iscaguard PEG"
+    },
+    {
+      "slug": "iscaguard-pfa",
+      "name": "Iscaguard PFA"
+    },
+    {
+      "slug": "isopropyl-alcohol",
+      "name": "Isopropyl Alcohol",
+      "attributes": {
+        "inci": "Isopropyl Alcohol"
+      }
+    },
+    {
+      "slug": "isopropyl-myristate",
+      "name": "Isopropyl Myristate",
+      "attributes": {
+        "inci": "Isopropyl Myristate"
+      }
+    },
+    {
+      "slug": "jojoba-oil",
+      "name": "Jojoba Oil",
+      "attributes": {
+        "inci": "Simmondsia Chinensis (Jojoba) Seed Oil"
+      }
+    },
+    {
+      "slug": "jojoba-oil-colourless",
+      "name": "Jojoba Oil (Colourless)",
+      "attributes": {
+        "inci": "Simmondsia Chinensis (Jojoba) Seed Oil"
+      }
+    },
+    {
+      "slug": "jojoba-oil-golden",
+      "name": "Jojoba Oil (Golden)",
+      "attributes": {
+        "inci": "Simmondsia Chinensis (Jojoba) Seed Oil"
+      }
+    },
+    {
+      "slug": "jyotismati-oil",
+      "name": "Jyotismati Oil"
+    },
+    {
+      "slug": "karanj-oil",
+      "name": "Karanj Oil"
+    },
+    {
+      "slug": "kojic-acid",
+      "name": "Kojic Acid",
+      "attributes": {
+        "inci": "Kojic Acid"
+      }
+    },
+    {
+      "slug": "kokum-butter",
+      "name": "Kokum Butter",
+      "attributes": {
+        "inci": "Garcinia Indica Seed Butter"
+      }
+    },
+    {
+      "slug": "kokum-butter-refined",
+      "name": "Kokum Butter – Refined",
+      "attributes": {
+        "inci": "Garcinia Indica Seed Butter"
+      }
+    },
+    {
+      "slug": "kokum-butter-ultra-refined",
+      "name": "Kokum Butter (Ultra Refined)",
+      "attributes": {
+        "inci": "Garcinia Indica Seed Butter"
+      }
+    },
+    {
+      "slug": "lactic-acid",
+      "name": "Lactic Acid",
+      "attributes": {
+        "inci": "Lactic Acid"
+      }
+    },
+    {
+      "slug": "laurel-berry-oil",
+      "name": "Laurel Berry Oil",
+      "attributes": {
+        "inci": "Laurus Nobilis Fruit Oil"
+      }
+    },
+    {
+      "slug": "lauric-acid",
+      "name": "Lauric Acid",
+      "attributes": {
+        "inci": "Lauric Acid"
+      }
+    },
+    {
+      "slug": "lauryl-glucoside",
+      "name": "Lauryl Glucoside",
+      "attributes": {
+        "inci": "Lauryl Glucoside"
+      }
+    },
+    {
+      "slug": "light-liquid-paraffin",
+      "name": "Light Liquid Paraffin",
+      "attributes": {
+        "inci": "Paraffinum Liquidum / Mineral Oil"
+      }
+    },
+    {
+      "slug": "limonene-d",
+      "name": "Limonene-D",
+      "attributes": {
+        "inci": "Limonene"
+      }
+    },
+    {
+      "slug": "limonene-l-natural",
+      "name": "Limonene-L (Natural)",
+      "attributes": {
+        "inci": "Limonene"
+      }
+    },
+    {
+      "slug": "linalool-ex-basil",
+      "name": "Linalool Ex-Basil",
+      "attributes": {
+        "inci": "Linalool"
+      }
+    },
+    {
+      "slug": "linseed-oil-bp",
+      "name": "Linseed Oil (BP)",
+      "attributes": {
+        "inci": "Linum Usitatissimum (Linseed) Seed Oil"
+      }
+    },
+    {
+      "slug": "liquid-sorbitol",
+      "name": "Liquid Sorbitol"
+    },
+    {
+      "slug": "locust-bean-gum",
+      "name": "Locust Bean Gum",
+      "attributes": {
+        "inci": "Ceratonia Siliqua (Carob) Gum"
+      }
+    },
+    {
+      "slug": "lotion-base",
+      "name": "Lotion Base"
+    },
+    {
+      "slug": "lye",
+      "name": "Lye",
+      "attributes": {
+        "inci": "Sodium Hydroxide"
+      }
+    },
+    {
+      "slug": "mag-monoammonium-glycyrrhizinate-95-powder",
+      "name": "MAG (Monoammonium Glycyrrhizinate) – 95% powder",
+      "attributes": {
+        "inci": "Ammonium Glycyrrhizate"
+      }
+    },
+    {
+      "slug": "maize-corn-starch",
+      "name": "Maize / Corn Starch",
+      "attributes": {
+        "inci": "Zea Mays (Corn) Starch"
+      }
+    },
+    {
+      "slug": "malic-acid",
+      "name": "Malic Acid",
+      "attributes": {
+        "inci": "Malic Acid"
+      }
+    },
+    {
+      "slug": "malkangani-oil",
+      "name": "Malkangani Oil"
+    },
+    {
+      "slug": "mango-butter",
+      "name": "Mango Butter",
+      "attributes": {
+        "inci": "Mangifera Indica (Mango) Seed Butter"
+      }
+    },
+    {
+      "slug": "mango-butter-refined",
+      "name": "Mango Butter (Refined)",
+      "attributes": {
+        "inci": "Mangifera Indica (Mango) Seed Butter"
+      }
+    },
+    {
+      "slug": "mango-butter-ultra-refined",
+      "name": "Mango Butter (Ultra Refined)",
+      "attributes": {
+        "inci": "Mangifera Indica (Mango) Seed Butter"
+      }
+    },
+    {
+      "slug": "menthol",
+      "name": "Menthol",
+      "attributes": {
+        "inci": "Menthol"
+      }
+    },
+    {
+      "slug": "menthol-crystal-ip-bp-usp",
+      "name": "Menthol Crystal IP/BP/USP",
+      "attributes": {
+        "inci": "Menthol"
+      }
+    },
+    {
+      "slug": "menthol-water-soluble",
+      "name": "Menthol Water Soluble"
+    },
+    {
+      "slug": "methyl-cellulose",
+      "name": "Methyl Cellulose",
+      "attributes": {
+        "inci": "Methylcellulose"
+      }
+    },
+    {
+      "slug": "methyl-chavicol-ex-basil",
+      "name": "Methyl Chavicol Ex-Basil"
+    },
+    {
+      "slug": "methyl-salicylate",
+      "name": "Methyl Salicylate",
+      "attributes": {
+        "inci": "Methyl Salicylate"
+      }
+    },
+    {
+      "slug": "mint-terpene",
+      "name": "Mint Terpene",
+      "attributes": {
+        "inci": "Supplier INCI required"
+      }
+    },
+    {
+      "slug": "moringa-oil",
+      "name": "Moringa Oil",
+      "attributes": {
+        "inci": "Moringa Oleifera Seed Oil"
+      }
+    },
+    {
+      "slug": "musk-melon-oil",
+      "name": "Musk Melon Oil",
+      "attributes": {
+        "inci": "Cucumis Melo (Melon) Seed Oil"
+      }
+    },
+    {
+      "slug": "myristic-acid",
+      "name": "Myristic Acid",
+      "attributes": {
+        "inci": "Myristic Acid"
+      }
+    },
+    {
+      "slug": "natural-linalool-ex-basil",
+      "name": "Natural Linalool Ex-Basil",
+      "attributes": {
+        "inci": "Linalool"
+      }
+    },
+    {
+      "slug": "neem-oil",
+      "name": "Neem Oil",
+      "attributes": {
+        "inci": "Azadirachta Indica Seed Oil"
+      }
+    },
+    {
+      "slug": "nonyl-phenol",
+      "name": "Nonyl Phenol",
+      "attributes": {
+        "inci": "Nonylphenol"
+      }
+    },
+    {
+      "slug": "octyl-methoxycinnamate-omc",
+      "name": "Octyl Methoxycinnamate – OMC",
+      "attributes": {
+        "inci": "Ethylhexyl Methoxycinnamate"
+      }
+    },
+    {
+      "slug": "olive-oil-bp-usp",
+      "name": "Olive Oil (BP/USP)",
+      "attributes": {
+        "inci": "Olea Europaea (Olive) Fruit Oil"
+      }
+    },
+    {
+      "slug": "olivem-1000",
+      "name": "Olivem 1000",
+      "attributes": {
+        "inci": "Cetearyl Olivate and Sorbitan Olivate"
+      }
+    },
+    {
+      "slug": "palmitic-acid",
+      "name": "Palmitic Acid",
+      "attributes": {
+        "inci": "Palmitic Acid"
+      }
+    },
+    {
+      "slug": "papain",
+      "name": "Papain",
+      "attributes": {
+        "inci": "Papain"
+      }
+    },
+    {
+      "slug": "papaya-seed-oil",
+      "name": "Papaya Seed Oil",
+      "attributes": {
+        "inci": "Carica Papaya (Papaya) Seed Oil"
+      }
+    },
+    {
+      "slug": "paraffin-wax",
+      "name": "Paraffin Wax",
+      "attributes": {
+        "inci": "Paraffin"
+      }
+    },
+    {
+      "slug": "peach-kernel-oil",
+      "name": "Peach Kernel Oil",
+      "attributes": {
+        "inci": "Prunus Persica (Peach) Kernel Oil"
+      }
+    },
+    {
+      "slug": "pectin",
+      "name": "Pectin",
+      "attributes": {
+        "inci": "Pectin"
+      }
+    },
+    {
+      "slug": "peg-150-distearate",
+      "name": "PEG-150 Distearate",
+      "attributes": {
+        "inci": "PEG-150 Distearate"
+      }
+    },
+    {
+      "slug": "peg-40-hydrogenated-castor-oil",
+      "name": "PEG-40 Hydrogenated Castor Oil",
+      "attributes": {
+        "inci": "PEG-40 Hydrogenated Castor Oil"
+      }
+    },
+    {
+      "slug": "pgms-propylene-glycol-monostearate",
+      "name": "PGMS – Propylene Glycol Monostearate",
+      "attributes": {
+        "inci": "Propylene Glycol Stearate"
+      }
+    },
+    {
+      "slug": "phenonip",
+      "name": "Phenonip"
+    },
+    {
+      "slug": "phenoxyethanol",
+      "name": "Phenoxyethanol",
+      "attributes": {
+        "inci": "Phenoxyethanol"
+      }
+    },
+    {
+      "slug": "polyacrylate-crosspolymer-6",
+      "name": "Polyacrylate Crosspolymer-6",
+      "attributes": {
+        "inci": "Polyacrylate Crosspolymer-6"
+      }
+    },
+    {
+      "slug": "polyethylene-glycol-400",
+      "name": "Polyethylene Glycol 400",
+      "attributes": {
+        "inci": "PEG-8 (nominal grade; confirm supplier INCI)"
+      }
+    },
+    {
+      "slug": "polyethylene-glycol-4000",
+      "name": "Polyethylene Glycol 4000",
+      "attributes": {
+        "inci": "PEG-90 (nominal grade; confirm supplier INCI)"
+      }
+    },
+    {
+      "slug": "polyethylene-glycol-6000",
+      "name": "Polyethylene Glycol 6000",
+      "attributes": {
+        "inci": "PEG-135 / PEG-150 (grade-specific; verify supplier INCI)"
+      }
+    },
+    {
+      "slug": "polyquaternium-10",
+      "name": "Polyquaternium-10",
+      "attributes": {
+        "inci": "Polyquaternium-10"
+      }
+    },
+    {
+      "slug": "polyquaternium-7",
+      "name": "Polyquaternium-7",
+      "attributes": {
+        "inci": "Polyquaternium-7"
+      }
+    },
+    {
+      "slug": "polysorbate-20-60-80",
+      "name": "Polysorbate 20 / 60 / 80",
+      "attributes": {
+        "inci": "Polysorbate 20 / 60 / 80"
+      }
+    },
+    {
+      "slug": "polyvinyl-alcohol-cold-grade",
+      "name": "Polyvinyl Alcohol – Cold Grade",
+      "attributes": {
+        "inci": "Polyvinyl Alcohol"
+      }
+    },
+    {
+      "slug": "polyvinyl-alcohol-hot-grade",
+      "name": "Polyvinyl Alcohol – Hot Grade",
+      "attributes": {
+        "inci": "Polyvinyl Alcohol"
+      }
+    },
+    {
+      "slug": "polyvinylpyrrolidone-k-30",
+      "name": "Polyvinylpyrrolidone K-30",
+      "attributes": {
+        "inci": "PVP"
+      }
+    },
+    {
+      "slug": "polyvinylpyrrolidone-k-90",
+      "name": "Polyvinylpyrrolidone K-90",
+      "attributes": {
+        "inci": "PVP"
+      }
+    },
+    {
+      "slug": "pomegranate-seed-oil",
+      "name": "Pomegranate Seed Oil",
+      "attributes": {
+        "inci": "Punica Granatum Seed Oil"
+      }
+    },
+    {
+      "slug": "potassium-carbonate",
+      "name": "Potassium Carbonate",
+      "attributes": {
+        "inci": "Potassium Carbonate"
+      }
+    },
+    {
+      "slug": "potassium-hydroxide-pellets",
+      "name": "Potassium Hydroxide Pellets",
+      "attributes": {
+        "inci": "Potassium Hydroxide"
+      }
+    },
+    {
+      "slug": "potassium-metabisulphite",
+      "name": "Potassium Metabisulphite",
+      "attributes": {
+        "inci": "Potassium Metabisulfite"
+      }
+    },
+    {
+      "slug": "potassium-sorbate",
+      "name": "Potassium Sorbate",
+      "attributes": {
+        "inci": "Potassium Sorbate"
+      }
+    },
+    {
+      "slug": "propylene-glycol",
+      "name": "Propylene Glycol",
+      "attributes": {
+        "inci": "Propylene Glycol"
+      }
+    },
+    {
+      "slug": "refined-castor-oil",
+      "name": "Refined Castor Oil",
+      "attributes": {
+        "inci": "Ricinus Communis (Castor) Seed Oil"
+      }
+    },
+    {
+      "slug": "refined-palm-oil",
+      "name": "Refined Palm Oil",
+      "attributes": {
+        "inci": "Elaeis Guineensis (Palm) Oil"
+      }
+    },
+    {
+      "slug": "refined-shea-butter",
+      "name": "Refined Shea Butter",
+      "attributes": {
+        "inci": "Butyrospermum Parkii (Shea) Butter"
+      }
+    },
+    {
+      "slug": "resorcinol",
+      "name": "Resorcinol",
+      "attributes": {
+        "inci": "Resorcinol"
+      }
+    },
+    {
+      "slug": "rose-hip-seed-oil",
+      "name": "Rose Hip Seed Oil"
+    },
+    {
+      "slug": "rubbing-alcohol",
+      "name": "Rubbing Alcohol"
+    },
+    {
+      "slug": "safflower-oil",
+      "name": "Safflower Oil",
+      "attributes": {
+        "inci": "Carthamus Tinctorius (Safflower) Seed Oil"
+      }
+    },
+    {
+      "slug": "salicylic-acid",
+      "name": "Salicylic Acid",
+      "attributes": {
+        "inci": "Salicylic Acid"
+      }
+    },
+    {
+      "slug": "saw-palmetto-oil",
+      "name": "Saw Palmetto Oil"
+    },
+    {
+      "slug": "sea-buckthorn-oil",
+      "name": "Sea Buckthorn Oil"
+    },
+    {
+      "slug": "sepimax-zen",
+      "name": "Sepimax Zen",
+      "attributes": {
+        "inci": "Polyacrylate Crosspolymer-6"
+      }
+    },
+    {
+      "slug": "sesame-oil",
+      "name": "Sesame Oil",
+      "attributes": {
+        "inci": "Sesamum Indicum (Sesame) Seed Oil"
+      }
+    },
+    {
+      "slug": "sesame-seed-oil-bp-usp",
+      "name": "Sesame Seed Oil (BP/USP)",
+      "attributes": {
+        "inci": "Sesamum Indicum (Sesame) Seed Oil"
+      }
+    },
+    {
+      "slug": "shea-butter",
+      "name": "Shea Butter",
+      "attributes": {
+        "inci": "Butyrospermum Parkii (Shea) Butter"
+      }
+    },
+    {
+      "slug": "silicone-oil-350",
+      "name": "Silicone Oil 350"
+    },
+    {
+      "slug": "sles-free-camel-milk-soap-base",
+      "name": "SLES-Free Camel Milk Soap Base"
+    },
+    {
+      "slug": "sles-free-shea-butter-soap-base",
+      "name": "SLES-Free Shea Butter Soap Base"
+    },
+    {
+      "slug": "sles-free-soap-base",
+      "name": "SLES-Free Soap Base"
+    },
+    {
+      "slug": "sles-free-transparent-opaque-soap-base",
+      "name": "SLES-Free Transparent / Opaque Soap Base"
+    },
+    {
+      "slug": "slow-set-soap-base",
+      "name": "Slow-Set Soap Base"
+    },
+    {
+      "slug": "sls-free-shampoo-base",
+      "name": "SLS-Free Shampoo Base"
+    },
+    {
+      "slug": "soap-base-opaque-transparent",
+      "name": "Soap Base – Opaque / Transparent"
+    },
+    {
+      "slug": "soap-base-transparent-opaque",
+      "name": "Soap Base – Transparent / Opaque"
+    },
+    {
+      "slug": "sodium-alginate",
+      "name": "Sodium Alginate",
+      "attributes": {
+        "inci": "Sodium Alginate"
+      }
+    },
+    {
+      "slug": "sodium-benzoate",
+      "name": "Sodium Benzoate",
+      "attributes": {
+        "inci": "Sodium Benzoate"
+      }
+    },
+    {
+      "slug": "sodium-cocoyl-glutamate",
+      "name": "Sodium Cocoyl Glutamate",
+      "attributes": {
+        "inci": "Sodium Cocoyl Glutamate"
+      }
+    },
+    {
+      "slug": "sodium-cocoyl-glutamate-liquid",
+      "name": "Sodium Cocoyl Glutamate – Liquid"
+    },
+    {
+      "slug": "sodium-cocoyl-isethionate-flakes",
+      "name": "Sodium Cocoyl Isethionate – Flakes",
+      "attributes": {
+        "inci": "Sodium Cocoyl Isethionate"
+      }
+    },
+    {
+      "slug": "sodium-cocoyl-isethionate-powder",
+      "name": "Sodium Cocoyl Isethionate – Powder",
+      "attributes": {
+        "inci": "Sodium Cocoyl Isethionate"
+      }
+    },
+    {
+      "slug": "sodium-hydroxide-flakes-98",
+      "name": "Sodium Hydroxide – Flakes 98%",
+      "attributes": {
+        "inci": "Sodium Hydroxide"
+      }
+    },
+    {
+      "slug": "sodium-hydroxide-pellets-98",
+      "name": "Sodium Hydroxide – Pellets 98%",
+      "attributes": {
+        "inci": "Sodium Hydroxide"
+      }
+    },
+    {
+      "slug": "sodium-lactate-60",
+      "name": "Sodium Lactate 60%"
+    },
+    {
+      "slug": "sodium-lauroyl-sarcosinate-liquid",
+      "name": "Sodium Lauroyl Sarcosinate – Liquid"
+    },
+    {
+      "slug": "sodium-lauryl-ether-sulphate-sles",
+      "name": "Sodium Lauryl Ether Sulphate – SLES",
+      "attributes": {
+        "inci": "Sodium Laureth Sulfate"
+      }
+    },
+    {
+      "slug": "sodium-lauryl-sulphate-liquid",
+      "name": "Sodium Lauryl Sulphate – Liquid"
+    },
+    {
+      "slug": "sodium-lauryl-sulphate-powder",
+      "name": "Sodium Lauryl Sulphate – Powder",
+      "attributes": {
+        "inci": "Sodium Lauryl Sulfate"
+      }
+    },
+    {
+      "slug": "sodium-metabisulphite",
+      "name": "Sodium Metabisulphite",
+      "attributes": {
+        "inci": "Sodium Metabisulfite"
+      }
+    },
+    {
+      "slug": "sodium-methylparaben",
+      "name": "Sodium Methylparaben",
+      "attributes": {
+        "inci": "Sodium Methylparaben"
+      }
+    },
+    {
+      "slug": "sodium-pca",
+      "name": "Sodium PCA",
+      "attributes": {
+        "inci": "Sodium PCA"
+      }
+    },
+    {
+      "slug": "sodium-pca-repeated-catalogue-entry",
+      "name": "Sodium PCA – Repeated catalogue entry",
+      "attributes": {
+        "inci": "Sodium PCA"
+      }
+    },
+    {
+      "slug": "sodium-propylparaben",
+      "name": "Sodium Propylparaben",
+      "attributes": {
+        "inci": "Sodium Propylparaben"
+      }
+    },
+    {
+      "slug": "sodium-stearoyl-glutamate",
+      "name": "Sodium Stearoyl Glutamate",
+      "attributes": {
+        "inci": "Sodium Stearoyl Glutamate"
+      }
+    },
+    {
+      "slug": "solagum-ax",
+      "name": "Solagum AX",
+      "attributes": {
+        "inci": "Acacia Senegal Gum and Xanthan Gum"
+      }
+    },
+    {
+      "slug": "sorbic-acid",
+      "name": "Sorbic Acid",
+      "attributes": {
+        "inci": "Sorbic Acid"
+      }
+    },
+    {
+      "slug": "soya-lecithin-liquid",
+      "name": "Soya Lecithin Liquid",
+      "attributes": {
+        "inci": "Lecithin"
+      }
+    },
+    {
+      "slug": "soya-wax",
+      "name": "Soya Wax"
+    },
+    {
+      "slug": "span-20",
+      "name": "Span 20",
+      "attributes": {
+        "inci": "Sorbitan Laurate"
+      }
+    },
+    {
+      "slug": "span-40",
+      "name": "Span 40",
+      "attributes": {
+        "inci": "Sorbitan Palmitate"
+      }
+    },
+    {
+      "slug": "span-60",
+      "name": "Span 60",
+      "attributes": {
+        "inci": "Sorbitan Stearate"
+      }
+    },
+    {
+      "slug": "span-80",
+      "name": "Span 80",
+      "attributes": {
+        "inci": "Sorbitan Oleate"
+      }
+    },
+    {
+      "slug": "spermaceti",
+      "name": "Spermaceti"
+    },
+    {
+      "slug": "squalane",
+      "name": "Squalane",
+      "attributes": {
+        "inci": "Squalane"
+      }
+    },
+    {
+      "slug": "stearic-acid",
+      "name": "Stearic Acid",
+      "attributes": {
+        "inci": "Stearic Acid"
+      }
+    },
+    {
+      "slug": "stearyl-alcohol",
+      "name": "Stearyl Alcohol",
+      "attributes": {
+        "inci": "Stearyl Alcohol"
+      }
+    },
+    {
+      "slug": "sunflower-lecithin-powder",
+      "name": "Sunflower Lecithin Powder",
+      "attributes": {
+        "inci": "Lecithin"
+      }
+    },
+    {
+      "slug": "sunflower-oil",
+      "name": "Sunflower Oil",
+      "attributes": {
+        "inci": "Helianthus Annuus (Sunflower) Seed Oil"
+      }
+    },
+    {
+      "slug": "sunflower-wax",
+      "name": "Sunflower Wax",
+      "attributes": {
+        "inci": "Helianthus Annuus (Sunflower) Seed Wax"
+      }
+    },
+    {
+      "slug": "sunflower-derived-squalene",
+      "name": "Sunflower-derived Squalene",
+      "attributes": {
+        "inci": "Squalene"
+      }
+    },
+    {
+      "slug": "sweet-almond-oil",
+      "name": "Sweet Almond Oil",
+      "attributes": {
+        "inci": "Prunus Amygdalus Dulcis (Sweet Almond) Oil"
+      }
+    },
+    {
+      "slug": "tapioca-starch",
+      "name": "Tapioca Starch",
+      "attributes": {
+        "inci": "Tapioca Starch"
+      }
+    },
+    {
+      "slug": "tartaric-acid-powder",
+      "name": "Tartaric Acid Powder",
+      "attributes": {
+        "inci": "Tartaric Acid"
+      }
+    },
+    {
+      "slug": "tbhq",
+      "name": "TBHQ",
+      "attributes": {
+        "inci": "TBHQ"
+      }
+    },
+    {
+      "slug": "terpin-hydrate-usp",
+      "name": "Terpin Hydrate USP"
+    },
+    {
+      "slug": "terpineol-bp",
+      "name": "Terpineol BP",
+      "attributes": {
+        "inci": "Terpineol"
+      }
+    },
+    {
+      "slug": "thymol-bp",
+      "name": "Thymol (BP)",
+      "attributes": {
+        "inci": "Thymol"
+      }
+    },
+    {
+      "slug": "triethanolamine",
+      "name": "Triethanolamine",
+      "attributes": {
+        "inci": "Triethanolamine"
+      }
+    },
+    {
+      "slug": "triethanolamine-lauryl-sulphate",
+      "name": "Triethanolamine Lauryl Sulphate",
+      "attributes": {
+        "inci": "TEA-Lauryl Sulfate"
+      }
+    },
+    {
+      "slug": "tween-20",
+      "name": "Tween 20",
+      "attributes": {
+        "inci": "Polysorbate 20"
+      }
+    },
+    {
+      "slug": "tween-60",
+      "name": "Tween 60",
+      "attributes": {
+        "inci": "Polysorbate 60"
+      }
+    },
+    {
+      "slug": "tween-80",
+      "name": "Tween 80",
+      "attributes": {
+        "inci": "Polysorbate 80"
+      }
+    },
+    {
+      "slug": "unrefined-sal-butter",
+      "name": "Unrefined Sal Butter",
+      "attributes": {
+        "inci": "Shorea Robusta Seed Butter"
+      }
+    },
+    {
+      "slug": "unrefined-shea-butter",
+      "name": "Unrefined Shea Butter",
+      "attributes": {
+        "inci": "Butyrospermum Parkii (Shea) Butter"
+      }
+    },
+    {
+      "slug": "virgin-cold-pressed-coconut-oil",
+      "name": "Virgin Cold-Pressed Coconut Oil",
+      "attributes": {
+        "inci": "Cocos Nucifera (Coconut) Oil"
+      }
+    },
+    {
+      "slug": "virgin-olive-oil",
+      "name": "Virgin Olive Oil",
+      "attributes": {
+        "inci": "Olea Europaea (Olive) Fruit Oil"
+      }
+    },
+    {
+      "slug": "walnut-oil",
+      "name": "Walnut Oil",
+      "attributes": {
+        "inci": "Juglans Regia (Walnut) Seed Oil"
+      }
+    },
+    {
+      "slug": "walnut-shell-granules",
+      "name": "Walnut Shell Granules"
+    },
+    {
+      "slug": "watermelon-seed-oil",
+      "name": "Watermelon Seed Oil",
+      "attributes": {
+        "inci": "Citrullus Lanatus (Watermelon) Seed Oil"
+      }
+    },
+    {
+      "slug": "wheat-germ-oil",
+      "name": "Wheat Germ Oil",
+      "attributes": {
+        "inci": "Triticum Vulgare (Wheat) Germ Oil"
+      }
+    },
+    {
+      "slug": "wheat-germ-oil-bp",
+      "name": "Wheat Germ Oil (BP)",
+      "attributes": {
+        "inci": "Triticum Vulgare (Wheat) Germ Oil"
+      }
+    },
+    {
+      "slug": "white-beeswax-refined",
+      "name": "White Beeswax – Refined",
+      "attributes": {
+        "inci": "Cera Alba"
+      }
+    },
+    {
+      "slug": "white-carnauba-wax",
+      "name": "White Carnauba Wax",
+      "attributes": {
+        "inci": "Copernicia Cerifera (Carnauba) Wax"
+      }
+    },
+    {
+      "slug": "white-dextrin",
+      "name": "White Dextrin",
+      "attributes": {
+        "inci": "Dextrin"
+      }
+    },
+    {
+      "slug": "white-petroleum-jelly",
+      "name": "White Petroleum Jelly",
+      "attributes": {
+        "inci": "Petrolatum"
+      }
+    },
+    {
+      "slug": "xanthan-gum",
+      "name": "Xanthan Gum",
+      "attributes": {
+        "inci": "Xanthan Gum"
+      }
+    },
+    {
+      "slug": "yellow-beeswax",
+      "name": "Yellow Beeswax",
+      "attributes": {
+        "inci": "Cera Flava"
+      }
+    },
+    {
+      "slug": "zpto-zinc-pyrithione",
+      "name": "ZPTO – Zinc Pyrithione",
+      "attributes": {
+        "inci": "Zinc Pyrithione"
+      }
+    }
+  ]
+}

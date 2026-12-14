@@ -39,15 +39,13 @@ describe("catalog data", () => {
     expect(empty).toEqual([]);
   });
 
-  it("keeps internal attributes out of every public listing column", () => {
-    const internal = Object.entries(catalog.attributeDefinitions)
-      .filter(([, definition]) => definition.visibility === "internal")
-      .map(([key]) => key);
-    expect(internal).toContain("activity");
-    for (const product of catalog.products) {
-      for (const attribute of catalog.getPublicAttributes(product))
-        expect(internal).not.toContain(attribute.key);
+  it("shows INCI names on the product page only, never with a verification note", () => {
+    for (const segment of catalog.segments) {
+      expect(segment.listingAttributes).not.toContain("inci");
+      expect(segment.filterAttributes).not.toContain("inci");
     }
+    const flagged = catalog.products.filter((p) => /[[\]]/.test(p.attributes?.inci ?? ""));
+    expect(flagged.map((p) => p.slug)).toEqual([]);
   });
 
   it("does not mention supplier names", () => {

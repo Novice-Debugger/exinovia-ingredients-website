@@ -16,7 +16,7 @@
       "icon": "droplet",
       "accent": "#93651E",
       "summary": "Essential oil ingredients, subject to product-specific suitability.",
-      "description": "Essential oils, absolutes, mint products, aroma chemicals, spice oils and oleoresins for fragrance, aromatherapy and formulation applications."
+      "description": "Essential oils and other volatile aromatic oils for fragrance and formulation applications."
     },
     {
       "id": "herbal-extracts",
@@ -25,9 +25,7 @@
       "icon": "leaf",
       "accent": "#4C7047",
       "summary": "Botanical and herbal ingredient offerings.",
-      "description": "Herbal extracts, botanical powders and aloe vera ingredients, identified by botanical name, plant part and chemical marker.",
-      "listingAttributes": ["botanicalName", "partUsed", "marker"],
-      "filterAttributes": ["partUsed"]
+      "description": "Botanical extracts, powders, oleoresins, infusions and absolutes, with specifications confirmed at quotation."
     },
     {
       "id": "nutraceuticals",
@@ -36,8 +34,7 @@
       "icon": "pill",
       "accent": "#24756D",
       "summary": "Ingredients for relevant nutraceutical applications.",
-      "description": "Botanical and algal ingredients standardised to defined levels of active compounds, supplied as powders, oils or oleoresins.",
-      "listingAttributes": ["botanicalName", "standardisedFor"]
+      "description": "Nutrition-led actives, many standardised to defined levels of active compounds, supplied as powders, oils or oleoresins."
     },
     {
       "id": "vitamins",
@@ -55,118 +52,38 @@
       "icon": "mountain",
       "accent": "#626C7A",
       "summary": "Mineral ingredients of confirmed grades and specifications.",
-      "description": "Mineral salts, mineral powders, cosmetic clays and earths, with grades and specifications confirmed at quotation."
+      "description": "Mineral salts, mineral powders, cosmetic clays and earths, and plant-sourced mineral grades, with grades and specifications confirmed at quotation."
     }
   ],
   "categories": [
     {
-      "slug": "skin-hair-actives",
-      "name": "Skin & Hair Actives",
-      "segment": "cosmetics-personal-care"
-    },
-    {
-      "slug": "emulsifiers-conditioners",
-      "name": "Emulsifiers & Conditioners",
-      "segment": "cosmetics-personal-care"
-    },
-    {
-      "slug": "surfactants",
-      "name": "Surfactants & Cleansing Agents",
-      "segment": "cosmetics-personal-care"
-    },
-    {
-      "slug": "preservatives-antioxidants",
-      "name": "Preservatives & Antioxidants",
-      "segment": "cosmetics-personal-care"
-    },
-    {
-      "slug": "thickeners-gums",
-      "name": "Thickeners, Gums & Polymers",
-      "segment": "cosmetics-personal-care"
-    },
-    {
-      "slug": "emollients-humectants",
-      "name": "Emollients, Humectants & Fatty Acids",
-      "segment": "cosmetics-personal-care"
-    },
-    {
-      "slug": "carrier-oils",
-      "name": "Carrier & Base Oils",
-      "segment": "cosmetics-personal-care"
-    },
-    {
-      "slug": "butters-waxes",
-      "name": "Butters & Waxes",
-      "segment": "cosmetics-personal-care"
-    },
-    {
-      "slug": "uv-filters-pigments",
-      "name": "UV Filters & Pigments",
-      "segment": "cosmetics-personal-care"
-    },
-    {
-      "slug": "exfoliants",
-      "name": "Exfoliants & Texturising Agents",
-      "segment": "cosmetics-personal-care"
-    },
-    {
-      "slug": "acids-alkalis-salts",
-      "name": "Acids, Alkalis & pH Adjusters",
-      "segment": "cosmetics-personal-care"
-    },
-    {
-      "slug": "solvents",
-      "name": "Solvents & Process Liquids",
-      "segment": "cosmetics-personal-care"
-    },
-    {
-      "slug": "ready-bases",
-      "name": "Ready Bases",
-      "segment": "cosmetics-personal-care"
-    },
-    {
-      "slug": "lab-supplies",
-      "name": "Formulation Lab Supplies",
+      "slug": "cosmetics-personal-care",
+      "name": "Cosmetics & Personal Care Ingredients",
       "segment": "cosmetics-personal-care"
     },
     {
       "slug": "essential-oils",
-      "name": "Essential Oils & Absolutes",
-      "segment": "essential-oils"
-    },
-    {
-      "slug": "mint-aroma-chemicals",
-      "name": "Mint Products & Aroma Chemicals",
-      "segment": "essential-oils"
-    },
-    {
-      "slug": "spice-oils-oleoresins",
-      "name": "Spice Oils & Oleoresins",
+      "name": "Essential Oils",
       "segment": "essential-oils"
     },
     {
       "slug": "herbal-extracts",
-      "name": "Herbal Extracts & Botanicals",
+      "name": "Herbal Extracts",
       "segment": "herbal-extracts"
     },
     {
-      "slug": "standardised-actives",
-      "name": "Standardised Actives",
+      "slug": "nutraceuticals",
+      "name": "Nutraceutical Ingredients",
       "segment": "nutraceuticals"
     },
     {
       "slug": "vitamins",
-      "name": "Vitamins & Vitamin Derivatives",
+      "name": "Vitamins",
       "segment": "vitamins"
     },
     {
       "slug": "minerals",
-      "name": "Minerals & Mineral Salts",
-      "segment": "minerals"
-    },
-    {
-      "slug": "clays-earths",
-      "name": "Cosmetic Clays & Earths",
+      "name": "Minerals",
       "segment": "minerals"
     }
   ]
