@@ -216,7 +216,8 @@
       "icon": "leaf",
       "summary": "Plant extracts and powders, identified by botanical name and marker.",
       "description": "Herbal extracts, botanical powders and aloe vera ingredients. Each extract is identified by its botanical source, the plant part used and its chemical markers; specifications are confirmed at quotation.",
-      "listingAttributes": ["botanicalName", "partUsed", "marker"]
+      "listingAttributes": ["botanicalName", "partUsed", "marker"],
+      "filterAttributes": ["partUsed"]
     },
     {
       "slug": "standardised-actives",

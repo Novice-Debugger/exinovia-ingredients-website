@@ -13,7 +13,7 @@
   --color-primary-foreground: #ffffff;
 
   --color-accent: #21a8c1; /* Exinovia Cyan: decorative, large or on-dark use only (2.8:1 on white) */
-  --color-accent-strong: #0f7a90; /* cyan for text on white (5:1) */
+  --color-accent-strong: #0e7286; /* cyan for text: 5.6:1 on white, 4.9:1 on accent-soft */
   --color-accent-soft: #e3f5f8;
 
   --color-ink: #1f2328; /* headings and strong text */
@@ -30,7 +30,8 @@
   --color-success-soft: #e6f5ee;
   --color-danger: #b42318;
   --color-danger-soft: #fdecea;
-  --color-whatsapp: #1fa855;
+  --color-whatsapp: #1fa855; /* button fill only */
+  --color-whatsapp-strong: #15803d; /* WhatsApp text links (5:1 on white) */
 
   /* Typography (WS06): Red Hat Display headings, Red Hat Text body, Red Hat Mono identifiers,
      Fraunces italic for selective editorial expression only. */
@@ -60,6 +61,28 @@
   background-size: 69.282px 120px;
 }
 
+/*
+ * Motion (Blueprint WS06 "Reveal"): content eases in as it scrolls into view. Progressive
+ * enhancement only: without scroll-driven animation support, or with reduced motion requested,
+ * content is simply shown. Never used on search, listings or enquiry forms.
+ */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+  }
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -86,9 +109,14 @@
     scroll-margin-top: 6rem;
   }
 
+  /* Focus ring meets the 3:1 non-text contrast minimum (WCAG 2.2 AA) on light and dark sections. */
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-strong);
     outline-offset: 2px;
+  }
+
+  :is(.bg-primary, .bg-brand-gradient) :focus-visible {
+    outline-color: #fff;
   }
 
   ::selection {

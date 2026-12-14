@@ -16,7 +16,7 @@ export function CtaBand({
 }) {
   return (
     <Container className="mt-20 sm:mt-24">
-      <div className="relative overflow-hidden rounded-3xl bg-brand-gradient px-6 py-12 text-center sm:px-12 sm:py-16">
+      <div className="relative reveal overflow-hidden rounded-3xl bg-brand-gradient px-6 py-12 text-center sm:px-12 sm:py-16">
         <div className="absolute inset-0 bg-molecule-pattern opacity-60" aria-hidden="true" />
         <div className="relative">
           <h2 className="text-2xl font-bold text-white sm:text-3xl">{title}</h2>

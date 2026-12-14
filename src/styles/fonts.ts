@@ -21,6 +21,8 @@ export const technicalFont = Red_Hat_Mono({
   subsets: ["latin"],
   variable: "--font-technical",
   display: "swap",
+  // Small labels only: not worth competing with the page's main fonts for early bandwidth.
+  preload: false,
 });
 
 /** Signature editorial accent (SemiBold Italic). Never for navigation, titles, specifications or forms. */
@@ -30,6 +32,7 @@ export const editorialFont = Fraunces({
   weight: ["600"],
   variable: "--font-editorial",
   display: "swap",
+  preload: false,
 });
 
 export const fontVariables = [headingFont, bodyFont, technicalFont, editorialFont]

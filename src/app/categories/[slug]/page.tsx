@@ -1,21 +1,20 @@
+import { pageContent } from "@content/pages/pages";
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { CategoryNav } from "@/components/catalog/category-nav";
 import { CategoryProductList } from "@/components/catalog/category-product-list";
 import { SegmentEyebrow } from "@/components/catalog/segment-eyebrow";
 import { CtaBand } from "@/components/layout/cta-band";
-import { PageHeader, PageHeaderSkeleton } from "@/components/layout/page-header";
+import { PageHeader } from "@/components/layout/page-header";
+import { CatalogueCapabilities } from "@/components/sections/catalogue-capabilities";
 import { CatalogueNotice } from "@/components/sections/catalogue-notice";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
-import { Skeleton } from "@/components/ui/skeleton";
 import { getCatalog } from "@/lib/catalog";
+import type { Category } from "@/lib/catalog/catalog";
 import { segmentHref } from "@/lib/catalog/links";
 import { resolveCategory } from "@/lib/catalog/route-params";
 import { toListing } from "@/lib/catalog/view-models";
 import { pageMetadata } from "@/lib/seo";
-
-type Params = PageProps<"/categories/[slug]">["params"];
 
 export function generateStaticParams() {
   return getCatalog().categories.map((category) => ({ slug: category.slug }));
@@ -33,43 +32,36 @@ export async function generateMetadata({
 }
 
 /**
- * The page itself never awaits `params`: layout, sidebar and CTA are part of the instant App Shell,
- * and only the category-specific sections stream in behind skeletons on client navigation.
- * (Every category is prerendered, so a full page load still gets complete HTML.)
+ * Every category is prerendered (generateStaticParams), so the page renders in one pass with no
+ * Suspense fallbacks. React reveals streamed boundaries about 300 ms after first paint, so a header
+ * skeleton here made the page jump on phones (CLS ≈ 0.12, over the Blueprint's 0.1 target).
+ * Client navigations stay fast because each category page is prefetched whole.
  */
-export default function CategoryPage({ params }: PageProps<"/categories/[slug]">) {
+export const instant = false;
+
+export default async function CategoryPage({ params }: PageProps<"/categories/[slug]">) {
+  const category = await resolveCategory(params);
   return (
     <>
-      <Suspense fallback={<PageHeaderSkeleton />}>
-        <CategoryHeader params={params} />
-      </Suspense>
+      <CategoryHeader category={category} />
 
       <Container className="grid gap-10 py-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:py-12">
         <aside className="hidden lg:block">
-          <Suspense fallback={<CategoryNav />}>
-            <ActiveCategoryNav params={params} />
-          </Suspense>
+          <CategoryNav activeSlug={category.slug} />
         </aside>
         <div>
-          <Suspense fallback={<ProductListSkeleton />}>
-            <CategoryProducts params={params} />
-          </Suspense>
+          <CategoryProductList {...toListing(getCatalog(), category.slug)} label={category.name} />
           <CatalogueNotice className="mt-6" />
+          <CatalogueCapabilities />
         </div>
       </Container>
 
-      <CtaBand
-        title="Requirement not listed?"
-        body="Explore ingredient possibilities beyond the catalogue. Share the ingredient, specification and quantity, and we will evaluate suitable sourcing options."
-        primary={{ label: "Explore Custom Sourcing", href: "/custom-sourcing" }}
-        secondary={{ label: "Request a Quotation", href: "/quote" }}
-      />
+      <CtaBand {...pageContent.catalogue.sourcingInvite} />
     </>
   );
 }
 
-async function CategoryHeader({ params }: { params: Params }) {
-  const category = await resolveCategory(params);
+function CategoryHeader({ category }: { category: Category }) {
   const catalog = getCatalog();
   const segment = catalog.getSegment(category.segment);
   return (
@@ -91,39 +83,5 @@ async function CategoryHeader({ params }: { params: Params }) {
         <Badge tone="accent">Adaptable packaging</Badge>
       </div>
     </PageHeader>
-  );
-}
-
-async function ActiveCategoryNav({ params }: { params: Params }) {
-  const category = await resolveCategory(params);
-  return <CategoryNav activeSlug={category.slug} />;
-}
-
-async function CategoryProducts({ params }: { params: Params }) {
-  const category = await resolveCategory(params);
-  const { columns, rows } = toListing(getCatalog(), category.slug);
-  return <CategoryProductList rows={rows} columns={columns} categoryName={category.name} />;
-}
-
-function ProductListSkeleton() {
-  return (
-    <div>
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <Skeleton className="h-11 w-full max-w-sm rounded-lg" />
-        <Skeleton className="hidden h-4 w-24 sm:block" />
-      </div>
-      <div className="divide-y divide-line overflow-hidden rounded-card border border-line">
-        {Array.from({ length: 8 }, (_, i) => (
-          <div key={i} className="flex items-center justify-between gap-4 px-4 py-4">
-            <div className="flex-1 space-y-2">
-              <Skeleton className="h-4 w-48" />
-              <Skeleton className="h-3 w-32" />
-            </div>
-            <Skeleton className="h-9 w-20 rounded-full" />
-          </div>
-        ))}
-      </div>
-      <span className="sr-only">Loading products…</span>
-    </div>
   );
 }

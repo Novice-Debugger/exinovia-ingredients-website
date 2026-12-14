@@ -164,7 +164,10 @@ export default function HomePage() {
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {homeContent.capabilities.items.map((item) => (
-            <div key={item.pillar} className="flex flex-col rounded-card border border-line p-6">
+            <div
+              key={item.pillar}
+              className="flex reveal flex-col rounded-card border border-line p-6"
+            >
               <span className="inline-flex size-11 items-center justify-center rounded-xl bg-primary-soft text-primary">
                 <Icon name={item.icon} className="size-5" />
               </span>
@@ -186,14 +189,14 @@ export default function HomePage() {
 
       {/* Lifecycle */}
       <section className="mt-24 bg-surface py-20">
-        <Container>
+        <Container className="reveal">
           <EyebrowHeading {...homeContent.lifecycle} className="mb-12" />
           <Lifecycle stages={brand.lifecycle.stages} />
         </Container>
       </section>
 
       {/* Approach */}
-      <Container className="mt-24">
+      <Container className="mt-24 reveal">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <EyebrowHeading
             eyebrow={homeContent.approach.eyebrow}
@@ -212,7 +215,7 @@ export default function HomePage() {
 
       {/* Corporate confidence */}
       <section className="mt-24 bg-surface py-20">
-        <Container className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <Container className="grid reveal items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
             <p className="text-sm font-semibold tracking-wide text-accent-strong uppercase">
               {homeContent.corporate.eyebrow}
@@ -245,7 +248,7 @@ export default function HomePage() {
         <EyebrowHeading {...homeContent.customers} className="mb-10" />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {brand.customers.map((customer) => (
-            <div key={customer.title} className="rounded-card border border-line p-5">
+            <div key={customer.title} className="reveal rounded-card border border-line p-5">
               <Icon name={customer.icon} className="size-5 text-primary" />
               <h3 className="mt-4 font-semibold text-ink">{customer.title}</h3>
               <p className="mt-1 text-sm font-medium text-accent-strong">{customer.message}</p>
@@ -262,7 +265,7 @@ export default function HomePage() {
       </Container>
 
       {/* Philosophy */}
-      <div className="mt-24">
+      <div className="mt-24 reveal">
         <ThreeE
           eyebrow={homeContent.philosophy.eyebrow}
           subtitle={homeContent.philosophy.subtitle}
@@ -270,7 +273,7 @@ export default function HomePage() {
       </div>
 
       {/* Custom sourcing */}
-      <Container className="mt-20">
+      <Container className="mt-20 reveal">
         <div className="flex flex-col items-start justify-between gap-6 rounded-card border border-line p-8 sm:p-10 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
             <h2 className="text-2xl font-bold text-ink">{homeContent.customSourcing.title}</h2>

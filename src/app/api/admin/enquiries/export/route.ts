@@ -8,6 +8,7 @@ export async function GET(request: Request) {
     status: url.searchParams.get("status") || undefined,
     kind: url.searchParams.get("kind") || undefined,
     query: url.searchParams.get("q") || undefined,
+    delivery: url.searchParams.get("delivery") === "failed" ? "failed" : undefined,
     limit: 1000,
   });
   const date = new Date().toISOString().slice(0, 10);

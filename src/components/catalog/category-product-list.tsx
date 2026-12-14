@@ -1,10 +1,10 @@
 "use client";
 
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
 import { controlStyles } from "@/components/ui/form-controls";
-import type { ListingColumn, ListingRow } from "@/lib/catalog/view-models";
+import type { ListingColumn, ListingFacet, ListingRow } from "@/lib/catalog/view-models";
 import { normalize } from "@/lib/catalog/search";
 import { cn } from "@/lib/utils";
 
@@ -32,17 +32,26 @@ function OptionChips({ values }: { values?: string[] }) {
   );
 }
 
+/**
+ * Searchable, filterable ingredient listing for category and segment pages. Filters come from the
+ * data (`ListingFacet`); clearing them restores the full list (Blueprint WS05 search rules).
+ */
 export function CategoryProductList({
   rows,
   columns,
-  categoryName,
+  facets = [],
+  label,
 }: {
   rows: ListingRow[];
   columns: ListingColumn[];
-  categoryName: string;
+  facets?: ListingFacet[];
+  /** What is being listed, e.g. "Herbal Extracts" (used in the search box label). */
+  label: string;
 }) {
   const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState<Record<string, string>>({});
   const deferred = useDeferredValue(query);
+  const filtersActive = Object.values(selected).some(Boolean);
 
   const haystacks = useMemo(
     () =>
@@ -51,13 +60,21 @@ export function CategoryProductList({
   );
   const visible = useMemo(() => {
     const tokens = normalize(deferred).split(" ").filter(Boolean);
-    if (tokens.length === 0) return rows;
-    return rows.filter((_, i) => tokens.every((t) => haystacks[i]!.includes(t)));
-  }, [deferred, rows, haystacks]);
+    return rows.filter(
+      (row, i) =>
+        tokens.every((t) => haystacks[i]!.includes(t)) &&
+        Object.entries(selected).every(([key, value]) => !value || row.values[key] === value),
+    );
+  }, [deferred, rows, haystacks, selected]);
+
+  const clearAll = () => {
+    setQuery("");
+    setSelected({});
+  };
 
   return (
     <div>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-4 flex flex-wrap items-end gap-3">
         <div className="relative w-full sm:max-w-sm">
           <Search
             className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-subtle"
@@ -67,12 +84,38 @@ export function CategoryProductList({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={`Filter ${categoryName.toLowerCase()}…`}
-            aria-label={`Filter ${categoryName}`}
+            placeholder={`Search ${label.toLowerCase()}…`}
+            aria-label={`Search ${label}`}
             className={controlStyles(false, "h-11 w-full pl-9")}
           />
         </div>
-        <p className="text-sm text-ink-subtle" aria-live="polite">
+        {facets.map((facet) => (
+          <label key={facet.key} className="grid gap-1 text-xs font-semibold text-ink-muted">
+            {facet.label}
+            <select
+              value={selected[facet.key] ?? ""}
+              onChange={(e) => setSelected((s) => ({ ...s, [facet.key]: e.target.value }))}
+              className={controlStyles(false, "h-11 min-w-44 text-sm font-normal text-ink")}
+            >
+              <option value="">All ({rows.length})</option>
+              {facet.options.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.value} ({option.count})
+                </option>
+              ))}
+            </select>
+          </label>
+        ))}
+        {(filtersActive || query) && (
+          <button
+            type="button"
+            onClick={clearAll}
+            className="inline-flex h-11 items-center gap-1 px-1 text-sm font-semibold text-primary hover:underline"
+          >
+            <X className="size-4" aria-hidden="true" /> Clear
+          </button>
+        )}
+        <p className="text-sm text-ink-subtle sm:ml-auto sm:self-center" aria-live="polite">
           {visible.length === rows.length
             ? `${rows.length} ingredients`
             : `${visible.length} of ${rows.length} ingredients`}
@@ -81,9 +124,14 @@ export function CategoryProductList({
 
       {visible.length === 0 ? (
         <p className="rounded-card border border-dashed border-line p-8 text-center text-ink-muted">
-          No ingredients match &ldquo;{query}&rdquo;. Looking for something beyond our catalogue?{" "}
+          {query ? (
+            <>No ingredients match &ldquo;{query}&rdquo;.</>
+          ) : (
+            "No ingredients match these filters."
+          )}{" "}
+          Looking for something beyond our catalogue?{" "}
           <Link
-            href={`/custom-sourcing?q=${encodeURIComponent(query)}`}
+            href={query ? `/custom-sourcing?q=${encodeURIComponent(query)}` : "/custom-sourcing"}
             className="font-semibold text-primary underline"
           >
             Share your ingredient requirements

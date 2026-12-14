@@ -21,6 +21,11 @@ export const attributeDefinitionSchema = z.strictObject({
    * search or emitted in structured data (e.g. unverified traditional-use claims).
    */
   visibility: z.enum(["public", "internal"]).default("public"),
+  /**
+   * Where the attribute appears on the ingredient profile (Blueprint WS06): `identity` under
+   * "01 Identify" (names and identifiers), `characteristics` under "02 Understand".
+   */
+  group: z.enum(["identity", "characteristics"]).default("characteristics"),
 });
 
 export const attributeDefinitionsSchema = z.record(
@@ -57,6 +62,8 @@ export const categorySchema = z.strictObject({
   description: text,
   /** Public attribute keys shown as columns in the category product list. */
   listingAttributes: z.array(z.string()).default([]),
+  /** Public attribute keys offered as filters on the category page (values come from the data). */
+  filterAttributes: z.array(z.string()).default([]),
 });
 
 export const categoriesFileSchema = z.strictObject({

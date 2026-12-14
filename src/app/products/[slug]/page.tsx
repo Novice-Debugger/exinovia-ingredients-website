@@ -1,17 +1,20 @@
 import { company } from "@content/company";
-import { Check, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
+import { type ReactNode, Suspense } from "react";
 import { Breadcrumbs } from "@/components/catalog/breadcrumbs";
 import { ProductCard } from "@/components/catalog/product-card";
 import { ProductEnquiryPanel } from "@/components/enquiry/product-enquiry-panel";
+import { enquiryTabHref } from "@/components/enquiry/product-tabs";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { Skeleton } from "@/components/ui/skeleton";
 import { pageContent } from "@content/pages/pages";
 import { getCatalog } from "@/lib/catalog";
+import { segmentHref } from "@/lib/catalog/links";
 import { resolveProduct } from "@/lib/catalog/route-params";
+import type { PublicAttribute } from "@/lib/catalog/catalog";
 import { toProductSummary } from "@/lib/catalog/view-models";
 import { getContentTokens } from "@/lib/content/tokens";
 import { interpolate } from "@/lib/content/interpolate";
@@ -55,23 +58,14 @@ export default function ProductPage({ params }: PageProps<"/products/[slug]">) {
       </Container>
 
       <Container className="grid gap-10 py-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:py-10">
-        <div>
+        <div className="min-w-0">
           <Suspense fallback={<ProductSummarySkeleton />}>
-            <ProductSummary params={params} />
+            <ProductProfile params={params} />
           </Suspense>
-          <ul className="mt-10 grid gap-3 sm:grid-cols-3">
-            {pageContent.product.assurances.map((point) => (
-              <li
-                key={point}
-                className="flex items-center gap-2 rounded-xl bg-surface px-4 py-3 text-sm font-medium text-ink"
-              >
-                <Check className="size-4 shrink-0 text-success" aria-hidden="true" /> {point}
-              </li>
-            ))}
-          </ul>
+          <EvaluateSection />
         </div>
 
-        <aside className="lg:sticky lg:top-24 lg:self-start">
+        <aside>
           <div className="rounded-card border border-line bg-canvas p-5 shadow-card sm:p-6">
             <h2 id="enquire" className="scroll-mt-28 text-lg font-bold text-ink">
               Enquire About This Ingredient
@@ -110,13 +104,20 @@ async function ProductBreadcrumbs({ params }: { params: Params }) {
   );
 }
 
-async function ProductSummary({ params }: { params: Params }) {
+/**
+ * Ingredient profile, ordered by information depth (Blueprint WS06): 01 Identify, 02 Understand,
+ * then 03 Evaluate (rendered by the page itself, since it is the same for every product).
+ */
+async function ProductProfile({ params }: { params: Params }) {
   const product = await resolveProduct(params);
   const catalog = getCatalog();
   const category = catalog.getCategory(product.category);
   const segment = category ? catalog.getSegment(category.segment) : undefined;
   // Internal attributes (e.g. unverified traditional-use claims) are never displayed.
   const attributes = catalog.getPublicAttributes(product);
+  const identity = attributes.filter((a) => a.group === "identity");
+  const characteristics = attributes.filter((a) => a.group === "characteristics");
+  const { profile } = pageContent.product;
   const intro =
     product.description ??
     interpolate(pageContent.product.introTemplate, {
@@ -150,46 +151,137 @@ async function ProductSummary({ params }: { params: Params }) {
         </div>
       </div>
 
-      <p className="mt-8 max-w-2xl leading-relaxed text-ink-muted">{intro}</p>
+      <ProfileSection id="identify" step={profile.identify.step} title={profile.identify.title}>
+        <p className="max-w-2xl leading-relaxed text-ink-muted">{intro}</p>
+        <DetailList>
+          {category && (
+            <DetailRow label="Category">
+              <Link href={`/categories/${category.slug}`} className="text-primary hover:underline">
+                {category.name}
+              </Link>
+              {segment && segmentHref(catalog, segment) !== `/categories/${category.slug}` && (
+                <>
+                  {" · "}
+                  <Link
+                    href={segmentHref(catalog, segment)}
+                    className="text-primary hover:underline"
+                  >
+                    {segment.name}
+                  </Link>
+                </>
+              )}
+            </DetailRow>
+          )}
+          {product.options && (
+            <DetailRow label={`Available ${product.options.label.toLowerCase()}s`}>
+              <span className="flex flex-wrap gap-1.5">
+                {product.options.values.map((value) => (
+                  <span
+                    key={value}
+                    className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary"
+                  >
+                    {value}
+                  </span>
+                ))}
+              </span>
+            </DetailRow>
+          )}
+          <AttributeRows attributes={identity} />
+        </DetailList>
+      </ProfileSection>
 
-      {(attributes.length > 0 || product.options) && (
-        <section aria-labelledby="specs-heading" className="mt-10">
-          <h2 id="specs-heading" className="text-lg font-bold text-ink">
-            Ingredient details
-          </h2>
-          <dl className="mt-4 divide-y divide-line overflow-hidden rounded-card border border-line">
-            {product.options && (
-              <div className="grid gap-1 px-4 py-3 sm:grid-cols-[12rem_1fr] sm:gap-4">
-                <dt className="text-sm text-ink-muted">{product.options.label} options</dt>
-                <dd className="flex flex-wrap gap-1.5">
-                  {product.options.values.map((value) => (
-                    <span
-                      key={value}
-                      className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary"
-                    >
-                      {value}
-                    </span>
-                  ))}
-                </dd>
-              </div>
-            )}
-            {attributes.map((attribute) => (
-              <div
-                key={attribute.key}
-                className="grid gap-1 px-4 py-3 sm:grid-cols-[12rem_1fr] sm:gap-4"
-              >
-                <dt className="text-sm text-ink-muted">{attribute.label}</dt>
-                <dd className={cn("text-sm text-ink", attribute.italic && "italic")}>
-                  {attribute.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
-
-      <CatalogueNotice className="mt-6" />
+      <ProfileSection
+        id="understand"
+        step={profile.understand.step}
+        title={profile.understand.title}
+      >
+        <DetailList>
+          <AttributeRows attributes={characteristics} />
+          {category && (
+            <DetailRow label={profile.understand.contextLabel}>
+              <span className="text-ink-muted">{category.description}</span>
+            </DetailRow>
+          )}
+        </DetailList>
+      </ProfileSection>
     </>
+  );
+}
+
+function ProfileSection({
+  id,
+  step,
+  title,
+  children,
+}: {
+  id: string;
+  step: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section aria-labelledby={`${id}-heading`} className="mt-10 border-t border-line pt-8">
+      <p className="font-mono text-xs font-semibold tracking-widest text-accent-strong uppercase">
+        {step}
+      </p>
+      <h2 id={`${id}-heading`} className="mt-1 mb-4 text-xl font-bold text-ink">
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+function DetailList({ children }: { children: ReactNode }) {
+  return (
+    <dl className="mt-4 divide-y divide-line overflow-hidden rounded-card border border-line">
+      {children}
+    </dl>
+  );
+}
+
+function DetailRow({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="grid gap-1 px-4 py-3 sm:grid-cols-[12rem_1fr] sm:gap-4">
+      <dt className="text-sm text-ink-muted">{label}</dt>
+      <dd className="text-sm text-ink">{children}</dd>
+    </div>
+  );
+}
+
+function AttributeRows({ attributes }: { attributes: PublicAttribute[] }) {
+  return attributes.map((attribute) => (
+    <DetailRow key={attribute.key} label={attribute.label}>
+      <span className={cn(attribute.italic && "italic")}>{attribute.value}</span>
+    </DetailRow>
+  ));
+}
+
+/** 03 Evaluate: the same for every product, so it is part of the instant App Shell. */
+function EvaluateSection() {
+  const { evaluate } = pageContent.product.profile;
+  return (
+    <ProfileSection id="evaluate" step={evaluate.step} title={evaluate.title}>
+      <p className="max-w-2xl leading-relaxed text-ink-muted">{evaluate.intro}</p>
+      <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+        {evaluate.items.map((item) => (
+          <li key={item.title} className="flex gap-3 rounded-card border border-line p-4">
+            <Icon name={item.icon} className="mt-0.5 size-5 shrink-0 text-primary" />
+            <div className="min-w-0">
+              <h3 className="font-semibold text-ink">{item.title}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-ink-muted">{item.body}</p>
+              <a
+                href={enquiryTabHref(item.action.tab)}
+                className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+              >
+                {item.action.label} <ArrowRight className="size-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <CatalogueNotice className="mt-6" />
+    </ProfileSection>
   );
 }
 
@@ -221,7 +313,7 @@ function TalkToUs({ productName }: { productName?: string }) {
           href={whatsappLink(whatsapp, message)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 font-semibold text-whatsapp hover:underline"
+          className="inline-flex items-center gap-1.5 font-semibold text-whatsapp-strong hover:underline"
         >
           <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp
         </a>
@@ -272,9 +364,13 @@ function ProductSummarySkeleton() {
           <Skeleton className="h-4 w-64" />
         </div>
       </div>
-      <Skeleton className="mt-8 h-4 w-full max-w-2xl" />
-      <Skeleton className="mt-2 h-4 w-full max-w-xl" />
-      <Skeleton className="mt-10 h-28 w-full rounded-card" />
+      {[0, 1].map((i) => (
+        <div key={i} className="mt-10 border-t border-line pt-8">
+          <Skeleton className="h-3 w-24" />
+          <Skeleton className="mt-2 h-6 w-56" />
+          <Skeleton className="mt-5 h-28 w-full rounded-card" />
+        </div>
+      ))}
       <span className="sr-only">Loading product…</span>
     </div>
   );

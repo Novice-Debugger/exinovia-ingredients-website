@@ -11,7 +11,7 @@ export function SegmentCard({ segment, href }: { segment: Segment; href: string 
     <Link
       href={href}
       style={{ "--segment-accent": segment.accent } as CSSProperties}
-      className="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-canvas p-6 transition-all hover:shadow-lift"
+      className="group relative flex h-full reveal flex-col overflow-hidden rounded-card border border-line bg-canvas p-6 transition-all hover:shadow-lift"
     >
       <span
         aria-hidden="true"

@@ -1,4 +1,4 @@
-import { Download } from "lucide-react";
+import { AlertTriangle, Download } from "lucide-react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -40,14 +40,52 @@ export default function EnquiriesPage({ searchParams }: PageProps<"/admin/enquir
 async function EnquiryList({ searchParams }: { searchParams: SearchParams }) {
   await connection();
   const params = await searchParams;
-  const filter = { status: one(params.status), kind: one(params.kind), query: one(params.q) };
-  const records = await getEnquiryStore().list({ ...filter, limit: 300 });
+  const filter = {
+    status: one(params.status),
+    kind: one(params.kind),
+    query: one(params.q),
+    delivery: one(params.delivery) === "failed" ? ("failed" as const) : undefined,
+  };
+  const store = getEnquiryStore();
+  const [records, failed] = await Promise.all([
+    store.list({ ...filter, limit: 300 }),
+    store.list({ delivery: "failed", limit: 300 }),
+  ]);
   const exportQuery = new URLSearchParams(
-    Object.entries(filter).filter((e): e is [string, string] => !!e[1]),
+    Object.entries({
+      status: filter.status,
+      kind: filter.kind,
+      q: filter.query,
+      delivery: filter.delivery,
+    }).filter((e): e is [string, string] => !!e[1]),
   ).toString();
 
   return (
     <>
+      {failed.length > 0 && !filter.delivery && (
+        <div
+          role="status"
+          className="mt-6 flex flex-wrap items-start gap-3 rounded-card border border-danger/30 bg-danger-soft p-4 text-sm text-ink"
+        >
+          <AlertTriangle className="mt-0.5 size-5 shrink-0 text-danger" aria-hidden="true" />
+          <p className="min-w-0 flex-1">
+            <strong>
+              {failed.length === 1
+                ? "1 enquiry has an email that failed to send."
+                : `${failed.length} enquiries have an email that failed to send.`}
+            </strong>{" "}
+            The enquiries are saved here. Contact the customers directly, and check the mail
+            settings in Vercel if this keeps happening.
+          </p>
+          <Link
+            href="/admin/enquiries?delivery=failed"
+            className="font-semibold whitespace-nowrap text-danger underline"
+          >
+            Show them
+          </Link>
+        </div>
+      )}
+
       <form className="mt-6 flex flex-wrap items-end gap-3" action="/admin/enquiries">
         <input
           name="q"
@@ -82,6 +120,16 @@ async function EnquiryList({ searchParams }: { searchParams: SearchParams }) {
             </option>
           ))}
         </select>
+        <label className="flex h-10 items-center gap-2 text-sm text-ink">
+          <input
+            type="checkbox"
+            name="delivery"
+            value="failed"
+            defaultChecked={filter.delivery === "failed"}
+            className="size-4 accent-primary"
+          />
+          Email problems only
+        </label>
         <button className="h-10 rounded-control bg-primary px-4 text-sm font-semibold text-white">
           Filter
         </button>
@@ -134,7 +182,12 @@ async function EnquiryList({ searchParams }: { searchParams: SearchParams }) {
                     </Link>
                     {r.teamNotification === "failed" && (
                       <span className="mt-1 block w-fit rounded bg-danger-soft px-1.5 text-[11px] font-semibold text-danger">
-                        Email failed
+                        Team email failed
+                      </span>
+                    )}
+                    {r.customerAcknowledgement === "failed" && (
+                      <span className="mt-1 block w-fit rounded bg-danger-soft px-1.5 text-[11px] font-semibold text-danger">
+                        Confirmation failed
                       </span>
                     )}
                   </td>
