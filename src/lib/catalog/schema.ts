@@ -47,23 +47,21 @@ export const segmentSchema = z.strictObject({
   summary: text,
   /** Longer introduction for the segment page. */
   description: text,
+  /** Public attribute keys shown as columns in the segment's ingredient list. */
+  listingAttributes: z.array(z.string()).default([]),
+  /** Public attribute keys offered as filters on the segment page (values come from the data). */
+  filterAttributes: z.array(z.string()).default([]),
 });
 
+/**
+ * A product group. Groups organise the product files (one file per group) and their names act as
+ * extra search keywords, but they are not shown on the website: customers browse the segments.
+ */
 export const categorySchema = z.strictObject({
   slug: slugSchema,
   name: text,
   /** `id` of a segment in the same file. */
   segment: slugSchema,
-  /** Icon name from `src/components/ui/icon.tsx`. Unknown names fall back to a default icon. */
-  icon: text,
-  /** One-line summary for cards. */
-  summary: text,
-  /** Longer introduction shown on the category page. */
-  description: text,
-  /** Public attribute keys shown as columns in the category product list. */
-  listingAttributes: z.array(z.string()).default([]),
-  /** Public attribute keys offered as filters on the category page (values come from the data). */
-  filterAttributes: z.array(z.string()).default([]),
 });
 
 export const categoriesFileSchema = z.strictObject({

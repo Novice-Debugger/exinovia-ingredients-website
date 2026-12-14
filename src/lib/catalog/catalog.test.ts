@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CatalogValidationError, createCatalog, type CatalogSource } from "./catalog";
-import { toListing, toSegmentListing } from "./view-models";
+import { toListing, toSearchDocument } from "./view-models";
 
 const base = (): CatalogSource => ({
   attributes: {
@@ -18,6 +18,7 @@ const base = (): CatalogSource => ({
         accent: "#123456",
         summary: "s",
         description: "d",
+        listingAttributes: ["botanicalName"],
       },
       {
         id: "vitamins",
@@ -30,23 +31,9 @@ const base = (): CatalogSource => ({
       },
     ],
     categories: [
-      {
-        slug: "oils",
-        name: "Oils",
-        segment: "naturals",
-        icon: "droplet",
-        summary: "Oils.",
-        description: "All the oils.",
-        listingAttributes: ["botanicalName"],
-      },
-      {
-        slug: "vitamins",
-        name: "Vitamins",
-        segment: "vitamins",
-        icon: "atom",
-        summary: "s",
-        description: "d",
-      },
+      { slug: "oils", name: "Oils", segment: "naturals" },
+      { slug: "butters", name: "Butters", segment: "naturals" },
+      { slug: "vitamins", name: "Vitamins", segment: "vitamins" },
     ],
   },
   productFiles: [
@@ -80,6 +67,13 @@ const base = (): CatalogSource => ({
         products: [{ slug: "vitamin-e-oil", name: "Vitamin E Oil", alsoListedIn: ["oils"] }],
       },
     },
+    {
+      file: "butters.json",
+      data: {
+        category: "butters",
+        products: [{ slug: "shea-butter", name: "Shea Butter" }],
+      },
+    },
   ],
 });
 
@@ -108,10 +102,14 @@ describe("createCatalog", () => {
       "almond-oil",
       "neem-oil",
       "rose-oil",
+      "shea-butter",
       "vitamin-e-oil",
     ]);
     expect(catalog.getProduct("rose-oil")?.category).toBe("oils");
-    expect(catalog.getCategoriesInSegment("naturals").map((c) => c.slug)).toEqual(["oils"]);
+    expect(catalog.getCategoriesInSegment("naturals").map((c) => c.slug)).toEqual([
+      "oils",
+      "butters",
+    ]);
   });
 
   it("includes cross-listed products in category listings and counts", () => {
@@ -128,8 +126,22 @@ describe("createCatalog", () => {
 
   it("counts distinct products per segment", () => {
     const catalog = createCatalog(base());
-    expect(catalog.getSegment("naturals")).toMatchObject({ categoryCount: 1, productCount: 4 });
+    expect(catalog.getSegment("naturals")).toMatchObject({ categoryCount: 2, productCount: 5 });
     expect(catalog.getSegment("vitamins")).toMatchObject({ categoryCount: 1, productCount: 1 });
+  });
+
+  it("lists a segment's products once each, across its groups and cross-listings", () => {
+    const catalog = createCatalog(base());
+    expect(catalog.getProductsInSegment("naturals").map((p) => p.slug)).toEqual([
+      "almond-oil",
+      "neem-oil",
+      "rose-oil",
+      "shea-butter",
+      "vitamin-e-oil",
+    ]);
+    expect(catalog.getSegmentOf(catalog.getProduct("shea-butter")!)?.id).toBe("naturals");
+    // The segment of a product is that of its primary group, not of a cross-listing.
+    expect(catalog.getSegmentOf(catalog.getProduct("vitamin-e-oil")!)?.id).toBe("vitamins");
   });
 
   it("never exposes internal attributes", () => {
@@ -155,22 +167,34 @@ describe("createCatalog", () => {
 
   it("rejects internal attributes as public listing columns", () => {
     const source = base();
-    categoriesOf(source).categories[0]!.listingAttributes = ["activity"];
+    categoriesOf(source).segments[0]!.listingAttributes = ["activity"];
     expect(problemsOf(source).join("\n")).toMatch(/internal attribute "activity"/);
   });
 
   it("rejects unknown or internal filter attributes", () => {
     const source = base();
-    categoriesOf(source).categories[0]!.filterAttributes = ["activity", "colour"];
+    categoriesOf(source).segments[0]!.filterAttributes = ["activity", "colour"];
     const problems = problemsOf(source).join("\n");
     expect(problems).toMatch(/filters by internal attribute "activity"/);
     expect(problems).toMatch(/filters by unknown attribute "colour"/);
   });
 
-  it("returns neighbouring products as related, excluding the product itself", () => {
+  it("returns neighbours from the same group first, then the rest of the segment", () => {
     const catalog = createCatalog(base());
     const related = catalog.getRelatedProducts(catalog.getProduct("neem-oil")!, 5);
-    expect(related.map((p) => p.slug)).toEqual(["rose-oil", "vitamin-e-oil", "almond-oil"]);
+    expect(related.map((p) => p.slug)).toEqual([
+      "rose-oil",
+      "vitamin-e-oil",
+      "almond-oil",
+      "shea-butter",
+    ]);
+    expect(catalog.getRelatedProducts(catalog.getProduct("neem-oil")!, 2)).toHaveLength(2);
+  });
+
+  it("rejects page fields on product groups, which are no longer pages", () => {
+    const source = base();
+    categoriesOf(source).categories[0]!.description = "A page introduction";
+    expect(problemsOf(source).join("\n")).toMatch(/description/);
   });
 
   it("validates alsoListedIn references", () => {
@@ -217,12 +241,30 @@ describe("createCatalog", () => {
 });
 
 describe("listing view models", () => {
-  it("derives category filters from the data, most common value first", () => {
+  it("lists every ingredient of a segment with the segment's columns", () => {
+    const listing = toListing(createCatalog(base()), "naturals");
+    expect(listing.rows.map((r) => r.slug)).toEqual([
+      "almond-oil",
+      "neem-oil",
+      "rose-oil",
+      "shea-butter",
+      "vitamin-e-oil",
+    ]);
+    expect(listing.columns.map((c) => c.key)).toEqual(["botanicalName"]);
+    // Group names are searchable but not shown as a column.
+    expect(listing.rows.find((r) => r.slug === "shea-butter")?.keywords).toEqual(["Butters"]);
+    expect(listing.facets).toEqual([]);
+  });
+
+  it("derives filters from the data, most common value first", () => {
     const source = base();
-    const products = data(source).products;
-    products.push({ slug: "sesame-oil", name: "Sesame Oil", attributes: { partUsed: "Seed" } });
-    categoriesOf(source).categories[0]!.filterAttributes = ["partUsed"];
-    const listing = toListing(createCatalog(source), "oils");
+    data(source).products.push({
+      slug: "sesame-oil",
+      name: "Sesame Oil",
+      attributes: { partUsed: "Seed" },
+    });
+    categoriesOf(source).segments[0]!.filterAttributes = ["partUsed"];
+    const listing = toListing(createCatalog(source), "naturals");
     expect(listing.facets).toEqual([
       {
         key: "partUsed",
@@ -235,28 +277,18 @@ describe("listing view models", () => {
     ]);
     // Filter values are carried on every row even when the attribute is not a column.
     expect(listing.rows.find((r) => r.slug === "neem-oil")?.values.partUsed).toBe("Seed");
-    expect(listing.columns.map((c) => c.key)).toEqual(["botanicalName"]);
   });
 
   it("omits a filter that cannot narrow the list", () => {
     const source = base();
-    categoriesOf(source).categories[0]!.filterAttributes = ["botanicalName"];
-    expect(toListing(createCatalog(source), "oils").facets).toEqual([]);
+    categoriesOf(source).segments[0]!.filterAttributes = ["botanicalName"];
+    expect(toListing(createCatalog(source), "naturals").facets).toEqual([]);
   });
 
-  it("lists every ingredient of a segment once, under its own category", () => {
-    const source = base();
-    categoriesOf(source).categories[1]!.segment = "naturals";
-    const listing = toSegmentListing(createCatalog(source), "naturals");
-    expect(listing.rows.map((r) => [r.slug, r.values.category])).toEqual([
-      ["almond-oil", "Oils"],
-      ["neem-oil", "Oils"],
-      ["rose-oil", "Oils"],
-      ["vitamin-e-oil", "Vitamins"],
-    ]);
-    expect(listing.facets[0]?.options).toEqual([
-      { value: "Oils", count: 3 },
-      { value: "Vitamins", count: 1 },
-    ]);
+  it("shows the segment as the product's category in search, with group names as keywords", () => {
+    const catalog = createCatalog(base());
+    const doc = toSearchDocument(catalog, catalog.getProduct("vitamin-e-oil")!);
+    expect(doc).toMatchObject({ categorySlug: "vitamins", categoryName: "Vitamins" });
+    expect(doc.keywords).toEqual(["Vitamins", "Oils"]);
   });
 });

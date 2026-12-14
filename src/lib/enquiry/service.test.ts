@@ -10,7 +10,7 @@ const catalog = createCatalog({
     segments: [
       {
         id: "g",
-        name: "Segment",
+        name: "Butters & Waxes",
         headline: "h",
         icon: "leaf",
         accent: "#123456",
@@ -18,16 +18,7 @@ const catalog = createCatalog({
         description: "d",
       },
     ],
-    categories: [
-      {
-        slug: "butters",
-        name: "Butters",
-        segment: "g",
-        icon: "nut",
-        summary: "s",
-        description: "d",
-      },
-    ],
+    categories: [{ slug: "butters", name: "Butters", segment: "g" }],
   },
   productFiles: [
     {
@@ -99,6 +90,8 @@ describe("submitEnquiry", () => {
     expect(result).toEqual({ ok: true, reference: "EI-ENQ-2026-00001" });
 
     const record = await store.get("EI-ENQ-2026-00001");
+    // The category recorded (and emailed) is the customer-facing one, not the internal group.
+    expect(record!.product).toMatchObject({ slug: "shea-butter", categoryName: "Butters & Waxes" });
     expect(record).toMatchObject({
       kind: "rfq",
       family: "RF01",

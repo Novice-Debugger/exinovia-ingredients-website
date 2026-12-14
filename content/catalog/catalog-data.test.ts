@@ -22,19 +22,19 @@ describe("catalog data", () => {
     expect(registered).toEqual(onDisk);
   });
 
-  it("gives every category at least one product", () => {
+  it("gives every product group at least one product", () => {
     const empty = catalog.categories.filter((c) => c.productCount === 0).map((c) => c.slug);
     expect(empty).toEqual([]);
   });
 
   it("uses icons that exist in the icon registry", () => {
-    const missing = catalog.categories
-      .filter((c) => !hasIcon(c.icon))
-      .map((c) => `${c.slug}: ${c.icon}`);
+    const missing = catalog.segments
+      .filter((s) => !hasIcon(s.icon))
+      .map((s) => `${s.id}: ${s.icon}`);
     expect(missing).toEqual([]);
   });
 
-  it("gives every segment at least one category", () => {
+  it("gives every segment at least one product group", () => {
     const empty = catalog.segments.filter((s) => s.categoryCount === 0).map((s) => s.id);
     expect(empty).toEqual([]);
   });

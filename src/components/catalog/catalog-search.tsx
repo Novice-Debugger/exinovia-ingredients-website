@@ -10,7 +10,7 @@ import { createSearchIndex, searchProducts, type SearchDocument } from "@/lib/ca
 
 /**
  * Search box + results for the ingredient portfolio page. While a query is active, the wrapper gets
- * `data-searching`, which the page uses (via CSS) to hide the category directory.
+ * `data-searching`, which the page uses (via CSS) to hide the category cards.
  */
 export function CatalogSearch({
   documents,

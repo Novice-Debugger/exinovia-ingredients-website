@@ -25,7 +25,9 @@
       "icon": "leaf",
       "accent": "#4C7047",
       "summary": "Botanical and herbal ingredient offerings.",
-      "description": "Herbal extracts, botanical powders and aloe vera ingredients, identified by botanical name, plant part and chemical marker."
+      "description": "Herbal extracts, botanical powders and aloe vera ingredients, identified by botanical name, plant part and chemical marker.",
+      "listingAttributes": ["botanicalName", "partUsed", "marker"],
+      "filterAttributes": ["partUsed"]
     },
     {
       "id": "nutraceuticals",
@@ -34,7 +36,8 @@
       "icon": "pill",
       "accent": "#24756D",
       "summary": "Ingredients for relevant nutraceutical applications.",
-      "description": "Botanical and algal ingredients standardised to defined levels of active compounds, supplied as powders, oils or oleoresins."
+      "description": "Botanical and algal ingredients standardised to defined levels of active compounds, supplied as powders, oils or oleoresins.",
+      "listingAttributes": ["botanicalName", "standardisedFor"]
     },
     {
       "id": "vitamins",
@@ -59,201 +62,112 @@
     {
       "slug": "skin-hair-actives",
       "name": "Skin & Hair Actives",
-      "segment": "cosmetics-personal-care",
-      "icon": "sparkles",
-      "summary": "Functional actives, vitamin derivatives, hydrators and proteins.",
-      "description": "Functional ingredients such as hyaluronic acid, niacinamide, panthenol, vitamin C derivatives, arbutin and hydrolysed proteins for skin care and hair care formulation.",
-      "listingAttributes": []
+      "segment": "cosmetics-personal-care"
     },
     {
       "slug": "emulsifiers-conditioners",
       "name": "Emulsifiers & Conditioners",
-      "segment": "cosmetics-personal-care",
-      "icon": "blend",
-      "summary": "Emulsifiers, fatty alcohols, solubilisers and conditioning agents.",
-      "description": "Ingredients that stabilise oil-in-water and water-in-oil systems, solubilise fragrance and condition hair, for creams, lotions, conditioners and treatments.",
-      "listingAttributes": []
+      "segment": "cosmetics-personal-care"
     },
     {
       "slug": "surfactants",
       "name": "Surfactants & Cleansing Agents",
-      "segment": "cosmetics-personal-care",
-      "icon": "waves",
-      "summary": "Mild, sulphate-free and conventional surfactants.",
-      "description": "Cleansing and foaming agents, from glucosides, isethionates and glutamates to conventional sulphates, for cleansers, shampoos, body washes and syndet bars.",
-      "listingAttributes": []
+      "segment": "cosmetics-personal-care"
     },
     {
       "slug": "preservatives-antioxidants",
       "name": "Preservatives & Antioxidants",
-      "segment": "cosmetics-personal-care",
-      "icon": "shield-check",
-      "summary": "Preservative systems, antioxidants and chelating agents.",
-      "description": "Preservative systems for water-containing formulations, together with antioxidants and chelating agents that help protect formulations against oxidation and discolouration.",
-      "listingAttributes": []
+      "segment": "cosmetics-personal-care"
     },
     {
       "slug": "thickeners-gums",
       "name": "Thickeners, Gums & Polymers",
-      "segment": "cosmetics-personal-care",
-      "icon": "layers",
-      "summary": "Natural gums, cellulose derivatives, carbomers and film formers.",
-      "description": "Rheology modifiers, suspending agents and film formers, including natural gums, carbomers, cellulose derivatives, starches and polymers.",
-      "listingAttributes": []
+      "segment": "cosmetics-personal-care"
     },
     {
       "slug": "emollients-humectants",
       "name": "Emollients, Humectants & Fatty Acids",
-      "segment": "cosmetics-personal-care",
-      "icon": "pipette",
-      "summary": "Emollients, humectants, esters, silicones and fatty acids.",
-      "description": "Emollients, humectants, esters, silicones, lanolin, squalane and fatty acids for skin care, hair care and soap formulation.",
-      "listingAttributes": []
+      "segment": "cosmetics-personal-care"
     },
     {
       "slug": "carrier-oils",
       "name": "Carrier & Base Oils",
-      "segment": "cosmetics-personal-care",
-      "icon": "droplets",
-      "summary": "Cold-pressed, virgin and refined vegetable oils and infused oils.",
-      "description": "Vegetable and seed oils in cold-pressed, virgin and refined forms, together with herbal infused oils, for formulation, massage and soap applications.",
-      "listingAttributes": []
+      "segment": "cosmetics-personal-care"
     },
     {
       "slug": "butters-waxes",
       "name": "Butters & Waxes",
-      "segment": "cosmetics-personal-care",
-      "icon": "nut",
-      "summary": "Plant butters and natural, vegetable and mineral waxes.",
-      "description": "Refined and unrefined plant butters and waxes that provide body, structure and texture in balms, butters, creams, soaps and candles.",
-      "listingAttributes": []
+      "segment": "cosmetics-personal-care"
     },
     {
       "slug": "uv-filters-pigments",
       "name": "UV Filters & Pigments",
-      "segment": "cosmetics-personal-care",
-      "icon": "sun",
-      "summary": "Organic UV filters and mineral pigments.",
-      "description": "Organic UV filters and mineral pigments such as titanium dioxide and zinc oxide for sun care and colour cosmetic formulation.",
-      "listingAttributes": []
+      "segment": "cosmetics-personal-care"
     },
     {
       "slug": "exfoliants",
       "name": "Exfoliants & Texturising Agents",
-      "segment": "cosmetics-personal-care",
-      "icon": "mountain-snow",
-      "summary": "Natural exfoliating granules and powders.",
-      "description": "Natural exfoliating granules and powders for scrubs, cleansers, soaps and texturised formulations.",
-      "listingAttributes": []
+      "segment": "cosmetics-personal-care"
     },
     {
       "slug": "acids-alkalis-salts",
       "name": "Acids, Alkalis & pH Adjusters",
-      "segment": "cosmetics-personal-care",
-      "icon": "test-tube",
-      "summary": "pH adjusters, alkalis for saponification and organic acids.",
-      "description": "Sodium and potassium hydroxide for saponification, organic acids and buffering agents for pH adjustment, and supporting process chemicals.",
-      "listingAttributes": []
+      "segment": "cosmetics-personal-care"
     },
     {
       "slug": "solvents",
       "name": "Solvents & Process Liquids",
-      "segment": "cosmetics-personal-care",
-      "icon": "flask-conical",
-      "summary": "Alcohols, solvents and demineralised water.",
-      "description": "Process liquids for extraction, cleaning, dilution and formulation, including isopropyl alcohol, acetone and demineralised water.",
-      "listingAttributes": []
+      "segment": "cosmetics-personal-care"
     },
     {
       "slug": "ready-bases",
       "name": "Ready Bases",
-      "segment": "cosmetics-personal-care",
-      "icon": "package",
-      "summary": "Melt-and-pour soap bases and cream, lotion and shampoo bases.",
-      "description": "Prepared bases that can be customised with oils, actives, colours and fragrances, supporting formulation trials and product development.",
-      "listingAttributes": []
+      "segment": "cosmetics-personal-care"
     },
     {
       "slug": "lab-supplies",
       "name": "Formulation Lab Supplies",
-      "segment": "cosmetics-personal-care",
-      "icon": "scale",
-      "summary": "pH testing, weighing and supporting laboratory supplies.",
-      "description": "pH papers, indicator solutions, pH meters, digital scales and supporting supplies for formulation laboratories.",
-      "listingAttributes": []
+      "segment": "cosmetics-personal-care"
     },
     {
       "slug": "essential-oils",
       "name": "Essential Oils & Absolutes",
-      "segment": "essential-oils",
-      "icon": "droplet",
-      "summary": "Essential oils and absolutes for fragrance and aromatherapy.",
-      "description": "Steam-distilled, cold-pressed and solvent-extracted essential oils and absolutes for fragrance, aromatherapy, personal care and soap applications, subject to product-specific suitability.",
-      "listingAttributes": []
+      "segment": "essential-oils"
     },
     {
       "slug": "mint-aroma-chemicals",
       "name": "Mint Products & Aroma Chemicals",
-      "segment": "essential-oils",
-      "icon": "wind",
-      "summary": "Menthol, mint oils, natural isolates and pine derivatives.",
-      "description": "Menthol crystals, peppermint and spearmint oils, natural isolates such as linalool and anethole, and pine derivatives such as terpineol, camphor and thymol.",
-      "listingAttributes": []
+      "segment": "essential-oils"
     },
     {
       "slug": "spice-oils-oleoresins",
       "name": "Spice Oils & Oleoresins",
-      "segment": "essential-oils",
-      "icon": "flame",
-      "summary": "Concentrated spice oils and oleoresins.",
-      "description": "Essential oils and oleoresins from black pepper, cardamom, ginger, nutmeg, capsicum and other spices.",
-      "listingAttributes": []
+      "segment": "essential-oils"
     },
     {
       "slug": "herbal-extracts",
       "name": "Herbal Extracts & Botanicals",
-      "segment": "herbal-extracts",
-      "icon": "leaf",
-      "summary": "Plant extracts and powders, identified by botanical name and marker.",
-      "description": "Herbal extracts, botanical powders and aloe vera ingredients. Each extract is identified by its botanical source, the plant part used and its chemical markers; specifications are confirmed at quotation.",
-      "listingAttributes": ["botanicalName", "partUsed", "marker"],
-      "filterAttributes": ["partUsed"]
+      "segment": "herbal-extracts"
     },
     {
       "slug": "standardised-actives",
       "name": "Standardised Actives",
-      "segment": "nutraceuticals",
-      "icon": "pill",
-      "summary": "Standardised botanical and algal actives.",
-      "description": "Botanical and algal ingredients standardised to defined percentages of active compounds, such as curcumin, astaxanthin and lutein, supplied as powders, oils or oleoresins.",
-      "listingAttributes": ["botanicalName", "standardisedFor"]
+      "segment": "nutraceuticals"
     },
     {
       "slug": "vitamins",
       "name": "Vitamins & Vitamin Derivatives",
-      "segment": "vitamins",
-      "icon": "atom",
-      "summary": "Vitamins A, B3, B5, C and E and their derivatives.",
-      "description": "Vitamins and vitamin derivatives, including ascorbic acid and its derivatives, niacinamide, panthenol, retinyl palmitate and tocopherol, with grades confirmed at quotation.",
-      "listingAttributes": []
+      "segment": "vitamins"
     },
     {
       "slug": "minerals",
       "name": "Minerals & Mineral Salts",
-      "segment": "minerals",
-      "icon": "gem",
-      "summary": "Mineral salts and mineral powders.",
-      "description": "Magnesium, calcium, sodium, potassium and zinc compounds, together with mineral powders such as talc, calamine and silica, with grades confirmed at quotation.",
-      "listingAttributes": []
+      "segment": "minerals"
     },
     {
       "slug": "clays-earths",
       "name": "Cosmetic Clays & Earths",
-      "segment": "minerals",
-      "icon": "mountain",
-      "summary": "Kaolin, bentonite, French and rhassoul clays and muds.",
-      "description": "Cosmetic clays, earths and muds, including kaolin, bentonite, French clays, rhassoul, fuller's earth and Dead Sea mud, for masks, cleansers and soaps.",
-      "listingAttributes": []
+      "segment": "minerals"
     }
   ]
 }

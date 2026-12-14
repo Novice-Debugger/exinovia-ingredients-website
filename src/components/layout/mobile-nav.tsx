@@ -1,7 +1,7 @@
 "use client";
 
 import { company } from "@content/company";
-import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
+import { Mail, Menu, Phone, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/ui/icon";
@@ -72,29 +72,17 @@ export function MobileNav({ segments, links }: { segments: MenuSegment[]; links:
                   <ul className="space-y-1">
                     {segments.map((segment) => (
                       <li key={segment.id}>
-                        <details className="group">
-                          <summary className="flex cursor-pointer list-none items-center gap-3 rounded-lg px-2 py-2 text-sm font-medium text-ink hover:bg-surface [&::-webkit-details-marker]:hidden">
-                            <Icon name={segment.icon} className="size-4 text-primary" />
-                            <span className="flex-1">{segment.name}</span>
-                            <ChevronDown
-                              className="size-4 text-ink-subtle transition-transform group-open:rotate-180"
-                              aria-hidden="true"
-                            />
-                          </summary>
-                          <ul className="mb-2 ml-4 border-l border-line pl-4">
-                            {segment.categories.map((category) => (
-                              <li key={category.slug}>
-                                <Link
-                                  href={`/categories/${category.slug}`}
-                                  onClick={close}
-                                  className="block py-1.5 text-sm text-ink-muted hover:text-ink"
-                                >
-                                  {category.name}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </details>
+                        <Link
+                          href={segment.href}
+                          onClick={close}
+                          className="flex items-center gap-3 rounded-lg px-2 py-2 text-sm font-medium text-ink hover:bg-surface"
+                        >
+                          <Icon name={segment.icon} className="size-4 text-primary" />
+                          <span className="flex-1">{segment.name}</span>
+                          <span className="text-xs text-ink-subtle tabular-nums">
+                            {segment.productCount}
+                          </span>
+                        </Link>
                       </li>
                     ))}
                   </ul>
