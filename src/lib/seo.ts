@@ -30,7 +30,7 @@ export function pageMetadata({
 }
 
 export function organizationJsonLd() {
-  const { address, contact } = company;
+  const { address, contact, registration } = company;
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -41,6 +41,7 @@ export function organizationJsonLd() {
     slogan: brand.tagline.text,
     email: contact.email,
     telephone: contact.phone,
+    ...(registration.gstin ? { taxID: registration.gstin } : {}),
     address: {
       "@type": "PostalAddress",
       streetAddress: address.lines.join(", "),

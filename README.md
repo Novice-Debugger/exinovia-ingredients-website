@@ -1,6 +1,6 @@
 # Exinovia Ingredients website
 
-Corporate website and ingredient portfolio for **Exinovia Ingredients**, a requirement-driven manufacturer and supplier of natural, functional and specialty ingredients (Vadodara, India). Customers explore ingredients across six portfolio segments and send enquiries: a direct quotation request, multiple requirements, custom sourcing, samples or documentation. Every enquiry is registered with a reference (e.g. `EI-ENQ-2026-00001`), emailed to the team, acknowledged to the customer and managed in a password-protected inbox. There is no online checkout.
+Corporate website and ingredient portfolio for **Exinovia Ingredients**, a requirement-driven manufacturer and supplier of natural, functional and specialty ingredients (Vadodara, India). Customers explore ingredients across six portfolio segments and send enquiries: a direct quotation request, multiple requirements, custom sourcing or documentation (samples are arranged as an enquiry progresses). Every enquiry is registered with a reference (e.g. `EI-ENQ-2026-00001`), emailed to the team, acknowledged to the customer and managed in a password-protected inbox. There is no online checkout.
 
 Two founder documents govern the site:
 
@@ -47,7 +47,7 @@ scripts/catalog-import.mjs   ← rebuilds content/catalog/products/ from the ing
 src/config/                  ← site behaviour
   enquiries.ts               enquiry families (RFQ, requirements, sourcing, sample, documents, contact), statuses
   quantities.ts              units, minimums, max rows
-  navigation.ts              header/footer links
+  navigation.ts              header menu (Home, About, Ingredients, Contact Us) and footer links
   site.ts                    site URL, feature flags
 src/app/globals.css          ← design tokens (colours, fonts, radii, shadows)
 src/styles/fonts.ts          ← typefaces
@@ -114,7 +114,7 @@ The schema (`src/lib/catalog/schema.ts`) also supports `aka` (synonyms), `option
 
 ## How an enquiry flows
 
-1. The customer submits one of the enquiry families from `src/config/enquiries.ts` (product page tabs, Submit Your Requirements, Custom Sourcing, How We Work samples, Contact). The browser validates with the same schema as the server.
+1. The customer submits one of the enquiry families from `src/config/enquiries.ts` (product page tabs, Submit Your Requirements, Custom Sourcing, Contact; the sample family is kept for existing records but no page links to it). The browser validates with the same schema as the server.
 2. `POST /api/enquiries/<kind>` → `submitEnquiry` (`src/lib/enquiry/service.ts`) validates, links ingredients to the catalogue, applies a per-visitor rate limit and **registers the enquiry first** (`EI-ENQ-YYYY-NNNNN`).
 3. Only then are the team notification and the customer acknowledgement sent. If an email fails, the enquiry stays registered and the failure is recorded (visible in the inbox).
 4. Each form attempt carries a submission id, so a retry after a network drop never creates a duplicate.
@@ -131,10 +131,10 @@ From the brand foundation document. Check new copy against them before publishin
 - **Identity:** "requirement-driven manufacturer and supplier of natural, functional and specialty ingredients". Never imply that every item is manufactured in-house.
 - **Interface copy:** microcopy lives in `content/microcopy.ts` (Blueprint WS06). Success copy only after confirmed registration.
 - **Tone:** professional, contemporary British English (customisable, catalogue, organisation). No retail or discount language ("shop", "cheap", "bulk deals", "buy as little as you want") and no exclamation marks.
-- **Claims:** no response-time, availability, lowest-price, certification or therapeutic claims; no blanket "any quantity" promises (the 10 g minimum is a quiet form rule only). Catalogue listings are distinguished from confirmed supply (`CatalogueNotice`).
+- **Claims:** no response-time, availability, lowest-price, certification or therapeutic claims; no blanket "any quantity" promises: quantities usually start from 1 kg, with smaller quantities considered case by case (the 10 g minimum is a quiet form rule only). No customised or adaptable packaging claims: packaging is standard. Catalogue listings are distinguished from confirmed supply (`CatalogueNotice`).
 - **Herbal activity claims** stay in the data but are `internal` and never shown.
 - **Tagline** "Explore. Evolve. Empower." is approved subject to trademark clearance; it is defined once in `content/brand.ts`.
-- **Visual system** follows Blueprint WS06: Red Hat Display/Text/Mono with a Fraunces italic accent, Exinovia Blue `#204B8A`, Cyan `#21A8C1` (decorative; text and focus rings use `#0E7286` for contrast), Graphite `#4B4B4B` and six category accents in `categories.json`. Final logo artwork is still to be validated.
+- **Visual system** follows Blueprint WS06: Red Hat Display/Text/Mono with a Fraunces italic accent, Exinovia Blue `#204B8A`, Cyan `#21A8C1` (decorative; text and focus rings use `#0E7286` for contrast), Graphite `#4B4B4B` and six category accents in `categories.json`. Logo and icons are the founder's official files: the logo in `public/brand/` (rendered by `Logo` and `LogoMark` in `src/components/brand/`), the line icons in `src/components/ui/brand-icons.ts`, usable by name like any other icon.
 - **Search engines:** every page is `noindex` until `ALLOW_INDEXING=true` (founder release authorisation, gate RG07).
 
 ## Email setup

@@ -37,7 +37,7 @@ export async function generateMetadata({
   const aka = product.aka?.length ? ` Also known as ${product.aka.slice(0, 3).join(", ")}.` : "";
   return pageMetadata({
     title: product.name,
-    description: `${product.name}${segment ? `, ${segment.name.toLowerCase()}` : ""} from ${company.name}, Vadodara. Request a quotation for customisable quantities and adaptable packaging.${aka}`,
+    description: `${product.name}${segment ? `, ${segment.name.toLowerCase()}` : ""} from ${company.name}, Vadodara. Request a quotation for customisable quantities.${aka}`,
     path: `/products/${product.slug}`,
   });
 }
@@ -70,7 +70,7 @@ export default function ProductPage({ params }: PageProps<"/products/[slug]">) {
               Enquire About This Ingredient
             </h2>
             <p className="mt-1 mb-5 text-sm text-ink-muted">
-              Request a quotation, discuss sample requirements or request product documentation.
+              Request a quotation or product documentation.
             </p>
             <Suspense fallback={<EnquirySkeleton />}>
               <ProductEnquiry params={params} />

@@ -123,7 +123,7 @@ export function LinesEditor({
                 </div>
                 <div>
                   <label htmlFor={`${id}-pack`} className={labelClass}>
-                    Packaging
+                    Pack size
                   </label>
                   <input
                     id={`${id}-pack`}

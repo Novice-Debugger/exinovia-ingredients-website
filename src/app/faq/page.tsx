@@ -56,7 +56,7 @@ export default function FaqPage() {
       />
       <CtaBand
         title="Discuss your ingredient requirements"
-        body="Connect with us to discuss specific ingredients, grades, quantities or packaging."
+        body="Connect with us to discuss specific ingredients, grades or quantities."
         primary={{ label: "Connect with Exinovia", href: "/contact" }}
         secondary={{ label: "Explore Our Ingredients", href: "/products" }}
       />

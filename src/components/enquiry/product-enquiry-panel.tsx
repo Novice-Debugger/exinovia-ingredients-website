@@ -42,7 +42,7 @@ export function ProductEnquiryPanel({ product }: { product: ProductSummary }) {
       <div
         role="tablist"
         aria-label="Enquiry type"
-        className="grid grid-cols-3 gap-1 rounded-lg bg-surface-strong p-1"
+        className="grid grid-cols-2 gap-1 rounded-lg bg-surface-strong p-1"
       >
         {tabs.map((tab) => (
           <button

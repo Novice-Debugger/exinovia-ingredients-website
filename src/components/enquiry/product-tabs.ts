@@ -3,7 +3,6 @@ import type { EnquiryKindId } from "@/config/enquiries";
 /** The product page's enquiry forms, in tab order, with stable anchors for in-page links. */
 export const productEnquiryTabs: { kind: EnquiryKindId; label: string; anchor: string }[] = [
   { kind: "rfq", label: "Quotation", anchor: "enquire-quotation" },
-  { kind: "sample", label: "Samples", anchor: "enquire-samples" },
   { kind: "documentation", label: "Documents", anchor: "enquire-documents" },
 ];
 

@@ -84,7 +84,6 @@ function SegmentHeader({ segment }: { segment: Segment }) {
       <div className="mt-6 flex flex-wrap gap-2">
         <Badge tone="primary">{segment.productCount} ingredients</Badge>
         <Badge tone="accent">Customisable quantities</Badge>
-        <Badge tone="accent">Adaptable packaging</Badge>
       </div>
     </PageHeader>
   );

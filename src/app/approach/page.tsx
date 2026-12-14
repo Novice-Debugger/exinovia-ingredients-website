@@ -2,7 +2,6 @@ import { brand } from "@content/brand";
 import { pageContent } from "@content/pages/pages";
 import { ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
-import { EnquiryForm } from "@/components/enquiry/enquiry-form";
 import { CtaBand } from "@/components/layout/cta-band";
 import { PageHeader } from "@/components/layout/page-header";
 import { Differentiators } from "@/components/sections/differentiators";
@@ -84,22 +83,9 @@ export default function ApproachPage() {
         <p className="mt-8 max-w-3xl leading-relaxed text-ink-muted">{brand.charter.closing}</p>
       </Container>
 
-      <section id="samples" className="bg-surface py-20">
-        <Container className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-          <EyebrowHeading
-            eyebrow={copy.sampleEyebrow}
-            title={copy.sampleTitle}
-            subtitle={copy.sampleBody}
-          />
-          <div className="rounded-card border border-line bg-canvas p-5 shadow-card sm:p-8">
-            <EnquiryForm kind="sample" />
-          </div>
-        </Container>
-      </section>
-
       <CtaBand
         title="Share your requirement"
-        body="Tell us the ingredient, grade, quantity and packaging you need, and we will evaluate suitable options."
+        body="Tell us the ingredient, grade and quantity you need, and we will evaluate suitable options."
         primary={{ label: "Request a Quotation", href: "/quote" }}
         secondary={{ label: "Explore Custom Sourcing", href: "/custom-sourcing" }}
       />

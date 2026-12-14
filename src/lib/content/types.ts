@@ -15,8 +15,6 @@ export interface CompanyProfile {
   name: string;
   /** Short name, used after the full name has been established. */
   shortName: string;
-  /** Two-line logo wordmark rendered next to the logo mark. */
-  wordmark: { primary: string; secondary: string };
   /** Approved one-line business description (directories, metadata, footer). */
   description: string;
   contact: {

@@ -1,46 +1,43 @@
+import Image from "next/image";
 import Link from "next/link";
 import { company } from "@content/company";
 import { cn } from "@/lib/utils";
-import { LogoMark } from "./logo-mark";
+
+/** The official horizontal logo files (founder-supplied vectors in public/brand/). */
+const LOGO = {
+  color: "/brand/exinovia-logo.svg",
+  inverse: "/brand/exinovia-logo-white.svg",
+};
+/** Intrinsic size of the logo artwork (its viewBox), for the aspect ratio. */
+const WIDTH = 986;
+const HEIGHT = 363;
 
 export function Logo({
-  id,
   tone = "color",
   className,
+  eager = false,
 }: {
-  id: string;
+  /** `color` for light backgrounds, `inverse` (white) for dark/brand backgrounds. */
   tone?: "color" | "inverse";
   className?: string;
+  /** Load immediately rather than lazily (the header logo is above the fold on every page). */
+  eager?: boolean;
 }) {
   return (
     <Link
       href="/"
-      className={cn("group inline-flex items-center gap-2.5", className)}
+      className={cn("inline-flex shrink-0 items-center", className)}
       aria-label={`${company.name}, home`}
     >
-      <LogoMark
-        id={id}
-        tone={tone}
-        className="h-10 w-auto shrink-0 transition-transform group-hover:rotate-[-8deg]"
+      <Image
+        src={LOGO[tone]}
+        alt=""
+        width={WIDTH}
+        height={HEIGHT}
+        unoptimized
+        loading={eager ? "eager" : "lazy"}
+        className="h-11 w-auto"
       />
-      <span className="flex flex-col leading-none">
-        <span
-          className={cn(
-            "font-display text-[1.3rem] font-bold tracking-tight",
-            tone === "color" ? "text-primary" : "text-white",
-          )}
-        >
-          {company.wordmark.primary}
-        </span>
-        <span
-          className={cn(
-            "mt-1 font-display text-[0.56rem] font-medium tracking-[0.38em]",
-            tone === "color" ? "text-accent-strong" : "text-accent",
-          )}
-        >
-          {company.wordmark.secondary}
-        </span>
-      </span>
     </Link>
   );
 }

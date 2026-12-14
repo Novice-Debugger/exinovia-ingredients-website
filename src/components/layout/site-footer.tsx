@@ -1,6 +1,6 @@
 import { brand } from "@content/brand";
 import { company } from "@content/company";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { Container } from "@/components/ui/container";
@@ -16,13 +16,13 @@ async function CopyrightYear() {
 
 export function SiteFooter() {
   const catalog = getCatalog();
-  const { contact, address, registration } = company;
+  const { contact, address, registration, businessHours } = company;
 
   return (
     <footer className="mt-24 bg-primary bg-molecule-pattern text-primary-foreground/75">
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-5">
         <div className="sm:col-span-2">
-          <Logo id="footer" tone="inverse" />
+          <Logo tone="inverse" />
           <p className="mt-5 font-display text-lg font-semibold tracking-tight text-white">
             {brand.tagline.text}
           </p>
@@ -67,6 +67,12 @@ export function SiteFooter() {
                 ].join(", ")}
               </address>
             </li>
+            {businessHours && (
+              <li className="flex gap-2">
+                <Clock className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
+                {businessHours}
+              </li>
+            )}
           </ul>
         </div>
 

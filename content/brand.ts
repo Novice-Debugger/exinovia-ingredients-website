@@ -26,16 +26,16 @@ export const brand = {
       "Empowering businesses to develop, innovate and grow by adapting ingredient manufacturing and supply to their individual requirements.",
   },
 
-  // Component 02, option D.
+  // Component 02, option D, without "customised packaging", which is not offered.
   oneLiner:
-    "Exinovia Ingredients is a requirement-driven manufacturer and supplier of natural, functional and specialty ingredients, offering flexible quantities and customised packaging solutions.",
+    "Exinovia Ingredients is a requirement-driven manufacturer and supplier of natural, functional and specialty ingredients, offering flexible quantities and custom ingredient sourcing.",
 
   // Component 03.
   corporateDescription: {
     title: "About Exinovia Ingredients",
     paragraphs: [
       "Exinovia Ingredients is a requirement-driven manufacturer and supplier of natural, functional and specialty ingredients, headquartered in Vadodara, Gujarat, India. With a diverse product portfolio spanning cosmetics and personal care ingredients, essential oils, herbal extracts, nutraceutical ingredients, vitamins and minerals, the company caters to the evolving requirements of product development and manufacturing across multiple industries.",
-      "Recognising that ingredient requirements vary significantly depending on the nature, scale and stage of product development, Exinovia Ingredients adopts a flexible and customer-centric business approach. Through customisable quantities and packaging solutions, the company aims to bridge the gap between conventional bulk procurement practices and the individual requirements of businesses, without imposing unnecessary purchasing commitments.",
+      "Recognising that ingredient requirements vary significantly depending on the nature, scale and stage of product development, Exinovia Ingredients adopts a flexible and customer-centric business approach. Through customisable quantities and custom ingredient sourcing, the company aims to bridge the gap between conventional bulk procurement practices and the individual requirements of businesses, without imposing unnecessary purchasing commitments.",
       "From research and development, formulation trials and product sampling to small-batch and commercial-scale manufacturing, Exinovia Ingredients is positioned to serve diverse ingredient requirements. Its extensive product portfolio, complemented by customised ingredient sourcing capabilities, enables customers to explore a broad spectrum of raw materials through a single business partner.",
       "At the core of Exinovia Ingredients lies a philosophy of accessibility, adaptability and customer-centricity. The company strives to simplify ingredient procurement through transparent communication, responsive service and a thorough understanding of individual customer requirements.",
       "With a progressive outlook and a commitment to continuous improvement, Exinovia Ingredients aspires to build enduring business relationships founded on integrity, reliability and mutual growth, while contributing to the evolving landscape of ingredient-driven innovation.",
@@ -49,7 +49,7 @@ export const brand = {
       "Behind every innovative formulation, breakthrough product and emerging brand lies a fundamental requirement: access to the right ingredients.",
       "Yet, in an industry driven by continuous innovation, ingredient procurement is often governed by conventional bulk purchasing practices, standardised packaging quantities and limited commercial flexibility. These constraints can create unnecessary barriers for businesses, particularly when their requirements evolve across different stages of product development and manufacturing.",
       "Exinovia Ingredients is founded on the belief that ingredient procurement should adapt to the requirements of businesses, rather than businesses having to adapt their requirements to conventional procurement practices.",
-      "With this philosophy at its core, Exinovia Ingredients brings together a diverse portfolio of natural, functional and specialty ingredients, complemented by customisable quantities, flexible packaging solutions and a requirement-driven approach to manufacturing and supply.",
+      "With this philosophy at its core, Exinovia Ingredients brings together a diverse portfolio of natural, functional and specialty ingredients, complemented by customisable quantities, custom ingredient sourcing and a requirement-driven approach to manufacturing and supply.",
       "We recognise that every formulation is different, every business has its own aspirations, and every innovation follows a unique journey. Whether the requirement arises from an initial concept, a formulation trial, an emerging product line or established commercial production, we believe that access to suitable ingredients should facilitate progress rather than restrict it.",
       "Beyond manufacturing and supplying ingredients, our aspiration is to create meaningful business relationships by understanding individual requirements, embracing adaptability and delivering value through a customer-centric approach.",
       "As Exinovia Ingredients evolves, our commitment remains centred on making ingredient procurement more accessible, flexible and responsive to the changing needs of businesses.",
@@ -81,7 +81,7 @@ export const brand = {
   // Component 07.
   mission: {
     statement:
-      "To manufacture and supply a diverse portfolio of natural, functional and specialty ingredients through requirement-driven solutions, flexible quantities, customised packaging and responsive service, while upholding quality, integrity and reliability to enable customer innovation and sustainable business growth.",
+      "To manufacture and supply a diverse portfolio of natural, functional and specialty ingredients through requirement-driven solutions, flexible quantities, custom sourcing and responsive service, while upholding quality, integrity and reliability to enable customer innovation and sustainable business growth.",
     pillars: [
       {
         title: "Manufacturing & Supply",
@@ -90,7 +90,7 @@ export const brand = {
       { title: "Portfolio Diversity", body: "Develop a relevant, diverse ingredient portfolio." },
       {
         title: "Requirement-Driven Customisation",
-        body: "Evaluate quantity, packaging and sourcing needs.",
+        body: "Evaluate quantity and sourcing needs.",
       },
       {
         title: "Quality & Reliability",
@@ -123,7 +123,7 @@ export const brand = {
     {
       title: "Adaptability",
       principle: "Adapting to requirements rather than imposing conventions.",
-      body: "We embrace flexibility and adaptability as fundamental principles of our business. Recognising that every customer requirement is unique, we strive to evolve our offerings, quantities, packaging and supply solutions in response to changing customer and industry needs.",
+      body: "We embrace flexibility and adaptability as fundamental principles of our business. Recognising that every customer requirement is unique, we strive to evolve our offerings, quantities and supply solutions in response to changing customer and industry needs.",
     },
     {
       title: "Accessibility",
@@ -171,7 +171,7 @@ export const brand = {
       },
       {
         title: "Adapt",
-        body: "We evaluate ingredient, quantity, packaging and sourcing options around your requirement.",
+        body: "We evaluate ingredient, quantity and sourcing options around your requirement.",
       },
       {
         title: "Communicate",
@@ -197,19 +197,13 @@ export const brand = {
       body: "A diversified portfolio of natural, functional and specialty ingredients, complemented by custom sourcing for requirements beyond the standard catalogue.",
     },
     {
-      icon: "scale",
+      icon: "custom-quantity",
       title: "How much you need",
       expression: "Procure according to your requirements.",
       body: "Customisable procurement quantities, from formulation trials to commercial-scale supply, without unnecessary bulk purchasing commitments.",
     },
     {
-      icon: "package",
-      title: "How you need it",
-      expression: "Packaging aligned with your needs.",
-      body: "Adaptable packaging configurations, evaluated against your storage, handling and consumption requirements.",
-    },
-    {
-      icon: "trending-up",
+      icon: "scale-up",
       title: "As your needs evolve",
       expression: "From formulation trials to commercial production.",
       body: "Continuing supply as your requirements grow in scale, complexity and commercial significance, subject to specifications and feasibility.",
@@ -231,32 +225,32 @@ export const brand = {
   // Component 10, industry segments.
   industries: [
     {
-      icon: "sparkles",
+      icon: "cosmetics",
       title: "Cosmetics & Personal Care",
       body: "Skin care, hair care, personal care, colour cosmetics and soap formulation.",
     },
     {
-      icon: "droplet",
+      icon: "fragrance",
       title: "Essential Oils, Fragrance & Aromatherapy",
       body: "Fragrance, aromatherapy and aroma applications, subject to product-specific suitability.",
     },
     {
-      icon: "leaf",
+      icon: "herbal-extracts",
       title: "Herbal & Botanical Products",
       body: "Herbal and botanical formulations built on identified botanical sources.",
     },
     {
-      icon: "pill",
+      icon: "wellness",
       title: "Nutraceuticals & Wellness",
       body: "Standardised botanical and algal ingredients for relevant nutraceutical applications.",
     },
     {
-      icon: "atom",
+      icon: "supplements",
       title: "Vitamins & Nutritional Products",
       body: "Vitamin ingredients of confirmed grades and specifications.",
     },
     {
-      icon: "mountain",
+      icon: "minerals",
       title: "Minerals & Mineral-Based Products",
       body: "Mineral salts, powders, clays and earths of confirmed grades and specifications.",
     },
@@ -320,7 +314,7 @@ export const brand = {
       word: "Explore.",
       theme: "Possibility",
       value: "Freedom to discover",
-      body: "Access a diverse portfolio of natural, functional and specialty ingredients, with customisable quantities, adaptable packaging and customised sourcing, to evaluate alternatives and experiment without unnecessary purchasing commitments.",
+      body: "Access a diverse portfolio of natural, functional and specialty ingredients, with customisable quantities and customised sourcing, to evaluate alternatives and experiment without unnecessary purchasing commitments.",
     },
     {
       word: "Evolve.",
@@ -371,7 +365,7 @@ export const brand = {
       },
       {
         title: "Facilitate Responsible Flexibility",
-        body: "We will endeavour to accommodate customised quantities, packaging and supply requirements wherever feasible, without compromising product integrity or applicable requirements.",
+        body: "We will endeavour to accommodate customised quantities and supply requirements wherever feasible, without compromising product integrity or applicable requirements.",
       },
       {
         title: "Communicate Transparently",
@@ -411,7 +405,7 @@ export const brand = {
     "Ingredient name",
     "Required grade or specifications (if applicable)",
     "Required quantity",
-    "Preferred packaging configuration (if any)",
+    "Preferred pack size (if any)",
     "Delivery location",
   ],
 } satisfies BrandFoundation;
