@@ -7,6 +7,7 @@ import type { SearchDocument } from "./search";
 export interface ProductSummary {
   slug: string;
   name: string;
+  /** The category customers see: the product's segment, e.g. "Herbal Extracts". */
   categoryName?: string;
   optionLabel?: string;
   optionValues?: string[];
@@ -16,22 +17,32 @@ export function toProductSummary(catalog: Catalog, product: Product): ProductSum
   return {
     slug: product.slug,
     name: product.name,
-    categoryName: catalog.getCategory(product.category)?.name,
+    categoryName: catalog.getSegmentOf(product)?.name,
     optionLabel: product.options?.label,
     optionValues: product.options?.values,
   };
 }
 
 export function toSearchDocument(catalog: Catalog, product: Product): SearchDocument {
+  const segment = catalog.getSegmentOf(product);
   return {
     slug: product.slug,
     name: product.name,
     aka: product.aka ?? [],
-    categorySlug: product.category,
-    categoryName: catalog.getCategory(product.category)?.name ?? "",
-    keywords: catalog.getPublicAttributes(product).map((attribute) => attribute.value),
+    categorySlug: segment?.id ?? "",
+    categoryName: segment?.name ?? "",
+    keywords: [
+      ...catalog.getPublicAttributes(product).map((attribute) => attribute.value),
+      // Group names ("Surfactants & Cleansing Agents") are not shown but help people search by type.
+      ...groupNames(catalog, product),
+    ],
   };
 }
+
+const groupNames = (catalog: Catalog, product: Product) =>
+  [product.category, ...(product.alsoListedIn ?? [])].flatMap(
+    (slug) => catalog.getCategory(slug)?.name ?? [],
+  );
 
 export interface ListingColumn {
   key: string;
@@ -42,6 +53,8 @@ export interface ListingColumn {
 export interface ListingRow extends ProductSummary {
   aka: string[];
   values: Record<string, string>;
+  /** Searchable but not displayed (e.g. product group names). */
+  keywords: string[];
 }
 
 /** A filter offered above a listing. Options are derived from the listed rows (Blueprint WS05). */
@@ -80,42 +93,20 @@ export function buildFacet(key: string, label: string, rows: ListingRow[]): List
 /** A facet is only useful when it can narrow the list to more than one distinct group. */
 const usefulFacets = (facets: ListingFacet[]) => facets.filter((f) => f.options.length > 1);
 
-export function toListing(catalog: Catalog, categorySlug: string): Listing {
-  const category = catalog.getCategory(categorySlug);
-  const columns = (category?.listingAttributes ?? []).map((key) => attributeColumn(catalog, key));
-  const valueKeys = [
-    ...new Set([...columns.map((c) => c.key), ...(category?.filterAttributes ?? [])]),
-  ];
-  const rows: ListingRow[] = catalog.getProductsInCategory(categorySlug).map((product) => ({
+/** Every ingredient in a segment, with the segment's columns and data-driven filters. */
+export function toListing(catalog: Catalog, segmentId: string): Listing {
+  const segment = catalog.getSegment(segmentId);
+  const columns = (segment?.listingAttributes ?? []).map((key) => attributeColumn(catalog, key));
+  const filterKeys = segment?.filterAttributes ?? [];
+  const valueKeys = [...new Set([...columns.map((c) => c.key), ...filterKeys])];
+  const rows: ListingRow[] = catalog.getProductsInSegment(segmentId).map((product) => ({
     ...toProductSummary(catalog, product),
     aka: product.aka ?? [],
     values: Object.fromEntries(valueKeys.map((key) => [key, product.attributes?.[key] ?? ""])),
+    keywords: groupNames(catalog, product),
   }));
-  const facets = (category?.filterAttributes ?? []).map((key) =>
+  const facets = filterKeys.map((key) =>
     buildFacet(key, attributeColumn(catalog, key).label, rows),
   );
   return { columns, rows, facets: usefulFacets(facets) };
-}
-
-/** Every ingredient in a segment, with its category as a column and a filter. */
-export function toSegmentListing(catalog: Catalog, segmentId: string): Listing {
-  const columns: ListingColumn[] = [{ key: "category", label: "Category", italic: false }];
-  const bySlug = new Map<string, ListingRow>();
-  for (const category of catalog.getCategoriesInSegment(segmentId)) {
-    for (const product of catalog.getProductsInCategory(category.slug)) {
-      const existing = bySlug.get(product.slug);
-      // A product listed in two categories of the segment appears once, under its own category.
-      if (existing) {
-        if (product.category === category.slug) existing.values.category = category.name;
-        continue;
-      }
-      bySlug.set(product.slug, {
-        ...toProductSummary(catalog, product),
-        aka: product.aka ?? [],
-        values: { category: category.name },
-      });
-    }
-  }
-  const rows = [...bySlug.values()].sort((a, b) => a.name.localeCompare(b.name));
-  return { columns, rows, facets: usefulFacets([buildFacet("category", "Category", rows)]) };
 }

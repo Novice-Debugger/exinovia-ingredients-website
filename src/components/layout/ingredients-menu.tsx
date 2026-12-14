@@ -2,12 +2,12 @@
 
 import { ArrowRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 import type { MenuSegment } from "./menu-types";
 
-/** Desktop mega-menu of the ingredient portfolio: segments and their categories. */
+/** Desktop menu of the ingredient portfolio: one link per portfolio category. */
 export function IngredientsMenu({
   segments,
   totalProducts,
@@ -76,38 +76,33 @@ export function IngredientsMenu({
         className="absolute inset-x-4 top-full pt-2 sm:inset-x-6 lg:inset-x-8"
       >
         <div className="rounded-card border border-line bg-canvas p-7 shadow-lift">
-          <div className="gap-10 lg:columns-3">
+          <ul className="mb-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {segments.map((segment) => (
-              <div key={segment.id} className="mb-7 break-inside-avoid">
+              <li key={segment.id}>
                 <Link
                   href={segment.href}
                   onClick={close}
-                  className="group flex items-center gap-2.5 font-semibold text-ink hover:text-primary"
+                  style={{ "--segment-accent": segment.accent } as CSSProperties}
+                  className="group flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-surface"
                 >
-                  <span className="inline-flex size-8 items-center justify-center rounded-lg bg-primary-soft text-primary">
-                    <Icon name={segment.icon} className="size-4" />
+                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--segment-accent)_12%,white)] text-[var(--segment-accent)]">
+                    <Icon name={segment.icon} className="size-5" />
                   </span>
-                  {segment.name}
+                  <span className="min-w-0">
+                    <span className="flex items-baseline justify-between gap-3 font-semibold text-ink group-hover:text-primary">
+                      {segment.name}
+                      <span className="text-xs font-normal text-ink-subtle tabular-nums">
+                        {segment.productCount}
+                      </span>
+                    </span>
+                    <span className="block font-accent text-sm text-[var(--segment-accent)]">
+                      {segment.headline}
+                    </span>
+                  </span>
                 </Link>
-                <ul className="mt-2 ml-4 space-y-0.5 border-l border-line pl-5">
-                  {segment.categories.map((category) => (
-                    <li key={category.slug}>
-                      <Link
-                        href={`/categories/${category.slug}`}
-                        onClick={close}
-                        className="flex items-baseline justify-between gap-3 py-1 text-sm text-ink-muted hover:text-primary"
-                      >
-                        <span>{category.name}</span>
-                        <span className="text-xs text-ink-subtle tabular-nums">
-                          {category.productCount}
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
             <Link
               href="/custom-sourcing"

@@ -61,16 +61,16 @@ It confirms the requirement was received. It **does not** promise availability, 
 
 Content lives in files, so every edit is a small code change: edit on GitHub (or locally), open a pull request, check the preview link, then merge. Merging to `master` publishes it.
 
-| Task                               | How                                                                                                                                                      |
-| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Add an ingredient                  | Add an entry to `content/catalog/products/<category>.json` with a unique `slug` (its web address) and `name`. The build checks it and names any mistake. |
-| Change an ingredient's details     | Edit its `attributes` (for example `botanicalName`, `inci`, `cas`) or `options` (grades or forms) in the same file. Only enter verified information.     |
-| Hide a detail from the public site | Set `"visibility": "internal"` for that attribute in `content/catalog/attributes.json`.                                                                  |
-| Update company details             | `content/company.ts` (phone, address, GSTIN, WhatsApp number).                                                                                           |
-| Change page wording                | `content/pages/` and `content/microcopy.ts`. Check new copy against the brand rules in the README.                                                       |
-| Change where enquiry emails go     | Vercel → `NOTIFY_EMAIL_TO` (comma-separate several addresses), then redeploy. No code change.                                                            |
-| Retrieve enquiries                 | Inbox search, or **Export CSV**. For a complete copy, see [Backups](#4-backups-and-restore).                                                             |
-| Publish an article                 | Not available yet: the Resources section is waiting for founder-approved articles.                                                                       |
+| Task                               | How                                                                                                                                                                                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Add an ingredient                  | Add an entry to the matching file in `content/catalog/products/` (for example `surfactants.json`) with a unique `slug` (its web address) and `name`. It appears in that file's category automatically. The build checks it and names any mistake. |
+| Change an ingredient's details     | Edit its `attributes` (for example `botanicalName`, `inci`, `cas`) or `options` (grades or forms) in the same file. Only enter verified information.                                                                                              |
+| Hide a detail from the public site | Set `"visibility": "internal"` for that attribute in `content/catalog/attributes.json`.                                                                                                                                                           |
+| Update company details             | `content/company.ts` (phone, address, GSTIN, WhatsApp number).                                                                                                                                                                                    |
+| Change page wording                | `content/pages/` and `content/microcopy.ts`. Check new copy against the brand rules in the README.                                                                                                                                                |
+| Change where enquiry emails go     | Vercel → `NOTIFY_EMAIL_TO` (comma-separate several addresses), then redeploy. No code change.                                                                                                                                                     |
+| Retrieve enquiries                 | Inbox search, or **Export CSV**. For a complete copy, see [Backups](#4-backups-and-restore).                                                                                                                                                      |
+| Publish an article                 | Not available yet: the Resources section is waiting for founder-approved articles.                                                                                                                                                                |
 
 Do not change an ingredient's `slug` once the site is public; it is the page address that customers and search engines use.
 

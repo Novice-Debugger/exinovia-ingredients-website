@@ -33,8 +33,7 @@ export async function generateMetadata({
 }: PageProps<"/products/[slug]">): Promise<Metadata> {
   const product = await resolveProduct(params);
   const catalog = getCatalog();
-  const category = catalog.getCategory(product.category);
-  const segment = category ? catalog.getSegment(category.segment) : undefined;
+  const segment = catalog.getSegmentOf(product);
   const aka = product.aka?.length ? ` Also known as ${product.aka.slice(0, 3).join(", ")}.` : "";
   return pageMetadata({
     title: product.name,
@@ -92,12 +91,12 @@ export default function ProductPage({ params }: PageProps<"/products/[slug]">) {
 
 async function ProductBreadcrumbs({ params }: { params: Params }) {
   const product = await resolveProduct(params);
-  const category = getCatalog().getCategory(product.category);
+  const segment = getCatalog().getSegmentOf(product);
   return (
     <Breadcrumbs
       items={[
         { label: "Ingredients", href: "/products" },
-        ...(category ? [{ label: category.name, href: `/categories/${category.slug}` }] : []),
+        ...(segment ? [{ label: segment.name, href: segmentHref(segment) }] : []),
         { label: product.name, href: `/products/${product.slug}` },
       ]}
     />
@@ -111,8 +110,7 @@ async function ProductBreadcrumbs({ params }: { params: Params }) {
 async function ProductProfile({ params }: { params: Params }) {
   const product = await resolveProduct(params);
   const catalog = getCatalog();
-  const category = catalog.getCategory(product.category);
-  const segment = category ? catalog.getSegment(category.segment) : undefined;
+  const segment = catalog.getSegmentOf(product);
   // Internal attributes (e.g. unverified traditional-use claims) are never displayed.
   const attributes = catalog.getPublicAttributes(product);
   const identity = attributes.filter((a) => a.group === "identity");
@@ -124,22 +122,21 @@ async function ProductProfile({ params }: { params: Params }) {
       ...getContentTokens(),
       name: product.name,
       segment: segment?.name.toLowerCase() ?? "ingredient",
-      category: category?.name ?? "the catalogue",
     });
 
   return (
     <>
       <div className="flex items-start gap-5">
         <span className="hidden size-20 shrink-0 items-center justify-center rounded-2xl bg-brand-gradient text-white shadow-md sm:inline-flex">
-          <Icon name={category?.icon ?? "flask-conical"} className="size-9" />
+          <Icon name={segment?.icon ?? "flask-conical"} className="size-9" />
         </span>
         <div className="min-w-0">
-          {category && (
+          {segment && (
             <Link
-              href={`/categories/${category.slug}`}
+              href={segmentHref(segment)}
               className="text-sm font-semibold text-accent-strong hover:underline"
             >
-              {category.name}
+              {segment.name}
             </Link>
           )}
           <h1 className="mt-1 text-3xl font-bold text-ink sm:text-4xl">{product.name}</h1>
@@ -154,22 +151,11 @@ async function ProductProfile({ params }: { params: Params }) {
       <ProfileSection id="identify" step={profile.identify.step} title={profile.identify.title}>
         <p className="max-w-2xl leading-relaxed text-ink-muted">{intro}</p>
         <DetailList>
-          {category && (
+          {segment && (
             <DetailRow label="Category">
-              <Link href={`/categories/${category.slug}`} className="text-primary hover:underline">
-                {category.name}
+              <Link href={segmentHref(segment)} className="text-primary hover:underline">
+                {segment.name}
               </Link>
-              {segment && segmentHref(catalog, segment) !== `/categories/${category.slug}` && (
-                <>
-                  {" · "}
-                  <Link
-                    href={segmentHref(catalog, segment)}
-                    className="text-primary hover:underline"
-                  >
-                    {segment.name}
-                  </Link>
-                </>
-              )}
             </DetailRow>
           )}
           {product.options && (
@@ -197,9 +183,9 @@ async function ProductProfile({ params }: { params: Params }) {
       >
         <DetailList>
           <AttributeRows attributes={characteristics} />
-          {category && (
+          {segment && (
             <DetailRow label={profile.understand.contextLabel}>
-              <span className="text-ink-muted">{category.description}</span>
+              <span className="text-ink-muted">{segment.description}</span>
             </DetailRow>
           )}
         </DetailList>
@@ -325,19 +311,19 @@ function TalkToUs({ productName }: { productName?: string }) {
 async function RelatedProducts({ params }: { params: Params }) {
   const product = await resolveProduct(params);
   const catalog = getCatalog();
-  const category = catalog.getCategory(product.category);
+  const segment = catalog.getSegmentOf(product);
   const related = catalog.getRelatedProducts(product, 8);
-  if (!category || related.length === 0) return null;
+  if (!segment || related.length === 0) return null;
 
   return (
     <Container className="mt-10">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-        <h2 className="text-xl font-bold text-ink">More in {category.name}</h2>
+        <h2 className="text-xl font-bold text-ink">More in {segment.name}</h2>
         <Link
-          href={`/categories/${category.slug}`}
+          href={segmentHref(segment)}
           className="text-sm font-semibold text-primary hover:underline"
         >
-          Explore all {category.productCount}
+          Explore all {segment.productCount}
         </Link>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

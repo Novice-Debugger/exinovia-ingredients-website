@@ -9,19 +9,22 @@ import {
   type SegmentData,
 } from "./schema";
 
+/** A portfolio segment: the level customers browse ("Herbal Extracts", "Vitamins", …). */
 export interface Segment extends SegmentData {
+  /** Number of product groups in the segment. */
   categoryCount: number;
-  /** Distinct products listed in any of the segment's categories. */
+  /** Distinct products listed in any of the segment's product groups. */
   productCount: number;
 }
 
+/** A product group: organises the product files and adds search keywords; never shown as a page. */
 export interface Category extends CategoryData {
-  /** Products listed in the category, including cross-listed ones. */
+  /** Products in the group, including cross-listed ones. */
   productCount: number;
 }
 
 export interface Product extends ProductData {
-  /** Slug of the product's primary category (the file it lives in). */
+  /** Slug of the product's primary group (the file it lives in). */
   category: string;
 }
 
@@ -41,11 +44,16 @@ export interface Catalog {
   readonly products: readonly Product[];
   readonly attributeDefinitions: AttributeDefinitions;
   getSegment(id: string): Segment | undefined;
+  /** The segment of the product's primary group. */
+  getSegmentOf(product: Product): Segment | undefined;
   getCategoriesInSegment(segmentId: string): Category[];
   getCategory(slug: string): Category | undefined;
   getProduct(slug: string): Product | undefined;
-  /** Products in a category, including those cross-listed via `alsoListedIn`, sorted by name. */
+  /** Products in a group, including those cross-listed via `alsoListedIn`, sorted by name. */
   getProductsInCategory(categorySlug: string): Product[];
+  /** Distinct products in any of the segment's groups (including cross-listed), sorted by name. */
+  getProductsInSegment(segmentId: string): Product[];
+  /** Neighbours from the same group first, then from the rest of the segment. Never equivalents. */
   getRelatedProducts(product: Product, limit: number): Product[];
   /** Attributes that are safe to display, search and publish (internal ones are excluded). */
   getPublicAttributes(product: Product): PublicAttribute[];
@@ -96,9 +104,23 @@ export function createCatalog(source: CatalogSource): Catalog {
 
   const segmentIds = new Set<string>();
   for (const segment of segmentData) {
-    if (segmentIds.has(segment.id))
-      problems.push(`categories.json: duplicate segment id "${segment.id}"`);
+    const where = `categories.json: segment "${segment.id}"`;
+    if (segmentIds.has(segment.id)) problems.push(`${where} is defined twice`);
     segmentIds.add(segment.id);
+    for (const key of segment.listingAttributes) {
+      const definition = attributeDefinitions[key];
+      if (!definition) problems.push(`${where} lists unknown attribute "${key}"`);
+      else if (definition.visibility === "internal") {
+        problems.push(`${where} lists internal attribute "${key}" as a public column`);
+      }
+    }
+    for (const key of segment.filterAttributes) {
+      const definition = attributeDefinitions[key];
+      if (!definition) problems.push(`${where} filters by unknown attribute "${key}"`);
+      else if (definition.visibility === "internal") {
+        problems.push(`${where} filters by internal attribute "${key}"`);
+      }
+    }
   }
 
   const categorySlugs = new Set<string>();
@@ -108,20 +130,6 @@ export function createCatalog(source: CatalogSource): Catalog {
     categorySlugs.add(category.slug);
     if (!segmentIds.has(category.segment)) {
       problems.push(`${where} uses unknown segment "${category.segment}"`);
-    }
-    for (const key of category.listingAttributes) {
-      const definition = attributeDefinitions[key];
-      if (!definition) problems.push(`${where} lists unknown attribute "${key}"`);
-      else if (definition.visibility === "internal") {
-        problems.push(`${where} lists internal attribute "${key}" as a public column`);
-      }
-    }
-    for (const key of category.filterAttributes) {
-      const definition = attributeDefinitions[key];
-      if (!definition) problems.push(`${where} filters by unknown attribute "${key}"`);
-      else if (definition.visibility === "internal") {
-        problems.push(`${where} filters by internal attribute "${key}"`);
-      }
     }
   }
 
@@ -207,6 +215,21 @@ export function createCatalog(source: CatalogSource): Catalog {
   const segmentById = new Map(segments.map((s) => [s.id, s]));
   const categoryBySlug = new Map(categories.map((c) => [c.slug, c]));
   const productBySlug = new Map(products.map((p) => [p.slug, p]));
+  const productsBySegment = new Map(
+    segments.map((segment) => {
+      const seen = new Map<string, Product>();
+      for (const category of categories.filter((c) => c.segment === segment.id)) {
+        for (const product of productsByCategory.get(category.slug) ?? []) {
+          seen.set(product.slug, product);
+        }
+      }
+      return [segment.id, [...seen.values()].sort(byName)];
+    }),
+  );
+  const segmentOf = (product: Product) => {
+    const category = categoryBySlug.get(product.category);
+    return category ? segmentById.get(category.segment) : undefined;
+  };
 
   return {
     segments,
@@ -214,16 +237,27 @@ export function createCatalog(source: CatalogSource): Catalog {
     products,
     attributeDefinitions,
     getSegment: (id) => segmentById.get(id),
+    getSegmentOf: segmentOf,
     getCategoriesInSegment: (segmentId) => categories.filter((c) => c.segment === segmentId),
     getCategory: (slug) => categoryBySlug.get(slug),
     getProduct: (slug) => productBySlug.get(slug),
     getProductsInCategory: (slug) => productsByCategory.get(slug) ?? [],
+    getProductsInSegment: (segmentId) => productsBySegment.get(segmentId) ?? [],
     getRelatedProducts(product, limit) {
-      const siblings = productsByCategory.get(product.category) ?? [];
-      const index = siblings.findIndex((p) => p.slug === product.slug);
       // Neighbours in alphabetical order give a stable, relevant-enough selection.
-      const ordered = [...siblings.slice(index + 1), ...siblings.slice(0, Math.max(index, 0))];
-      return ordered.slice(0, limit);
+      const around = (list: readonly Product[]) => {
+        const index = list.findIndex((p) => p.slug === product.slug);
+        return [...list.slice(index + 1), ...list.slice(0, Math.max(index, 0))];
+      };
+      const sameGroup = around(productsByCategory.get(product.category) ?? []);
+      const segment = segmentOf(product);
+      const sameSegment = segment ? around(productsBySegment.get(segment.id) ?? []) : [];
+      const related = new Map<string, Product>();
+      for (const candidate of [...sameGroup, ...sameSegment]) {
+        if (candidate.slug !== product.slug) related.set(candidate.slug, candidate);
+        if (related.size >= limit) break;
+      }
+      return [...related.values()];
     },
     getPublicAttributes(product) {
       return Object.entries(product.attributes ?? {}).flatMap(([key, value]) => {

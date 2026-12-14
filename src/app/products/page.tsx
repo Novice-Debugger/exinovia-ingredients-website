@@ -3,11 +3,12 @@ import { pageContent } from "@content/pages/pages";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CatalogSearch, SearchInput } from "@/components/catalog/catalog-search";
-import { SegmentDirectory } from "@/components/catalog/segment-directory";
+import { SegmentCard } from "@/components/catalog/segment-card";
 import { PageHeader } from "@/components/layout/page-header";
 import { CatalogueNotice } from "@/components/sections/catalogue-notice";
 import { Container } from "@/components/ui/container";
 import { getCatalog } from "@/lib/catalog";
+import { segmentHref } from "@/lib/catalog/links";
 import { toSearchDocument } from "@/lib/catalog/view-models";
 import { fill } from "@/lib/content/tokens";
 import { pageMetadata } from "@/lib/seo";
@@ -39,7 +40,12 @@ export default function ProductsPage() {
           </Suspense>
         </div>
         <div className="mt-12 group-has-[[data-searching]]/catalog:hidden">
-          <SegmentDirectory catalog={catalog} />
+          <h2 className="sr-only">Portfolio categories</h2>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {catalog.segments.map((segment) => (
+              <SegmentCard key={segment.id} segment={segment} href={segmentHref(segment)} />
+            ))}
+          </div>
           <CatalogueNotice className="mt-12" />
         </div>
       </Container>

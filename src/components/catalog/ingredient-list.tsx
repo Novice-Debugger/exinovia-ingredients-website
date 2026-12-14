@@ -33,10 +33,10 @@ function OptionChips({ values }: { values?: string[] }) {
 }
 
 /**
- * Searchable, filterable ingredient listing for category and segment pages. Filters come from the
- * data (`ListingFacet`); clearing them restores the full list (Blueprint WS05 search rules).
+ * Searchable, filterable list of a segment's ingredients. Filters come from the data
+ * (`ListingFacet`); clearing them restores the full list (Blueprint WS05 search rules).
  */
-export function CategoryProductList({
+export function IngredientList({
   rows,
   columns,
   facets = [],
@@ -55,7 +55,9 @@ export function CategoryProductList({
 
   const haystacks = useMemo(
     () =>
-      rows.map((row) => normalize([row.name, ...row.aka, ...Object.values(row.values)].join(" "))),
+      rows.map((row) =>
+        normalize([row.name, ...row.aka, ...Object.values(row.values), ...row.keywords].join(" ")),
+      ),
     [rows],
   );
   const visible = useMemo(() => {

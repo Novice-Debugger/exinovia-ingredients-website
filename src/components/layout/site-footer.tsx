@@ -75,7 +75,7 @@ export function SiteFooter() {
           <ul className="space-y-2 text-sm">
             {catalog.segments.map((segment) => (
               <li key={segment.id}>
-                <Link href={segmentHref(catalog, segment)} className="hover:text-white">
+                <Link href={segmentHref(segment)} className="hover:text-white">
                   {segment.name}
                 </Link>
               </li>
