@@ -34,6 +34,22 @@ describe("catalog data", () => {
     expect(missing).toEqual([]);
   });
 
+  it("gives every segment at least one category", () => {
+    const empty = catalog.segments.filter((s) => s.categoryCount === 0).map((s) => s.id);
+    expect(empty).toEqual([]);
+  });
+
+  it("keeps internal attributes out of every public listing column", () => {
+    const internal = Object.entries(catalog.attributeDefinitions)
+      .filter(([, definition]) => definition.visibility === "internal")
+      .map(([key]) => key);
+    expect(internal).toContain("activity");
+    for (const product of catalog.products) {
+      for (const attribute of catalog.getPublicAttributes(product))
+        expect(internal).not.toContain(attribute.key);
+    }
+  });
+
   it("does not mention supplier names", () => {
     const dir = join(__dirname, "products");
     const blocked = /shreeji|pioneer|silvoneer/i;

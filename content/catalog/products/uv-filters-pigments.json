@@ -28,20 +28,6 @@
         "OMC",
         "Octinoxate"
       ]
-    },
-    {
-      "slug": "titanium-dioxide",
-      "name": "Titanium Dioxide",
-      "options": {
-        "label": "Grade",
-        "values": [
-          "Rutile"
-        ]
-      }
-    },
-    {
-      "slug": "zinc-oxide",
-      "name": "Zinc Oxide"
     }
   ]
 }

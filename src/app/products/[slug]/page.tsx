@@ -9,10 +9,13 @@ import { AddToQuoteForm } from "@/components/quote/add-to-quote-form";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { Skeleton } from "@/components/ui/skeleton";
-import { quoteConfig } from "@/config/quote";
+import { pageContent } from "@content/pages/pages";
 import { getCatalog } from "@/lib/catalog";
 import { resolveProduct } from "@/lib/catalog/route-params";
 import { toQuoteSummary } from "@/lib/catalog/view-models";
+import { getContentTokens } from "@/lib/content/tokens";
+import { interpolate } from "@/lib/content/interpolate";
+import { CatalogueNotice } from "@/components/sections/catalogue-notice";
 import { pageMetadata } from "@/lib/seo";
 import { cn, telLink, whatsappLink } from "@/lib/utils";
 
@@ -26,11 +29,13 @@ export async function generateMetadata({
   params,
 }: PageProps<"/products/[slug]">): Promise<Metadata> {
   const product = await resolveProduct(params);
-  const category = getCatalog().getCategory(product.category);
+  const catalog = getCatalog();
+  const category = catalog.getCategory(product.category);
+  const segment = category ? catalog.getSegment(category.segment) : undefined;
   const aka = product.aka?.length ? ` Also known as ${product.aka.slice(0, 3).join(", ")}.` : "";
   return pageMetadata({
     title: product.name,
-    description: `Buy ${product.name}${category ? ` (${category.name})` : ""} in any quantity from ${quoteConfig.minimumOrderLabel}. Request a free quote from ${company.name}.${aka}`,
+    description: `${product.name}${segment ? `, ${segment.name.toLowerCase()}` : ""} from ${company.name}, Vadodara. Request a quotation for customisable quantities and adaptable packaging.${aka}`,
     path: `/products/${product.slug}`,
   });
 }
@@ -55,11 +60,7 @@ export default function ProductPage({ params }: PageProps<"/products/[slug]">) {
             <ProductSummary params={params} />
           </Suspense>
           <ul className="mt-10 grid gap-3 sm:grid-cols-3">
-            {[
-              `Any quantity from ${quoteConfig.minimumOrderLabel}`,
-              "Free, no-obligation quote",
-              `Reply ${company.responseTime}`,
-            ].map((point) => (
+            {pageContent.product.assurances.map((point) => (
               <li
                 key={point}
                 className="flex items-center gap-2 rounded-xl bg-surface px-4 py-3 text-sm font-medium text-ink"
@@ -72,9 +73,10 @@ export default function ProductPage({ params }: PageProps<"/products/[slug]">) {
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-card border border-line bg-canvas p-5 shadow-card sm:p-6">
-            <h2 className="text-lg font-bold text-ink">Request a quote</h2>
+            <h2 className="text-lg font-bold text-ink">Request a Quotation</h2>
             <p className="mt-1 mb-5 text-sm text-ink-muted">
-              Add to your quote list, then send one request for everything you need.
+              Specify your requirement, add it to your list and request a single quotation for every
+              ingredient you need.
             </p>
             <Suspense fallback={<AddToQuoteSkeleton />}>
               <ProductQuoteForm params={params} />
@@ -99,7 +101,7 @@ async function ProductBreadcrumbs({ params }: { params: Params }) {
   return (
     <Breadcrumbs
       items={[
-        { label: "Products", href: "/products" },
+        { label: "Ingredients", href: "/products" },
         ...(category ? [{ label: category.name, href: `/categories/${category.slug}` }] : []),
         { label: product.name, href: `/products/${product.slug}` },
       ]}
@@ -111,12 +113,17 @@ async function ProductSummary({ params }: { params: Params }) {
   const product = await resolveProduct(params);
   const catalog = getCatalog();
   const category = catalog.getCategory(product.category);
-  const attributes = Object.entries(product.attributes ?? {}).map(([key, value]) => ({
-    key,
-    value,
-    label: catalog.attributeDefinitions[key]?.label ?? key,
-    italic: catalog.attributeDefinitions[key]?.format === "italic",
-  }));
+  const segment = category ? catalog.getSegment(category.segment) : undefined;
+  // Internal attributes (e.g. unverified traditional-use claims) are never displayed.
+  const attributes = catalog.getPublicAttributes(product);
+  const intro =
+    product.description ??
+    interpolate(pageContent.product.introTemplate, {
+      ...getContentTokens(),
+      name: product.name,
+      segment: segment?.name.toLowerCase() ?? "ingredient",
+      category: category?.name ?? "the catalogue",
+    });
 
   return (
     <>
@@ -142,21 +149,17 @@ async function ProductSummary({ params }: { params: Params }) {
         </div>
       </div>
 
-      <p className="mt-8 max-w-2xl leading-relaxed text-ink-muted">
-        {product.description ?? category?.description}
-      </p>
+      <p className="mt-8 max-w-2xl leading-relaxed text-ink-muted">{intro}</p>
 
       {(attributes.length > 0 || product.options) && (
         <section aria-labelledby="specs-heading" className="mt-10">
           <h2 id="specs-heading" className="text-lg font-bold text-ink">
-            Product details
+            Ingredient details
           </h2>
           <dl className="mt-4 divide-y divide-line overflow-hidden rounded-card border border-line">
             {product.options && (
               <div className="grid gap-1 px-4 py-3 sm:grid-cols-[12rem_1fr] sm:gap-4">
-                <dt className="text-sm text-ink-muted">
-                  Available {product.options.label.toLowerCase()}
-                </dt>
+                <dt className="text-sm text-ink-muted">{product.options.label} options</dt>
                 <dd className="flex flex-wrap gap-1.5">
                   {product.options.values.map((value) => (
                     <span
@@ -183,6 +186,8 @@ async function ProductSummary({ params }: { params: Params }) {
           </dl>
         </section>
       )}
+
+      <CatalogueNotice className="mt-6" />
     </>
   );
 }
@@ -200,7 +205,7 @@ async function ProductTalkToUs({ params }: { params: Params }) {
 /** Call / WhatsApp links. Without a product name (loading state) the WhatsApp message is generic. */
 function TalkToUs({ productName }: { productName?: string }) {
   const whatsapp = company.contact.whatsapp;
-  const message = `Hi ${company.shortName}, I'd like a quote${productName ? ` for ${productName}` : ""}.`;
+  const message = `Hello ${company.name}, I would like to discuss a requirement${productName ? ` for ${productName}` : ""}.`;
   return (
     <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-ink-muted">
       <span>Prefer to talk?</span>
@@ -239,7 +244,7 @@ async function RelatedProducts({ params }: { params: Params }) {
           href={`/categories/${category.slug}`}
           className="text-sm font-semibold text-primary hover:underline"
         >
-          View all {category.productCount}
+          Explore all {category.productCount}
         </Link>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

@@ -67,10 +67,6 @@
       "name": "Potassium Carbonate"
     },
     {
-      "slug": "potassium-chloride",
-      "name": "Potassium Chloride"
-    },
-    {
       "slug": "potassium-hydroxide",
       "name": "Potassium Hydroxide",
       "aka": [
@@ -85,10 +81,6 @@
       }
     },
     {
-      "slug": "potassium-iodide",
-      "name": "Potassium Iodide"
-    },
-    {
       "slug": "sodium-bicarbonate",
       "name": "Sodium Bicarbonate",
       "aka": [
@@ -101,10 +93,6 @@
       "aka": [
         "Soda Ash"
       ]
-    },
-    {
-      "slug": "sodium-chloride",
-      "name": "Sodium Chloride"
     },
     {
       "slug": "sodium-hydroxide",

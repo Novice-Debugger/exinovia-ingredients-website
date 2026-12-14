@@ -1,8 +1,8 @@
 /**
  * Types for the editable business content in `/content`.
  *
- * Copy strings may contain `{tokens}` (e.g. `{productCount}`, `{minimumOrder}`) that are filled in
- * at render time by `interpolate()`; see `src/lib/content/interpolate.ts` for the token list.
+ * Copy strings may contain `{tokens}` (e.g. `{productCount}`, `{segmentCount}`) that are filled in
+ * at render time; see `src/lib/content/tokens.ts` for the token list.
  */
 
 export interface Link {
@@ -13,11 +13,11 @@ export interface Link {
 export interface CompanyProfile {
   /** Full trading name, used in titles, emails and legal text. */
   name: string;
-  /** Short name for tight spaces. */
+  /** Short name, used after the full name has been established. */
   shortName: string;
   /** Two-line logo wordmark rendered next to the logo mark. */
   wordmark: { primary: string; secondary: string };
-  tagline: string;
+  /** Approved one-line business description (directories, metadata, footer). */
   description: string;
   contact: {
     /** Public email shown on the site (not where form submissions are sent; see NOTIFY_EMAIL_TO). */
@@ -41,44 +41,65 @@ export interface CompanyProfile {
   registration: { gstin: string | null; cin: string | null };
   /** e.g. "Mon–Sat, 10 am – 6 pm IST". `null` hides it. */
   businessHours: string | null;
-  /** Phrase used in copy, e.g. "within one business day". */
-  responseTime: string;
   social: Link[];
 }
 
-export interface IconCard {
-  /** Icon name from the registry in `src/components/ui/icon.tsx`. */
-  icon: string;
+export interface TitledText {
   title: string;
   body: string;
+}
+
+export interface IconCard extends TitledText {
+  /** Icon name from the registry in `src/components/ui/icon.tsx`. */
+  icon: string;
+}
+
+/** The approved brand foundation, see `content/brand.ts`. */
+export interface BrandFoundation {
+  tagline: { text: string; description: string; pendingTrademarkClearance: boolean };
+  essence: { statement: string; elaboration: string };
+  oneLiner: string;
+  corporateDescription: { title: string; paragraphs: string[] };
+  story: { headline: string; paragraphs: string[]; centralBelief: string };
+  purpose: { statement: string; paragraphs: string[] };
+  vision: { statement: string; paragraphs: string[] };
+  mission: { statement: string; pillars: TitledText[] };
+  values: { title: string; principle: string; body: string }[];
+  philosophy: { statement: string };
+  approach: { steps: TitledText[] };
+  differentiators: (IconCard & { expression: string })[];
+  lifecycle: { stages: string[] };
+  industries: IconCard[];
+  customers: (IconCard & { message: string })[];
+  threeE: { word: string; theme: string; value: string; body: string }[];
+  progressCycle: string;
+  manifesto: string[];
+  promise: { statement: string; narrative: string };
+  charter: { intro: string; items: TitledText[]; closing: string };
+  responsibleFlexibility: string;
+  catalogueNotice: string;
+  enquiryChecklist: string[];
 }
 
 export interface HomeContent {
   hero: {
     eyebrow: string;
-    title: string;
     subtitle: string;
     primaryCta: Link;
     secondaryCta: Link;
     searchPlaceholder: string;
-    /** Quick search links under the hero search box. */
-    popularSearches: string[];
-    /** Decorative "example quote list" card in the hero. */
-    exampleList: { title: string; items: { name: string; detail: string }[] };
+    exploreSuggestions: string[];
+    exampleRequirement: { title: string; rows: { label: string; value: string }[]; action: string };
   };
   highlights: { value: string; label: string }[];
-  categoriesSection: { title: string; subtitle: string };
-  steps: { title: string; subtitle: string; items: { title: string; body: string }[] };
-  audiences: { title: string; subtitle: string; items: IconCard[] };
-  benefits: { title: string; items: IconCard[] };
+  portfolio: { eyebrow: string; title: string; subtitle: string };
+  differentiators: { eyebrow: string; title: string; subtitle: string };
+  lifecycle: { eyebrow: string; title: string; subtitle: string };
+  approach: { eyebrow: string; title: string; subtitle: string; link: Link };
+  customers: { eyebrow: string; title: string; subtitle: string };
+  philosophy: { eyebrow: string; subtitle: string };
+  customSourcing: { title: string; body: string; cta: Link };
   cta: { title: string; body: string; primary: Link; secondary: Link };
-}
-
-export interface AboutContent {
-  title: string;
-  intro: string;
-  sections: { heading: string; paragraphs: string[] }[];
-  values: { title: string; items: IconCard[] };
 }
 
 export interface FaqItem {

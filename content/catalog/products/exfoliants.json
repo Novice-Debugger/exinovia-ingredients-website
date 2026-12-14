@@ -1,0 +1,26 @@
+{
+  "category": "exfoliants",
+  "products": [
+    {
+      "slug": "pumice-stone-powder",
+      "name": "Pumice Stone Powder"
+    },
+    {
+      "slug": "volcanic-sand-exfoliant",
+      "name": "Volcanic Sand Exfoliant",
+      "aka": [
+        "Exfoliant Volcanic Sand"
+      ]
+    },
+    {
+      "slug": "walnut-shell-granules",
+      "name": "Walnut Shell Granules",
+      "options": {
+        "label": "Size",
+        "values": [
+          "Medium"
+        ]
+      }
+    }
+  ]
+}

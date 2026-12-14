@@ -50,6 +50,7 @@ export async function submitQuoteRequest(
       items.push({
         name: item.customName ?? "Unnamed item",
         option: item.option || undefined,
+        packaging: item.packaging || undefined,
         quantity: item.quantity,
         unit: item.unit,
         isCustom: true,
@@ -59,7 +60,7 @@ export async function submitQuoteRequest(
 
     const product = deps.catalog.getProduct(item.productSlug);
     if (!product) {
-      fieldErrors[`items.${index}`] = "This product is no longer available. Please remove it.";
+      fieldErrors[`items.${index}`] = "This ingredient is no longer listed. Please remove it.";
       return;
     }
     const option = item.option || undefined;
@@ -74,6 +75,7 @@ export async function submitQuoteRequest(
       categoryName: deps.catalog.getCategory(product.category)?.name,
       option,
       optionLabel: product.options?.label,
+      packaging: item.packaging || undefined,
       quantity: item.quantity,
       unit: item.unit,
       isCustom: false,

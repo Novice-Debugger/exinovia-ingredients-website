@@ -4,12 +4,13 @@ import { CategoryNav } from "@/components/catalog/category-nav";
 import { CategoryProductList } from "@/components/catalog/category-product-list";
 import { CtaBand } from "@/components/layout/cta-band";
 import { PageHeader, PageHeaderSkeleton } from "@/components/layout/page-header";
+import { CatalogueNotice } from "@/components/sections/catalogue-notice";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { Skeleton } from "@/components/ui/skeleton";
-import { quoteConfig } from "@/config/quote";
 import { getCatalog } from "@/lib/catalog";
+import { segmentHref } from "@/lib/catalog/links";
 import { resolveCategory } from "@/lib/catalog/route-params";
 import { toListing } from "@/lib/catalog/view-models";
 import { pageMetadata } from "@/lib/seo";
@@ -26,7 +27,7 @@ export async function generateMetadata({
   const category = await resolveCategory(params);
   return pageMetadata({
     title: category.name,
-    description: `${category.summary} ${category.productCount} products available in any quantity from ${quoteConfig.minimumOrderLabel}. Request a quote.`,
+    description: `${category.summary} ${category.productCount} ingredients available for requirement-driven supply in customisable quantities and adaptable packaging. Request a quotation from Exinovia Ingredients.`,
     path: `/categories/${category.slug}`,
   });
 }
@@ -53,14 +54,15 @@ export default function CategoryPage({ params }: PageProps<"/categories/[slug]">
           <Suspense fallback={<ProductListSkeleton />}>
             <CategoryProducts params={params} />
           </Suspense>
+          <CatalogueNotice className="mt-6" />
         </div>
       </Container>
 
       <CtaBand
-        title="Need something that isn't listed?"
-        body="Add it to your quote list as a custom item and we'll try to source it for you."
-        primary={{ label: "Go to quote list", href: "/quote" }}
-        secondary={{ label: "Contact us", href: "/contact" }}
+        title="Requirement not listed?"
+        body="Explore ingredient possibilities beyond the catalogue. Share the ingredient, specification and quantity, and we will evaluate suitable sourcing options."
+        primary={{ label: "Explore Custom Sourcing", href: "/custom-sourcing" }}
+        secondary={{ label: "Request a Quotation", href: "/quote" }}
       />
     </>
   );
@@ -68,13 +70,17 @@ export default function CategoryPage({ params }: PageProps<"/categories/[slug]">
 
 async function CategoryHeader({ params }: { params: Params }) {
   const category = await resolveCategory(params);
-  const group = getCatalog().groups.find((g) => g.id === category.group);
+  const catalog = getCatalog();
+  const segment = catalog.getSegment(category.segment);
   return (
     <PageHeader
       title={category.name}
       description={category.description}
       breadcrumbs={[
-        { label: "Products", href: "/products" },
+        { label: "Ingredients", href: "/products" },
+        ...(segment && segmentHref(catalog, segment) !== `/categories/${category.slug}`
+          ? [{ label: segment.name, href: segmentHref(catalog, segment) }]
+          : []),
         { label: category.name, href: `/categories/${category.slug}` },
       ]}
       eyebrow={
@@ -82,13 +88,14 @@ async function CategoryHeader({ params }: { params: Params }) {
           <span className="inline-flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <Icon name={category.icon} className="size-4" />
           </span>
-          {group?.name}
+          {segment?.name}
         </span>
       }
     >
       <div className="mt-6 flex flex-wrap gap-2">
-        <Badge tone="primary">{category.productCount} products</Badge>
-        <Badge tone="accent">Any quantity from {quoteConfig.minimumOrderLabel}</Badge>
+        <Badge tone="primary">{category.productCount} ingredients</Badge>
+        <Badge tone="accent">Customisable quantities</Badge>
+        <Badge tone="accent">Adaptable packaging</Badge>
       </div>
     </PageHeader>
   );

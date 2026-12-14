@@ -3,39 +3,40 @@
 import { CircleAlert, CircleCheck, LoaderCircle, Send } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { contactFormFields, HONEYPOT_FIELD } from "@/config/forms";
+import { enquiryForms, HONEYPOT_FIELD, type EnquiryFormId } from "@/config/forms";
 import { buildFieldsSchema, issuesToFieldErrors } from "@/lib/forms/fields";
 import { FallbackContact } from "./fallback-contact";
 import { FormFields, HoneypotField, type FormValues } from "./form-fields";
 import { useSubmission } from "./use-submission";
 
-const schema = buildFieldsSchema(contactFormFields);
-
-export function ContactForm() {
+/** Renders any config-defined enquiry form (contact, custom sourcing…) and posts it to its endpoint. */
+export function EnquiryForm({ formId }: { formId: EnquiryFormId }) {
+  const form = enquiryForms[formId];
   const [values, setValues] = useState<FormValues>({});
   const [honeypot, setHoneypot] = useState("");
-  const { status, message, fieldErrors, setFieldErrors, submit } =
-    useSubmission("/api/contact-messages");
+  const { status, message, fieldErrors, setFieldErrors, submit } = useSubmission(
+    `/api/enquiries/${form.id}`,
+  );
 
   if (status === "success") {
     return (
       <div className="rounded-card border border-success/30 bg-success-soft p-6" role="status">
         <CircleCheck className="size-8 text-success" aria-hidden="true" />
-        <h3 className="mt-3 text-lg font-semibold text-ink">Thanks, your message is on its way</h3>
-        <p className="mt-1 text-sm text-ink-muted">We&apos;ll get back to you soon.</p>
+        <h3 className="mt-3 text-lg font-semibold text-ink">{form.successTitle}</h3>
+        <p className="mt-1 text-sm text-ink-muted">{form.successBody}</p>
       </div>
     );
   }
 
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
-    const check = schema.safeParse(values);
+    const check = buildFieldsSchema(form.fields).safeParse(values);
     if (!check.success) {
       setFieldErrors(
         Object.fromEntries(
-          Object.entries(issuesToFieldErrors(check.error.issues)).map(([k, v]) => [
-            `fields.${k}`,
-            v,
+          Object.entries(issuesToFieldErrors(check.error.issues)).map(([key, value]) => [
+            `fields.${key}`,
+            value,
           ]),
         ),
       );
@@ -47,11 +48,11 @@ export function ContactForm() {
   return (
     <form onSubmit={onSubmit} noValidate className="relative space-y-5">
       <FormFields
-        fields={contactFormFields}
+        fields={form.fields}
         values={values}
         errors={fieldErrors}
         errorPrefix="fields."
-        idPrefix="contact"
+        idPrefix={form.id}
         onChange={(name, value) => setValues((prev) => ({ ...prev, [name]: value }))}
       />
       <HoneypotField value={honeypot} onChange={setHoneypot} />
@@ -60,7 +61,7 @@ export function ContactForm() {
           <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           <span>
             {message}
-            <FallbackContact />
+            {!Object.keys(fieldErrors).length && <FallbackContact />}
           </span>
         </p>
       )}
@@ -70,7 +71,7 @@ export function ContactForm() {
         ) : (
           <Send className="size-5" aria-hidden="true" />
         )}
-        Send message
+        {form.submitLabel}
       </Button>
     </form>
   );

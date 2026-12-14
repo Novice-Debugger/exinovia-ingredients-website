@@ -1,3 +1,4 @@
+import { brand } from "@content/brand";
 import { company } from "@content/company";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
@@ -5,6 +6,7 @@ import { Logo } from "@/components/brand/logo";
 import { Container } from "@/components/ui/container";
 import { footerNavigation } from "@/config/navigation";
 import { getCatalog } from "@/lib/catalog";
+import { segmentHref } from "@/lib/catalog/links";
 import { telLink, whatsappLink } from "@/lib/utils";
 
 async function CopyrightYear() {
@@ -18,10 +20,13 @@ export function SiteFooter() {
 
   return (
     <footer className="mt-24 bg-primary bg-molecule-pattern text-primary-foreground/75">
-      <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-6">
+      <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-5">
         <div className="sm:col-span-2">
           <Logo id="footer" tone="inverse" />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed">{company.description}</p>
+          <p className="mt-5 font-display text-lg font-semibold tracking-tight text-white">
+            {brand.tagline.text}
+          </p>
+          <p className="mt-3 max-w-sm text-sm leading-relaxed">{company.description}</p>
           <ul className="mt-6 space-y-2.5 text-sm">
             <li>
               <a
@@ -39,7 +44,8 @@ export function SiteFooter() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 hover:text-white"
                 >
-                  <MessageCircle className="size-4 text-accent" aria-hidden="true" /> WhatsApp us
+                  <MessageCircle className="size-4 text-accent" aria-hidden="true" /> WhatsApp
+                  Business
                 </a>
               </li>
             )}
@@ -64,37 +70,33 @@ export function SiteFooter() {
           </ul>
         </div>
 
-        {catalog.groups.map((group) => (
-          <nav key={group.id} aria-label={group.name}>
-            <p className="mb-3 text-sm font-semibold text-white">{group.name}</p>
+        <nav aria-label="Ingredient portfolio">
+          <p className="mb-3 text-sm font-semibold text-white">Ingredient portfolio</p>
+          <ul className="space-y-2 text-sm">
+            {catalog.segments.map((segment) => (
+              <li key={segment.id}>
+                <Link href={segmentHref(catalog, segment)} className="hover:text-white">
+                  {segment.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {footerNavigation.map((section) => (
+          <nav key={section.title} aria-label={section.title}>
+            <p className="mb-3 text-sm font-semibold text-white">{section.title}</p>
             <ul className="space-y-2 text-sm">
-              {catalog.getCategoriesInGroup(group.id).map((category) => (
-                <li key={category.slug}>
-                  <Link href={`/categories/${category.slug}`} className="hover:text-white">
-                    {category.name}
+              {section.links.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="hover:text-white">
+                    {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </nav>
         ))}
-
-        <div className="space-y-8">
-          {footerNavigation.map((section) => (
-            <nav key={section.title} aria-label={section.title}>
-              <p className="mb-3 text-sm font-semibold text-white">{section.title}</p>
-              <ul className="space-y-2 text-sm">
-                {section.links.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className="hover:text-white">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
-        </div>
       </Container>
       <div className="border-t border-white/10">
         <Container className="flex flex-col gap-2 py-5 text-xs sm:flex-row sm:items-center sm:justify-between">
@@ -104,7 +106,7 @@ export function SiteFooter() {
           <p className="flex flex-wrap gap-x-4">
             {registration.gstin && <span>GSTIN: {registration.gstin}</span>}
             {registration.cin && <span>CIN: {registration.cin}</span>}
-            <span>Prices on request. Quote-only ordering.</span>
+            <span>{brand.essence.statement}</span>
           </p>
         </Container>
       </div>

@@ -10,6 +10,9 @@ import { formatQuantity, validateQuantity } from "@/lib/quote/units";
 import type { QuoteProductSummary } from "./product-summary";
 import { quoteList, useQuoteList } from "./quote-store";
 
+const labelClass = "text-ink mb-1.5 block text-sm font-medium";
+
+/** Product-page panel: specify grade, quantity and packaging, then add to the requirements list. */
 export function AddToQuoteForm({ product }: { product: QuoteProductSummary }) {
   const id = useId();
   const { count } = useQuoteList();
@@ -18,6 +21,7 @@ export function AddToQuoteForm({ product }: { product: QuoteProductSummary }) {
   );
   const [quantity, setQuantity] = useState(String(quoteConfig.defaultQuantity));
   const [unit, setUnit] = useState(quoteConfig.defaultUnit);
+  const [packaging, setPackaging] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [added, setAdded] = useState<string | null>(null);
 
@@ -36,16 +40,17 @@ export function AddToQuoteForm({ product }: { product: QuoteProductSummary }) {
       option: option || undefined,
       quantity: amount,
       unit,
+      packaging: packaging.trim() || undefined,
     });
-    setAdded(`${formatQuantity(amount, unit)}${option ? ` · ${option}` : ""}`);
+    setAdded([formatQuantity(amount, unit), option].filter(Boolean).join(" · "));
   }
 
   return (
     <form onSubmit={submit} className="space-y-4" noValidate>
       {product.optionValues && product.optionValues.length > 0 && (
         <div>
-          <label htmlFor={`${id}-option`} className="mb-1.5 block text-sm font-medium text-ink">
-            {product.optionLabel ?? "Option"}
+          <label htmlFor={`${id}-option`} className={labelClass}>
+            {product.optionLabel ?? "Grade"}
           </label>
           <select
             id={`${id}-option`}
@@ -53,7 +58,7 @@ export function AddToQuoteForm({ product }: { product: QuoteProductSummary }) {
             onChange={(e) => setOption(e.target.value)}
             className={controlStyles(false, "h-11 w-full")}
           >
-            <option value="">Not sure / any</option>
+            <option value="">To be confirmed</option>
             {product.optionValues.map((value) => (
               <option key={value} value={value}>
                 {value}
@@ -64,8 +69,8 @@ export function AddToQuoteForm({ product }: { product: QuoteProductSummary }) {
       )}
 
       <div>
-        <label htmlFor={`${id}-qty`} className="mb-1.5 block text-sm font-medium text-ink">
-          Quantity
+        <label htmlFor={`${id}-qty`} className={labelClass}>
+          Required quantity
         </label>
         <div className="flex">
           <input
@@ -79,7 +84,7 @@ export function AddToQuoteForm({ product }: { product: QuoteProductSummary }) {
               setAdded(null);
             }}
             aria-invalid={!!error || undefined}
-            aria-describedby={error ? `${id}-error` : `${id}-hint`}
+            aria-describedby={error ? `${id}-error` : undefined}
             className={controlStyles(!!error, "h-11 min-w-0 flex-1 rounded-r-none tabular-nums")}
           />
           <select
@@ -95,25 +100,35 @@ export function AddToQuoteForm({ product }: { product: QuoteProductSummary }) {
             ))}
           </select>
         </div>
-        {error ? (
+        {error && (
           <p id={`${id}-error`} className="mt-1.5 text-sm text-danger">
             {error}
-          </p>
-        ) : (
-          <p id={`${id}-hint`} className="mt-1.5 text-xs text-ink-subtle">
-            Any quantity from {quoteConfig.minimumOrderLabel}.
           </p>
         )}
       </div>
 
+      <div>
+        <label htmlFor={`${id}-packaging`} className={labelClass}>
+          Preferred packaging <span className="font-normal text-ink-subtle">(optional)</span>
+        </label>
+        <input
+          id={`${id}-packaging`}
+          value={packaging}
+          maxLength={120}
+          onChange={(e) => setPackaging(e.target.value)}
+          placeholder="e.g. 5 × 1 kg"
+          className={controlStyles(false, "h-11 w-full")}
+        />
+      </div>
+
       <Button type="submit" size="lg" className="w-full">
         <Plus className="size-5" aria-hidden="true" />
-        Add to quote list
+        Add to requirements
       </Button>
 
       <div aria-live="polite">
         {added && (
-          <div className="flex items-center justify-between gap-3 rounded-xl border border-success/30 bg-success-soft px-4 py-3 text-sm text-success">
+          <div className="flex items-center justify-between gap-3 rounded-lg border border-success/30 bg-success-soft px-4 py-3 text-sm text-success">
             <span className="flex items-center gap-2">
               <Check className="size-4 shrink-0" aria-hidden="true" />
               Added {added}
@@ -122,7 +137,7 @@ export function AddToQuoteForm({ product }: { product: QuoteProductSummary }) {
               href="/quote"
               className="inline-flex items-center gap-1 font-semibold whitespace-nowrap underline-offset-2 hover:underline"
             >
-              View list ({count}) <ArrowRight className="size-4" aria-hidden="true" />
+              Review ({count}) <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
         )}

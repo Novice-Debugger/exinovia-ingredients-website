@@ -21,7 +21,7 @@ export function toSearchDocument(catalog: Catalog, product: Product): SearchDocu
     aka: product.aka ?? [],
     categorySlug: product.category,
     categoryName: catalog.getCategory(product.category)?.name ?? "",
-    keywords: Object.values(product.attributes ?? {}),
+    keywords: catalog.getPublicAttributes(product).map((attribute) => attribute.value),
   };
 }
 

@@ -15,13 +15,13 @@ export function CategoryCard({ category }: { category: Category }) {
           <Icon name={category.icon} className="size-5" />
         </span>
         <span className="text-xs font-medium text-ink-subtle">
-          {pluralize(category.productCount, "product")}
+          {pluralize(category.productCount, "ingredient")}
         </span>
       </div>
       <h3 className="mt-4 font-semibold text-ink">{category.name}</h3>
       <p className="mt-1.5 flex-1 text-sm leading-relaxed text-ink-muted">{category.summary}</p>
       <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
-        Browse{" "}
+        Explore{" "}
         <ArrowRight
           className="size-4 transition-transform group-hover:translate-x-0.5"
           aria-hidden="true"

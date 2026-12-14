@@ -2,18 +2,32 @@ import { describe, expect, it } from "vitest";
 import { CatalogValidationError, createCatalog, type CatalogSource } from "./catalog";
 
 const base = (): CatalogSource => ({
-  attributes: { botanicalName: { label: "Botanical name", format: "italic" } },
+  attributes: {
+    botanicalName: { label: "Botanical name", format: "italic" },
+    activity: { label: "Traditional use", visibility: "internal" },
+  },
   categories: {
-    groups: [{ id: "naturals", name: "Naturals" }],
+    segments: [
+      { id: "naturals", name: "Naturals", icon: "leaf", summary: "s", description: "d" },
+      { id: "vitamins", name: "Vitamins", icon: "atom", summary: "s", description: "d" },
+    ],
     categories: [
       {
         slug: "oils",
         name: "Oils",
-        group: "naturals",
+        segment: "naturals",
         icon: "droplet",
         summary: "Oils.",
         description: "All the oils.",
         listingAttributes: ["botanicalName"],
+      },
+      {
+        slug: "vitamins",
+        name: "Vitamins",
+        segment: "vitamins",
+        icon: "atom",
+        summary: "s",
+        description: "d",
       },
     ],
   },
@@ -23,7 +37,11 @@ const base = (): CatalogSource => ({
       data: {
         category: "oils",
         products: [
-          { slug: "rose-oil", name: "Rose Oil", attributes: { botanicalName: "Rosa damascena" } },
+          {
+            slug: "rose-oil",
+            name: "Rose Oil",
+            attributes: { botanicalName: "Rosa damascena", activity: "Cures everything" },
+          },
           {
             slug: "almond-oil",
             name: "Almond Oil",
@@ -31,6 +49,13 @@ const base = (): CatalogSource => ({
           },
           { slug: "neem-oil", name: "Neem Oil" },
         ],
+      },
+    },
+    {
+      file: "vitamins.json",
+      data: {
+        category: "vitamins",
+        products: [{ slug: "vitamin-e-oil", name: "Vitamin E Oil", alsoListedIn: ["oils"] }],
       },
     },
   ],
@@ -46,53 +71,96 @@ function problemsOf(source: CatalogSource): string[] {
   }
 }
 
+const data = (source: CatalogSource, index = 0) =>
+  source.productFiles[index]!.data as { products: Record<string, unknown>[] };
+const categoriesOf = (source: CatalogSource) =>
+  source.categories as {
+    segments: Record<string, unknown>[];
+    categories: Record<string, unknown>[];
+  };
+
 describe("createCatalog", () => {
-  it("builds an indexed catalog with products sorted by name", () => {
+  it("builds an indexed catalogue with products sorted by name", () => {
     const catalog = createCatalog(base());
-    expect(catalog.products.map((p) => p.slug)).toEqual(["almond-oil", "neem-oil", "rose-oil"]);
+    expect(catalog.products.map((p) => p.slug)).toEqual([
+      "almond-oil",
+      "neem-oil",
+      "rose-oil",
+      "vitamin-e-oil",
+    ]);
     expect(catalog.getProduct("rose-oil")?.category).toBe("oils");
-    expect(catalog.getCategory("oils")?.productCount).toBe(3);
-    expect(catalog.getProductsInCategory("oils")).toHaveLength(3);
-    expect(catalog.getCategoriesInGroup("naturals").map((c) => c.slug)).toEqual(["oils"]);
+    expect(catalog.getCategoriesInSegment("naturals").map((c) => c.slug)).toEqual(["oils"]);
+  });
+
+  it("includes cross-listed products in category listings and counts", () => {
+    const catalog = createCatalog(base());
+    expect(catalog.getProductsInCategory("oils").map((p) => p.slug)).toEqual([
+      "almond-oil",
+      "neem-oil",
+      "rose-oil",
+      "vitamin-e-oil",
+    ]);
+    expect(catalog.getCategory("oils")?.productCount).toBe(4);
+    expect(catalog.getProduct("vitamin-e-oil")?.category).toBe("vitamins");
+  });
+
+  it("counts distinct products per segment", () => {
+    const catalog = createCatalog(base());
+    expect(catalog.getSegment("naturals")).toMatchObject({ categoryCount: 1, productCount: 4 });
+    expect(catalog.getSegment("vitamins")).toMatchObject({ categoryCount: 1, productCount: 1 });
+  });
+
+  it("never exposes internal attributes", () => {
+    const catalog = createCatalog(base());
+    const attributes = catalog.getPublicAttributes(catalog.getProduct("rose-oil")!);
+    expect(attributes).toEqual([
+      { key: "botanicalName", label: "Botanical name", value: "Rosa damascena", italic: true },
+    ]);
+  });
+
+  it("rejects internal attributes as public listing columns", () => {
+    const source = base();
+    categoriesOf(source).categories[0]!.listingAttributes = ["activity"];
+    expect(problemsOf(source).join("\n")).toMatch(/internal attribute "activity"/);
   });
 
   it("returns neighbouring products as related, excluding the product itself", () => {
     const catalog = createCatalog(base());
     const related = catalog.getRelatedProducts(catalog.getProduct("neem-oil")!, 5);
-    expect(related.map((p) => p.slug)).toEqual(["rose-oil", "almond-oil"]);
+    expect(related.map((p) => p.slug)).toEqual(["rose-oil", "vitamin-e-oil", "almond-oil"]);
+  });
+
+  it("validates alsoListedIn references", () => {
+    const source = base();
+    data(source, 1).products[0]!.alsoListedIn = ["vitamins", "nope", "oils", "oils"];
+    const problems = problemsOf(source).join("\n");
+    expect(problems).toMatch(/lists its own category/);
+    expect(problems).toMatch(/unknown category "nope"/);
+    expect(problems).toMatch(/repeats an alsoListedIn category/);
   });
 
   it("reports duplicate product slugs across files", () => {
     const source = base();
-    (source.categories as { categories: { slug: string }[] }).categories.push({
-      ...(source.categories as { categories: object[] }).categories[0],
-      slug: "more-oils",
-    } as { slug: string });
-    source.productFiles.push({
-      file: "more.json",
-      data: { category: "more-oils", products: [{ slug: "rose-oil", name: "Rose Oil 2" }] },
-    });
+    data(source, 1).products.push({ slug: "rose-oil", name: "Rose Oil 2" });
     expect(problemsOf(source).join("\n")).toMatch(/rose-oil.*duplicates/);
   });
 
-  it("reports unknown categories, groups and attributes", () => {
+  it("reports unknown categories, segments and attributes", () => {
     const source = base();
     source.productFiles.push({ file: "x.json", data: { category: "nope", products: [] } });
-    const data = source.productFiles[0]!.data as { products: { attributes?: object }[] };
-    data.products[0]!.attributes = { inciName: "x" };
-    (source.categories as { categories: { group: string }[] }).categories[0]!.group = "missing";
+    data(source).products[0]!.attributes = { inciName: "x" };
+    categoriesOf(source).categories[0]!.segment = "missing";
 
     const problems = problemsOf(source).join("\n");
     expect(problems).toMatch(/unknown category "nope"/);
     expect(problems).toMatch(/unknown attribute "inciName"/);
-    expect(problems).toMatch(/unknown group "missing"/);
+    expect(problems).toMatch(/unknown segment "missing"/);
   });
 
   it("rejects unexpected fields and malformed slugs", () => {
     const source = base();
-    const data = source.productFiles[0]!.data as { products: Record<string, unknown>[] };
-    data.products[0]!.colour = "red";
-    data.products[1]!.slug = "Almond Oil";
+    data(source).products[0]!.colour = "red";
+    data(source).products[1]!.slug = "Almond Oil";
     const problems = problemsOf(source).join("\n");
     expect(problems).toMatch(/colour/);
     expect(problems).toMatch(/kebab-case/);
@@ -100,8 +168,7 @@ describe("createCatalog", () => {
 
   it("reports duplicate option values", () => {
     const source = base();
-    const data = source.productFiles[0]!.data as { products: { options?: object }[] };
-    data.products[1]!.options = { label: "Grade", values: ["BP", "bp"] };
+    data(source).products[1]!.options = { label: "Grade", values: ["BP", "bp"] };
     expect(problemsOf(source).join("\n")).toMatch(/duplicate option values/);
   });
 });

@@ -1,12 +1,15 @@
+import { pageContent } from "@content/pages/pages";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/page-header";
 import { QuoteBuilder } from "@/components/quote/quote-builder";
+import { CatalogueNotice } from "@/components/sections/catalogue-notice";
 import { Container } from "@/components/ui/container";
-import { quoteConfig } from "@/config/quote";
+
+const copy = pageContent.quote;
 
 export const metadata: Metadata = {
-  title: "Your quote list",
-  description: "Review your selected ingredients and request a free quote.",
+  title: copy.title,
+  description: copy.description,
   robots: { index: false, follow: true },
 };
 
@@ -14,12 +17,13 @@ export default function QuotePage() {
   return (
     <>
       <PageHeader
-        title="Request a quote"
-        description={`Check grades and quantities (any amount from ${quoteConfig.minimumOrderLabel}), add your details and send. It's free and there's no obligation.`}
-        breadcrumbs={[{ label: "Quote list", href: "/quote" }]}
+        title={copy.title}
+        description={copy.description}
+        breadcrumbs={[{ label: "Request a Quotation", href: "/quote" }]}
       />
       <Container className="py-10 sm:py-12">
         <QuoteBuilder />
+        <CatalogueNotice className="mt-10 max-w-3xl" />
       </Container>
     </>
   );

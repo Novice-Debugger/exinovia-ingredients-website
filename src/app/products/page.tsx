@@ -1,19 +1,21 @@
 import { homeContent } from "@content/pages/home";
+import { pageContent } from "@content/pages/pages";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CatalogSearch, SearchInput } from "@/components/catalog/catalog-search";
-import { CategoryDirectory } from "@/components/catalog/category-directory";
+import { SegmentDirectory } from "@/components/catalog/segment-directory";
 import { PageHeader } from "@/components/layout/page-header";
+import { CatalogueNotice } from "@/components/sections/catalogue-notice";
 import { Container } from "@/components/ui/container";
 import { getCatalog } from "@/lib/catalog";
 import { toSearchDocument } from "@/lib/catalog/view-models";
+import { fill } from "@/lib/content/tokens";
 import { pageMetadata } from "@/lib/seo";
 
 export function generateMetadata(): Metadata {
-  const catalog = getCatalog();
   return pageMetadata({
-    title: "All products",
-    description: `Browse ${catalog.products.length} cosmetic raw materials across ${catalog.categories.length} categories and request a quote for any quantity.`,
+    title: pageContent.products.title,
+    description: fill(pageContent.products.description),
     path: "/products",
   });
 }
@@ -26,9 +28,9 @@ export default function ProductsPage() {
   return (
     <>
       <PageHeader
-        title="Product catalogue"
-        description={`Search ${catalog.products.length} ingredients or browse by category. Add what you need to your quote list.`}
-        breadcrumbs={[{ label: "Products", href: "/products" }]}
+        title={pageContent.products.title}
+        description={fill(pageContent.products.description)}
+        breadcrumbs={[{ label: "Ingredients", href: "/products" }]}
       />
       <Container className="group/catalog py-10 sm:py-12">
         <div className="max-w-2xl">
@@ -37,7 +39,8 @@ export default function ProductsPage() {
           </Suspense>
         </div>
         <div className="mt-12 group-has-[[data-searching]]/catalog:hidden">
-          <CategoryDirectory catalog={catalog} />
+          <SegmentDirectory catalog={catalog} />
+          <CatalogueNotice className="mt-12" />
         </div>
       </Container>
     </>

@@ -6,9 +6,16 @@ import { submitQuoteRequest } from "./service";
 const catalog = createCatalog({
   attributes: {},
   categories: {
-    groups: [{ id: "g", name: "Group" }],
+    segments: [{ id: "g", name: "Segment", icon: "leaf", summary: "s", description: "d" }],
     categories: [
-      { slug: "butters", name: "Butters", group: "g", icon: "nut", summary: "s", description: "d" },
+      {
+        slug: "butters",
+        name: "Butters",
+        segment: "g",
+        icon: "nut",
+        summary: "s",
+        description: "d",
+      },
     ],
   },
   productFiles: [
@@ -50,8 +57,8 @@ const customer = {
   name: "Asha Patel",
   email: "asha@example.com",
   phone: "+91 98765 43210",
-  city: "Vadodara 390007",
-  company: "Glow Co <script>",
+  deliveryLocation: "Vadodara 390007",
+  organisation: "Glow Co <script>",
 };
 
 describe("submitQuoteRequest", () => {
@@ -61,7 +68,13 @@ describe("submitQuoteRequest", () => {
       {
         customer,
         items: [
-          { productSlug: "shea-butter", option: "Unrefined", quantity: 500, unit: "g" },
+          {
+            productSlug: "shea-butter",
+            option: "Unrefined",
+            quantity: 500,
+            unit: "g",
+            packaging: "5 × 100 g",
+          },
           { customName: "Bakuchiol", quantity: 50, unit: "g" },
         ],
       },
@@ -74,10 +87,12 @@ describe("submitQuoteRequest", () => {
     expect(email.to).toEqual(["team@example.com"]);
     expect(email.replyTo).toBe("asha@example.com");
     expect(email.subject).toBe(
-      "Quote request EXQ-20261206-JJJJ: Asha Patel · Glow Co <script> (2 items)",
+      "Quotation request EXQ-20261206-JJJJ: Asha Patel · Glow Co <script> (2 ingredients)",
     );
-    expect(email.text).toContain("Shea Butter | Butters | Refinement: Unrefined | 500 g");
-    expect(email.text).toContain("Bakuchiol (not in catalog)");
+    expect(email.text).toContain(
+      "Shea Butter | Butters | Refinement: Unrefined | 500 g | Packaging: 5 × 100 g",
+    );
+    expect(email.text).toContain("Bakuchiol (not in catalogue)");
     expect(email.html).toContain("Glow Co &lt;script&gt;");
     expect(email.html).not.toContain("<script>");
   });
@@ -116,7 +131,7 @@ describe("submitQuoteRequest", () => {
     expect(result).toMatchObject({
       ok: false,
       fieldErrors: {
-        "items.0": expect.stringMatching(/no longer available/),
+        "items.0": expect.stringMatching(/no longer listed/),
         "items.1.option": "Choose a valid refinement",
       },
     });

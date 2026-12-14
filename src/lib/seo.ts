@@ -1,3 +1,4 @@
+import { brand } from "@content/brand";
 import { company } from "@content/company";
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
@@ -36,6 +37,7 @@ export function organizationJsonLd() {
     url: siteConfig.url,
     logo: `${siteConfig.url}/brand/logo-mark.svg`,
     description: company.description,
+    slogan: brand.tagline.text,
     email: contact.email,
     telephone: contact.phone,
     address: {

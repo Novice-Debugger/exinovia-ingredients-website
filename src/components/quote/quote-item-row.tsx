@@ -2,14 +2,21 @@
 
 import { Trash2 } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { controlStyles } from "@/components/ui/form-controls";
 import type { BasketItem } from "@/lib/quote/basket";
 import { QuantityInput } from "./quantity-input";
 import { quoteList } from "./quote-store";
 
+const labelClass = "text-ink-muted mb-1 block text-xs font-medium";
+
+/** One ingredient in the requirements list: grade, quantity and packaging can be edited in place. */
 export function QuoteItemRow({ item, error }: { item: BasketItem; error?: string }) {
   const id = `item-${item.id}`;
+  // Local text keeps typing smooth; the store is updated as the customer types.
+  const [packaging, setPackaging] = useState(item.packaging ?? "");
+
   return (
     <li id={id} className="rounded-card border border-line bg-canvas p-4 shadow-sm sm:p-5">
       <div className="flex items-start justify-between gap-3">
@@ -30,28 +37,25 @@ export function QuoteItemRow({ item, error }: { item: BasketItem; error?: string
                 <span className="text-xs text-ink-subtle">{item.categoryName}</span>
               )
             ) : (
-              <Badge tone="accent">Custom request</Badge>
+              <Badge tone="accent">Custom sourcing</Badge>
             )}
           </div>
         </div>
         <button
           type="button"
           onClick={() => quoteList.remove(item.id)}
-          className="-m-1 rounded-full p-2 text-ink-subtle transition-colors hover:bg-danger-soft hover:text-danger"
+          className="-m-1 rounded-control p-2 text-ink-subtle transition-colors hover:bg-danger-soft hover:text-danger"
           aria-label={`Remove ${item.name}`}
         >
           <Trash2 className="size-4" aria-hidden="true" />
         </button>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-end gap-4">
-        {item.optionValues && item.optionValues.length > 0 && (
-          <div className="min-w-40 flex-1 sm:flex-none">
-            <label
-              htmlFor={`${id}-option`}
-              className="mb-1 block text-xs font-medium text-ink-muted"
-            >
-              {item.optionLabel ?? "Option"}
+      <div className="mt-4 grid gap-4 sm:grid-cols-[auto_auto_minmax(0,1fr)] sm:items-end">
+        {item.optionValues && item.optionValues.length > 0 ? (
+          <div className="min-w-40">
+            <label htmlFor={`${id}-option`} className={labelClass}>
+              {item.optionLabel ?? "Grade"}
             </label>
             <select
               id={`${id}-option`}
@@ -59,7 +63,7 @@ export function QuoteItemRow({ item, error }: { item: BasketItem; error?: string
               onChange={(e) => quoteList.update(item.id, { option: e.target.value || undefined })}
               className={controlStyles(false, "h-10 w-full")}
             >
-              <option value="">Not sure / any</option>
+              <option value="">To be confirmed</option>
               {item.optionValues.map((value) => (
                 <option key={value} value={value}>
                   {value}
@@ -67,9 +71,11 @@ export function QuoteItemRow({ item, error }: { item: BasketItem; error?: string
               ))}
             </select>
           </div>
+        ) : (
+          <span className="hidden sm:block" />
         )}
         <div>
-          <label htmlFor={`${id}-qty`} className="mb-1 block text-xs font-medium text-ink-muted">
+          <label htmlFor={`${id}-qty`} className={labelClass}>
             Quantity
           </label>
           <QuantityInput
@@ -79,6 +85,22 @@ export function QuoteItemRow({ item, error }: { item: BasketItem; error?: string
             hasError={!!error}
             describedBy={error ? `${id}-error` : undefined}
             onChange={(next) => quoteList.update(item.id, next)}
+          />
+        </div>
+        <div>
+          <label htmlFor={`${id}-packaging`} className={labelClass}>
+            Packaging <span className="font-normal text-ink-subtle">(optional)</span>
+          </label>
+          <input
+            id={`${id}-packaging`}
+            value={packaging}
+            maxLength={120}
+            placeholder="e.g. 5 × 1 kg"
+            onChange={(e) => {
+              setPackaging(e.target.value);
+              quoteList.update(item.id, { packaging: e.target.value.trim() || undefined });
+            }}
+            className={controlStyles(false, "h-10 w-full")}
           />
         </div>
       </div>
