@@ -1,11 +1,14 @@
 import type { Link } from "@/lib/content/types";
 
-/** Main header links. The "Ingredients" menu before them is generated from the catalogue segments. */
-export const mainNavigation: Link[] = [
-  { label: "How We Work", href: "/approach" },
-  { label: "Custom Sourcing", href: "/custom-sourcing" },
+/**
+ * Main header and mobile menu, in order. `"ingredients"` marks where the Ingredients menu goes (it is
+ * generated from the catalogue segments). Other pages are linked from the footer.
+ */
+export const mainNavigation: (Link | "ingredients")[] = [
+  { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  "ingredients",
+  { label: "Contact Us", href: "/contact" },
 ];
 
 export const footerNavigation: { title: string; links: Link[] }[] = [
@@ -26,6 +29,7 @@ export const footerNavigation: { title: string; links: Link[] }[] = [
       { label: "Explore Our Ingredients", href: "/products" },
       { label: "Submit Your Requirements", href: "/quote" },
       { label: "Privacy policy", href: "/privacy" },
+      { label: "Terms of use", href: "/terms" },
     ],
   },
 ];

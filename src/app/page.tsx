@@ -17,6 +17,7 @@ import { Icon } from "@/components/ui/icon";
 import { getCatalog } from "@/lib/catalog";
 import { segmentHref } from "@/lib/catalog/links";
 import { fill } from "@/lib/content/tokens";
+import { cn } from "@/lib/utils";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({ description: brand.oneLiner, path: "/" });
@@ -163,10 +164,14 @@ export default function HomePage() {
           className="mb-10"
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {homeContent.capabilities.items.map((item) => (
+          {homeContent.capabilities.items.map((item, index, items) => (
             <div
               key={item.pillar}
-              className="flex reveal flex-col rounded-card border border-line p-6"
+              className={cn(
+                "flex reveal flex-col rounded-card border border-line p-6",
+                // With five cards, the first spans two columns so neither grid leaves a gap.
+                index === 0 && items.length === 5 && "sm:col-span-2",
+              )}
             >
               <span className="inline-flex size-11 items-center justify-center rounded-xl bg-primary-soft text-primary">
                 <Icon name={item.icon} className="size-5" />

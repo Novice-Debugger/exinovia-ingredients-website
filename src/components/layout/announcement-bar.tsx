@@ -3,7 +3,7 @@ import { Mail, Phone } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { telLink } from "@/lib/utils";
 
-const points = ["Customisable quantities", "Adaptable packaging", "Custom ingredient sourcing"];
+const points = ["Customisable quantities", "Custom ingredient sourcing"];
 
 export function AnnouncementBar() {
   return (

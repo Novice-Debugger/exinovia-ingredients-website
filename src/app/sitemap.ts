@@ -18,5 +18,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }),
     ),
     { url: url("/privacy"), priority: 0.2 },
+    { url: url("/terms"), priority: 0.2 },
   ];
 }

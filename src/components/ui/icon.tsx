@@ -32,10 +32,12 @@ import {
   Waves,
   Wind,
 } from "lucide-react";
+import { brandIconPaths } from "./brand-icons";
 
 /**
- * Icons that content and catalog files can reference by name (e.g. `"icon": "leaf"`).
- * Add an entry here to make a new icon available to content editors.
+ * Icons that content and catalog files can reference by name (e.g. `"icon": "leaf"`): the Exinovia
+ * brand icons (`brand-icons.ts`) plus these general-purpose Lucide icons. Add an entry to either to
+ * make a new icon available to content editors.
  */
 const registry: Record<string, LucideIcon> = {
   atom: Atom,
@@ -71,10 +73,32 @@ const registry: Record<string, LucideIcon> = {
 };
 
 export function hasIcon(name: string): boolean {
-  return name in registry;
+  return name in brandIconPaths || name in registry;
 }
 
 export function Icon({ name, ...props }: { name: string } & LucideProps) {
+  const path = brandIconPaths[name];
+  if (path) {
+    // Same drawing conventions as Lucide, at the brand set's 1.5 px stroke.
+    const { size = 24, ...rest } = props;
+    return (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        {...rest}
+      >
+        <path d={path} />
+      </svg>
+    );
+  }
   const Component = registry[name] ?? FlaskConical;
   return <Component aria-hidden="true" {...props} />;
 }

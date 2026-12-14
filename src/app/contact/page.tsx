@@ -41,7 +41,7 @@ function ContactItem({
 }
 
 export default function ContactPage() {
-  const { contact, address, businessHours, mapEmbedUrl } = company;
+  const { contact, address, businessHours, mapEmbedUrl, registration } = company;
   return (
     <>
       <PageHeader
@@ -86,6 +86,9 @@ export default function ContactPage() {
                 ))}
                 {address.city}, {address.region} {address.postalCode}, {address.country}
               </address>
+              {registration.gstin && (
+                <p className="mt-2 text-sm text-ink-muted">GSTIN: {registration.gstin}</p>
+              )}
             </ContactItem>
             {businessHours && (
               <ContactItem icon={<Clock className="size-5" aria-hidden="true" />} label="Hours">

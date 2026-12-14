@@ -232,7 +232,7 @@ export function EnquiryForm({
               htmlFor={`${idPrefix}-pack`}
               className="mb-1.5 block text-sm font-medium text-ink"
             >
-              Preferred packaging <span className="font-normal text-ink-subtle">(optional)</span>
+              Preferred pack size <span className="font-normal text-ink-subtle">(optional)</span>
             </label>
             <input
               id={`${idPrefix}-pack`}

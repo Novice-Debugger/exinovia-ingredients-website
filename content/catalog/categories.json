@@ -4,7 +4,7 @@
       "id": "cosmetics-personal-care",
       "name": "Cosmetics & Personal Care Ingredients",
       "headline": "The Art & Science of Formulation.",
-      "icon": "sparkles",
+      "icon": "cosmetics",
       "accent": "#80557C",
       "summary": "Ingredients for relevant cosmetic and personal care applications.",
       "description": "Actives, emulsifiers, surfactants, preservatives, texturising agents, oils, butters and supporting materials for skin care, hair care and personal care formulation."
@@ -13,7 +13,7 @@
       "id": "essential-oils",
       "name": "Essential Oils",
       "headline": "The Essence of Discovery.",
-      "icon": "droplet",
+      "icon": "essential-oils",
       "accent": "#93651E",
       "summary": "Essential oil ingredients, subject to product-specific suitability.",
       "description": "Essential oils, absolutes, mint products, aroma chemicals, spice oils and oleoresins for fragrance, aromatherapy and formulation applications."
@@ -22,7 +22,7 @@
       "id": "herbal-extracts",
       "name": "Herbal Extracts",
       "headline": "Nature Revealed Through Science.",
-      "icon": "leaf",
+      "icon": "herbal-extracts",
       "accent": "#4C7047",
       "summary": "Botanical and herbal ingredient offerings.",
       "description": "Herbal extracts, botanical powders and aloe vera ingredients, identified by botanical name, plant part and chemical marker.",
@@ -33,7 +33,7 @@
       "id": "nutraceuticals",
       "name": "Nutraceutical Ingredients",
       "headline": "Possibilities in Functional Ingredients.",
-      "icon": "pill",
+      "icon": "nutraceuticals",
       "accent": "#24756D",
       "summary": "Ingredients for relevant nutraceutical applications.",
       "description": "Botanical and algal ingredients standardised to defined levels of active compounds, supplied as powders, oils or oleoresins.",
@@ -43,7 +43,7 @@
       "id": "vitamins",
       "name": "Vitamins",
       "headline": "Precision in Every Possibility.",
-      "icon": "atom",
+      "icon": "vitamins",
       "accent": "#A34D43",
       "summary": "Vitamin ingredients of confirmed grades and specifications.",
       "description": "Vitamins and vitamin derivatives for formulation and manufacturing applications, with grades and specifications confirmed at quotation."
@@ -52,7 +52,7 @@
       "id": "minerals",
       "name": "Minerals",
       "headline": "The Foundations of Possibility.",
-      "icon": "mountain",
+      "icon": "minerals",
       "accent": "#626C7A",
       "summary": "Mineral ingredients of confirmed grades and specifications.",
       "description": "Mineral salts, mineral powders, cosmetic clays and earths, with grades and specifications confirmed at quotation."

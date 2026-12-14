@@ -1,10 +1,10 @@
 import { Icon } from "@/components/ui/icon";
 import type { BrandFoundation } from "@/lib/content/types";
 
-/** The four dimensions of differentiation: what, how much, how, and as needs evolve. */
+/** The dimensions of differentiation: what, how much, and as needs evolve. */
 export function Differentiators({ items }: { items: BrandFoundation["differentiators"] }) {
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item) => (
         <div key={item.title} className="rounded-card border border-line p-6">
           <span className="inline-flex size-11 items-center justify-center rounded-xl bg-primary-soft text-primary">

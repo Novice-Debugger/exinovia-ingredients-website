@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-135 -135 270 270"><defs><radialGradient id="g" cx="0" cy="0" r="120" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#03b8cb"/><stop offset="1" stop-color="#224587"/></radialGradient></defs><g stroke="url(#g)" stroke-width="22"><line x1="0" y1="-100" x2="-86.6" y2="-50"/><line x1="0" y1="-100" x2="86.6" y2="-50"/><line x1="-86.6" y1="-50" x2="-86.6" y2="50"/><line x1="-86.6" y1="-50" x2="0" y2="0"/><line x1="0" y1="0" x2="-86.6" y2="50"/><line x1="-86.6" y1="50" x2="0" y2="100"/><line x1="0" y1="100" x2="86.6" y2="50"/></g><g fill="url(#g)"><circle cx="0" cy="-100" r="31"/><circle cx="-86.6" cy="-50" r="31"/><circle cx="86.6" cy="-50" r="31"/><circle cx="-86.6" cy="50" r="31"/><circle cx="86.6" cy="50" r="31"/><circle cx="0" cy="100" r="31"/><circle cx="0" cy="0" r="31"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-22.11 3.69 453.59 453.59"><defs><radialGradient id="exg" gradientUnits="userSpaceOnUse" cx="205.246" cy="229.996" r="225.000"><stop offset="0" stop-color="#03B7CA"/><stop offset="0.18" stop-color="#07A7C0"/><stop offset="0.44" stop-color="#117FA9"/><stop offset="0.71" stop-color="#196197"/><stop offset="0.89" stop-color="#1F4B8A"/><stop offset="1" stop-color="#214687"/></radialGradient></defs>
+<g fill="url(#exg)"><circle cx="204.714" cy="57.569" r="53.875"/>
+<circle cx="53.857" cy="145.508" r="53.875"/>
+<circle cx="355.538" cy="145.762" r="53.875"/>
+<circle cx="205.246" cy="229.996" r="53.875"/>
+<circle cx="54.213" cy="324.887" r="53.875"/>
+<circle cx="354.648" cy="325.445" r="53.875"/>
+<circle cx="204.770" cy="403.411" r="53.875"/>
+<polygon points="189.614,33.294 41.404,125.489 61.291,157.459 209.500,65.264"/>
+<polygon points="198.328,67.912 346.952,159.668 366.731,127.632 218.107,35.875"/>
+<polygon points="33.240,145.505 33.219,324.884 70.869,324.889 70.890,145.510"/>
+<polygon points="45.645,158.842 193.130,249.669 212.873,217.611 65.388,126.783"/>
+<polygon points="196.774,216.171 44.701,309.364 64.373,341.466 216.446,248.273"/>
+<polygon points="42.826,343.177 186.560,432.661 206.459,400.699 62.725,311.215"/>
+<polygon points="221.167,429.849 364.331,341.057 344.486,309.061 201.323,397.854"/></g>
+</svg>

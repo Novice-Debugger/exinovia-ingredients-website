@@ -1,6 +1,6 @@
 # Exinovia Ingredients website
 
-Corporate website and ingredient portfolio for **Exinovia Ingredients**, a requirement-driven manufacturer and supplier of natural, functional and specialty ingredients (Vadodara, India). Customers explore ingredients across six portfolio segments and send enquiries: a direct quotation request, multiple requirements, custom sourcing, samples or documentation. Every enquiry is registered with a reference (e.g. `EI-ENQ-2026-00001`), emailed to the team, acknowledged to the customer and managed in a password-protected inbox. There is no online checkout.
+Corporate website and ingredient portfolio for **Exinovia Ingredients**, a requirement-driven manufacturer and supplier of natural, functional and specialty ingredients (Vadodara, India). Customers explore ingredients across six portfolio segments and send enquiries: a direct quotation request, multiple requirements, custom sourcing or documentation (samples are arranged as an enquiry progresses). Every enquiry is registered with a reference (e.g. `EI-ENQ-2026-00001`), emailed to the team, acknowledged to the customer and managed in a password-protected inbox. There is no online checkout.
 
 Two founder documents govern the site:
 
@@ -46,7 +46,7 @@ content/                     ← business content (edit freely)
 src/config/                  ← site behaviour
   enquiries.ts               enquiry families (RFQ, requirements, sourcing, sample, documents, contact), statuses
   quantities.ts              units, minimums, max rows
-  navigation.ts              header/footer links
+  navigation.ts              header menu (Home, About, Ingredients, Contact Us) and footer links
   site.ts                    site URL, feature flags
 src/app/globals.css          ← design tokens (colours, fonts, radii, shadows)
 src/styles/fonts.ts          ← typefaces
@@ -63,23 +63,23 @@ src/app/                     ← routes and API endpoints
 
 ### Common changes
 
-| Change                               | Edit                                                                                                                                                                                                          |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Add or edit a product                | `content/catalog/products/<group>.json`                                                                                                                                                                       |
-| Add a product group (data file)      | Add it to `categories.json` `categories` (with its `segment`), create `products/<slug>.json`, register it in `content/catalog/index.ts`. Groups are not shown on the site; their names act as search keywords |
-| Rename or reorder the six categories | `segments` in `categories.json` (order = display order). Moving a group to another segment moves its products with it                                                                                         |
-| List a product in a second group     | `"alsoListedIn": ["other-group"]` on the product (its file's group stays the primary one and decides its category)                                                                                            |
-| Hide an attribute from the website   | `"visibility": "internal"` in `attributes.json` (data stays in the files; never rendered, searched or published)                                                                                              |
-| Brand statements (tagline, values…)  | `content/brand.ts`, only against an approved version of the brand foundation document                                                                                                                         |
-| Add a product field (e.g. INCI, CAS) | Define it in `attributes.json`, set it on products under `attributes`; list it in a segment's `listingAttributes` to show it as a column                                                                      |
-| Group a field on the product page    | `"group": "identity"` (01 Identify: names and identifiers) or `"characteristics"` (02 Understand, the default) in `attributes.json`                                                                           |
-| Add a filter to a category page      | List attribute keys in the segment's `filterAttributes` (`categories.json`). Options and counts come from the data; a filter with only one value is hidden                                                    |
-| Company name, phone, address, GSTIN  | `content/company.ts`                                                                                                                                                                                          |
-| Page copy, FAQ                       | `content/pages/*`. Copy can use tokens such as `{productCount}`, `{segmentCount}`, `{companyEmail}`                                                                                                           |
-| Colours / branding                   | Tokens in `src/app/globals.css`, fonts in `src/styles/fonts.ts`, logo in `src/components/brand/`                                                                                                              |
-| Form fields / new enquiry form       | `src/config/enquiries.ts`. Rendering, validation (browser and server), the `/api/enquiries/<kind>` endpoint and the emails follow automatically                                                               |
-| Units or minimum quantity            | `src/config/quantities.ts`                                                                                                                                                                                    |
-| Where enquiries are emailed          | `NOTIFY_EMAIL_TO` environment variable                                                                                                                                                                        |
+| Change                               | Edit                                                                                                                                                                                                                                                                          |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Add or edit a product                | `content/catalog/products/<group>.json`                                                                                                                                                                                                                                       |
+| Add a product group (data file)      | Add it to `categories.json` `categories` (with its `segment`), create `products/<slug>.json`, register it in `content/catalog/index.ts`. Groups are not shown on the site; their names act as search keywords                                                                 |
+| Rename or reorder the six categories | `segments` in `categories.json` (order = display order). Moving a group to another segment moves its products with it                                                                                                                                                         |
+| List a product in a second group     | `"alsoListedIn": ["other-group"]` on the product (its file's group stays the primary one and decides its category)                                                                                                                                                            |
+| Hide an attribute from the website   | `"visibility": "internal"` in `attributes.json` (data stays in the files; never rendered, searched or published)                                                                                                                                                              |
+| Brand statements (tagline, values…)  | `content/brand.ts`, only against an approved version of the brand foundation document                                                                                                                                                                                         |
+| Add a product field (e.g. INCI, CAS) | Define it in `attributes.json`, set it on products under `attributes`; list it in a segment's `listingAttributes` to show it as a column                                                                                                                                      |
+| Group a field on the product page    | `"group": "identity"` (01 Identify: names and identifiers) or `"characteristics"` (02 Understand, the default) in `attributes.json`                                                                                                                                           |
+| Add a filter to a category page      | List attribute keys in the segment's `filterAttributes` (`categories.json`). Options and counts come from the data; a filter with only one value is hidden                                                                                                                    |
+| Company name, phone, address, GSTIN  | `content/company.ts`                                                                                                                                                                                                                                                          |
+| Page copy, FAQ                       | `content/pages/*`. Copy can use tokens such as `{productCount}`, `{segmentCount}`, `{companyEmail}`                                                                                                                                                                           |
+| Colours / branding                   | Tokens in `src/app/globals.css`, fonts in `src/styles/fonts.ts`. The official logo files are in `public/brand/` (`Logo` and `LogoMark` in `src/components/brand/`); the founder's line icons are in `src/components/ui/brand-icons.ts` and usable by name like any other icon |
+| Form fields / new enquiry form       | `src/config/enquiries.ts`. Rendering, validation (browser and server), the `/api/enquiries/<kind>` endpoint and the emails follow automatically                                                                                                                               |
+| Units or minimum quantity            | `src/config/quantities.ts`                                                                                                                                                                                                                                                    |
+| Where enquiries are emailed          | `NOTIFY_EMAIL_TO` environment variable                                                                                                                                                                                                                                        |
 
 Catalogue files are validated with Zod when the site builds and in `npm test`. A typo, a duplicate slug, an unknown attribute or an unregistered file fails with a message that names the file and the field.
 
@@ -108,7 +108,7 @@ Catalogue files are validated with Zod when the site builds and in `npm test`. A
 
 ## How an enquiry flows
 
-1. The customer submits one of the enquiry families from `src/config/enquiries.ts` (product page tabs, Submit Your Requirements, Custom Sourcing, How We Work samples, Contact). The browser validates with the same schema as the server.
+1. The customer submits one of the enquiry families from `src/config/enquiries.ts` (product page tabs, Submit Your Requirements, Custom Sourcing, Contact; the sample family is kept for existing records but no page links to it). The browser validates with the same schema as the server.
 2. `POST /api/enquiries/<kind>` → `submitEnquiry` (`src/lib/enquiry/service.ts`) validates, links ingredients to the catalogue, applies a per-visitor rate limit and **registers the enquiry first** (`EI-ENQ-YYYY-NNNNN`).
 3. Only then are the team notification and the customer acknowledgement sent. If an email fails, the enquiry stays registered and the failure is recorded (visible in the inbox).
 4. Each form attempt carries a submission id, so a retry after a network drop never creates a duplicate.
@@ -125,10 +125,10 @@ From the brand foundation document. Check new copy against them before publishin
 - **Identity:** "requirement-driven manufacturer and supplier of natural, functional and specialty ingredients". Never imply that every item is manufactured in-house.
 - **Interface copy:** microcopy lives in `content/microcopy.ts` (Blueprint WS06). Success copy only after confirmed registration.
 - **Tone:** professional, contemporary British English (customisable, catalogue, organisation). No retail or discount language ("shop", "cheap", "bulk deals", "buy as little as you want") and no exclamation marks.
-- **Claims:** no response-time, availability, lowest-price, certification or therapeutic claims; no blanket "any quantity" promises (the 10 g minimum is a quiet form rule only). Catalogue listings are distinguished from confirmed supply (`CatalogueNotice`).
+- **Claims:** no response-time, availability, lowest-price, certification or therapeutic claims; no blanket "any quantity" promises: quantities usually start from 1 kg, with smaller quantities considered case by case (the 10 g minimum is a quiet form rule only). No customised or adaptable packaging claims: packaging is standard. Catalogue listings are distinguished from confirmed supply (`CatalogueNotice`).
 - **Herbal activity claims** stay in the data but are `internal` and never shown.
 - **Tagline** "Explore. Evolve. Empower." is approved subject to trademark clearance; it is defined once in `content/brand.ts`.
-- **Visual system** follows Blueprint WS06: Red Hat Display/Text/Mono with a Fraunces italic accent, Exinovia Blue `#204B8A`, Cyan `#21A8C1` (decorative; text and focus rings use `#0E7286` for contrast), Graphite `#4B4B4B` and six category accents in `categories.json`. Final logo artwork is still to be validated.
+- **Visual system** follows Blueprint WS06: Red Hat Display/Text/Mono with a Fraunces italic accent, Exinovia Blue `#204B8A`, Cyan `#21A8C1` (decorative; text and focus rings use `#0E7286` for contrast), Graphite `#4B4B4B` and six category accents in `categories.json`. Logo and icons are the founder's official files.
 - **Search engines:** every page is `noindex` until `ALLOW_INDEXING=true` (founder release authorisation, gate RG07).
 
 ## Email setup

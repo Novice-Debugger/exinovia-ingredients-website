@@ -200,7 +200,7 @@ export const enquiryKinds = {
       },
       {
         name: "packaging",
-        label: "Preferred packaging",
+        label: "Preferred pack size",
         type: "text",
         width: "half",
         placeholder: "If any",

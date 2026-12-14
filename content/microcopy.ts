@@ -9,8 +9,10 @@ export const microcopy = {
   noResultsBody:
     "Share the ingredient and specification you require, and we will evaluate suitable sourcing options.",
   noResultsAction: "Share Your Ingredient Requirements",
-  quantityHelp: "Enter your actual requirement, or leave blank if it is not finalised.",
-  packagingHelp: "Describe pack sizes or preferences.",
+  quantityHelp:
+    "Usually from 1 kg; smaller quantities are considered case by case. Leave blank if not finalised.",
+  packagingHelp:
+    "Ingredients are supplied in standard packaging; the quotation confirms pack sizes.",
   multipleTitle: "Several ingredients. One enquiry.",
   pasteHelp: "Paste a prepared procurement list. Each line is kept exactly as written.",
   successTitle: "Your requirements have been received.",

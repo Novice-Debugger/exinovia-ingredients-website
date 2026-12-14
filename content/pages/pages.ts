@@ -7,6 +7,12 @@ export const pageContent = {
     title: "About Exinovia Ingredients",
     description:
       "A requirement-driven manufacturer and supplier of natural, functional and specialty ingredients, headquartered in Vadodara, Gujarat, India.",
+    // The page's two tabs; `id` is also the address that opens the tab (/about#our-story).
+    tabs: {
+      company: { id: "about-exinovia", label: "About Exinovia" },
+      story: { id: "our-story", label: "Our Story & Values" },
+    },
+    companyEyebrow: "Who we are",
     storyEyebrow: "Our story",
     foundationEyebrow: "Purpose, vision and mission",
     valuesEyebrow: "Our core values",
@@ -17,16 +23,12 @@ export const pageContent = {
   approach: {
     title: "How we work",
     description:
-      "Requirement-driven ingredient manufacturing and supply: we understand your requirement first, then adapt ingredient, quantity, packaging and sourcing options around it.",
+      "Requirement-driven ingredient manufacturing and supply: we understand your requirement first, then adapt ingredient, quantity and sourcing options around it.",
     processTitle: "From enquiry to dependable supply",
-    differentiatorsTitle: "Four dimensions of flexibility",
+    differentiatorsTitle: "Three dimensions of flexibility",
     lifecycleTitle: "Supporting every stage of development",
     charterEyebrow: "Our promise to you",
     charterTitle: "The Exinovia Customer Commitment Charter",
-    sampleEyebrow: "Samples & development",
-    sampleTitle: "Discuss your sample requirements",
-    sampleBody:
-      "From evaluation and formulation trials to pilot and scale-up, share the ingredient and the purpose of your sample. Sample availability and any applicable charges are confirmed individually.",
   },
   customSourcing: {
     title: "Custom ingredient sourcing",
@@ -36,7 +38,7 @@ export const pageContent = {
     steps: [
       {
         title: "Share your requirement",
-        body: "Tell us the ingredient, specification, quantity, packaging and intended application.",
+        body: "Tell us the ingredient, specification, quantity and intended application.",
       },
       {
         title: "Feasibility evaluation",
@@ -74,7 +76,7 @@ export const pageContent = {
   quote: {
     title: "Submit Your Requirements",
     description:
-      "Several ingredients. One enquiry. List each ingredient with its grade, quantity and packaging, or paste a prepared list. There is no obligation.",
+      "Several ingredients. One enquiry. List each ingredient with its grade and quantity, or paste a prepared list. There is no obligation.",
     formTitle: "Your requirements",
     asideTitle: "What happens next",
     asidePoints: [
@@ -89,7 +91,7 @@ export const pageContent = {
     // Tokens: {name} {segment} plus the site-wide tokens. Used when a product has no description of
     // its own, so every product page carries its own introduction.
     introTemplate:
-      "{name} is part of the {companyName} {segment} portfolio. It is available for requirement-driven supply in customisable quantities and adaptable packaging, from formulation trials to commercial production. Share your grade, specification, quantity and packaging requirements to receive a commercial quotation.",
+      "{name} is part of the {companyName} {segment} portfolio. It is available for requirement-driven supply in customisable quantities, from formulation trials to commercial production. Share your grade, specification and quantity requirements to receive a commercial quotation.",
     // The three information depths of an ingredient profile (Blueprint WS06).
     profile: {
       identify: { step: "01 Identify", title: "Ingredient identity" },
@@ -103,30 +105,30 @@ export const pageContent = {
         title: "Specification and quotation",
         intro:
           "Grade, specification and documentation are confirmed for your specific requirement at quotation.",
-        // `tab` opens that form in the enquiry panel: rfq, sample or documentation.
+        // `tab` opens that form in the enquiry panel: rfq or documentation.
         items: [
           {
-            icon: "clipboard-check",
+            icon: "quotation",
             title: "Specification",
             body: "Share the grade, specification or standard you require, and we will confirm what can be supplied.",
             action: { label: "Request a Quotation", tab: "rfq" },
           },
           {
-            icon: "file-text",
+            icon: "documents",
             title: "Documentation",
             body: "Request a technical data sheet, safety data sheet or certificate of analysis for this ingredient.",
             action: { label: "Request Documents", tab: "documentation" },
           },
           {
-            icon: "test-tube",
+            icon: "sample",
             title: "Samples",
-            body: "Discuss sample requirements for formulation trials and product development.",
-            action: { label: "Discuss Samples", tab: "sample" },
+            body: "Samples are arranged as your enquiry progresses. Mention any sample requirement in your quotation request.",
+            action: { label: "Request a Quotation", tab: "rfq" },
           },
           {
-            icon: "package",
-            title: "Quantity and packaging",
-            body: "Customisable quantities and adaptable packaging, from development to commercial supply.",
+            icon: "custom-quantity",
+            title: "Quantity",
+            body: "Customisable quantities from development to commercial supply, usually from 1 kg. Smaller quantities are considered case by case.",
             action: { label: "Request a Quotation", tab: "rfq" },
           },
         ],
@@ -140,9 +142,9 @@ export const pageContent = {
       // Pillars from the homepage capabilities (content/pages/home.ts), matched by `pillar`.
       pillars: [
         "Customisable quantities",
-        "Customised packaging",
-        "Consolidated procurement",
         "Custom ingredient sourcing",
+        "Consolidated procurement",
+        "From development to scale",
       ],
     },
     segmentListing: { title: "All {segment}" },
