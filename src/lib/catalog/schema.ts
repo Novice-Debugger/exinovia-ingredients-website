@@ -32,8 +32,12 @@ export const attributeDefinitionsSchema = z.record(
 export const segmentSchema = z.strictObject({
   id: slugSchema,
   name: text,
+  /** Approved category expression (Website Blueprint WS06), e.g. "The Essence of Discovery." */
+  headline: text,
   /** Icon name from `src/components/ui/icon.tsx`. */
   icon: text,
+  /** Category accent colour (#RRGGBB). Subordinate to corporate colours; never the only cue. */
+  accent: z.string().regex(/^#[0-9a-fA-F]{6}$/, "must be a #RRGGBB colour"),
   /** One-line scope statement for cards. */
   summary: text,
   /** Longer introduction for the segment page. */

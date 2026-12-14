@@ -24,7 +24,7 @@ export const footerNavigation: { title: string; links: Link[] }[] = [
     title: "Requirements",
     links: [
       { label: "Explore Our Ingredients", href: "/products" },
-      { label: "Request a Quotation", href: "/quote" },
+      { label: "Submit Your Requirements", href: "/quote" },
       { label: "Privacy policy", href: "/privacy" },
     ],
   },

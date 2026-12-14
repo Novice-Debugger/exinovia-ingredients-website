@@ -4,7 +4,7 @@ import { pageContent } from "@content/pages/pages";
 import { CircleCheck, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { EnquiryForm } from "@/components/forms/enquiry-form";
+import { EnquiryForm } from "@/components/enquiry/enquiry-form";
 import { PageHeader } from "@/components/layout/page-header";
 import { Container } from "@/components/ui/container";
 import { pageMetadata } from "@/lib/seo";
@@ -119,7 +119,7 @@ export default function ContactPage() {
         <div className="self-start rounded-card border border-line p-6 shadow-card sm:p-8">
           <h2 className="text-xl font-bold text-ink">{copy.formTitle}</h2>
           <p className="mt-1 mb-6 text-sm text-ink-muted">{copy.formIntro}</p>
-          <EnquiryForm formId="contact" />
+          <EnquiryForm kind="contact" />
         </div>
       </Container>
     </>

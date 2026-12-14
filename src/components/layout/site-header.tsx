@@ -1,7 +1,7 @@
-import { Search } from "lucide-react";
+import { ClipboardList, Search } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
-import { QuoteListButton } from "@/components/quote/quote-list-button";
+import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { mainNavigation } from "@/config/navigation";
 import { getCatalog } from "@/lib/catalog";
@@ -38,7 +38,11 @@ export function SiteHeader() {
             <Search className="size-5" aria-hidden="true" />
             <span className="sr-only">Search ingredients</span>
           </Link>
-          <QuoteListButton />
+          <ButtonLink href="/quote" size="sm" className="h-10 px-4">
+            <ClipboardList className="size-4" aria-hidden="true" />
+            <span className="hidden sm:inline">Submit Your Requirements</span>
+            <span className="sm:hidden">Enquire</span>
+          </ButtonLink>
           <MobileNav segments={segments} links={mainNavigation} />
         </div>
       </Container>

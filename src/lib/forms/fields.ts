@@ -19,6 +19,8 @@ interface BaseField {
   maxLength?: number;
   /** Layout hint: half-width fields sit side by side on larger screens. */
   width?: "full" | "half";
+  /** Enquiries only: omit this field when the enquiry already carries a product context. */
+  omitWithProduct?: boolean;
 }
 
 export interface InputField extends BaseField {
@@ -32,7 +34,15 @@ export interface SelectField extends BaseField {
   options: string[];
 }
 
-export type FieldDefinition = InputField | SelectField;
+/** Several choices; the submitted value is the selected options joined by CHECKBOX_SEPARATOR. */
+export interface CheckboxesField extends BaseField {
+  type: "checkboxes";
+  options: string[];
+}
+
+export type FieldDefinition = InputField | SelectField | CheckboxesField;
+
+export const CHECKBOX_SEPARATOR = "; ";
 
 export type FieldValues = Record<string, string | undefined>;
 
@@ -60,9 +70,17 @@ function fieldSchema(field: FieldDefinition) {
       schema = schema.refine((v) => options.includes(v), "Choose one of the options");
       break;
     }
+    case "checkboxes": {
+      const options = field.options;
+      schema = schema.refine(
+        (v) => v.split(CHECKBOX_SEPARATOR).every((part) => options.includes(part)),
+        "Choose from the listed options",
+      );
+      break;
+    }
   }
 
-  if (field.type !== "select" && field.pattern) {
+  if ("pattern" in field && field.pattern) {
     const regex = new RegExp(field.pattern.regex);
     schema = schema.refine((v) => regex.test(v), field.pattern.message);
   }

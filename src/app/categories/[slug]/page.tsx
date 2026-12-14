@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CategoryNav } from "@/components/catalog/category-nav";
 import { CategoryProductList } from "@/components/catalog/category-product-list";
+import { SegmentEyebrow } from "@/components/catalog/segment-eyebrow";
 import { CtaBand } from "@/components/layout/cta-band";
 import { PageHeader, PageHeaderSkeleton } from "@/components/layout/page-header";
 import { CatalogueNotice } from "@/components/sections/catalogue-notice";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
-import { Icon } from "@/components/ui/icon";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getCatalog } from "@/lib/catalog";
 import { segmentHref } from "@/lib/catalog/links";
@@ -83,14 +83,7 @@ async function CategoryHeader({ params }: { params: Params }) {
           : []),
         { label: category.name, href: `/categories/${category.slug}` },
       ]}
-      eyebrow={
-        <span className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
-          <span className="inline-flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Icon name={category.icon} className="size-4" />
-          </span>
-          {segment?.name}
-        </span>
-      }
+      eyebrow={segment ? <SegmentEyebrow segment={segment} /> : undefined}
     >
       <div className="mt-6 flex flex-wrap gap-2">
         <Badge tone="primary">{category.productCount} ingredients</Badge>

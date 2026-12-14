@@ -5,14 +5,14 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/catalog/breadcrumbs";
 import { ProductCard } from "@/components/catalog/product-card";
-import { AddToQuoteForm } from "@/components/quote/add-to-quote-form";
+import { ProductEnquiryPanel } from "@/components/enquiry/product-enquiry-panel";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { Skeleton } from "@/components/ui/skeleton";
 import { pageContent } from "@content/pages/pages";
 import { getCatalog } from "@/lib/catalog";
 import { resolveProduct } from "@/lib/catalog/route-params";
-import { toQuoteSummary } from "@/lib/catalog/view-models";
+import { toProductSummary } from "@/lib/catalog/view-models";
 import { getContentTokens } from "@/lib/content/tokens";
 import { interpolate } from "@/lib/content/interpolate";
 import { CatalogueNotice } from "@/components/sections/catalogue-notice";
@@ -73,13 +73,14 @@ export default function ProductPage({ params }: PageProps<"/products/[slug]">) {
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-card border border-line bg-canvas p-5 shadow-card sm:p-6">
-            <h2 className="text-lg font-bold text-ink">Request a Quotation</h2>
+            <h2 id="enquire" className="scroll-mt-28 text-lg font-bold text-ink">
+              Enquire About This Ingredient
+            </h2>
             <p className="mt-1 mb-5 text-sm text-ink-muted">
-              Specify your requirement, add it to your list and request a single quotation for every
-              ingredient you need.
+              Request a quotation, discuss sample requirements or request product documentation.
             </p>
-            <Suspense fallback={<AddToQuoteSkeleton />}>
-              <ProductQuoteForm params={params} />
+            <Suspense fallback={<EnquirySkeleton />}>
+              <ProductEnquiry params={params} />
             </Suspense>
           </div>
           <Suspense fallback={<TalkToUs />}>
@@ -192,9 +193,9 @@ async function ProductSummary({ params }: { params: Params }) {
   );
 }
 
-async function ProductQuoteForm({ params }: { params: Params }) {
+async function ProductEnquiry({ params }: { params: Params }) {
   const product = await resolveProduct(params);
-  return <AddToQuoteForm product={toQuoteSummary(getCatalog(), product)} />;
+  return <ProductEnquiryPanel product={toProductSummary(getCatalog(), product)} />;
 }
 
 async function ProductTalkToUs({ params }: { params: Params }) {
@@ -251,7 +252,7 @@ async function RelatedProducts({ params }: { params: Params }) {
         {related.map((item) => (
           <ProductCard
             key={item.slug}
-            product={toQuoteSummary(catalog, item)}
+            product={toProductSummary(catalog, item)}
             subtitle={item.aka?.[0]}
           />
         ))}
@@ -279,12 +280,15 @@ function ProductSummarySkeleton() {
   );
 }
 
-function AddToQuoteSkeleton() {
+function EnquirySkeleton() {
   return (
     <div className="space-y-4">
-      <Skeleton className="h-4 w-20" />
+      <Skeleton className="h-10 w-full rounded-lg" />
+      <Skeleton className="h-4 w-24" />
       <Skeleton className="h-11 w-full rounded-lg" />
-      <Skeleton className="h-12 w-full rounded-full" />
+      <Skeleton className="h-4 w-32" />
+      <Skeleton className="h-11 w-full rounded-lg" />
+      <Skeleton className="h-12 w-full rounded-control" />
     </div>
   );
 }

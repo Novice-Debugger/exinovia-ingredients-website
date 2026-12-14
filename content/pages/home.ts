@@ -8,7 +8,7 @@ export const homeContent = {
       "A requirement-driven manufacturer and supplier of natural, functional and specialty ingredients, offering flexible quantities and customised packaging solutions.",
     primaryCta: { label: "Explore Our Ingredients", href: "/products" },
     secondaryCta: { label: "Submit Your Requirements", href: "/quote" },
-    searchPlaceholder: "Search the ingredient portfolio, e.g. niacinamide, shea butter…",
+    searchPlaceholder: "Find the ingredient you require.",
     exploreSuggestions: ["Niacinamide", "Shea butter", "Lavender oil", "Ashwagandha", "Kaolin"],
     exampleRequirement: {
       title: "Example requirement",
@@ -30,15 +30,63 @@ export const homeContent = {
   ],
   portfolio: {
     eyebrow: "Our ingredient portfolio",
-    title: "Diverse ingredients. Diverse possibilities.",
+    title: "Diverse ingredients. Greater possibilities.",
     subtitle:
       "Explore natural, functional and specialty ingredients across six portfolio segments, through a single business partner.",
   },
-  differentiators: {
-    eyebrow: "Why Exinovia",
-    title: "Ingredient procurement aligned with your actual requirements",
+  capabilities: {
+    eyebrow: "Capabilities",
+    title: "Requirement-driven ingredient manufacturing and supply",
     subtitle:
-      "Our requirement-driven approach brings together portfolio diversity, customisable quantities, adaptable packaging and custom sourcing.",
+      "Every capability is subject to assessment of suitability, availability and feasibility, and confirmed in your quotation.",
+    items: [
+      {
+        icon: "layers",
+        pillar: "Manufacturing & supply",
+        headline: "One portfolio. Diverse possibilities.",
+        body: "Natural, functional and specialty ingredients across six portfolio segments.",
+        link: { label: "Explore Our Ingredients", href: "/products" },
+      },
+      {
+        icon: "scale",
+        pillar: "Customisable quantities",
+        headline: "The quantity you require.",
+        body: "Communicate your actual requirement, from samples and formulation trials to commercial procurement.",
+        link: { label: "Submit Your Requirements", href: "/quote" },
+      },
+      {
+        icon: "package",
+        pillar: "Customised packaging",
+        headline: "Packaging with purpose.",
+        body: "Discuss suitable pack sizes and arrangements for your storage, handling and consumption.",
+        link: { label: "Submit Your Requirements", href: "/quote" },
+      },
+      {
+        icon: "search",
+        pillar: "Custom ingredient sourcing",
+        headline: "Beyond what is listed.",
+        body: "Share specific requirements for ingredients or specifications that are not in the catalogue.",
+        link: { label: "Explore Custom Sourcing", href: "/custom-sourcing" },
+      },
+      {
+        icon: "blend",
+        pillar: "Consolidated procurement",
+        headline: "Multiple ingredients. One coordinated enquiry.",
+        body: "List several ingredients, or paste a prepared list, and submit them together.",
+        link: { label: "Submit Your Requirements", href: "/quote" },
+      },
+      {
+        icon: "trending-up",
+        pillar: "From development to scale",
+        headline: "From exploration to commercial progression.",
+        body: "Sample and development requirements today, commercial-scale supply as your requirements evolve.",
+        link: { label: "Discuss Your Sample Requirements", href: "/approach#samples" },
+      },
+    ],
+  },
+  corporate: {
+    eyebrow: "About Exinovia Ingredients",
+    link: { label: "About Exinovia", href: "/about" },
   },
   lifecycle: {
     eyebrow: "Every stage of growth",

@@ -1,9 +1,9 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { Icon } from "@/components/ui/icon";
 import type { Catalog } from "@/lib/catalog";
 import { segmentHref } from "@/lib/catalog/links";
 import { CategoryCard } from "./category-card";
+import { SegmentEyebrow } from "./segment-eyebrow";
 
 /** The full portfolio: every segment with its categories, in the order of categories.json. */
 export function SegmentDirectory({
@@ -13,7 +13,6 @@ export function SegmentDirectory({
   catalog: Catalog;
   headingLevel?: "h2" | "h3";
 }) {
-  const Heading = headingLevel;
   return (
     <div className="space-y-14">
       {catalog.segments.map((segment) => {
@@ -22,16 +21,9 @@ export function SegmentDirectory({
         return (
           <section key={segment.id} aria-labelledby={`segment-${segment.id}`}>
             <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-line pb-4">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex size-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                  <Icon name={segment.icon} className="size-5" />
-                </span>
-                <div>
-                  <Heading id={`segment-${segment.id}`} className="text-xl font-bold text-ink">
-                    {segment.name}
-                  </Heading>
-                  <p className="text-sm text-ink-muted">{segment.summary}</p>
-                </div>
+              <div>
+                <SegmentEyebrow segment={segment} as={headingLevel} id={`segment-${segment.id}`} />
+                <p className="mt-2 text-sm text-ink-muted">{segment.summary}</p>
               </div>
               {categories.length > 1 && (
                 <Link

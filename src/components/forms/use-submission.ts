@@ -4,16 +4,21 @@ import { useState } from "react";
 import type { FieldErrors } from "@/lib/forms/fields";
 import type { SubmissionResponse } from "@/lib/forms/submission";
 
-type Status = "idle" | "submitting" | "success" | "error";
+/**
+ * idle → submitting → success (registered, with reference)
+ *                   → error (known failure: validation, rate limit, server refused)
+ *                   → uncertain (no usable response; resubmitting is safe because the
+ *                     submission id makes registration idempotent)
+ */
+export type SubmissionStatus = "idle" | "submitting" | "success" | "error" | "uncertain";
 
-/** POSTs JSON to a form endpoint and tracks status, field errors and a general message. */
 export function useSubmission(endpoint: string) {
-  const [status, setStatus] = useState<Status>("idle");
+  const [status, setStatus] = useState<SubmissionStatus>("idle");
   const [message, setMessage] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [reference, setReference] = useState<string | undefined>();
 
-  async function submit(body: unknown): Promise<SubmissionResponse> {
+  async function submit(body: unknown): Promise<SubmissionResponse | null> {
     setStatus("submitting");
     setMessage(null);
     let result: SubmissionResponse;
@@ -25,10 +30,8 @@ export function useSubmission(endpoint: string) {
       });
       result = (await response.json()) as SubmissionResponse;
     } catch {
-      result = {
-        ok: false,
-        message: "We couldn't reach the server. Check your connection and try again.",
-      };
+      setStatus("uncertain");
+      return null;
     }
 
     if (result.ok) {
@@ -43,5 +46,12 @@ export function useSubmission(endpoint: string) {
     return result;
   }
 
-  return { status, message, fieldErrors, setFieldErrors, reference, submit };
+  function reset() {
+    setStatus("idle");
+    setMessage(null);
+    setFieldErrors({});
+    setReference(undefined);
+  }
+
+  return { status, message, fieldErrors, setFieldErrors, reference, submit, reset };
 }

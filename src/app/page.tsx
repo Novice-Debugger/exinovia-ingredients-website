@@ -7,7 +7,6 @@ import Link from "next/link";
 import { LogoMark } from "@/components/brand/logo-mark";
 import { SegmentCard } from "@/components/catalog/segment-card";
 import { CtaBand } from "@/components/layout/cta-band";
-import { Differentiators } from "@/components/sections/differentiators";
 import { Lifecycle } from "@/components/sections/lifecycle";
 import { ProcessSteps } from "@/components/sections/process-steps";
 import { ThreeE } from "@/components/sections/three-e";
@@ -41,9 +40,13 @@ export default function HomePage() {
             <p className="text-sm font-semibold tracking-wide text-accent uppercase">
               {hero.eyebrow}
             </p>
-            <h1 className="mt-5 text-5xl leading-[1.05] font-bold text-white sm:text-6xl lg:text-7xl">
-              {brand.tagline.text.split(" ").map((word) => (
-                <span key={word} className="block">
+            {/* Signature pairing (WS06): Red Hat Display Bold with a Fraunces SemiBold Italic accent. */}
+            <h1 className="mt-5 text-[2.5rem] leading-[1.05] font-bold text-white sm:text-[3.5rem] lg:text-[4rem]">
+              {brand.tagline.text.split(" ").map((word, index, words) => (
+                <span
+                  key={word}
+                  className={index === words.length - 1 ? "block font-accent text-accent" : "block"}
+                >
                   {word}
                 </span>
               ))}
@@ -151,10 +154,34 @@ export default function HomePage() {
         </div>
       </Container>
 
-      {/* Differentiation */}
+      {/* Capabilities (service pillars CS01–CS06) */}
       <Container className="mt-24">
-        <EyebrowHeading {...homeContent.differentiators} className="mb-10" />
-        <Differentiators items={brand.differentiators} />
+        <EyebrowHeading
+          eyebrow={homeContent.capabilities.eyebrow}
+          title={homeContent.capabilities.title}
+          subtitle={homeContent.capabilities.subtitle}
+          className="mb-10"
+        />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {homeContent.capabilities.items.map((item) => (
+            <div key={item.pillar} className="flex flex-col rounded-card border border-line p-6">
+              <span className="inline-flex size-11 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                <Icon name={item.icon} className="size-5" />
+              </span>
+              <p className="mt-5 text-xs font-semibold tracking-wide text-ink-subtle uppercase">
+                {item.pillar}
+              </p>
+              <h3 className="mt-1.5 text-lg font-bold text-ink">{item.headline}</h3>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{item.body}</p>
+              <Link
+                href={item.link.href}
+                className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+              >
+                {item.link.label} <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+          ))}
+        </div>
       </Container>
 
       {/* Lifecycle */}
@@ -182,6 +209,36 @@ export default function HomePage() {
         </div>
         <ProcessSteps steps={brand.approach.steps} />
       </Container>
+
+      {/* Corporate confidence */}
+      <section className="mt-24 bg-surface py-20">
+        <Container className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <div>
+            <p className="text-sm font-semibold tracking-wide text-accent-strong uppercase">
+              {homeContent.corporate.eyebrow}
+            </p>
+            <h2 className="mt-2 text-[1.75rem] font-bold text-ink sm:text-4xl">
+              {brand.story.headline}
+            </h2>
+            <p className="mt-4 leading-relaxed text-ink-muted">
+              {brand.corporateDescription.paragraphs[0]}
+            </p>
+            <Link
+              href={homeContent.corporate.link.href}
+              className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+            >
+              {homeContent.corporate.link.label}{" "}
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <blockquote className="rounded-card border-l-4 border-primary bg-canvas p-8">
+            <p className="font-accent text-2xl leading-snug text-primary">
+              {brand.story.centralBelief}
+            </p>
+            <footer className="mt-4 text-sm text-ink-muted">{brand.essence.statement}</footer>
+          </blockquote>
+        </Container>
+      </section>
 
       {/* Customers */}
       <Container className="mt-24">

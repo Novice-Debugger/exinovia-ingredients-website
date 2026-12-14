@@ -1,5 +1,6 @@
 "use client";
 
+import { microcopy } from "@content/microcopy";
 import { ArrowRight, Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -82,14 +83,18 @@ export function CatalogSearch({
               ))}
             </ul>
           ) : (
-            <p className="rounded-card border border-dashed border-line p-6 text-sm text-ink-muted">
-              Try a different spelling, an INCI or a botanical name. If your requirement is not
-              listed,{" "}
-              <Link href="/custom-sourcing" className="font-semibold text-primary underline">
-                explore custom sourcing
+            <div className="rounded-card border border-dashed border-line p-6">
+              <p className="font-semibold text-ink">{microcopy.noResultsTitle}</p>
+              <p className="mt-1 text-sm text-ink-muted">
+                Try a different spelling, an INCI or a botanical name. {microcopy.noResultsBody}
+              </p>
+              <Link
+                href={`/custom-sourcing?q=${encodeURIComponent(deferred.trim())}`}
+                className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+              >
+                {microcopy.noResultsAction} <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
-              .
-            </p>
+            </div>
           )}
         </section>
       )}

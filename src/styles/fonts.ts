@@ -1,17 +1,37 @@
-import { Inter, Montserrat } from "next/font/google";
+import { Fraunces, Red_Hat_Display, Red_Hat_Mono, Red_Hat_Text } from "next/font/google";
 
 /**
- * Brand typefaces. Montserrat echoes the geometric logo wordmark; Inter keeps body text readable.
- * To change fonts, swap the imports here. CSS uses the --font-heading / --font-body variables.
+ * Website typefaces (Website Blueprint WS06). To change fonts, swap the imports here; CSS uses the
+ * --font-heading / --font-body / --font-technical / --font-editorial variables.
  */
-export const headingFont = Montserrat({
+export const headingFont = Red_Hat_Display({
   subsets: ["latin"],
   variable: "--font-heading",
   display: "swap",
 });
 
-export const bodyFont = Inter({
+export const bodyFont = Red_Hat_Text({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
 });
+
+/** Selective technical identifiers (references, INCI/CAS). */
+export const technicalFont = Red_Hat_Mono({
+  subsets: ["latin"],
+  variable: "--font-technical",
+  display: "swap",
+});
+
+/** Signature editorial accent (SemiBold Italic). Never for navigation, titles, specifications or forms. */
+export const editorialFont = Fraunces({
+  subsets: ["latin"],
+  style: ["italic"],
+  weight: ["600"],
+  variable: "--font-editorial",
+  display: "swap",
+});
+
+export const fontVariables = [headingFont, bodyFont, technicalFont, editorialFont]
+  .map((font) => font.variable)
+  .join(" ");

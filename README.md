@@ -1,8 +1,11 @@
 # Exinovia Ingredients website
 
-Corporate website and ingredient portfolio for **Exinovia Ingredients**, a requirement-driven manufacturer and supplier of natural, functional and specialty ingredients (Vadodara, India). Visitors explore ingredients across six portfolio segments, add them to a **requirements list** with grade, quantity and packaging, and request one quotation. The team receives it by email. There is no online checkout.
+Corporate website and ingredient portfolio for **Exinovia Ingredients**, a requirement-driven manufacturer and supplier of natural, functional and specialty ingredients (Vadodara, India). Customers explore ingredients across six portfolio segments and send enquiries: a direct quotation request, multiple requirements, custom sourcing, samples or documentation. Every enquiry is registered with a reference (e.g. `EI-ENQ-2026-00001`), emailed to the team, acknowledged to the customer and managed in a password-protected inbox. There is no online checkout.
 
-All copy follows the founder's **Master Brand Foundation & Strategy v1.0**: its approved statements live in `content/brand.ts`, and its vocabulary and claim limits apply to every page (see [Brand rules](#brand-rules)).
+Two founder documents govern the site:
+
+- **Master Brand Foundation & Strategy v1.0**: approved statements live in `content/brand.ts`; vocabulary and claim limits apply to every page (see [Brand rules](#brand-rules)).
+- **Master Website Strategic Blueprint v1.0 (WS01–WS07)**: enquiry families, functional requirements, typography and colour, release gates.
 
 **Stack:** Next.js 16 (App Router, Cache Components) · React 19 · TypeScript (strict) · Tailwind CSS 4 · Zod 4 · Vitest
 
@@ -14,16 +17,17 @@ cp .env.example .env.local   # then edit; defaults log emails to the console
 npm run dev                  # http://localhost:3000
 ```
 
-| Script              | What it does                                         |
-| ------------------- | ---------------------------------------------------- |
-| `npm run dev`       | Dev server with hot reload                           |
-| `npm run build`     | Production build (prerenders every page)             |
-| `npm start`         | Serve the production build                           |
-| `npm test`          | Unit tests (Vitest), including catalog data checks   |
-| `npm run lint`      | ESLint                                               |
-| `npm run typecheck` | Generate route types, then `tsc --noEmit`            |
-| `npm run format`    | Prettier (with Tailwind class sorting)               |
-| `npm run check`     | Format check + lint + typecheck + tests (same as CI) |
+| Script               | What it does                                             |
+| -------------------- | -------------------------------------------------------- |
+| `npm run dev`        | Dev server with hot reload                               |
+| `npm run build`      | Production build (prerenders every page)                 |
+| `npm start`          | Serve the production build                               |
+| `npm test`           | Unit tests (Vitest), including catalog data checks       |
+| `npm run lint`       | ESLint                                                   |
+| `npm run typecheck`  | Generate route types, then `tsc --noEmit`                |
+| `npm run format`     | Prettier (with Tailwind class sorting)                   |
+| `npm run check`      | Format check + lint + typecheck + tests (same as CI)     |
+| `npm run db:migrate` | Create/upgrade the enquiry tables (needs `DATABASE_URL`) |
 
 ## Where things live
 
@@ -41,7 +45,8 @@ content/                     ← business content (edit freely)
     index.ts                 registry of product files
 src/config/                  ← site behaviour
   quote.ts                   units, minimum quantities, reference format
-  forms.ts                   quotation fields + enquiry forms (contact, custom sourcing)
+  enquiries.ts               enquiry families (RFQ, requirements, sourcing, sample, documents, contact), statuses
+  quantities.ts              units, minimums, max rows
   navigation.ts              header/footer links
   site.ts                    site URL, feature flags
 src/app/globals.css          ← design tokens (colours, fonts, radii, shadows)
@@ -49,10 +54,11 @@ src/styles/fonts.ts          ← typefaces
 src/lib/                     ← framework-independent logic (unit tested)
   catalog/                   schema validation, catalog index, search
   forms/                     config-driven field schemas
-  quote/                     requirements reducer, units, quotation service, email
-  enquiry/                   generic service for config-defined enquiry forms
+  enquiry/                   schema, service (register → notify → acknowledge), emails, stores (memory, Postgres)
   mail/                      email providers (console, SMTP, Resend)
-src/components/              ← UI (ui/, layout/, sections/, catalog/, quote/, forms/, brand/)
+src/components/              ← UI (ui/, layout/, sections/, catalog/, enquiry/, admin/, forms/, brand/)
+src/proxy.ts                 ← password protection for /admin (enquiry inbox)
+db/migrations/               ← SQL for the enquiry register
 src/app/                     ← routes and API endpoints
 ```
 
@@ -97,25 +103,28 @@ Catalogue files are validated with Zod when the site builds and in `npm test`. A
 
 `slug` must be unique across all files and is the product's URL (`/products/shea-butter`), so avoid changing it once the site is live. `options` become the grade picker on the requirements list.
 
-## How a quotation request flows
+## How an enquiry flows
 
-1. The requirements list lives in the visitor's browser (`localStorage`), shared across tabs (`src/components/quote/quote-store.ts`).
-2. On submit, the browser validates the form with the same Zod schema the server uses, then POSTs JSON to `/api/quote-requests`.
-3. `submitQuoteRequest` (`src/lib/quote/service.ts`) checks every ingredient line (grade, quantity, packaging) against the live catalogue, creates a reference such as `EXQ-20261212-7KQ2`, and emails the team, with the customer as reply-to.
-4. A hidden honeypot field filters basic bots, and bodies over 64 KB are rejected.
+1. The customer submits one of the enquiry families from `src/config/enquiries.ts` (product page tabs, Submit Your Requirements, Custom Sourcing, How We Work samples, Contact). The browser validates with the same schema as the server.
+2. `POST /api/enquiries/<kind>` → `submitEnquiry` (`src/lib/enquiry/service.ts`) validates, links ingredients to the catalogue, applies a per-visitor rate limit and **registers the enquiry first** (`EI-ENQ-YYYY-NNNNN`).
+3. Only then are the team notification and the customer acknowledgement sent. If an email fails, the enquiry stays registered and the failure is recorded (visible in the inbox).
+4. Each form attempt carries a submission id, so a retry after a network drop never creates a duplicate.
+5. The team works enquiries at `/admin/enquiries`: status lifecycle, internal notes, history and CSV export.
 
-The contact and custom-sourcing forms are defined in `enquiryForms` (`src/config/forms.ts`) and share one endpoint, `/api/enquiries/[form]`.
+Storage: Postgres when `DATABASE_URL` is set; otherwise an in-memory store for development (refused in production). Run `npm run db:migrate` once after creating the database.
 
 ## Brand rules
 
 From the brand foundation document. Check new copy against them before publishing:
 
 - **Identity:** "requirement-driven manufacturer and supplier of natural, functional and specialty ingredients". Never imply that every item is manufactured in-house.
+- **Interface copy:** microcopy lives in `content/microcopy.ts` (Blueprint WS06). Success copy only after confirmed registration.
 - **Tone:** professional, contemporary British English (customisable, catalogue, organisation). No retail or discount language ("shop", "cheap", "bulk deals", "buy as little as you want") and no exclamation marks.
 - **Claims:** no response-time, availability, lowest-price, certification or therapeutic claims; no blanket "any quantity" promises (the 10 g minimum is a quiet form rule only). Catalogue listings are distinguished from confirmed supply (`CatalogueNotice`).
 - **Herbal activity claims** stay in the data but are `internal` and never shown.
 - **Tagline** "Explore. Evolve. Empower." is approved subject to trademark clearance; it is defined once in `content/brand.ts`.
-- **Visual identity** is not yet approved; the logo and colour tokens are provisional and swappable in `globals.css`.
+- **Visual system** follows Blueprint WS06: Red Hat Display/Text/Mono with a Fraunces italic accent, Exinovia Blue `#204B8A`, Cyan `#21A8C1` (decorative; text uses `#0F7A90`), Graphite `#4B4B4B` and six category accents in `categories.json`. Final logo artwork is still to be validated.
+- **Search engines:** every page is `noindex` until `ALLOW_INDEXING=true` (founder release authorisation, gate RG07).
 
 ## Email setup
 

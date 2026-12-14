@@ -18,10 +18,19 @@ export function resolveSiteUrl(env: Env = process.env): string {
 }
 
 /**
+ * Search engines may index the site only when ALLOW_INDEXING=true. Until the founder authorises
+ * the public release (Website Blueprint gate RG07), every page carries a noindex signal.
+ */
+export function resolveAllowIndexing(env: Env = process.env): boolean {
+  return env.ALLOW_INDEXING?.trim() === "true";
+}
+
+/**
  * Site-level technical settings. Business details live in `content/company.ts`.
  */
 export const siteConfig = {
   url: resolveSiteUrl(),
+  allowIndexing: resolveAllowIndexing(),
   locale: "en_IN",
   features: {
     /** Floating WhatsApp button (needs `company.contact.whatsapp`). */
