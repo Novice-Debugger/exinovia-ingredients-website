@@ -2,37 +2,43 @@ import type { FaqItem } from "@/lib/content/types";
 
 export const faqContent = [
   {
-    question: "What is the minimum order quantity?",
+    question: "What quantities can I request?",
     answer:
-      "You can request any quantity from {minimumOrder} upwards. That's small enough to test a new formulation, and we also supply bulk quantities for production.",
+      "Quantities are customisable, from formulation trials and product sampling to commercial-scale supply. Share the quantity you need and we will confirm the feasible options for each ingredient in your quotation.",
   },
   {
-    question: "How do I get a price?",
+    question: "Can packaging be customised?",
     answer:
-      "Add the products you need to your quote list, choose the grade and quantity for each, and submit the request with your contact details. We reply {responseTime} with prices, availability and delivery details.",
+      "Yes, where feasible. Tell us your preferred packaging configuration, for example a number of smaller packs rather than a single container, and we will evaluate it against the ingredient's handling and storage requirements.",
   },
   {
-    question: "Why aren't prices shown on the website?",
+    question: "How do I request a quotation?",
     answer:
-      "Raw material prices change with the market and depend on grade, quantity and packing. A quote gives you an accurate, current price for exactly what you need.",
+      "Add the ingredients you need to your requirements list, specify the grade, quantity and packaging for each, and submit the list with your contact and delivery details. You can also email {companyEmail}.",
   },
   {
-    question: "Does it cost anything to request a quote?",
-    answer: "No. Quotes are free and there is no obligation to buy.",
+    question: "Why are prices not shown on the website?",
+    answer:
+      "Ingredient pricing depends on grade, specification, quantity, packaging and current availability. A quotation gives you accurate commercial details for your specific requirement.",
   },
   {
-    question: "Can I ask for an ingredient that isn't listed?",
+    question: "Can you source an ingredient that is not in the catalogue?",
     answer:
-      "Yes. On the quote page you can add a custom item with any name and quantity, or contact us directly and we'll let you know if we can source it.",
+      "We can evaluate custom sourcing requirements. Share the ingredient, specification and quantity through the custom sourcing page, and we will communicate the available options.",
   },
   {
-    question: "Can I get documents such as a COA or MSDS?",
+    question: "Do you provide product documentation?",
     answer:
-      "Mention the documents you need in the notes of your quote request and we'll confirm what is available for each product.",
+      "Please mention the documents you require, such as a certificate of analysis or safety data sheet, when submitting your requirement. We will confirm what is available for each ingredient.",
+  },
+  {
+    question: "Does a catalogue listing confirm availability?",
+    answer:
+      "No. Catalogue listings indicate ingredients available for evaluation. Availability, grade, specifications, quantity and packaging are confirmed in each quotation.",
   },
   {
     question: "How do payment and delivery work?",
     answer:
-      "Once you accept a quote, we share payment and dispatch details. Delivery charges depend on your location and are included in your quote.",
+      "Payment terms, dispatch arrangements and applicable charges are set out in your quotation and confirmed before supply.",
   },
 ] satisfies FaqItem[];

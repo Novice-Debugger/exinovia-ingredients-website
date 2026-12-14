@@ -1,3 +1,4 @@
+import { brand } from "@content/brand";
 import { company } from "@content/company";
 import type { Metadata, Viewport } from "next";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
@@ -12,7 +13,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: { default: `${company.name}: ${company.tagline}`, template: `%s | ${company.name}` },
+  title: { default: `${company.name} | ${brand.tagline.text}`, template: `%s | ${company.name}` },
   description: company.description,
   applicationName: company.name,
   openGraph: { siteName: company.name, locale: siteConfig.locale, type: "website" },

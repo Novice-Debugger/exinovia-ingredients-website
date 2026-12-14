@@ -1,5 +1,13 @@
 import {
+  Atom,
   Blend,
+  ClipboardCheck,
+  Factory,
+  Gem,
+  Microscope,
+  MountainSnow,
+  Rocket,
+  TrendingUp,
   Droplet,
   Droplets,
   Flame,
@@ -29,7 +37,15 @@ import {
  * Add an entry here to make a new icon available to content editors.
  */
 const registry: Record<string, LucideIcon> = {
+  atom: Atom,
   blend: Blend,
+  "clipboard-check": ClipboardCheck,
+  factory: Factory,
+  gem: Gem,
+  microscope: Microscope,
+  "mountain-snow": MountainSnow,
+  rocket: Rocket,
+  "trending-up": TrendingUp,
   droplet: Droplet,
   droplets: Droplets,
   flame: Flame,

@@ -1,16 +1,16 @@
 "use client";
 
 import { company } from "@content/company";
-import { Mail, Menu, Phone, X } from "lucide-react";
+import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/ui/icon";
 import type { Link as NavLink } from "@/lib/content/types";
 import { telLink } from "@/lib/utils";
 import { HeaderSearch } from "./header-search";
-import type { MenuGroup } from "./menu-types";
+import type { MenuSegment } from "./menu-types";
 
-export function MobileNav({ groups, links }: { groups: MenuGroup[]; links: NavLink[] }) {
+export function MobileNav({ segments, links }: { segments: MenuSegment[]; links: NavLink[] }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
@@ -33,7 +33,7 @@ export function MobileNav({ groups, links }: { groups: MenuGroup[]; links: NavLi
         onClick={() => setOpen(true)}
         aria-expanded={open}
         aria-controls="mobile-nav"
-        className="inline-flex size-10 items-center justify-center rounded-full text-ink hover:bg-surface"
+        className="inline-flex size-10 items-center justify-center rounded-control text-ink hover:bg-surface"
       >
         <Menu className="size-5" aria-hidden="true" />
         <span className="sr-only">Open menu</span>
@@ -54,7 +54,7 @@ export function MobileNav({ groups, links }: { groups: MenuGroup[]; links: NavLi
               <button
                 type="button"
                 onClick={close}
-                className="inline-flex size-10 items-center justify-center rounded-full hover:bg-surface"
+                className="inline-flex size-10 items-center justify-center rounded-control hover:bg-surface"
               >
                 <X className="size-5" aria-hidden="true" />
                 <span className="sr-only">Close menu</span>
@@ -65,49 +65,58 @@ export function MobileNav({ groups, links }: { groups: MenuGroup[]; links: NavLi
                 <HeaderSearch inputClassName="w-full" />
               </div>
               <nav aria-label="Mobile" className="mt-5 space-y-6">
-                <ul className="space-y-1">
-                  <li>
-                    <Link
-                      href="/products"
-                      onClick={close}
-                      className="block rounded-lg px-2 py-2 font-semibold text-ink hover:bg-surface"
-                    >
-                      All products
-                    </Link>
-                  </li>
-                  {links.map((link) => (
+                <div>
+                  <p className="mb-2 px-2 text-xs font-semibold tracking-wide text-ink-subtle uppercase">
+                    Ingredient portfolio
+                  </p>
+                  <ul className="space-y-1">
+                    {segments.map((segment) => (
+                      <li key={segment.id}>
+                        <details className="group">
+                          <summary className="flex cursor-pointer list-none items-center gap-3 rounded-lg px-2 py-2 text-sm font-medium text-ink hover:bg-surface [&::-webkit-details-marker]:hidden">
+                            <Icon name={segment.icon} className="size-4 text-primary" />
+                            <span className="flex-1">{segment.name}</span>
+                            <ChevronDown
+                              className="size-4 text-ink-subtle transition-transform group-open:rotate-180"
+                              aria-hidden="true"
+                            />
+                          </summary>
+                          <ul className="mb-2 ml-4 border-l border-line pl-4">
+                            {segment.categories.map((category) => (
+                              <li key={category.slug}>
+                                <Link
+                                  href={`/categories/${category.slug}`}
+                                  onClick={close}
+                                  className="block py-1.5 text-sm text-ink-muted hover:text-ink"
+                                >
+                                  {category.name}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <ul className="space-y-1 border-t border-line pt-4">
+                  {[
+                    { label: "Explore Our Ingredients", href: "/products" },
+                    ...links,
+                    { label: "Industries & Customers", href: "/industries" },
+                    { label: "FAQ", href: "/faq" },
+                  ].map((link) => (
                     <li key={link.href}>
                       <Link
                         href={link.href}
                         onClick={close}
-                        className="block rounded-lg px-2 py-2 font-semibold text-ink hover:bg-surface"
+                        className="block rounded-lg px-2 py-2 font-medium text-ink hover:bg-surface"
                       >
                         {link.label}
                       </Link>
                     </li>
                   ))}
                 </ul>
-                {groups.map((group) => (
-                  <div key={group.id}>
-                    <p className="mb-2 px-2 text-xs font-semibold tracking-wide text-ink-subtle uppercase">
-                      {group.name}
-                    </p>
-                    <ul>
-                      {group.categories.map((category) => (
-                        <li key={category.slug}>
-                          <Link
-                            href={`/categories/${category.slug}`}
-                            onClick={close}
-                            className="flex items-center gap-3 rounded-lg px-2 py-2 text-sm text-ink-muted hover:bg-surface hover:text-ink"
-                          >
-                            <Icon name={category.icon} className="size-4 text-primary" />
-                            {category.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
               </nav>
             </div>
             <div className="space-y-2 border-t border-line bg-surface px-4 py-4 text-sm">

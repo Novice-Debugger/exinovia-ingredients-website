@@ -2,12 +2,13 @@
 export interface MenuCategory {
   slug: string;
   name: string;
-  icon: string;
   productCount: number;
 }
 
-export interface MenuGroup {
+export interface MenuSegment {
   id: string;
   name: string;
+  href: string;
+  icon: string;
   categories: MenuCategory[];
 }

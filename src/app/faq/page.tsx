@@ -10,7 +10,8 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Frequently asked questions",
-  description: "Minimum order quantities, how quotes work, payment, delivery and more.",
+  description:
+    "Quantities, packaging, quotations, custom sourcing, documentation, payment and delivery.",
   path: "/faq",
 });
 
@@ -20,7 +21,7 @@ export default function FaqPage() {
     <>
       <PageHeader
         title="Frequently asked questions"
-        description="Everything you need to know about ordering from us."
+        description="Answers to common questions about procuring ingredients from Exinovia Ingredients."
         breadcrumbs={[{ label: "FAQ", href: "/faq" }]}
       />
       <Container className="max-w-3xl py-12">
@@ -54,10 +55,10 @@ export default function FaqPage() {
         }}
       />
       <CtaBand
-        title="Still have a question?"
-        body="We're happy to help you choose the right ingredient and grade."
-        primary={{ label: "Contact us", href: "/contact" }}
-        secondary={{ label: "Browse products", href: "/products" }}
+        title="Discuss your ingredient requirements"
+        body="Connect with us to discuss specific ingredients, grades, quantities or packaging."
+        primary={{ label: "Connect with Exinovia", href: "/contact" }}
+        secondary={{ label: "Explore Our Ingredients", href: "/products" }}
       />
     </>
   );

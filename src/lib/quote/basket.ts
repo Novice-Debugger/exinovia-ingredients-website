@@ -1,5 +1,5 @@
 /**
- * Quote list ("basket") state as a pure reducer, independent of React and storage so it can be
+ * Requirements list ("basket") state as a pure reducer, independent of React and storage so it can be
  * unit-tested and reused. Persistence lives in `src/components/quote/quote-store.ts`.
  */
 
@@ -16,6 +16,8 @@ export interface BasketItem {
   optionValues?: string[];
   quantity: number;
   unit: string;
+  /** Preferred packaging configuration, e.g. "5 × 1 kg". */
+  packaging?: string;
 }
 
 export interface BasketState {
@@ -27,7 +29,7 @@ export type BasketAction =
   | {
       type: "update";
       id: string;
-      changes: Partial<Pick<BasketItem, "option" | "quantity" | "unit">>;
+      changes: Partial<Pick<BasketItem, "option" | "quantity" | "unit" | "packaging">>;
     }
   | { type: "remove"; id: string }
   | { type: "clear" }
@@ -49,7 +51,12 @@ export function basketReducer(state: BasketState, action: BasketAction): BasketS
         return {
           items: state.items.map((item) =>
             item.id === existing.id
-              ? { ...item, quantity: action.item.quantity, unit: action.item.unit }
+              ? {
+                  ...item,
+                  quantity: action.item.quantity,
+                  unit: action.item.unit,
+                  packaging: action.item.packaging ?? item.packaging,
+                }
               : item,
           ),
         };

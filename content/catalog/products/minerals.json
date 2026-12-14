@@ -1,0 +1,103 @@
+{
+  "category": "minerals",
+  "products": [
+    {
+      "slug": "calamine-powder",
+      "name": "Calamine Powder"
+    },
+    {
+      "slug": "calcium-carbonate",
+      "name": "Calcium Carbonate",
+      "options": {
+        "label": "Grade",
+        "values": [
+          "Light"
+        ]
+      }
+    },
+    {
+      "slug": "magnesium-carbonate",
+      "name": "Magnesium Carbonate"
+    },
+    {
+      "slug": "magnesium-chloride",
+      "name": "Magnesium Chloride",
+      "options": {
+        "label": "Form",
+        "values": [
+          "Flakes"
+        ]
+      }
+    },
+    {
+      "slug": "magnesium-oxide",
+      "name": "Magnesium Oxide",
+      "options": {
+        "label": "Grade",
+        "values": [
+          "Light"
+        ]
+      }
+    },
+    {
+      "slug": "magnesium-stearate",
+      "name": "Magnesium Stearate"
+    },
+    {
+      "slug": "magnesium-sulphate",
+      "name": "Magnesium Sulphate (Epsom Salt)",
+      "aka": [
+        "Epsom Salt"
+      ]
+    },
+    {
+      "slug": "potassium-chloride",
+      "name": "Potassium Chloride"
+    },
+    {
+      "slug": "potassium-iodide",
+      "name": "Potassium Iodide"
+    },
+    {
+      "slug": "silicon-dioxide",
+      "name": "Silicon Dioxide",
+      "aka": [
+        "Silica"
+      ]
+    },
+    {
+      "slug": "sodium-chloride",
+      "name": "Sodium Chloride"
+    },
+    {
+      "slug": "talc-powder",
+      "name": "Talc Powder",
+      "options": {
+        "label": "Grade",
+        "values": [
+          "Extra Fine"
+        ]
+      }
+    },
+    {
+      "slug": "titanium-dioxide",
+      "name": "Titanium Dioxide",
+      "options": {
+        "label": "Grade",
+        "values": [
+          "Rutile"
+        ]
+      },
+      "alsoListedIn": [
+        "uv-filters-pigments"
+      ]
+    },
+    {
+      "slug": "zinc-oxide",
+      "name": "Zinc Oxide",
+      "alsoListedIn": [
+        "uv-filters-pigments"
+      ]
+    }
+  ]
+}

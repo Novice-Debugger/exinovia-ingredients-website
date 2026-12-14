@@ -1,7 +1,7 @@
 import { catalogSource } from "@content/catalog";
 import { createCatalog, type Catalog } from "./catalog";
 
-export type { Catalog, Category, CategoryGroup, Product } from "./catalog";
+export type { Catalog, Category, Product, PublicAttribute, Segment } from "./catalog";
 export type { AttributeDefinition, AttributeDefinitions } from "./schema";
 
 let cached: Catalog | undefined;

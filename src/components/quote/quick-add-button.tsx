@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import type { QuoteProductSummary } from "./product-summary";
 import { quoteList, useQuoteList } from "./quote-store";
 
-/** One-click "add" for product lists; grade and quantity can be adjusted on the quote page. */
+/** One-click "add" for ingredient lists; grade, quantity and packaging are refined on the quotation page. */
 export function QuickAddButton({
   product,
   className,
@@ -44,10 +44,12 @@ export function QuickAddButton({
       onClick={add}
       disabled={inList && !justAdded}
       aria-label={
-        inList ? `${product.name} is in your quote list` : `Add ${product.name} to quote list`
+        inList
+          ? `${product.name} is in your requirements`
+          : `Add ${product.name} to your requirements`
       }
       className={cn(
-        "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm font-semibold transition-colors",
+        "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-control border px-3 text-sm font-semibold transition-colors",
         inList
           ? "border-success/30 bg-success-soft text-success"
           : "border-primary/25 text-primary hover:bg-primary hover:text-primary-foreground",
@@ -59,7 +61,7 @@ export function QuickAddButton({
       ) : (
         <Plus className="size-4" aria-hidden="true" />
       )}
-      <span>{inList ? (justAdded ? "Added" : "In list") : "Add"}</span>
+      <span>{inList ? "Added" : "Add"}</span>
     </button>
   );
 }

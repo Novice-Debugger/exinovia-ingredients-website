@@ -31,8 +31,8 @@ export function CustomItemForm({ defaultOpen = false }: { defaultOpen?: boolean 
         onClick={() => setOpen(true)}
         className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
       >
-        <Plus className="size-4" aria-hidden="true" /> Can&apos;t find an ingredient? Add it
-        manually
+        <Plus className="size-4" aria-hidden="true" /> Ingredient not listed? Add a custom sourcing
+        requirement
       </button>
     );
   }
@@ -55,10 +55,10 @@ export function CustomItemForm({ defaultOpen = false }: { defaultOpen?: boolean 
       className="rounded-card border border-dashed border-line-strong bg-surface p-4 sm:p-5"
     >
       <p id={`${id}-title`} className="text-sm font-semibold text-ink">
-        Add an ingredient that isn&apos;t listed
+        Add a custom sourcing requirement
       </p>
       <p className="mt-0.5 text-xs text-ink-muted">
-        Include the grade or specification if you know it.
+        Include the INCI name, grade or specification if known.
       </p>
       <div className="mt-3 flex flex-wrap items-end gap-3">
         <div className="min-w-48 flex-1">

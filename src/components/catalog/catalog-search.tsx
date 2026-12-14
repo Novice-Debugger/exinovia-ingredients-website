@@ -8,7 +8,7 @@ import { controlStyles } from "@/components/ui/form-controls";
 import { createSearchIndex, searchProducts, type SearchDocument } from "@/lib/catalog/search";
 
 /**
- * Search box + results for the products page. While a query is active, the wrapper gets
+ * Search box + results for the ingredient portfolio page. While a query is active, the wrapper gets
  * `data-searching`, which the page uses (via CSS) to hide the category directory.
  */
 export function CatalogSearch({
@@ -53,7 +53,7 @@ export function CatalogSearch({
         <section aria-live="polite" aria-label="Search results" className="mt-8">
           <p className="mb-4 text-sm text-ink-muted">
             {results.length === 0
-              ? `No products found for “${deferred}”.`
+              ? `No ingredients found for “${deferred}”.`
               : `${results.length}${results.length === 60 ? "+" : ""} result${results.length === 1 ? "" : "s"} for “${deferred}”`}
           </p>
           {results.length > 0 ? (
@@ -83,11 +83,12 @@ export function CatalogSearch({
             </ul>
           ) : (
             <p className="rounded-card border border-dashed border-line p-6 text-sm text-ink-muted">
-              Try a different spelling or a botanical name, or{" "}
-              <Link href="/quote" className="font-semibold text-primary underline">
-                add it to your quote list as a custom item
-              </Link>{" "}
-              and we&apos;ll try to source it.
+              Try a different spelling, an INCI or a botanical name. If your requirement is not
+              listed,{" "}
+              <Link href="/custom-sourcing" className="font-semibold text-primary underline">
+                explore custom sourcing
+              </Link>
+              .
             </p>
           )}
         </section>
@@ -119,7 +120,7 @@ export function SearchInput({
         disabled={disabled}
         onChange={(e) => onChange?.(e.target.value)}
         placeholder={placeholder}
-        aria-label="Search products"
+        aria-label="Search the ingredient portfolio"
         className={controlStyles(false, "h-14 w-full rounded-full pl-12 text-base shadow-sm")}
       />
     </div>

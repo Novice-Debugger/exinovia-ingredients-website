@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 /**
- * Schemas for the catalog data files in `content/catalog`.
- * Every file is validated when the catalog loads, so a typo fails `npm run build`/`npm test`
+ * Schemas for the catalogue data files in `content/catalog`.
+ * Every file is validated when the catalogue loads, so a typo fails `npm run build`/`npm test`
  * instead of shipping a broken page.
  */
 
@@ -16,6 +16,11 @@ export const attributeDefinitionSchema = z.strictObject({
   label: text,
   /** How the value is displayed. `italic` suits botanical names. */
   format: z.enum(["text", "italic"]).default("text"),
+  /**
+   * `internal` attributes stay in the data files but are never shown on the website, used in
+   * search or emitted in structured data (e.g. unverified traditional-use claims).
+   */
+  visibility: z.enum(["public", "internal"]).default("public"),
 });
 
 export const attributeDefinitionsSchema = z.record(
@@ -23,29 +28,35 @@ export const attributeDefinitionsSchema = z.record(
   attributeDefinitionSchema,
 );
 
-export const categoryGroupSchema = z.strictObject({
+/** A top-level portfolio segment (e.g. "Herbal Extracts"), as defined in the brand foundation. */
+export const segmentSchema = z.strictObject({
   id: slugSchema,
   name: text,
-  description: text.optional(),
+  /** Icon name from `src/components/ui/icon.tsx`. */
+  icon: text,
+  /** One-line scope statement for cards. */
+  summary: text,
+  /** Longer introduction for the segment page. */
+  description: text,
 });
 
 export const categorySchema = z.strictObject({
   slug: slugSchema,
   name: text,
-  /** `id` of a group in the same file. */
-  group: slugSchema,
+  /** `id` of a segment in the same file. */
+  segment: slugSchema,
   /** Icon name from `src/components/ui/icon.tsx`. Unknown names fall back to a default icon. */
   icon: text,
   /** One-line summary for cards. */
   summary: text,
-  /** Longer intro shown on the category page. */
+  /** Longer introduction shown on the category page. */
   description: text,
-  /** Attribute keys shown as columns in the category product list. */
+  /** Public attribute keys shown as columns in the category product list. */
   listingAttributes: z.array(z.string()).default([]),
 });
 
 export const categoriesFileSchema = z.strictObject({
-  groups: z.array(categoryGroupSchema).min(1),
+  segments: z.array(segmentSchema).min(1),
   categories: z.array(categorySchema).min(1),
 });
 
@@ -60,11 +71,13 @@ export const productSchema = z.strictObject({
   name: text,
   /** Alternative names, used for search and shown under the product name. */
   aka: z.array(text).optional(),
-  /** Grades / strengths / types the customer picks from when requesting a quote. */
+  /** Grades / strengths / types the customer can specify in a requirement. */
   options: productOptionsSchema.optional(),
   /** Keyed by the attribute definitions in `attributes.json`. */
   attributes: z.record(z.string(), text).optional(),
   description: text.optional(),
+  /** Other categories this product also appears in (its file's category stays the primary one). */
+  alsoListedIn: z.array(slugSchema).optional(),
   /** Featured products are highlighted on the home page. */
   featured: z.boolean().optional(),
 });
@@ -76,6 +89,6 @@ export const productFileSchema = z.strictObject({
 
 export type AttributeDefinition = z.output<typeof attributeDefinitionSchema>;
 export type AttributeDefinitions = Record<string, AttributeDefinition>;
-export type CategoryGroupData = z.output<typeof categoryGroupSchema>;
+export type SegmentData = z.output<typeof segmentSchema>;
 export type CategoryData = z.output<typeof categorySchema>;
 export type ProductData = z.output<typeof productSchema>;

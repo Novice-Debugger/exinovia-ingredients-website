@@ -1,16 +1,20 @@
+import { brand } from "@content/brand";
 import { company } from "@content/company";
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { pageContent } from "@content/pages/pages";
+import { CircleCheck, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { ContactForm } from "@/components/forms/contact-form";
+import { EnquiryForm } from "@/components/forms/enquiry-form";
 import { PageHeader } from "@/components/layout/page-header";
 import { Container } from "@/components/ui/container";
 import { pageMetadata } from "@/lib/seo";
 import { telLink, whatsappLink } from "@/lib/utils";
 
+const copy = pageContent.contact;
+
 export const metadata: Metadata = pageMetadata({
-  title: "Contact us",
-  description: `Call, WhatsApp or email ${company.name}, or visit us in ${company.address.city}.`,
+  title: "Contact",
+  description: `Connect with ${company.name} in ${company.address.city} by phone, WhatsApp Business or email to discuss your ingredient requirements.`,
   path: "/contact",
 });
 
@@ -41,8 +45,8 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
-        title="Contact us"
-        description={`Questions about an ingredient, grade or bulk order? Reach us however suits you. We reply ${company.responseTime}.`}
+        title={copy.title}
+        description={copy.description}
         breadcrumbs={[{ label: "Contact", href: "/contact" }]}
       />
       <Container className="grid gap-12 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
@@ -56,7 +60,7 @@ export default function ContactPage() {
             {contact.whatsapp && (
               <ContactItem
                 icon={<MessageCircle className="size-5" aria-hidden="true" />}
-                label="WhatsApp"
+                label="WhatsApp Business"
               >
                 <a
                   href={whatsappLink(contact.whatsapp)}
@@ -64,7 +68,7 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="font-semibold hover:text-primary"
                 >
-                  Chat with us
+                  Message us on WhatsApp
                 </a>
               </ContactItem>
             )}
@@ -89,6 +93,19 @@ export default function ContactPage() {
               </ContactItem>
             )}
           </ul>
+
+          <div className="mt-10 rounded-card bg-surface p-6">
+            <p className="text-sm font-semibold text-ink">{copy.checklistTitle}</p>
+            <ul className="mt-3 space-y-2">
+              {brand.enquiryChecklist.map((item) => (
+                <li key={item} className="flex gap-2 text-sm text-ink-muted">
+                  <CircleCheck className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {mapEmbedUrl && (
             <iframe
               title={`Map showing ${company.name}`}
@@ -100,11 +117,9 @@ export default function ContactPage() {
           )}
         </div>
         <div className="self-start rounded-card border border-line p-6 shadow-card sm:p-8">
-          <h2 className="text-xl font-bold text-ink">Send us a message</h2>
-          <p className="mt-1 mb-6 text-sm text-ink-muted">
-            For prices, use the quote list instead. It lets you list products and quantities.
-          </p>
-          <ContactForm />
+          <h2 className="text-xl font-bold text-ink">{copy.formTitle}</h2>
+          <p className="mt-1 mb-6 text-sm text-ink-muted">{copy.formIntro}</p>
+          <EnquiryForm formId="contact" />
         </div>
       </Container>
     </>

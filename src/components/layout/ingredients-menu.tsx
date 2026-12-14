@@ -5,14 +5,14 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
-import type { MenuGroup } from "./menu-types";
+import type { MenuSegment } from "./menu-types";
 
-/** Desktop mega-menu listing every category, grouped. Opens on hover or click. */
-export function ProductsMenu({
-  groups,
+/** Desktop mega-menu of the ingredient portfolio: segments and their categories. */
+export function IngredientsMenu({
+  segments,
   totalProducts,
 }: {
-  groups: MenuGroup[];
+  segments: MenuSegment[];
   totalProducts: number;
 }) {
   const [open, setOpen] = useState(false);
@@ -57,45 +57,47 @@ export function ProductsMenu({
       <button
         type="button"
         aria-expanded={open}
-        aria-controls="products-menu"
+        aria-controls="ingredients-menu"
         onClick={onClick}
         className={cn(
-          "inline-flex h-10 items-center gap-1 rounded-full px-3.5 text-sm font-medium transition-colors",
+          "inline-flex h-10 items-center gap-1 rounded-control px-3 text-sm font-medium transition-colors",
           open ? "bg-surface text-primary" : "text-ink-muted hover:text-ink",
         )}
       >
-        Products
+        Ingredients
         <ChevronDown
           className={cn("size-4 transition-transform", open && "rotate-180")}
           aria-hidden="true"
         />
       </button>
       <div
-        id="products-menu"
+        id="ingredients-menu"
         hidden={!open}
         className="absolute inset-x-4 top-full pt-2 sm:inset-x-6 lg:inset-x-8"
       >
-        <div className="rounded-card border border-line bg-canvas p-6 shadow-lift">
-          <div className="grid gap-8 lg:grid-cols-3">
-            {groups.map((group) => (
-              <div key={group.id}>
-                <p className="mb-3 text-xs font-semibold tracking-wide text-ink-subtle uppercase">
-                  {group.name}
-                </p>
-                <ul className="space-y-0.5">
-                  {group.categories.map((category) => (
+        <div className="rounded-card border border-line bg-canvas p-7 shadow-lift">
+          <div className="gap-10 lg:columns-3">
+            {segments.map((segment) => (
+              <div key={segment.id} className="mb-7 break-inside-avoid">
+                <Link
+                  href={segment.href}
+                  onClick={close}
+                  className="group flex items-center gap-2.5 font-semibold text-ink hover:text-primary"
+                >
+                  <span className="inline-flex size-8 items-center justify-center rounded-lg bg-primary-soft text-primary">
+                    <Icon name={segment.icon} className="size-4" />
+                  </span>
+                  {segment.name}
+                </Link>
+                <ul className="mt-2 ml-4 space-y-0.5 border-l border-line pl-5">
+                  {segment.categories.map((category) => (
                     <li key={category.slug}>
                       <Link
                         href={`/categories/${category.slug}`}
                         onClick={close}
-                        className="group flex items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-surface"
+                        className="flex items-baseline justify-between gap-3 py-1 text-sm text-ink-muted hover:text-primary"
                       >
-                        <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
-                          <Icon name={category.icon} className="size-4" />
-                        </span>
-                        <span className="flex-1 text-sm font-medium text-ink group-hover:text-primary">
-                          {category.name}
-                        </span>
+                        <span>{category.name}</span>
                         <span className="text-xs text-ink-subtle tabular-nums">
                           {category.productCount}
                         </span>
@@ -106,16 +108,20 @@ export function ProductsMenu({
               </div>
             ))}
           </div>
-          <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
-            <p className="text-sm text-ink-muted">
-              Can&apos;t find something? Add it to your quote as a custom item.
-            </p>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+            <Link
+              href="/custom-sourcing"
+              onClick={close}
+              className="text-sm text-ink-muted hover:text-primary"
+            >
+              Requirement not listed? <span className="font-semibold">Explore custom sourcing</span>
+            </Link>
             <Link
               href="/products"
               onClick={close}
               className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
             >
-              Search all {totalProducts} products{" "}
+              Explore all {totalProducts} ingredients{" "}
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>

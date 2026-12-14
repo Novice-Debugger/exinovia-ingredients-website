@@ -1,6 +1,5 @@
 "use client";
 
-import { company } from "@content/company";
 import {
   ArrowRight,
   CircleAlert,
@@ -29,6 +28,7 @@ const toPayload = (item: BasketItem): QuoteItemInput => ({
   productSlug: item.productSlug,
   customName: item.productSlug ? undefined : item.name,
   option: item.option,
+  packaging: item.packaging,
   quantity: item.quantity,
   unit: item.unit,
 });
@@ -52,6 +52,7 @@ function focusFirstError() {
   });
 }
 
+/** The "Request a Quotation" page: editable requirements list plus customer details. */
 export function QuoteBuilder() {
   const { items, ready } = useQuoteList();
   const [values, setValues] = useState<FormValues>({});
@@ -66,7 +67,10 @@ export function QuoteBuilder() {
   if (sent) return <QuoteSent {...sent} />;
   if (!ready)
     return (
-      <div className="h-72 animate-pulse rounded-card bg-surface" aria-label="Loading quote list" />
+      <div
+        className="h-72 animate-pulse rounded-card bg-surface"
+        aria-label="Loading requirements"
+      />
     );
 
   async function onSubmit(event: React.FormEvent) {
@@ -114,13 +118,13 @@ export function QuoteBuilder() {
       <div className="space-y-6">
         <div className="rounded-card border border-line bg-surface px-6 py-12 text-center">
           <ClipboardList className="mx-auto size-10 text-primary" aria-hidden="true" />
-          <h2 className="mt-4 text-xl font-bold text-ink">Your quote list is empty</h2>
+          <h2 className="mt-4 text-xl font-bold text-ink">Your requirements list is empty</h2>
           <p className="mx-auto mt-2 max-w-md text-ink-muted">
-            Browse the catalogue and click <strong>Add</strong> on the ingredients you need.
-            They&apos;ll collect here so you can request one quote for everything.
+            Explore the ingredient portfolio and select <strong>Add</strong> for each ingredient you
+            need. Your requirements are collected here so you can request a single quotation.
           </p>
           <ButtonLink href="/products" className="mt-6">
-            Browse products <ArrowRight className="size-4" aria-hidden="true" />
+            Explore Our Ingredients <ArrowRight className="size-4" aria-hidden="true" />
           </ButtonLink>
         </div>
         <CustomItemForm />
@@ -137,7 +141,7 @@ export function QuoteBuilder() {
       <section aria-labelledby="quote-items-heading" className="space-y-4">
         <div className="flex items-center justify-between gap-4">
           <h2 id="quote-items-heading" className="text-lg font-bold text-ink">
-            {pluralize(items.length, "item")} in your list
+            {pluralize(items.length, "ingredient")} in your requirements
           </h2>
           <button
             type="button"
@@ -155,7 +159,7 @@ export function QuoteBuilder() {
         <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
           <CustomItemForm />
           <Link href="/products" className="text-sm font-medium text-ink-muted hover:text-primary">
-            + Add more products
+            + Add more ingredients
           </Link>
         </div>
       </section>
@@ -168,7 +172,7 @@ export function QuoteBuilder() {
           Your details
         </h2>
         <p className="mt-1 mb-5 text-sm text-ink-muted">
-          We&apos;ll reply {company.responseTime} with prices, availability and delivery.
+          We will evaluate your requirement and respond with the corresponding commercial details.
         </p>
         <FormFields
           fields={quoteFormFields}
@@ -197,10 +201,10 @@ export function QuoteBuilder() {
           ) : (
             <Send className="size-5" aria-hidden="true" />
           )}
-          Request quote
+          Request a Quotation
         </Button>
         <p className="mt-3 text-center text-xs text-ink-subtle">
-          Free and no obligation. See our{" "}
+          There is no obligation. See our{" "}
           <Link href="/privacy" className="underline">
             privacy policy
           </Link>
@@ -226,16 +230,17 @@ function QuoteSent({
       role="status"
     >
       <CircleCheck className="mx-auto size-12 text-success" aria-hidden="true" />
-      <h2 className="mt-4 text-2xl font-bold text-ink">Quote request sent</h2>
+      <h2 className="mt-4 text-2xl font-bold text-ink">Thank you for your quotation request</h2>
       <p className="mt-2 text-ink-muted">
-        Thanks! We received your request for {pluralize(count, "item")} and will reply
+        We have received your requirement for {pluralize(count, "ingredient")}. We will evaluate the
+        available options and communicate the corresponding commercial details
         {email ? (
           <>
             {" "}
             to <strong className="text-ink">{email}</strong>
           </>
-        ) : null}{" "}
-        {company.responseTime}.
+        ) : null}
+        .
       </p>
       {reference && (
         <p className="mt-6 inline-block rounded-lg bg-surface px-4 py-2 text-sm text-ink-muted">
@@ -243,9 +248,9 @@ function QuoteSent({
         </p>
       )}
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <ButtonLink href="/products">Browse more products</ButtonLink>
+        <ButtonLink href="/products">Explore more ingredients</ButtonLink>
         <ButtonLink href="/" variant="secondary">
-          Back to home
+          Return to home
         </ButtonLink>
       </div>
     </div>

@@ -75,16 +75,16 @@ export function CategoryProductList({
         </div>
         <p className="text-sm text-ink-subtle" aria-live="polite">
           {visible.length === rows.length
-            ? `${rows.length} products`
-            : `${visible.length} of ${rows.length} products`}
+            ? `${rows.length} ingredients`
+            : `${visible.length} of ${rows.length} ingredients`}
         </p>
       </div>
 
       {visible.length === 0 ? (
         <p className="rounded-card border border-dashed border-line p-8 text-center text-ink-muted">
-          No products match &ldquo;{query}&rdquo;. You can still{" "}
-          <Link href="/quote" className="font-semibold text-primary underline">
-            request it as a custom item
+          No ingredients match &ldquo;{query}&rdquo;. If your requirement is not listed,{" "}
+          <Link href="/custom-sourcing" className="font-semibold text-primary underline">
+            explore custom sourcing
           </Link>
           .
         </p>
@@ -94,7 +94,7 @@ export function CategoryProductList({
             <thead className="hidden bg-surface text-left text-xs font-semibold tracking-wide text-ink-muted uppercase md:table-header-group">
               <tr>
                 <th scope="col" className="px-4 py-3">
-                  Product
+                  Ingredient
                 </th>
                 {columns.map((column) => (
                   <th key={column.key} scope="col" className="hidden px-4 py-3 lg:table-cell">
@@ -102,7 +102,7 @@ export function CategoryProductList({
                   </th>
                 ))}
                 <th scope="col" className="w-28 px-4 py-3 text-right">
-                  <span className="sr-only">Add to quote list</span>
+                  <span className="sr-only">Add to your requirements</span>
                 </th>
               </tr>
             </thead>

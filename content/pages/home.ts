@@ -1,104 +1,76 @@
 import type { HomeContent } from "@/lib/content/types";
 
+/** Home page copy. Brand statements (tagline, one-liner, values…) come from `content/brand.ts`. */
 export const homeContent = {
   hero: {
-    eyebrow: "Cosmetic raw materials · Vadodara, India",
-    title: "Cosmetic ingredients in exactly the quantity you need",
+    eyebrow: "Ingredient manufacturing & supply · Vadodara, India",
     subtitle:
-      "From {minimumOrder} trial packs to bulk orders. Browse {productCount}+ ingredients, add them to one quote list and get a price {responseTime}.",
-    primaryCta: { label: "Browse products", href: "/products" },
-    secondaryCta: { label: "How it works", href: "#how-it-works" },
-    searchPlaceholder: "Search ingredients, e.g. shea butter, niacinamide…",
-    popularSearches: ["Shea butter", "Niacinamide", "Lavender oil", "Kaolin clay", "Soap base"],
-    exampleList: {
-      title: "Example quote list",
-      items: [
-        { name: "Shea Butter", detail: "Unrefined · 500 g" },
-        { name: "Niacinamide", detail: "100 g" },
-        { name: "Lavender Oil", detail: "50 ml" },
-        { name: "Sodium Hydroxide", detail: "Flakes · 1 kg" },
+      "A requirement-driven manufacturer and supplier of natural, functional and specialty ingredients, offering flexible quantities and customised packaging solutions.",
+    primaryCta: { label: "Explore Our Ingredients", href: "/products" },
+    secondaryCta: { label: "Submit Your Requirements", href: "/quote" },
+    searchPlaceholder: "Search the ingredient portfolio, e.g. niacinamide, shea butter…",
+    exploreSuggestions: ["Niacinamide", "Shea butter", "Lavender oil", "Ashwagandha", "Kaolin"],
+    exampleRequirement: {
+      title: "Example requirement",
+      rows: [
+        { label: "Ingredient", value: "Shea Butter" },
+        { label: "Grade", value: "Unrefined" },
+        { label: "Quantity", value: "5 kg" },
+        { label: "Packaging", value: "5 × 1 kg" },
+        { label: "Delivery", value: "Pune, Maharashtra" },
       ],
+      action: "Request a Quotation",
     },
   },
   highlights: [
-    { value: "{productCount}+", label: "ingredients" },
-    { value: "{categoryCount}", label: "categories" },
-    { value: "{minimumOrder}", label: "minimum order" },
-    { value: "Free", label: "no-obligation quotes" },
+    { value: "{productCount}+", label: "Ingredients in the catalogue" },
+    { value: "{segmentCount}", label: "Portfolio segments" },
+    { value: "Flexible", label: "Quantities and packaging" },
+    { value: "Custom", label: "Ingredient sourcing" },
   ],
-  categoriesSection: {
-    title: "Shop by category",
+  portfolio: {
+    eyebrow: "Our ingredient portfolio",
+    title: "Diverse ingredients. Diverse possibilities.",
     subtitle:
-      "Naturals, formulation chemicals and ready bases for skincare, haircare and soap making.",
+      "Explore natural, functional and specialty ingredients across six portfolio segments, through a single business partner.",
   },
-  steps: {
-    title: "How it works",
-    subtitle: "No sign-up, no online payment. Tell us what you need and we'll send you a quote.",
-    items: [
-      {
-        title: "Build your quote list",
-        body: "Browse by category or search, then add each ingredient with the grade and quantity you need.",
-      },
-      {
-        title: "Send one request",
-        body: "Share your contact details and any notes on packing, documents or timelines. It takes a minute.",
-      },
-      {
-        title: "Get your quote",
-        body: "We reply {responseTime} with prices, availability and delivery details. Confirm, and we dispatch.",
-      },
-    ],
+  differentiators: {
+    eyebrow: "Why Exinovia",
+    title: "Ingredient procurement aligned with your actual requirements",
+    subtitle:
+      "Our requirement-driven approach brings together portfolio diversity, customisable quantities, adaptable packaging and custom sourcing.",
   },
-  audiences: {
-    title: "Made for makers of every size",
-    subtitle: "Whether you're testing a first batch or scaling a brand, order only what you need.",
-    items: [
-      {
-        icon: "sparkles",
-        title: "D2C & indie brands",
-        body: "Trial quantities for new formulations, then repeat orders as your products grow.",
-      },
-      {
-        icon: "package",
-        title: "Home & hobby soap makers",
-        body: "Oils, butters, lye, bases, clays and fragrances in small packs, with no bulk commitment.",
-      },
-      {
-        icon: "flask-conical",
-        title: "Formulators & manufacturers",
-        body: "One partner for naturals and formulation chemicals, from sample to production volumes.",
-      },
-    ],
+  lifecycle: {
+    eyebrow: "Every stage of growth",
+    title: "From initial formulation to commercial production",
+    subtitle:
+      "Whether your requirement arises from an initial concept, a formulation trial, an emerging product line or established production, we support ingredient procurement at every stage.",
   },
-  benefits: {
-    title: "Why order from {companyShortName}",
-    items: [
-      {
-        icon: "scale",
-        title: "Any quantity",
-        body: "Start from {minimumOrder}. No minimum bulk order to unlock a price.",
-      },
-      {
-        icon: "layers",
-        title: "One list, one quote",
-        body: "Combine oils, actives, preservatives and packaging needs into a single request.",
-      },
-      {
-        icon: "message-circle",
-        title: "Real people, quick replies",
-        body: "Talk to us by phone, WhatsApp or email. We help you pick the right grade.",
-      },
-      {
-        icon: "search",
-        title: "Can't find it? Ask",
-        body: "Add any ingredient that isn't listed to your quote list and we'll try to source it.",
-      },
-    ],
+  approach: {
+    eyebrow: "How we work",
+    title: "Understanding your requirements. Adapting our solutions.",
+    subtitle: "A clear, transparent process from your first enquiry to dependable supply.",
+    link: { label: "Learn how we work", href: "/approach" },
+  },
+  customers: {
+    eyebrow: "Who we work with",
+    title: "Professional supply, accessible at every stage of growth",
+    subtitle:
+      "From established manufacturers to independent formulators, every customer requirement receives professional attention, irrespective of business size or procurement quantity.",
+  },
+  philosophy: {
+    eyebrow: "Our philosophy",
+    subtitle: "Our mindset. Our approach. Our purpose.",
+  },
+  customSourcing: {
+    title: "Explore ingredient possibilities beyond the catalogue.",
+    body: "If your requirement is not listed, share the ingredient, specification and quantity. We will evaluate suitable sourcing possibilities and communicate the available options.",
+    cta: { label: "Explore Custom Sourcing", href: "/custom-sourcing" },
   },
   cta: {
-    title: "Ready to source your next batch?",
-    body: "Add ingredients to your quote list, or just tell us what you need.",
-    primary: { label: "Start a quote", href: "/products" },
-    secondary: { label: "Contact us", href: "/contact" },
+    title: "Discuss your ingredient requirements",
+    body: "Share the ingredients, grades, quantities and packaging you need. We will evaluate your requirement and respond with the corresponding commercial details.",
+    primary: { label: "Request a Quotation", href: "/quote" },
+    secondary: { label: "Connect with Exinovia", href: "/contact" },
   },
 } satisfies HomeContent;

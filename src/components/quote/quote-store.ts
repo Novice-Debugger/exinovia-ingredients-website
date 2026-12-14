@@ -12,7 +12,7 @@ import {
 } from "@/lib/quote/basket";
 
 /**
- * Browser-side quote list store. State lives in localStorage (per visitor, survives reloads) and is
+ * Browser-side requirements list store. State lives in localStorage (per visitor, survives reloads) and is
  * shared across components with useSyncExternalStore, and across tabs via the `storage` event.
  */
 
@@ -75,8 +75,10 @@ function createId(): string {
 export const quoteList = {
   add: (item: Omit<BasketItem, "id">) =>
     dispatch({ type: "add", item: { ...item, id: createId() } }),
-  update: (id: string, changes: Partial<Pick<BasketItem, "option" | "quantity" | "unit">>) =>
-    dispatch({ type: "update", id, changes }),
+  update: (
+    id: string,
+    changes: Partial<Pick<BasketItem, "option" | "quantity" | "unit" | "packaging">>,
+  ) => dispatch({ type: "update", id, changes }),
   remove: (id: string) => dispatch({ type: "remove", id }),
   clear: () => dispatch({ type: "clear" }),
 };

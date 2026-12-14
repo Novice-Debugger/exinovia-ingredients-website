@@ -1,5 +1,5 @@
 {
-  "category": "clays-minerals",
+  "category": "clays-earths",
   "products": [
     {
       "slug": "activated-charcoal-powder",
@@ -29,20 +29,6 @@
         "values": [
           "Yellow",
           "Purple"
-        ]
-      }
-    },
-    {
-      "slug": "calamine-powder",
-      "name": "Calamine Powder"
-    },
-    {
-      "slug": "calcium-carbonate",
-      "name": "Calcium Carbonate",
-      "options": {
-        "label": "Grade",
-        "values": [
-          "Light"
         ]
       }
     },
@@ -90,45 +76,6 @@
       ]
     },
     {
-      "slug": "magnesium-carbonate",
-      "name": "Magnesium Carbonate"
-    },
-    {
-      "slug": "magnesium-chloride",
-      "name": "Magnesium Chloride",
-      "options": {
-        "label": "Form",
-        "values": [
-          "Flakes"
-        ]
-      }
-    },
-    {
-      "slug": "magnesium-oxide",
-      "name": "Magnesium Oxide",
-      "options": {
-        "label": "Grade",
-        "values": [
-          "Light"
-        ]
-      }
-    },
-    {
-      "slug": "magnesium-stearate",
-      "name": "Magnesium Stearate"
-    },
-    {
-      "slug": "magnesium-sulphate",
-      "name": "Magnesium Sulphate (Epsom Salt)",
-      "aka": [
-        "Epsom Salt"
-      ]
-    },
-    {
-      "slug": "pumice-stone-powder",
-      "name": "Pumice Stone Powder"
-    },
-    {
       "slug": "rhassoul-clay",
       "name": "Rhassoul Clay",
       "options": {
@@ -142,40 +89,6 @@
     {
       "slug": "rose-clay",
       "name": "Rose Clay"
-    },
-    {
-      "slug": "silicon-dioxide",
-      "name": "Silicon Dioxide",
-      "aka": [
-        "Silica"
-      ]
-    },
-    {
-      "slug": "talc-powder",
-      "name": "Talc Powder",
-      "options": {
-        "label": "Grade",
-        "values": [
-          "Extra Fine"
-        ]
-      }
-    },
-    {
-      "slug": "volcanic-sand-exfoliant",
-      "name": "Volcanic Sand Exfoliant",
-      "aka": [
-        "Exfoliant Volcanic Sand"
-      ]
-    },
-    {
-      "slug": "walnut-shell-granules",
-      "name": "Walnut Shell Granules",
-      "options": {
-        "label": "Size",
-        "values": [
-          "Medium"
-        ]
-      }
     },
     {
       "slug": "yellow-clay",

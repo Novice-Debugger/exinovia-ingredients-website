@@ -11,6 +11,8 @@ interface BaseField {
   name: string;
   label: string;
   required?: boolean;
+  /** Message when a required field is empty. Defaults to "<label> is required". */
+  requiredMessage?: string;
   placeholder?: string;
   helpText?: string;
   autoComplete?: string;
@@ -42,7 +44,7 @@ const emptyToUndefined = (value: unknown) =>
 function fieldSchema(field: FieldDefinition) {
   const max = field.maxLength ?? (field.type === "textarea" ? 2000 : 200);
   let schema: z.ZodType<string> = z
-    .string({ error: `${field.label} is required` })
+    .string({ error: field.requiredMessage ?? `${field.label} is required` })
     .trim()
     .max(max, `${field.label} must be at most ${max} characters`);
 

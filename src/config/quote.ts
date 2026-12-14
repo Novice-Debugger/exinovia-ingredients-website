@@ -10,13 +10,13 @@ export interface QuoteConfig {
   units: readonly QuantityUnit[];
   defaultUnit: string;
   defaultQuantity: number;
-  /** Human-readable minimum order used in copy (`{minimumOrder}` token). */
+  /** Human-readable minimum, shown only in validation messages (not used as marketing copy). */
   minimumOrderLabel: string;
   maxItems: number;
   maxQuantity: number;
   /** Prefix for quote reference numbers, e.g. EXQ-20261206-7KQ2. */
   referencePrefix: string;
-  /** Browser storage key for the quote list. Bump the version if the stored shape changes. */
+  /** Browser storage key for the requirements list. Bump the version if the stored shape changes. */
   storageKey: string;
   /** Timezone used for timestamps in notification emails. */
   timeZone: string;
