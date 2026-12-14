@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import type { NextConfig } from "next";
 import { legacyCategoryRedirects } from "./src/config/legacy-redirects";
 
@@ -23,8 +21,7 @@ const nextConfig: NextConfig = {
     },
   },
   async redirects() {
-    const file = join(process.cwd(), "content/catalog/categories.json");
-    return legacyCategoryRedirects(JSON.parse(readFileSync(file, "utf8")));
+    return legacyCategoryRedirects();
   },
   async headers() {
     // Until ALLOW_INDEXING=true (founder release authorisation), every response carries noindex.

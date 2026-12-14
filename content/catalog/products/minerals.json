@@ -2,102 +2,272 @@
   "category": "minerals",
   "products": [
     {
-      "slug": "calamine-powder",
-      "name": "Calamine Powder"
+      "slug": "bentonite-clay-powder",
+      "name": "Bentonite Clay Powder",
+      "attributes": {
+        "inci": "Bentonite"
+      }
     },
     {
-      "slug": "calcium-carbonate",
-      "name": "Calcium Carbonate",
-      "options": {
-        "label": "Grade",
-        "values": [
-          "Light"
-        ]
+      "slug": "borax",
+      "name": "Borax",
+      "attributes": {
+        "inci": "Sodium Borate"
       }
+    },
+    {
+      "slug": "boric-acid-powder",
+      "name": "Boric Acid Powder",
+      "attributes": {
+        "inci": "Boric Acid"
+      }
+    },
+    {
+      "slug": "brazilian-yellow-purple-clay",
+      "name": "Brazilian Yellow / Purple Clay"
+    },
+    {
+      "slug": "calamine-powder",
+      "name": "Calamine Powder",
+      "attributes": {
+        "inci": "Calamine"
+      }
+    },
+    {
+      "slug": "calcium-cissus-quadrangularis-extract",
+      "name": "Calcium – Cissus Quadrangularis Extract"
+    },
+    {
+      "slug": "calcium-carbonate-light",
+      "name": "Calcium Carbonate Light",
+      "attributes": {
+        "inci": "Calcium Carbonate"
+      }
+    },
+    {
+      "slug": "calcium-hydroxide",
+      "name": "Calcium Hydroxide",
+      "attributes": {
+        "inci": "Calcium Hydroxide"
+      }
+    },
+    {
+      "slug": "china-clay",
+      "name": "China Clay",
+      "attributes": {
+        "inci": "Kaolin"
+      }
+    },
+    {
+      "slug": "chocolate-clay",
+      "name": "Chocolate Clay"
+    },
+    {
+      "slug": "chromium-moringa-leaf-extract",
+      "name": "Chromium – Moringa Leaf Extract"
+    },
+    {
+      "slug": "copper-sesame-seed-extract",
+      "name": "Copper – Sesame Seed Extract"
+    },
+    {
+      "slug": "epsom-salt",
+      "name": "Epsom Salt",
+      "attributes": {
+        "inci": "Magnesium Sulfate"
+      }
+    },
+    {
+      "slug": "extra-fine-talc-powder",
+      "name": "Extra-Fine Talc Powder",
+      "attributes": {
+        "inci": "Talc"
+      }
+    },
+    {
+      "slug": "french-clay-green-red-pink",
+      "name": "French Clay – Green / Red / Pink"
+    },
+    {
+      "slug": "french-eco-certified-blue-clay",
+      "name": "French Eco-Certified Blue Clay"
+    },
+    {
+      "slug": "fuller-s-earth-multani-mitti",
+      "name": "Fuller's Earth – Multani Mitti"
+    },
+    {
+      "slug": "fumed-silica",
+      "name": "Fumed Silica",
+      "attributes": {
+        "inci": "Silica"
+      }
+    },
+    {
+      "slug": "glacial-marine-clay",
+      "name": "Glacial Marine Clay"
+    },
+    {
+      "slug": "iron-curry-leaf-extract",
+      "name": "Iron – Curry Leaf Extract"
+    },
+    {
+      "slug": "kaolin-clay",
+      "name": "Kaolin Clay",
+      "attributes": {
+        "inci": "Kaolin"
+      }
+    },
+    {
+      "slug": "magnesium-moringa-leaf-extract",
+      "name": "Magnesium – Moringa Leaf Extract"
     },
     {
       "slug": "magnesium-carbonate",
-      "name": "Magnesium Carbonate"
-    },
-    {
-      "slug": "magnesium-chloride",
-      "name": "Magnesium Chloride",
-      "options": {
-        "label": "Form",
-        "values": [
-          "Flakes"
-        ]
+      "name": "Magnesium Carbonate",
+      "attributes": {
+        "inci": "Magnesium Carbonate"
       }
     },
     {
-      "slug": "magnesium-oxide",
-      "name": "Magnesium Oxide",
-      "options": {
-        "label": "Grade",
-        "values": [
-          "Light"
-        ]
+      "slug": "magnesium-chloride-flakes",
+      "name": "Magnesium Chloride Flakes",
+      "attributes": {
+        "inci": "Magnesium Chloride"
+      }
+    },
+    {
+      "slug": "magnesium-oxide-light",
+      "name": "Magnesium Oxide Light",
+      "attributes": {
+        "inci": "Magnesium Oxide"
       }
     },
     {
       "slug": "magnesium-stearate",
-      "name": "Magnesium Stearate"
+      "name": "Magnesium Stearate",
+      "attributes": {
+        "inci": "Magnesium Stearate"
+      }
     },
     {
-      "slug": "magnesium-sulphate",
-      "name": "Magnesium Sulphate (Epsom Salt)",
-      "aka": [
-        "Epsom Salt"
-      ]
+      "slug": "magnesium-sulphate-epsom-salt",
+      "name": "Magnesium Sulphate – Epsom Salt",
+      "attributes": {
+        "inci": "Magnesium Sulfate"
+      }
+    },
+    {
+      "slug": "manganese-bay-leaf-extract",
+      "name": "Manganese – Bay Leaf Extract"
+    },
+    {
+      "slug": "marine-french-rhassoul-clay",
+      "name": "Marine / French / Rhassoul Clay"
+    },
+    {
+      "slug": "phosphorus-papaya-leaf-extract",
+      "name": "Phosphorus – Papaya Leaf Extract"
+    },
+    {
+      "slug": "plaster-of-paris",
+      "name": "Plaster of Paris"
+    },
+    {
+      "slug": "potassium-moringa-leaf-extract",
+      "name": "Potassium – Moringa Leaf Extract"
     },
     {
       "slug": "potassium-chloride",
-      "name": "Potassium Chloride"
+      "name": "Potassium Chloride",
+      "attributes": {
+        "inci": "Potassium Chloride"
+      }
     },
     {
       "slug": "potassium-iodide",
-      "name": "Potassium Iodide"
+      "name": "Potassium Iodide",
+      "attributes": {
+        "inci": "Potassium Iodide"
+      }
+    },
+    {
+      "slug": "pumice-stone-powder",
+      "name": "Pumice Stone Powder",
+      "attributes": {
+        "inci": "Pumice"
+      }
+    },
+    {
+      "slug": "rhassoul-clay-light-dark",
+      "name": "Rhassoul Clay – Light / Dark",
+      "attributes": {
+        "inci": "Moroccan Lava Clay"
+      }
+    },
+    {
+      "slug": "rose-clay",
+      "name": "Rose Clay"
+    },
+    {
+      "slug": "selenium-mustard-seed-extract",
+      "name": "Selenium – Mustard Seed Extract"
     },
     {
       "slug": "silicon-dioxide",
       "name": "Silicon Dioxide",
-      "aka": [
-        "Silica"
-      ]
-    },
-    {
-      "slug": "sodium-chloride",
-      "name": "Sodium Chloride"
-    },
-    {
-      "slug": "talc-powder",
-      "name": "Talc Powder",
-      "options": {
-        "label": "Grade",
-        "values": [
-          "Extra Fine"
-        ]
+      "attributes": {
+        "inci": "Silica"
       }
     },
     {
-      "slug": "titanium-dioxide",
-      "name": "Titanium Dioxide",
-      "options": {
-        "label": "Grade",
-        "values": [
-          "Rutile"
-        ]
-      },
-      "alsoListedIn": [
-        "uv-filters-pigments"
-      ]
+      "slug": "sodium-basil-extract",
+      "name": "Sodium – Basil Extract"
+    },
+    {
+      "slug": "sodium-bicarbonate",
+      "name": "Sodium Bicarbonate",
+      "attributes": {
+        "inci": "Sodium Bicarbonate"
+      }
+    },
+    {
+      "slug": "sodium-carbonate",
+      "name": "Sodium Carbonate",
+      "attributes": {
+        "inci": "Sodium Carbonate"
+      }
+    },
+    {
+      "slug": "sodium-chloride",
+      "name": "Sodium Chloride",
+      "attributes": {
+        "inci": "Sodium Chloride"
+      }
+    },
+    {
+      "slug": "titanium-dioxide-rutile",
+      "name": "Titanium Dioxide – Rutile"
+    },
+    {
+      "slug": "volcanic-sand",
+      "name": "Volcanic Sand"
+    },
+    {
+      "slug": "yellow-clay-indian-yellow-ochre",
+      "name": "Yellow Clay – Indian Yellow Ochre"
+    },
+    {
+      "slug": "zeolite-clay",
+      "name": "Zeolite Clay"
+    },
+    {
+      "slug": "zinc-guava-leaf-extract",
+      "name": "Zinc – Guava Leaf Extract"
     },
     {
       "slug": "zinc-oxide",
-      "name": "Zinc Oxide",
-      "alsoListedIn": [
-        "uv-filters-pigments"
-      ]
+      "name": "Zinc Oxide"
     }
   ]
 }

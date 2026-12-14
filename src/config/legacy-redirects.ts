@@ -1,7 +1,8 @@
 /**
- * Permanent redirects for retired URLs. Product groups used to have their own pages at
- * /categories/<slug>; they now live inside their segment's page. Imported by next.config.ts, so
- * this file must only use relative imports.
+ * Permanent redirects for retired URLs. Ingredients used to be organised into product groups with
+ * their own pages at /categories/<slug>; each address now goes to the category (segment) page that
+ * covered it. The list is frozen: the groups no longer exist in the catalogue data.
+ * Imported by next.config.ts, so this file must only use relative imports.
  */
 export interface Redirect {
   source: string;
@@ -9,16 +10,38 @@ export interface Redirect {
   permanent: true;
 }
 
-interface CategoriesFile {
-  categories: { slug: string; segment: string }[];
-}
+/** Former product group slug → segment id. */
+const formerGroups: Record<string, string> = {
+  "skin-hair-actives": "cosmetics-personal-care",
+  "emulsifiers-conditioners": "cosmetics-personal-care",
+  surfactants: "cosmetics-personal-care",
+  "preservatives-antioxidants": "cosmetics-personal-care",
+  "thickeners-gums": "cosmetics-personal-care",
+  "emollients-humectants": "cosmetics-personal-care",
+  "carrier-oils": "cosmetics-personal-care",
+  "butters-waxes": "cosmetics-personal-care",
+  "uv-filters-pigments": "cosmetics-personal-care",
+  exfoliants: "cosmetics-personal-care",
+  "acids-alkalis-salts": "cosmetics-personal-care",
+  solvents: "cosmetics-personal-care",
+  "ready-bases": "cosmetics-personal-care",
+  "lab-supplies": "cosmetics-personal-care",
+  "essential-oils": "essential-oils",
+  "mint-aroma-chemicals": "essential-oils",
+  "spice-oils-oleoresins": "essential-oils",
+  "herbal-extracts": "herbal-extracts",
+  "standardised-actives": "nutraceuticals",
+  vitamins: "vitamins",
+  minerals: "minerals",
+  "clays-earths": "minerals",
+};
 
-export function legacyCategoryRedirects(file: CategoriesFile): Redirect[] {
+export function legacyCategoryRedirects(): Redirect[] {
   return [
     { source: "/categories", destination: "/products", permanent: true },
-    ...file.categories.map((category) => ({
-      source: `/categories/${category.slug}`,
-      destination: `/segments/${category.segment}`,
+    ...Object.entries(formerGroups).map(([slug, segment]) => ({
+      source: `/categories/${slug}`,
+      destination: `/segments/${segment}`,
       permanent: true as const,
     })),
   ];

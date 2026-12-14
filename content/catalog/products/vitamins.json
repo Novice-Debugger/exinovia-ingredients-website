@@ -2,88 +2,109 @@
   "category": "vitamins",
   "products": [
     {
-      "slug": "ascorbic-acid",
-      "name": "Ascorbic Acid (Vitamin C)",
-      "aka": [
-        "Vitamin C",
-        "Vitamin C Powder"
-      ],
-      "alsoListedIn": [
-        "skin-hair-actives"
-      ]
+      "slug": "ascorbic-acid-vitamin-c",
+      "name": "Ascorbic Acid – Vitamin C",
+      "attributes": {
+        "inci": "Ascorbic Acid"
+      }
     },
     {
       "slug": "ascorbyl-palmitate",
       "name": "Ascorbyl Palmitate",
-      "aka": [
-        "Vitamin C (Oil Soluble)",
-        "Vitamin C Ester"
-      ],
-      "alsoListedIn": [
-        "skin-hair-actives"
-      ]
+      "attributes": {
+        "inci": "Ascorbyl Palmitate"
+      }
     },
     {
-      "slug": "ethyl-ascorbic-acid",
-      "name": "Ethyl Ascorbic Acid",
-      "aka": [
-        "Ascorbic Acid Ethyl",
-        "Vitamin C (Stable Form)"
-      ],
-      "alsoListedIn": [
-        "skin-hair-actives"
-      ]
+      "slug": "beta-carotene-up-to-30-oil-40-powder",
+      "name": "Beta Carotene – Up to 30% oil / 40% powder",
+      "attributes": {
+        "inci": "Beta-Carotene"
+      }
     },
     {
-      "slug": "niacinamide",
-      "name": "Niacinamide (Vitamin B3)",
-      "aka": [
-        "Vitamin B3"
-      ],
-      "alsoListedIn": [
-        "skin-hair-actives"
-      ]
+      "slug": "beta-carotene-10-30",
+      "name": "Beta Carotene (10–30%)",
+      "attributes": {
+        "inci": "Beta-Carotene"
+      }
     },
     {
-      "slug": "panthenol",
-      "name": "Panthenol (Provitamin B5)",
-      "aka": [
-        "Vitamin B5",
-        "DL-Panthenol",
-        "D-Panthenol"
-      ],
-      "options": {
-        "label": "Form",
-        "values": [
-          "DL-Panthenol Powder",
-          "D-Panthenol Liquid"
-        ]
-      },
-      "alsoListedIn": [
-        "skin-hair-actives"
-      ]
+      "slug": "d-panthenol-liquid",
+      "name": "D-Panthenol Liquid"
     },
     {
-      "slug": "vitamin-a-oil",
-      "name": "Vitamin A Oil (Retinyl Palmitate)",
-      "aka": [
-        "Retinyl Palmitate"
-      ],
-      "alsoListedIn": [
-        "skin-hair-actives"
-      ]
+      "slug": "dl-panthenol-powder",
+      "name": "DL-Panthenol Powder",
+      "attributes": {
+        "inci": "Panthenol"
+      }
     },
     {
-      "slug": "vitamin-e-oil",
-      "name": "Vitamin E Oil (Natural Tocopherol)",
-      "aka": [
-        "Tocopherol",
-        "Natural Vitamin E"
-      ],
-      "alsoListedIn": [
-        "skin-hair-actives",
-        "preservatives-antioxidants"
-      ]
+      "slug": "liposomal-vitamin-c-10",
+      "name": "Liposomal Vitamin C (10%)"
+    },
+    {
+      "slug": "natural-vitamin-e-oil",
+      "name": "Natural Vitamin E Oil"
+    },
+    {
+      "slug": "niacinamide-vitamin-b3",
+      "name": "Niacinamide – Vitamin B3",
+      "attributes": {
+        "inci": "Niacinamide"
+      }
+    },
+    {
+      "slug": "vitamin-a-sweet-potato-extract",
+      "name": "Vitamin A – Sweet Potato Extract"
+    },
+    {
+      "slug": "vitamin-a-oil-retinyl-palmitate",
+      "name": "Vitamin A Oil – Retinyl Palmitate"
+    },
+    {
+      "slug": "vitamin-b1-papaya-leaf-extract",
+      "name": "Vitamin B1 – Papaya Leaf Extract"
+    },
+    {
+      "slug": "vitamin-b2-papaya-leaf-extract",
+      "name": "Vitamin B2 – Papaya Leaf Extract"
+    },
+    {
+      "slug": "vitamin-b3-papaya-leaf-extract",
+      "name": "Vitamin B3 – Papaya Leaf Extract"
+    },
+    {
+      "slug": "vitamin-b5-sunflower-seed-extract",
+      "name": "Vitamin B5 – Sunflower Seed Extract"
+    },
+    {
+      "slug": "vitamin-b6-lemon-peel-extract",
+      "name": "Vitamin B6 – Lemon Peel Extract"
+    },
+    {
+      "slug": "vitamin-b7-biotin-agati-extract",
+      "name": "Vitamin B7 (Biotin) – Agati Extract"
+    },
+    {
+      "slug": "vitamin-b9-lemon-peel-extract",
+      "name": "Vitamin B9 – Lemon Peel Extract"
+    },
+    {
+      "slug": "vitamin-c-amla-extract",
+      "name": "Vitamin C – Amla Extract"
+    },
+    {
+      "slug": "vitamin-c-powder",
+      "name": "Vitamin C Powder",
+      "attributes": {
+        "inci": "Ascorbic Acid if pure L-vitamin C; verify derivative"
+      }
+    },
+    {
+      "slug": "vitamin-e-annatto-seed-extract",
+      "name": "Vitamin E – Annatto Seed Extract"
     }
   ]
 }
