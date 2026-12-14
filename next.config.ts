@@ -1,4 +1,7 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { NextConfig } from "next";
+import { legacyCategoryRedirects } from "./src/config/legacy-redirects";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -18,6 +21,10 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async redirects() {
+    const file = join(process.cwd(), "content/catalog/categories.json");
+    return legacyCategoryRedirects(JSON.parse(readFileSync(file, "utf8")));
   },
   async headers() {
     // Until ALLOW_INDEXING=true (founder release authorisation), every response carries noindex.

@@ -39,9 +39,9 @@ content/                     ← business content (edit freely)
   company.ts                 name, contact details, address, GSTIN/CIN
   pages/                     page intros and copy (home, pages.ts, FAQ, privacy)
   catalog/
-    categories.json          portfolio segments and categories (order = display order)
+    categories.json          the six portfolio categories ("segments") and the product groups that organise the files
     attributes.json          attribute definitions (labels, formatting, public/internal)
-    products/<category>.json products, one file per category
+    products/<group>.json    products, one file per product group
     index.ts                 registry of product files
 src/config/                  ← site behaviour
   enquiries.ts               enquiry families (RFQ, requirements, sourcing, sample, documents, contact), statuses
@@ -63,25 +63,27 @@ src/app/                     ← routes and API endpoints
 
 ### Common changes
 
-| Change                               | Edit                                                                                                                                                        |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Add or edit a product                | `content/catalog/products/<category>.json`                                                                                                                  |
-| Add a category                       | Add it to `categories.json` (with its `segment`), create `products/<slug>.json`, register it in `content/catalog/index.ts`                                  |
-| Rename, reorder or move categories   | `categories.json` (product URLs don't include the category, so links keep working)                                                                          |
-| List a product in a second category  | `"alsoListedIn": ["other-category"]` on the product (its file's category stays the primary one)                                                             |
-| Hide an attribute from the website   | `"visibility": "internal"` in `attributes.json` (data stays in the files; never rendered, searched or published)                                            |
-| Brand statements (tagline, values…)  | `content/brand.ts`, only against an approved version of the brand foundation document                                                                       |
-| Add a product field (e.g. INCI, CAS) | Define it in `attributes.json`, set it on products under `attributes`; list it in a category's `listingAttributes` to show it as a column                   |
-| Group a field on the product page    | `"group": "identity"` (01 Identify: names and identifiers) or `"characteristics"` (02 Understand, the default) in `attributes.json`                         |
-| Add a filter to a category page      | List attribute keys in the category's `filterAttributes` (`categories.json`). Options and counts come from the data; a filter with only one value is hidden |
-| Company name, phone, address, GSTIN  | `content/company.ts`                                                                                                                                        |
-| Page copy, FAQ                       | `content/pages/*`. Copy can use tokens such as `{productCount}`, `{segmentCount}`, `{companyEmail}`                                                         |
-| Colours / branding                   | Tokens in `src/app/globals.css`, fonts in `src/styles/fonts.ts`, logo in `src/components/brand/`                                                            |
-| Form fields / new enquiry form       | `src/config/enquiries.ts`. Rendering, validation (browser and server), the `/api/enquiries/<kind>` endpoint and the emails follow automatically             |
-| Units or minimum quantity            | `src/config/quantities.ts`                                                                                                                                  |
-| Where enquiries are emailed          | `NOTIFY_EMAIL_TO` environment variable                                                                                                                      |
+| Change                               | Edit                                                                                                                                                                                                          |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Add or edit a product                | `content/catalog/products/<group>.json`                                                                                                                                                                       |
+| Add a product group (data file)      | Add it to `categories.json` `categories` (with its `segment`), create `products/<slug>.json`, register it in `content/catalog/index.ts`. Groups are not shown on the site; their names act as search keywords |
+| Rename or reorder the six categories | `segments` in `categories.json` (order = display order). Moving a group to another segment moves its products with it                                                                                         |
+| List a product in a second group     | `"alsoListedIn": ["other-group"]` on the product (its file's group stays the primary one and decides its category)                                                                                            |
+| Hide an attribute from the website   | `"visibility": "internal"` in `attributes.json` (data stays in the files; never rendered, searched or published)                                                                                              |
+| Brand statements (tagline, values…)  | `content/brand.ts`, only against an approved version of the brand foundation document                                                                                                                         |
+| Add a product field (e.g. INCI, CAS) | Define it in `attributes.json`, set it on products under `attributes`; list it in a segment's `listingAttributes` to show it as a column                                                                      |
+| Group a field on the product page    | `"group": "identity"` (01 Identify: names and identifiers) or `"characteristics"` (02 Understand, the default) in `attributes.json`                                                                           |
+| Add a filter to a category page      | List attribute keys in the segment's `filterAttributes` (`categories.json`). Options and counts come from the data; a filter with only one value is hidden                                                    |
+| Company name, phone, address, GSTIN  | `content/company.ts`                                                                                                                                                                                          |
+| Page copy, FAQ                       | `content/pages/*`. Copy can use tokens such as `{productCount}`, `{segmentCount}`, `{companyEmail}`                                                                                                           |
+| Colours / branding                   | Tokens in `src/app/globals.css`, fonts in `src/styles/fonts.ts`, logo in `src/components/brand/`                                                                                                              |
+| Form fields / new enquiry form       | `src/config/enquiries.ts`. Rendering, validation (browser and server), the `/api/enquiries/<kind>` endpoint and the emails follow automatically                                                               |
+| Units or minimum quantity            | `src/config/quantities.ts`                                                                                                                                                                                    |
+| Where enquiries are emailed          | `NOTIFY_EMAIL_TO` environment variable                                                                                                                                                                        |
 
 Catalogue files are validated with Zod when the site builds and in `npm test`. A typo, a duplicate slug, an unknown attribute or an unregistered file fails with a message that names the file and the field.
+
+**Browsing structure:** Ingredients → one of six categories (`/segments/<id>`, every ingredient listed with search) → ingredient (`/products/<slug>`). The product groups (`categories` in `categories.json`, and the `"category"` key in each product file) only organise the data and add search keywords; they have no pages. Their old `/categories/<slug>` addresses redirect permanently to their category (`src/config/legacy-redirects.ts`).
 
 ### Product data format
 

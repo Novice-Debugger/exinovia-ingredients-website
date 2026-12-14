@@ -86,10 +86,10 @@ export const pageContent = {
   },
 
   product: {
-    // Tokens: {name} {segment} {category} plus the site-wide tokens. Used when a product has no
-    // description of its own, so every product page carries its own introduction.
+    // Tokens: {name} {segment} plus the site-wide tokens. Used when a product has no description of
+    // its own, so every product page carries its own introduction.
     introTemplate:
-      "{name} is part of the {companyName} {segment} portfolio, listed under {category}. It is available for requirement-driven supply in customisable quantities and adaptable packaging, from formulation trials to commercial production. Share your grade, specification, quantity and packaging requirements to receive a commercial quotation.",
+      "{name} is part of the {companyName} {segment} portfolio. It is available for requirement-driven supply in customisable quantities and adaptable packaging, from formulation trials to commercial production. Share your grade, specification, quantity and packaging requirements to receive a commercial quotation.",
     // The three information depths of an ingredient profile (Blueprint WS06).
     profile: {
       identify: { step: "01 Identify", title: "Ingredient identity" },
@@ -145,7 +145,6 @@ export const pageContent = {
         "Custom ingredient sourcing",
       ],
     },
-    segmentCategories: { title: "Categories" },
     segmentListing: { title: "All {segment}" },
     sourcingInvite: {
       title: "Requirement not listed?",

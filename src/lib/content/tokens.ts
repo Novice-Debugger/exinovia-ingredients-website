@@ -4,7 +4,7 @@ import { interpolate, roundDownForDisplay, type ContentTokens } from "./interpol
 
 /**
  * Tokens available in content copy:
- *   {companyName} {companyShortName} {companyEmail} {productCount} {categoryCount} {segmentCount}
+ *   {companyName} {companyShortName} {companyEmail} {productCount} {segmentCount}
  */
 export function getContentTokens(): ContentTokens {
   const catalog = getCatalog();
@@ -13,7 +13,6 @@ export function getContentTokens(): ContentTokens {
     companyShortName: company.shortName,
     companyEmail: company.contact.email,
     productCount: roundDownForDisplay(catalog.products.length),
-    categoryCount: catalog.categories.length,
     segmentCount: catalog.segments.length,
   };
 }

@@ -10,13 +10,6 @@ import { getCatalog } from "./index";
  */
 type SlugParams = Promise<{ slug: string }>;
 
-export async function resolveCategory(params: SlugParams) {
-  const { slug } = await params;
-  const category = getCatalog().getCategory(slug);
-  if (!category) notFound();
-  return category;
-}
-
 export async function resolveProduct(params: SlugParams) {
   const { slug } = await params;
   const product = getCatalog().getProduct(slug);

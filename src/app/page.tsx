@@ -149,7 +149,7 @@ export default function HomePage() {
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {catalog.segments.map((segment) => (
-            <SegmentCard key={segment.id} segment={segment} href={segmentHref(catalog, segment)} />
+            <SegmentCard key={segment.id} segment={segment} href={segmentHref(segment)} />
           ))}
         </div>
       </Container>

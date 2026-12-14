@@ -20,7 +20,7 @@ export type EnquiryResult =
   | { ok: false; reason: "unknown_kind" };
 
 export interface EnquiryServiceDeps {
-  catalog: Pick<Catalog, "getProduct" | "getCategory">;
+  catalog: Pick<Catalog, "getProduct" | "getSegmentOf">;
   store: EnquiryStore;
   /** `null` when email is not configured: the enquiry is still registered and the failure recorded. */
   mailer: Mailer | null;
@@ -42,7 +42,7 @@ function resolveProductLine(
     listed: true,
     productSlug: product.slug,
     name: product.name,
-    categoryName: deps.catalog.getCategory(product.category)?.name,
+    categoryName: deps.catalog.getSegmentOf(product)?.name,
     productUrl: productUrl(deps.siteUrl, product.slug),
     grade: line.grade || undefined,
     gradeLabel: product.options?.label,
@@ -92,7 +92,7 @@ export async function submitEnquiry(
       product = {
         slug: match.slug,
         name: match.name,
-        categoryName: deps.catalog.getCategory(match.category)?.name,
+        categoryName: deps.catalog.getSegmentOf(match)?.name,
         url: productUrl(deps.siteUrl, match.slug),
         grade: data.product.grade || undefined,
         gradeLabel: match.options?.label,
