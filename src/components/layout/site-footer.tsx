@@ -80,13 +80,6 @@ export function SiteFooter() {
     </div>
   );
 
-  const gstin = company.registration.gstin && (
-    <p className="inline-flex items-center gap-2 rounded-[10px] border border-divider bg-canvas px-3 py-1.5 text-[12.5px] font-semibold text-primary">
-      <span className="font-bold tracking-[0.08em] text-ink-subtle">GSTIN</span>
-      {company.registration.gstin}
-    </p>
-  );
-
   return (
     <div className="mt-[72px]">
       <footer className="relative overflow-hidden rounded-t-[28px] bg-surface px-5 pt-10 sm:px-8 lg:rounded-t-[48px] lg:px-20 lg:pt-16">
@@ -124,7 +117,6 @@ export function SiteFooter() {
             </div>
 
             <div className="mt-5 hidden lg:block">{certifications}</div>
-            <div className="mt-3 hidden lg:block">{gstin}</div>
           </div>
 
           {/* Link columns: open lists from lg, collapsible on phones. */}
@@ -202,7 +194,6 @@ export function SiteFooter() {
           {/* Phones: certifications, GSTIN and social profiles close the footer. */}
           <div className="lg:hidden">
             <div className="mt-5">{certifications}</div>
-            <div className="mt-3">{gstin}</div>
             <div className="mt-[22px] flex items-center justify-between">
               <h2 className="text-xs font-bold tracking-[0.14em] text-ink-subtle uppercase">
                 Follow us
