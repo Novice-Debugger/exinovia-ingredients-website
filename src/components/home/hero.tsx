@@ -39,9 +39,10 @@ export function HomeHero() {
 
   return (
     // --panel: width of the navy tile panel (its tiles are drawn at 596 px and zoomed to fit);
-    // --pad: the container's side padding at that width.
-    <section className="relative flex min-h-[calc(100svh-61px)] flex-col [--hero-gap:32px] lg:min-h-[calc(100svh-85px)] lg:[--pad:40px] lg:[--panel:430px] xl:[--pad:72px] xl:[--panel:524px] wide:[--panel:596px]">
-      <div className="group/tiles absolute inset-y-0 right-0 hidden w-(--panel) flex-col justify-center overflow-hidden rounded-bl-[48px] bg-navy-panel-wide lg:flex">
+    // --pad: the container's side padding at that width. From 1440 px the panel and the text
+    // column both zoom by --s (see `hero-scale` in globals.css).
+    <section className="relative flex min-h-[calc(100svh-61px)] flex-col hero-scale [--hero-gap:32px] lg:min-h-[calc(100svh-85px)] lg:[--pad:40px] lg:[--panel:430px] xl:[--pad:72px] xl:[--panel:524px] wide:[--panel:596px]">
+      <div className="group/tiles absolute inset-y-0 right-0 hidden w-(--panel) flex-col justify-center overflow-hidden rounded-bl-[48px] bg-navy-panel-wide lg:flex wide:[zoom:var(--s)]">
         <Topo name="hero-panel" className="opacity-[0.12]" />
         <div
           aria-hidden="true"
@@ -55,7 +56,7 @@ export function HomeHero() {
       </div>
 
       <Container size="wide" className="relative lg:flex lg:flex-1 lg:items-center">
-        <div className="pt-6 lg:w-[min(600px,calc(100%+var(--pad)-var(--panel)-var(--hero-gap)))] lg:pt-10 lg:pb-[50px]">
+        <div className="pt-6 lg:w-[min(600px,calc(100%+var(--pad)-var(--panel)-var(--hero-gap)))] lg:pt-10 lg:pb-[50px] wide:w-[600px] wide:[zoom:var(--s)]">
           <h1 className="border-l-2 border-accent pl-2.5 font-sans text-[13px] leading-[1.35] font-semibold text-teal-text lg:flex lg:items-center lg:gap-2.5 lg:border-0 lg:pl-0 lg:text-sm lg:leading-[1.2] lg:tracking-[0.02em]">
             <span aria-hidden="true" className="hidden h-0.5 w-6 shrink-0 bg-accent lg:block" />
             {copy.eyebrow}
