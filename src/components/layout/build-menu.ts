@@ -6,11 +6,8 @@ import type { MenuSegment } from "./menu-types";
 export function buildMenu(): MenuSegment[] {
   return getCatalog().segments.map((segment) => ({
     id: segment.id,
-    name: segment.name,
+    label: segment.label,
     href: segmentHref(segment),
     icon: segment.icon,
-    headline: segment.headline,
-    accent: segment.accent,
-    productCount: segment.productCount,
   }));
 }

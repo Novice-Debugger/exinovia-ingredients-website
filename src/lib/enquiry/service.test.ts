@@ -11,6 +11,10 @@ const catalog = createCatalog({
       {
         id: "g",
         name: "Butters & Waxes",
+        label: "Butters & Waxes",
+        shortLabel: "Butters & Waxes",
+        image: "/categories/test.svg",
+        imageAlt: "Butters & Waxes",
         headline: "h",
         icon: "leaf",
         accent: "#123456",

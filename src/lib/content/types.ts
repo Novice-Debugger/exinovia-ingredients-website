@@ -39,7 +39,21 @@ export interface CompanyProfile {
   registration: { gstin: string | null; cin: string | null };
   /** e.g. "Mon–Sat, 10 am – 6 pm IST". `null` hides it. */
   businessHours: string | null;
-  social: Link[];
+  /** Social profiles; `icon` names an icon from `src/components/ui/icon.tsx`. */
+  social: (Link & { icon: string })[];
+  /**
+   * Certifications shown as seals (hero, footer) and chips. `seal` is the two lines drawn inside the
+   * seal; `number` and `validUntil` are for reference when renewing and are not displayed.
+   */
+  certifications: {
+    name: string;
+    status: string;
+    description: string;
+    seal: readonly [string, string];
+    number: string;
+    issuer: string;
+    validUntil: string;
+  }[];
 }
 
 export interface TitledText {
@@ -67,7 +81,6 @@ export interface BrandFoundation {
   approach: { steps: TitledText[] };
   differentiators: (IconCard & { expression: string })[];
   lifecycle: { stages: string[] };
-  industries: IconCard[];
   customers: (IconCard & { message: string })[];
   threeE: { word: string; theme: string; value: string; body: string }[];
   progressCycle: string;
@@ -79,31 +92,69 @@ export interface BrandFoundation {
   enquiryChecklist: string[];
 }
 
+/** A titled card with an icon (name from `src/components/ui/icon.tsx`) and short tags. */
+export interface TaggedCard {
+  icon: string;
+  title: string;
+  body: string;
+  tags: string[];
+}
+
+/** Section heading as the 2026 design sets it: a title and a closing phrase in Fraunces italic. */
+export interface SectionCopy {
+  eyebrow: string;
+  title: string;
+  accent: string;
+  body: string;
+}
+
 export interface HomeContent {
   hero: {
     eyebrow: string;
-    subtitle: string;
-    primaryCta: Link;
-    secondaryCta: Link;
+    headline: { accent: string; rest: string }[];
+    intro: string;
+    mobileIntro: string;
+    /** Category ids for the shortcuts under the intro, in display order. */
+    shortcuts: string[];
+    volume: { before: string; highlight: string; after: string };
+    mobileVolume: string;
     searchPlaceholder: string;
-    exploreSuggestions: string[];
-    exampleRequirement: { title: string; rows: { label: string; value: string }[]; action: string };
+    mobileSearchPlaceholder: string;
+    searchButton: string;
+    tileAction: string;
+    categoriesTitle: string;
+    viewAll: string;
   };
-  highlights: { value: string; label: string }[];
-  portfolio: { eyebrow: string; title: string; subtitle: string };
-  capabilities: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    items: { icon: string; pillar: string; headline: string; body: string; link: Link }[];
+  why: SectionCopy & {
+    link: Link;
+    cards: {
+      icon: string;
+      title: string;
+      body: string;
+      /** What closes the card: the quantity scale, category icons, certifications or location. */
+      detail: "scale" | "categories" | "certifications" | "location";
+    }[];
+    scale: string[];
   };
-  corporate: { eyebrow: string; link: Link };
-  lifecycle: { eyebrow: string; title: string; subtitle: string };
-  approach: { eyebrow: string; title: string; subtitle: string; link: Link };
-  customers: { eyebrow: string; title: string; subtitle: string };
-  philosophy: { eyebrow: string; subtitle: string };
-  customSourcing: { title: string; body: string; cta: Link };
-  cta: { title: string; body: string; primary: Link; secondary: Link };
+  industries: SectionCopy & {
+    items: TaggedCard[];
+    audienceLabel: string;
+    audiences: string[];
+    mobileAudiences: string;
+  };
+  how: SectionCopy & {
+    steps: TaggedCard[];
+    ready: { title: string; body: string };
+    search: Link;
+    mobileSearchLabel: string;
+  };
+  faq: SectionCopy & {
+    mobileEyebrow: string;
+    mobileBody: string;
+    contact: { title: string; body: string };
+    tabs: { id: string; label: string; shortLabel: string; items: FaqItem[] }[];
+  };
+  cta: { title: string; accent: string; body: string; mobileBody: string; search: Link };
 }
 
 export interface FaqItem {

@@ -46,3 +46,11 @@ export function legacyCategoryRedirects(): Redirect[] {
     })),
   ];
 }
+
+/**
+ * Pages removed from the site, sent to the page that now covers them. Industries are shown on the
+ * home page ("Industries we serve") and have no page of their own.
+ */
+export function retiredPageRedirects(): Redirect[] {
+  return [{ source: "/industries", destination: "/", permanent: true }];
+}

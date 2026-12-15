@@ -37,6 +37,14 @@ export const attributeDefinitionsSchema = z.record(
 export const segmentSchema = z.strictObject({
   id: slugSchema,
   name: text,
+  /** Menu and footer label, e.g. "Cosmetic ingredients". */
+  label: text,
+  /** Short label for home page tiles and shortcuts, e.g. "Cosmetics". */
+  shortLabel: text,
+  /** Category illustration in `public/`, e.g. "/categories/vitamins.svg". */
+  image: z.string().regex(/^\/[\w/.-]+\.(svg|png|jpe?g|webp)$/, "must be a path in public/"),
+  /** Text alternative for `image`. */
+  imageAlt: text,
   /** Approved category expression (Website Blueprint WS06), e.g. "The Essence of Discovery." */
   headline: text,
   /** Icon name from `src/components/ui/icon.tsx`. */

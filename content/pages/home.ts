@@ -1,117 +1,264 @@
 import type { HomeContent } from "@/lib/content/types";
 
-/** Home page copy. Brand statements (tagline, one-liner, values…) come from `content/brand.ts`. */
+/**
+ * Home page copy, as in the 2026 site design. Certifications, contact details and social profiles
+ * come from `content/company.ts`; categories (names, icons, illustrations) from
+ * `content/catalog/categories.json`. "Mobile" fields are the shorter wording used on phones.
+ */
 export const homeContent = {
   hero: {
-    eyebrow: "Ingredient manufacturing & supply · Vadodara, India",
-    subtitle:
-      "A requirement-driven manufacturer and supplier of natural, functional and specialty ingredients, offering flexible quantities and custom ingredient sourcing.",
-    primaryCta: { label: "Explore Our Ingredients", href: "/products" },
-    secondaryCta: { label: "Submit Your Requirements", href: "/quote" },
-    searchPlaceholder: "Find the ingredient you require.",
-    exploreSuggestions: ["Niacinamide", "Shea butter", "Lavender oil", "Ashwagandha", "Kaolin"],
-    exampleRequirement: {
-      title: "Example requirement",
-      rows: [
-        { label: "Ingredient", value: "Shea Butter" },
-        { label: "Grade", value: "Unrefined" },
-        { label: "Quantity", value: "5 kg" },
-        { label: "Pack size", value: "5 × 1 kg" },
-        { label: "Delivery", value: "Pune, Maharashtra" },
-      ],
-      action: "Request a Quotation",
+    eyebrow: "Cosmetic, nutraceutical & herbal ingredients in India",
+    headline: [
+      { accent: "Explore", rest: "ingredients." },
+      { accent: "Evolve", rest: "formulations." },
+      { accent: "Empower", rest: "brands." },
+    ],
+    intro: "Natural, functional and specialty ingredients for",
+    mobileIntro:
+      "Natural, functional and specialty ingredients for cosmetics, personal care, nutraceutical and pharma brands.",
+    // Category shortcuts, by category id, in the order shown.
+    shortcuts: [
+      "cosmetics-personal-care",
+      "nutraceuticals",
+      "essential-oils",
+      "herbal-extracts",
+      "vitamins",
+      "minerals",
+    ],
+    volume: {
+      before: "Customised volumes, starting from",
+      highlight: "1 kg",
+      after: "for feasible ingredients.",
     },
+    mobileVolume: "From 1 kg for feasible ingredients",
+    searchPlaceholder: "Search by ingredient name or INCI name",
+    mobileSearchPlaceholder: "Search ingredient or INCI name",
+    searchButton: "Search",
+    tileAction: "Explore",
+    categoriesTitle: "Ingredients by category",
+    viewAll: "View all",
   },
-  highlights: [
-    { value: "{productCount}+", label: "Ingredients in the catalogue" },
-    { value: "{segmentCount}", label: "Portfolio segments" },
-    { value: "Flexible", label: "Quantities" },
-    { value: "Custom", label: "Ingredient sourcing" },
-  ],
-  portfolio: {
-    eyebrow: "Our ingredient portfolio",
-    title: "Diverse ingredients. Greater possibilities.",
-    subtitle:
-      "Explore natural, functional and specialty ingredients across six portfolio segments, through a single business partner.",
-  },
-  capabilities: {
-    eyebrow: "Capabilities",
-    title: "Requirement-driven ingredient manufacturing and supply",
-    subtitle:
-      "Every capability is subject to assessment of suitability, availability and feasibility, and confirmed in your quotation.",
-    items: [
+  why: {
+    eyebrow: "Why Exinovia",
+    title: "One ingredient partner,",
+    accent: "for every batch size.",
+    body: "From trial and small-batch production to regular manufacturing runs, we bring together the cosmetic raw materials, herbal extracts, essential oils and nutraceutical ingredients your formulations need, with consistent quality and a low minimum order quantity.",
+    link: { label: "How we work", href: "/about" },
+    cards: [
       {
-        icon: "layers",
-        pillar: "Manufacturing & supply",
-        headline: "One portfolio. Diverse possibilities.",
-        body: "Natural, functional and specialty ingredients across six portfolio segments.",
-        link: { label: "Explore Our Ingredients", href: "/products" },
-      },
-      {
-        icon: "custom-quantity",
-        pillar: "Customisable quantities",
-        headline: "The quantity you require.",
-        body: "Communicate your actual requirement, from formulation trials to commercial procurement.",
-        link: { label: "Submit Your Requirements", href: "/quote" },
-      },
-      {
-        icon: "custom-sourcing",
-        pillar: "Custom ingredient sourcing",
-        headline: "Beyond what is listed.",
-        body: "Share specific requirements for ingredients or specifications that are not in the catalogue.",
-        link: { label: "Explore Custom Sourcing", href: "/custom-sourcing" },
+        icon: "scale-up",
+        title: "Low MOQ: start small, scale when ready",
+        body: "Start from 1 kg for feasible ingredients, then move to bulk volumes as your formulation grows.",
+        detail: "scale",
       },
       {
         icon: "consolidation",
-        pillar: "Consolidated procurement",
-        headline: "Multiple ingredients. One coordinated enquiry.",
-        body: "List several ingredients, or paste a prepared list, and submit them together.",
-        link: { label: "Submit Your Requirements", href: "/quote" },
+        title: "Many ingredients, one partner",
+        body: "Cosmetic ingredients, essential oils, herbal extracts, nutraceuticals, vitamins and minerals, through one point of contact.",
+        detail: "categories",
       },
       {
-        icon: "scale-up",
-        pillar: "From development to scale",
-        headline: "From exploration to commercial progression.",
-        body: "Development requirements today, commercial-scale supply as your requirements evolve.",
-        link: { label: "Learn How We Work", href: "/approach" },
+        icon: "documents",
+        title: "Quality you can check",
+        body: "ISO 9001:2015 certified and WHO-GMP compliant, with product specifications shared on request.",
+        detail: "certifications",
+      },
+      {
+        icon: "chat",
+        title: "A real person on every enquiry",
+        body: "Talk directly to our team about grades, quantities, pricing and timelines.",
+        detail: "location",
+      },
+    ],
+    scale: ["1 kg", "25 kg", "100 kg", "Bulk"],
+  },
+  industries: {
+    eyebrow: "Industries we serve",
+    title: "Ingredients for cosmetics,\npharma, food",
+    accent: "and beyond.",
+    body: "From skin care and supplements to medicines, functional foods, animal nutrition and home care, Exinovia helps manufacturers and brands source cosmetic raw materials, herbal extracts, essential oils, vitamins, minerals and nutraceutical ingredients, from 1 kg for feasible ingredients.",
+    // Display only: industries have no pages of their own.
+    items: [
+      {
+        icon: "personal-care",
+        title: "Cosmetics & personal care",
+        body: "Cosmetic raw materials, actives and botanical extracts for skin care, hair care, oral care, baby care and toiletries.",
+        tags: ["Skin care", "Hair care", "Toiletries"],
+      },
+      {
+        icon: "supplements",
+        title: "Nutraceuticals & supplements",
+        body: "Nutraceutical raw materials for dietary supplements, sports nutrition and wellness: capsules, tablets, powders and gummies.",
+        tags: ["Vitamins", "Minerals", "Plant extracts"],
+      },
+      {
+        icon: "nutraceuticals",
+        title: "Pharmaceuticals",
+        body: "Vitamins, minerals and herbal extracts for pharmaceutical, OTC and healthcare formulations.",
+        tags: ["Vitamins", "Minerals", "Herbal extracts"],
+      },
+      {
+        icon: "herbal-extracts",
+        title: "Ayurvedic & herbal",
+        body: "Herbal extracts and plant powders for Ayurvedic, herbal and natural formulations.",
+        tags: ["Herbal extracts", "Plant powders"],
+      },
+      {
+        icon: "food-beverage",
+        title: "Food & beverage",
+        body: "Vitamins, minerals and natural extracts for functional foods, beverages and fortification.",
+        tags: ["Vitamins", "Minerals", "Natural extracts"],
+      },
+      {
+        icon: "animal-nutrition",
+        title: "Animal & pet nutrition",
+        body: "Vitamins, minerals and herbal extracts for feed supplements, veterinary products and pet care.",
+        tags: ["Vitamins", "Minerals", "Herbal extracts"],
+      },
+      {
+        icon: "home-care",
+        title: "Home care",
+        body: "Essential oils and natural ingredients for cleaners, detergents, air fresheners and home fragrance.",
+        tags: ["Essential oils", "Natural actives"],
+      },
+      {
+        icon: "fragrance",
+        title: "Aromatherapy & fragrance",
+        body: "Essential oils and aromatic ingredients for aromatherapy, perfumery, spa and wellness products.",
+        tags: ["Essential oils", "Aromatics"],
+      },
+    ],
+    audienceLabel: "Who we work with",
+    audiences: [
+      "Brand owners",
+      "Contract & third-party manufacturers",
+      "R&D and formulation labs",
+      "Startups and D2C brands",
+    ],
+    mobileAudiences:
+      "Brand owners, contract and third-party manufacturers, R&D labs, startups and D2C brands.",
+  },
+  how: {
+    eyebrow: "How it works",
+    title: "From enquiry to supply,",
+    accent: "in four simple steps.",
+    body: "Buying cosmetic, herbal and nutraceutical raw materials should be simple. Share your requirement, review a clear quotation, trial the ingredient and scale up with low-MOQ, repeat supply.",
+    steps: [
+      {
+        icon: "requirement",
+        title: "Share your requirement",
+        body: "Search by ingredient or INCI name, or tell us the grade, quantity and application you need.",
+        tags: ["INCI", "Grade", "Quantity"],
+      },
+      {
+        icon: "quotation",
+        title: "Get a clear quotation",
+        body: "We confirm availability, pricing, specifications and lead time for your exact quantity.",
+        tags: ["Price", "Specs", "Lead time"],
+      },
+      {
+        icon: "sample",
+        title: "Trial before you commit",
+        body: "Start with a trial quantity from 1 kg, for feasible ingredients, before you scale up.",
+        tags: ["Trial quantity", "From 1 kg"],
+      },
+      {
+        icon: "refresh",
+        title: "Supply that scales",
+        body: "Move to regular or bulk orders, with consistent quality from batch to batch.",
+        tags: ["Repeat orders", "Bulk"],
+      },
+    ],
+    ready: {
+      title: "Have a requirement ready?",
+      body: "Tell us the ingredient, grade and quantity. A real person replies to every enquiry.",
+    },
+    search: { label: "Search ingredients", href: "/products" },
+    mobileSearchLabel: "or search ingredients",
+  },
+  faq: {
+    eyebrow: "FAQ · Ingredient sourcing",
+    mobileEyebrow: "FAQ",
+    title: "Ingredient sourcing,",
+    accent: "answered.",
+    body: "What formulators, brands and manufacturers ask before buying cosmetic, herbal and nutraceutical raw materials: MOQ, quotations, quality and ingredient basics.",
+    mobileBody: "MOQ, quotations, quality and ingredient basics, for formulators and brands.",
+    contact: { title: "Still have a question?", body: "Talk to our team directly." },
+    tabs: [
+      {
+        id: "faq-ordering",
+        label: "Ordering & MOQ",
+        shortLabel: "Ordering",
+        items: [
+          {
+            question: "Can I buy cosmetic raw materials in small quantities?",
+            answer:
+              "Yes. Exinovia supplies from 1 kg for feasible ingredients, so you can develop, test and launch without committing to 25 kg drums. If an ingredient needs a higher minimum, we tell you upfront in the quotation.",
+          },
+          {
+            question: "What details should I share to get an accurate quotation?",
+            answer:
+              "Share the ingredient name, INCI or CAS number, the grade or specification you need, quantity per order, expected annual volume, your application and delivery city. The more precise the request, the faster and more accurate the quote.",
+          },
+          {
+            question: "Can I order a trial quantity before buying in bulk?",
+            answer:
+              "Yes. Start with a trial quantity from 1 kg for feasible ingredients, validate it in your formulation, then move to regular or bulk orders at the same specification.",
+          },
+          {
+            question: "Do you work with startups and D2C brands?",
+            answer:
+              "Yes. Startups, D2C brands and R&D labs work with us alongside established brand owners and contract manufacturers. Low minimum order quantities make it easier to go from first batch to scale.",
+          },
+        ],
+      },
+      {
+        id: "faq-quality",
+        label: "About Exinovia & quality",
+        shortLabel: "Quality",
+        items: [
+          {
+            question: "What does it mean that Exinovia is an ingredient partner?",
+            answer:
+              "It means one accountable point of contact for a wide range of cosmetic, herbal and nutraceutical ingredients, with consistent quality, specifications shared with every quotation and volumes from 1 kg for feasible ingredients.",
+          },
+          {
+            question: "How do you ensure ingredient quality and consistency?",
+            answer:
+              "We follow an ISO 9001:2015 certified quality management system and are WHO-GMP compliant. Before you order, we confirm the exact grade and share the product specification, so every batch is bought against an agreed standard.",
+          },
+          {
+            question: "Do you supply ingredients across India?",
+            answer:
+              "Yes. We supply cosmetic, herbal and nutraceutical ingredients to manufacturers and brands across India. Share your delivery city when you enquire and we will confirm the lead time.",
+          },
+        ],
+      },
+      {
+        id: "faq-basics",
+        label: "Ingredient basics",
+        shortLabel: "Basics",
+        items: [
+          {
+            question: "What is an INCI name and why does it matter when buying?",
+            answer:
+              "INCI (International Nomenclature of Cosmetic Ingredients) is the standard name used on cosmetic labels. Two products with the same INCI name can differ in grade or composition, so share the INCI name together with your specification for an exact match.",
+          },
+          {
+            question: "What is the difference between a herbal extract and an essential oil?",
+            answer:
+              "Essential oils are concentrated, aromatic oils usually obtained by steam distillation or cold pressing. Herbal extracts draw plant actives into water, glycerin, oil or alcohol, or are dried into powders. They play different roles in a formulation, and we help you choose the right one.",
+          },
+        ],
       },
     ],
   },
-  corporate: {
-    eyebrow: "About Exinovia Ingredients",
-    link: { label: "About Exinovia", href: "/about" },
-  },
-  lifecycle: {
-    eyebrow: "Every stage of growth",
-    title: "From initial formulation to commercial production",
-    subtitle:
-      "Whether your requirement arises from an initial concept, a formulation trial, an emerging product line or established production, we support ingredient procurement at every stage.",
-  },
-  approach: {
-    eyebrow: "How we work",
-    title: "Understanding your requirements. Adapting our solutions.",
-    subtitle: "A clear, transparent process from your first enquiry to dependable supply.",
-    link: { label: "Learn how we work", href: "/approach" },
-  },
-  customers: {
-    eyebrow: "Who we work with",
-    title: "Professional supply, accessible at every stage of growth",
-    subtitle:
-      "From established manufacturers to independent formulators, every customer requirement receives professional attention, irrespective of business size or procurement quantity.",
-  },
-  philosophy: {
-    eyebrow: "Our philosophy",
-    subtitle: "Our mindset. Our approach. Our purpose.",
-  },
-  customSourcing: {
-    title: "Explore ingredient possibilities beyond the catalogue.",
-    body: "If your requirement is not listed, share the ingredient, specification and quantity. We will evaluate suitable sourcing possibilities and communicate the available options.",
-    cta: { label: "Explore Custom Sourcing", href: "/custom-sourcing" },
-  },
   cta: {
-    title: "Discuss your ingredient requirements",
-    body: "Share the ingredients, grades and quantities you need. We will evaluate your requirement and respond with the corresponding commercial details.",
-    primary: { label: "Request a Quotation", href: "/quote" },
-    secondary: { label: "Connect with Exinovia", href: "/contact" },
+    title: "Tell us what you need.",
+    accent: "We’ll take it from there.",
+    body: "Share the ingredient, grade and quantity. Get a clear quotation for cosmetic, herbal and nutraceutical ingredients, from 1 kg for feasible ingredients.",
+    mobileBody:
+      "Share the ingredient, grade and quantity, and get a clear quotation. From 1 kg for feasible ingredients.",
+    search: { label: "Search ingredients", href: "/products" },
   },
 } satisfies HomeContent;

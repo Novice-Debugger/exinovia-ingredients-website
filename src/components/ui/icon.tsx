@@ -79,7 +79,7 @@ export function hasIcon(name: string): boolean {
 export function Icon({ name, ...props }: { name: string } & LucideProps) {
   const path = brandIconPaths[name];
   if (path) {
-    // Same drawing conventions as Lucide, at the brand set's 1.5 px stroke.
+    // Same drawing conventions as Lucide, at the site design's 1.6 px stroke.
     const { size = 24, ...rest } = props;
     return (
       <svg
@@ -89,7 +89,7 @@ export function Icon({ name, ...props }: { name: string } & LucideProps) {
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth={1.5}
+        strokeWidth={1.6}
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"

@@ -13,6 +13,10 @@ const base = (): CatalogSource => ({
       {
         id: "naturals",
         name: "Naturals",
+        label: "Naturals",
+        shortLabel: "Naturals",
+        image: "/categories/test.svg",
+        imageAlt: "Naturals",
         headline: "h",
         icon: "leaf",
         accent: "#123456",
@@ -23,6 +27,10 @@ const base = (): CatalogSource => ({
       {
         id: "vitamins",
         name: "Vitamins",
+        label: "Vitamins",
+        shortLabel: "Vitamins",
+        image: "/categories/test.svg",
+        imageAlt: "Vitamins",
         headline: "h",
         icon: "atom",
         accent: "#123456",

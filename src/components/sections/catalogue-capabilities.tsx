@@ -1,22 +1,10 @@
-import { homeContent } from "@content/pages/home";
 import { pageContent } from "@content/pages/pages";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 
-const { pillars, eyebrow } = pageContent.catalogue.capabilities;
-
-/** The capability pillars shown on category pages, taken from the homepage so wording stays in one place. */
-const items = pillars.map((pillar) => {
-  const item = homeContent.capabilities.items.find((i) => i.pillar === pillar);
-  if (!item) {
-    throw new Error(
-      `content/pages/pages.ts catalogue.capabilities.pillars: no homepage capability named "${pillar}"`,
-    );
-  }
-  return item;
-});
+const { items, eyebrow } = pageContent.catalogue.capabilities;
 
 /** Capability strip for category and segment landing pages (Blueprint WS06 category content). */
 export function CatalogueCapabilities({ className }: { className?: string }) {

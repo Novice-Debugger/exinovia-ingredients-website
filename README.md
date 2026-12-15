@@ -36,10 +36,10 @@ Everything that is likely to change is data or config, kept apart from the UI co
 ```
 content/                     ← business content (edit freely)
   brand.ts                   approved brand statements: tagline, story, values, charter…
-  company.ts                 name, contact details, address, GSTIN/CIN
-  pages/                     page intros and copy (home, pages.ts, FAQ, privacy)
+  company.ts                 name, contact details, address, GSTIN/CIN, social profiles, certifications
+  pages/                     page copy (home.ts: every home page section; pages.ts, FAQ, privacy)
   catalog/
-    categories.json          the six portfolio categories ("segments"), each with one product file
+    categories.json          the six portfolio categories ("segments"): names, menu labels, icons, illustrations
     attributes.json          attribute definitions (labels, formatting, public/internal)
     products/<segment>.json  ingredients, generated from the ingredient master workbook (do not edit by hand)
     index.ts                 registry of product files
@@ -47,9 +47,11 @@ scripts/catalog-import.mjs   ← rebuilds content/catalog/products/ from the ing
 src/config/                  ← site behaviour
   enquiries.ts               enquiry families (RFQ, requirements, sourcing, sample, documents, contact), statuses
   quantities.ts              units, minimums, max rows
-  navigation.ts              header menu (Home, About, Ingredients, Contact Us) and footer links
+  navigation.ts              header menu (Home, About Us, Product Catalogue, Contact Us) and footer entries
   site.ts                    site URL, feature flags
-src/app/globals.css          ← design tokens (colours, fonts, radii, shadows)
+src/app/globals.css          ← design tokens (colours, fonts, radii, shadows) and the hero tile animation
+public/patterns/             ← topographic background drawings from the 2026 design (desktop and phone)
+public/categories/           ← category illustrations (home page tiles)
 src/styles/fonts.ts          ← typefaces
 src/lib/                     ← framework-independent logic (unit tested)
   catalog/                   schema validation, catalog index, search
@@ -64,21 +66,21 @@ src/app/                     ← routes and API endpoints
 
 ### Common changes
 
-| Change                                        | Edit                                                                                                                                                                                                                                                 |
-| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Add, remove or rename ingredients; INCI names | Update the ingredient master workbook, then `npm run catalog:import -- path/to/workbook.xlsx` and `npm run check`. The import rewrites `content/catalog/products/`, so changes made there by hand are lost (see [Ingredient data](#ingredient-data)) |
-| Rename or reorder the six categories          | `segments` in `categories.json` (order = display order)                                                                                                                                                                                              |
-| Hide an attribute from the website            | `"visibility": "internal"` in `attributes.json` (data stays in the files; never rendered, searched or published)                                                                                                                                     |
-| Brand statements (tagline, values…)           | `content/brand.ts`, only against an approved version of the brand foundation document                                                                                                                                                                |
-| Add a product field (e.g. CAS)                | Define it in `attributes.json` and read its workbook column in `scripts/lib/ingredient-master.mjs`                                                                                                                                                   |
-| Group a field on the product page             | `"group": "identity"` (01 Identify: names and identifiers) or `"characteristics"` (02 Understand, the default) in `attributes.json`                                                                                                                  |
-| Show a field on category pages                | List attribute keys in the segment's `listingAttributes` (columns) or `filterAttributes` (filters; options and counts come from the data, and a filter with one value is hidden). INCI is deliberately shown on the product page only                |
-| Company name, phone, address, GSTIN           | `content/company.ts`                                                                                                                                                                                                                                 |
-| Page copy, FAQ                                | `content/pages/*`. Copy can use tokens such as `{productCount}`, `{segmentCount}`, `{companyEmail}`                                                                                                                                                  |
-| Colours / branding                            | Tokens in `src/app/globals.css`, fonts in `src/styles/fonts.ts`, logo in `src/components/brand/`                                                                                                                                                     |
-| Form fields / new enquiry form                | `src/config/enquiries.ts`. Rendering, validation (browser and server), the `/api/enquiries/<kind>` endpoint and the emails follow automatically                                                                                                      |
-| Units or minimum quantity                     | `src/config/quantities.ts`                                                                                                                                                                                                                           |
-| Where enquiries are emailed                   | `NOTIFY_EMAIL_TO` environment variable                                                                                                                                                                                                               |
+| Change                                                               | Edit                                                                                                                                                                                                                                                 |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Add, remove or rename ingredients; INCI names                        | Update the ingredient master workbook, then `npm run catalog:import -- path/to/workbook.xlsx` and `npm run check`. The import rewrites `content/catalog/products/`, so changes made there by hand are lost (see [Ingredient data](#ingredient-data)) |
+| Rename or reorder the six categories                                 | `segments` in `categories.json` (order = display order)                                                                                                                                                                                              |
+| Hide an attribute from the website                                   | `"visibility": "internal"` in `attributes.json` (data stays in the files; never rendered, searched or published)                                                                                                                                     |
+| Brand statements (tagline, values…)                                  | `content/brand.ts`, only against an approved version of the brand foundation document                                                                                                                                                                |
+| Add a product field (e.g. CAS)                                       | Define it in `attributes.json` and read its workbook column in `scripts/lib/ingredient-master.mjs`                                                                                                                                                   |
+| Group a field on the product page                                    | `"group": "identity"` (01 Identify: names and identifiers) or `"characteristics"` (02 Understand, the default) in `attributes.json`                                                                                                                  |
+| Show a field on category pages                                       | List attribute keys in the segment's `listingAttributes` (columns) or `filterAttributes` (filters; options and counts come from the data, and a filter with one value is hidden). INCI is deliberately shown on the product page only                |
+| Company name, phone, address, GSTIN, social profiles, certifications | `content/company.ts`                                                                                                                                                                                                                                 |
+| Page copy, FAQ                                                       | `content/pages/*`. Copy can use tokens such as `{productCount}`, `{segmentCount}`, `{companyEmail}`                                                                                                                                                  |
+| Colours / branding                                                   | Tokens in `src/app/globals.css`, fonts in `src/styles/fonts.ts`, logo in `src/components/brand/`                                                                                                                                                     |
+| Form fields / new enquiry form                                       | `src/config/enquiries.ts`. Rendering, validation (browser and server), the `/api/enquiries/<kind>` endpoint and the emails follow automatically                                                                                                      |
+| Units or minimum quantity                                            | `src/config/quantities.ts`                                                                                                                                                                                                                           |
+| Where enquiries are emailed                                          | `NOTIFY_EMAIL_TO` environment variable                                                                                                                                                                                                               |
 
 Catalogue files are validated with Zod when the site builds and in `npm test`. A typo, a duplicate slug, an unknown attribute or an unregistered file fails with a message that names the file and the field.
 
@@ -134,7 +136,7 @@ From the brand foundation document. Check new copy against them before publishin
 - **Claims:** no response-time, availability, lowest-price, certification or therapeutic claims; no blanket "any quantity" promises: quantities usually start from 1 kg, with smaller quantities considered case by case (the 10 g minimum is a quiet form rule only). No customised or adaptable packaging claims: packaging is standard. Catalogue listings are distinguished from confirmed supply (`CatalogueNotice`).
 - **Herbal activity claims** stay in the data but are `internal` and never shown.
 - **Tagline** "Explore. Evolve. Empower." is approved subject to trademark clearance; it is defined once in `content/brand.ts`.
-- **Visual system** follows Blueprint WS06: Red Hat Display/Text/Mono with a Fraunces italic accent, Exinovia Blue `#204B8A`, Cyan `#21A8C1` (decorative; text and focus rings use `#0E7286` for contrast), Graphite `#4B4B4B` and six category accents in `categories.json`. Logo and icons are the founder's official files: the logo in `public/brand/` (rendered by `Logo` and `LogoMark` in `src/components/brand/`), the line icons in `src/components/ui/brand-icons.ts`, usable by name like any other icon.
+- **Visual system** follows the 2026 site design (pages are moving to it one at a time; Home, the header and the footer are done): Red Hat Display/Text/Mono with a Fraunces italic accent (light, for the closing phrase of section headings), Exinovia Blue `#204B8A`, Cyan `#21A8C1` (decorative), design cyan `#1B8FA5` for large text and `#157A8E` for small cyan text (4.5:1 contrast), Graphite `#4B4B4B` and six category accents in `categories.json`. Logo and icons are the founder's official files: the logo in `public/brand/` (rendered by `Logo` and `LogoMark` in `src/components/brand/`), the line icons in `src/components/ui/brand-icons.ts`, usable by name like any other icon.
 - **Search engines:** every page is `noindex` until `ALLOW_INDEXING=true` (founder release authorisation, gate RG07).
 
 ## Email setup
@@ -156,3 +158,7 @@ Canonical URLs, the sitemap and robots.txt use `NEXT_PUBLIC_SITE_URL` if set, ot
 ## Quality gates
 
 `.github/workflows/ci.yml` runs `npm run check` and `npm run build` on every push and pull request.
+
+### Footer links
+
+Most footer entries are shown as plain text for now (`href: null` in `src/config/navigation.ts`; the category column follows `footerCategoryLinks`). They are wired up once every page of the 2026 design is built. Phone, email, social profiles, "Send an enquiry", Privacy policy and Terms of use already link.

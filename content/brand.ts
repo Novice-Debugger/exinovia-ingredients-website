@@ -222,40 +222,6 @@ export const brand = {
     ],
   },
 
-  // Component 10, industry segments.
-  industries: [
-    {
-      icon: "cosmetics",
-      title: "Cosmetics & Personal Care",
-      body: "Skin care, hair care, personal care, colour cosmetics and soap formulation.",
-    },
-    {
-      icon: "fragrance",
-      title: "Essential Oils, Fragrance & Aromatherapy",
-      body: "Fragrance, aromatherapy and aroma applications, subject to product-specific suitability.",
-    },
-    {
-      icon: "herbal-extracts",
-      title: "Herbal & Botanical Products",
-      body: "Herbal and botanical formulations built on identified botanical sources.",
-    },
-    {
-      icon: "wellness",
-      title: "Nutraceuticals & Wellness",
-      body: "Standardised botanical and algal ingredients for relevant nutraceutical applications.",
-    },
-    {
-      icon: "supplements",
-      title: "Vitamins & Nutritional Products",
-      body: "Vitamin ingredients of confirmed grades and specifications.",
-    },
-    {
-      icon: "minerals",
-      title: "Minerals & Mineral-Based Products",
-      body: "Mineral salts, powders, clays and earths of confirmed grades and specifications.",
-    },
-  ],
-
   // Derived from component 10 buyer personas; messages are the approved example messages.
   customers: [
     {

@@ -42,6 +42,7 @@ export function organizationJsonLd() {
     email: contact.email,
     telephone: contact.phone,
     ...(registration.gstin ? { taxID: registration.gstin } : {}),
+    ...(company.social.length > 0 ? { sameAs: company.social.map((profile) => profile.href) } : {}),
     address: {
       "@type": "PostalAddress",
       streetAddress: address.lines.join(", "),

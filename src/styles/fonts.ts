@@ -25,11 +25,14 @@ export const technicalFont = Red_Hat_Mono({
   preload: false,
 });
 
-/** Signature editorial accent (SemiBold Italic). Never for navigation, titles, specifications or forms. */
+/**
+ * Editorial accent: Fraunces italic, Light (300) for the second line of section headings and the
+ * tagline, SemiBold (600) on older pages. Never for navigation, specifications or forms.
+ */
 export const editorialFont = Fraunces({
   subsets: ["latin"],
   style: ["italic"],
-  weight: ["600"],
+  weight: ["300", "600"],
   variable: "--font-editorial",
   display: "swap",
   preload: false,
