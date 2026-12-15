@@ -1,7 +1,8 @@
 /**
  * Exinovia line icons from the founder's brand icon set (24 px grid, 1.5 px stroke, round caps and
  * joins). Each entry is the icon's path data; colour comes from `currentColor`. To add another icon
- * from the set, copy the `d` attribute of its `<path>` here under a kebab-case name.
+ * from the set, copy the `d` attribute of its `<path>` here under a kebab-case name. The site
+ * design (2026) draws them at 1.6 px; pass `strokeWidth` to `<Icon>` where it differs.
  */
 export const brandIconPaths: Record<string, string> = {
   cosmetics: "M6 4.5h12v3.5H6zM5 8h14v10a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM8.5 13.5h7",
@@ -28,4 +29,35 @@ export const brandIconPaths: Record<string, string> = {
   "scale-up": "M4 20v-4M9 20v-7M14 20v-10M19 20V4M3 21h18",
   requirement:
     "M9 3.5h6v3H9zM7 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1M8.5 11h7M8.5 14.5h7M8.5 18h4",
+  // Industries
+  "personal-care":
+    "M10 3h4.5M12 3v3M9 6h6v3H9zM8 9h8a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1zM10 14.5h4",
+  "food-beverage": "M7 3h10l-1.6 16.4a2 2 0 0 1-2 1.6h-2.8a2 2 0 0 1-2-1.6L7 3M7.6 9h8.8",
+  "animal-nutrition":
+    "M12 13c-3 0-5 2.6-5 4.6 0 1.5 1.2 2.4 2.7 2.4 1 0 1.5-.5 2.3-.5s1.3.5 2.3.5c1.5 0 2.7-.9 2.7-2.4 0-2-2-4.6-5-4.6M4.5 10.5a1.5 2 0 1 0 3 0a1.5 2 0 1 0-3 0M16.5 10.5a1.5 2 0 1 0 3 0a1.5 2 0 1 0-3 0M8 6a1.5 2 0 1 0 3 0a1.5 2 0 1 0-3 0M13 6a1.5 2 0 1 0 3 0a1.5 2 0 1 0-3 0",
+  "home-care": "M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5",
+  // Interface
+  "arrow-right": "M4 12h16M14 6l6 6-6 6",
+  "chevron-down": "M6 9l6 6 6-6",
+  "chevron-right": "M9 6l6 6-6 6",
+  close: "M6 6l12 12M18 6L6 18",
+  menu: "M4 7h16M4 12h16M4 17h10",
+  filter: "M4 5h16l-6 7.5V19l-4 2v-8.5z",
+  search: "M4.5 11a6.5 6.5 0 1 0 13.0 0a6.5 6.5 0 1 0 -13.0 0M20 20l-4.4-4.4",
+  chat: "M4 5h16v11H9.5L4 20zM8 9.5h8M8 12.5h5",
+  refresh: "M20 11a8 8 0 0 0-14.6-4.6M4 13a8 8 0 0 0 14.6 4.6M5.4 2.8v3.6H9M18.6 21.2v-3.6H15",
+  "map-pin":
+    "M12 21s-6.5-6.2-6.5-11.5a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21zM9.7 9.5a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0",
+  phone:
+    "M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2",
+  mail: "M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5zM3.5 6l8.5 7 8.5-7",
+  globe:
+    "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3.5 9h17M3.5 15h17M12 3c2.5 2.6 3.6 5.6 3.6 9s-1.1 6.4-3.6 9c-2.5-2.6-3.6-5.6-3.6-9s1.1-6.4 3.6-9",
+  weight: "M9 7.5a3 3 0 1 1 6 0M5.5 8h13l1.8 12H3.7z",
+  instagram:
+    "M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3M12 8.4a3.6 3.6 0 1 0 0 7.2a3.6 3.6 0 1 0 0-7.2M17.2 6.8h.01",
+  facebook:
+    "M14.5 3H17v3.6h-2.2a1 1 0 0 0-1 1V10H17l-.5 3.6h-2.7V21h-3.7v-7.4H8V10h2.1V7.2A4.2 4.2 0 0 1 14.5 3",
+  linkedin:
+    "M4 9.5h3.4V20H4zM5.7 3.8a1.9 1.9 0 1 0 0 3.8a1.9 1.9 0 1 0 0-3.8M10 9.5h3.2v1.5c.6-1 1.8-1.8 3.6-1.8 2.9 0 3.9 1.9 3.9 4.9V20h-3.4v-5.4c0-1.5-.4-2.5-1.8-2.5-1.5 0-2.1 1-2.1 2.5V20H10z",
 };

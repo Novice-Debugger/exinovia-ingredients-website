@@ -56,14 +56,6 @@ export const pageContent = {
     formTitle: "Submit a sourcing requirement",
     formIntro: "The more detail you can share, the better we can evaluate suitable options.",
   },
-  industries: {
-    title: "Industries & customers",
-    description:
-      "Exinovia Ingredients serves customers across the cosmetics, personal care, essential oils, herbal, nutraceutical, vitamin and mineral ecosystem, at every stage of product development and growth.",
-    industriesTitle: "Industries we serve",
-    customersTitle: "Customers we work with",
-    lifecycleTitle: "Every stage of the journey",
-  },
   contact: {
     title: "Connect with Exinovia",
     description:
@@ -139,12 +131,35 @@ export const pageContent = {
   catalogue: {
     capabilities: {
       eyebrow: "Arranged around your requirement",
-      // Pillars from the homepage capabilities (content/pages/home.ts), matched by `pillar`.
-      pillars: [
-        "Customisable quantities",
-        "Custom ingredient sourcing",
-        "Consolidated procurement",
-        "From development to scale",
+      items: [
+        {
+          icon: "custom-quantity",
+          pillar: "Customisable quantities",
+          headline: "The quantity you require.",
+          body: "Communicate your actual requirement, from formulation trials to commercial procurement.",
+          link: { label: "Submit Your Requirements", href: "/quote" },
+        },
+        {
+          icon: "custom-sourcing",
+          pillar: "Custom ingredient sourcing",
+          headline: "Beyond what is listed.",
+          body: "Share specific requirements for ingredients or specifications that are not in the catalogue.",
+          link: { label: "Explore Custom Sourcing", href: "/custom-sourcing" },
+        },
+        {
+          icon: "consolidation",
+          pillar: "Consolidated procurement",
+          headline: "Multiple ingredients. One coordinated enquiry.",
+          body: "List several ingredients, or paste a prepared list, and submit them together.",
+          link: { label: "Submit Your Requirements", href: "/quote" },
+        },
+        {
+          icon: "scale-up",
+          pillar: "From development to scale",
+          headline: "From exploration to commercial progression.",
+          body: "Development requirements today, commercial-scale supply as your requirements evolve.",
+          link: { label: "Learn How We Work", href: "/approach" },
+        },
       ],
     },
     segmentListing: { title: "All {segment}" },

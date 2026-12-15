@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import categories from "@content/catalog/categories.json";
-import { legacyCategoryRedirects } from "./legacy-redirects";
+import { legacyCategoryRedirects, retiredPageRedirects } from "./legacy-redirects";
 
 describe("legacyCategoryRedirects", () => {
   it("sends every former category page to an existing segment page", () => {
@@ -20,5 +20,15 @@ describe("legacyCategoryRedirects", () => {
     for (const r of redirects.slice(1)) {
       expect(segmentIds.has(r.destination.replace("/segments/", ""))).toBe(true);
     }
+  });
+});
+
+describe("retiredPageRedirects", () => {
+  it("sends the former industries page to the home page", () => {
+    expect(retiredPageRedirects()).toContainEqual({
+      source: "/industries",
+      destination: "/",
+      permanent: true,
+    });
   });
 });

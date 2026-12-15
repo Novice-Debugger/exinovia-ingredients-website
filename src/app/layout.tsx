@@ -1,7 +1,6 @@
 import { brand } from "@content/brand";
 import { company } from "@content/company";
 import type { Metadata, Viewport } from "next";
-import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
@@ -35,7 +34,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <AnnouncementBar />
         <SiteHeader />
         <main id="main" className="flex-1">
           {children}

@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { createCatalog } from "@/lib/catalog/catalog";
@@ -32,6 +32,12 @@ describe("catalog data", () => {
       .filter((s) => !hasIcon(s.icon))
       .map((s) => `${s.id}: ${s.icon}`);
     expect(missing).toEqual([]);
+  });
+
+  it("points every category illustration at a file in public/", () => {
+    for (const segment of catalog.segments) {
+      expect(existsSync(join(__dirname, "../../public", segment.image)), segment.image).toBe(true);
+    }
   });
 
   it("gives every segment at least one product group", () => {

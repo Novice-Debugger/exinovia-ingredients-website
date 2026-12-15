@@ -16,15 +16,30 @@
   --color-accent-strong: #0e7286; /* cyan for text: 5.6:1 on white, 4.9:1 on accent-soft */
   --color-accent-soft: #e3f5f8;
 
-  --color-ink: #1f2328; /* headings and strong text */
+  /* Cyan as the 2026 site design uses it. `teal` is for large text and icons (3.8:1 on white);
+     smaller cyan text uses `teal-text`, which keeps 4.5:1 on white and on `surface`. */
+  --color-teal: #1b8fa5;
+  --color-teal-text: #157a8e;
+  --color-cyan-light: #8fdcea; /* cyan text on navy panels */
+  --color-cyan-edge: #bfe3ec; /* border of the highlighted (first or open) card */
+
+  --color-ink: #1f2a3c; /* headings and strong text */
   --color-ink-muted: #4b4b4b; /* Exinovia Graphite: body text */
-  --color-ink-subtle: #6b6b6b;
+  --color-ink-soft: #2b3443; /* footer links */
+  --color-ink-subtle: #627080; /* labels; 4.6:1 on surface */
+  --color-chip-ink: #3c5a80;
 
   --color-canvas: #ffffff; /* Exinovia White */
-  --color-surface: #f6f8fb;
+  --color-surface: #f4f6f9; /* light panels */
   --color-surface-strong: #eaeff6;
-  --color-line: #dde3ec;
-  --color-line-strong: #c6cfdc;
+  --color-ice: #eef6f9; /* icon tiles */
+  --color-frost: #f1f6fb; /* tags and chips */
+  --color-haze: #eef3f9; /* badges and tab tracks */
+  --color-line: #e3e8ef; /* card borders */
+  --color-line-strong: #c9d7e8; /* outline buttons */
+  --color-divider: #dce4ee;
+  --color-hairline: #eef2f7;
+  --color-rail: #b8cbe0; /* timeline and scale markers not yet reached */
 
   --color-success: #0f7a4f;
   --color-success-soft: #e6f5ee;
@@ -40,10 +55,19 @@
   --font-mono: var(--font-technical), ui-monospace, SFMono-Regular, monospace;
   --font-accent: var(--font-editorial), Georgia, serif;
 
+  /* The 2026 design is drawn on a 1440 px canvas; `wide:` applies its exact sizes from there. */
+  --breakpoint-wide: 90rem;
+
   --radius-card: 0.875rem;
   --radius-control: 0.5rem; /* buttons and pills: square-ish reads more corporate than round */
   --shadow-card: 0 1px 2px rgb(15 27 51 / 0.04), 0 4px 16px rgb(15 27 51 / 0.06);
   --shadow-lift: 0 2px 4px rgb(15 27 51 / 0.06), 0 14px 36px rgb(15 27 51 / 0.12);
+  --shadow-tile: 0 22px 40px -30px rgb(32 75 138 / 0.5);
+  --shadow-tile-sm: 0 14px 28px -24px rgb(32 75 138 / 0.55);
+  --shadow-float: 0 24px 50px -24px rgb(12 30 60 / 0.45), 0 1px 3px rgb(32 75 138 / 0.1);
+  --shadow-menu: 0 40px 80px -30px rgb(12 30 60 / 0.45), 0 2px 6px rgb(32 75 138 / 0.08);
+  --shadow-pill: 0 8px 18px -10px rgb(32 75 138 / 0.7);
+  --shadow-drawer: -24px 0 48px -16px rgb(12 30 60 / 0.35);
 }
 
 /* Brand gradient used for hero panels and accents. */
@@ -54,6 +78,99 @@
     #1d6aa0 55%,
     var(--color-accent) 130%
   );
+}
+
+/* Navy panels (hero, call to action): the angle is 160° on phones and 120° from `lg`. */
+@utility bg-navy-panel {
+  background-image: linear-gradient(160deg, var(--color-primary) 0%, #17406f 100%);
+}
+
+@utility bg-navy-panel-wide {
+  background-image: linear-gradient(120deg, var(--color-primary) 0%, #1a3f77 60%, #17406f 100%);
+}
+
+@utility bg-cyan-glow {
+  background-image: radial-gradient(circle, rgb(33 168 193 / 0.45), rgb(33 168 193 / 0) 70%);
+}
+
+/*
+ * Home hero tiles: six cards take turns around a 2 × 3 grid, holding each place for 2.2 s and
+ * moving for 1 s (a 19.2 s loop). Each tile starts at its own place through a negative
+ * animation-delay. Without motion preference the tiles stay where they are.
+ */
+@utility animate-tile-step {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: tile-step 19.2s linear infinite;
+  }
+}
+
+@keyframes tile-step {
+  0% {
+    transform: translate(42px, 34px);
+  }
+  11.458% {
+    transform: translate(42px, 34px);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  16.667% {
+    transform: translate(307px, 96px);
+  }
+  28.125% {
+    transform: translate(307px, 96px);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  33.333% {
+    transform: translate(307px, 314px);
+  }
+  44.792% {
+    transform: translate(307px, 314px);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  50% {
+    transform: translate(307px, 532px);
+  }
+  61.458% {
+    transform: translate(307px, 532px);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  66.667% {
+    transform: translate(42px, 470px);
+  }
+  78.125% {
+    transform: translate(42px, 470px);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  83.333% {
+    transform: translate(42px, 252px);
+  }
+  94.792% {
+    transform: translate(42px, 252px);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  100% {
+    transform: translate(42px, 34px);
+  }
+}
+
+/* Mobile menu drawer. */
+@utility animate-drawer-in {
+  animation: drawer-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes drawer-in {
+  from {
+    translate: 100% 0;
+  }
+}
+
+@utility animate-fade-in {
+  animation: fade-in 0.2s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }
 
 @utility bg-molecule-pattern {
