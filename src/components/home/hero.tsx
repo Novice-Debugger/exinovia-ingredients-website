@@ -40,21 +40,21 @@ export function HomeHero() {
   return (
     // --panel: width of the navy tile panel (its tiles are drawn at 596 px and zoomed to fit);
     // --pad: the container's side padding at that width.
-    <section className="relative [--hero-gap:32px] lg:[--pad:40px] lg:[--panel:430px] xl:[--pad:72px] xl:[--panel:524px] wide:[--panel:596px]">
-      <div className="group/tiles absolute inset-y-0 right-0 hidden w-(--panel) overflow-hidden rounded-bl-[48px] bg-navy-panel-wide lg:block">
+    <section className="relative flex min-h-[calc(100svh-61px)] flex-col [--hero-gap:32px] lg:min-h-[calc(100svh-85px)] lg:[--pad:40px] lg:[--panel:430px] xl:[--pad:72px] xl:[--panel:524px] wide:[--panel:596px]">
+      <div className="group/tiles absolute inset-y-0 right-0 hidden w-(--panel) flex-col justify-center overflow-hidden rounded-bl-[48px] bg-navy-panel-wide lg:flex">
         <Topo name="hero-panel" className="opacity-[0.12]" />
         <div
           aria-hidden="true"
           className="absolute -top-40 -right-30 size-[520px] rounded-full bg-cyan-glow"
         />
-        <div className="relative h-[776px] w-[596px] [zoom:0.72] xl:[zoom:0.88] wide:[zoom:1]">
+        <div className="relative h-[776px] w-[596px] shrink-0 [zoom:0.72] xl:[zoom:0.88] wide:[zoom:1]">
           {segments.map((segment, index) => (
             <HeroTile key={segment.id} segment={segment} place={START_PLACE[index] ?? index} />
           ))}
         </div>
       </div>
 
-      <Container size="wide" className="relative">
+      <Container size="wide" className="relative lg:flex lg:flex-1 lg:items-center">
         <div className="pt-6 lg:w-[min(600px,calc(100%+var(--pad)-var(--panel)-var(--hero-gap)))] lg:pt-10 lg:pb-[50px]">
           <h1 className="border-l-2 border-accent pl-2.5 font-sans text-[13px] leading-[1.35] font-semibold text-teal-text lg:flex lg:items-center lg:gap-2.5 lg:border-0 lg:pl-0 lg:text-sm lg:leading-[1.2] lg:tracking-[0.02em]">
             <span aria-hidden="true" className="hidden h-0.5 w-6 shrink-0 bg-accent lg:block" />
@@ -166,7 +166,7 @@ export function HomeHero() {
       {/* Phones and tablets: the categories follow the introduction on a navy panel. */}
       <section
         aria-labelledby="hero-categories"
-        className="relative mt-6 overflow-hidden rounded-t-[28px] bg-navy-panel px-5 pt-5 pb-7 sm:px-8 lg:hidden"
+        className="relative mt-6 flex-1 overflow-hidden rounded-t-[28px] bg-navy-panel px-5 pt-5 pb-7 sm:px-8 lg:hidden"
       >
         <Topo name="hero-panel-mobile" className="opacity-10" />
         <div
