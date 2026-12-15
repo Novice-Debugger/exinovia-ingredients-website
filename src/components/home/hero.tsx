@@ -41,7 +41,7 @@ export function HomeHero() {
     // --panel: width of the navy tile panel (its tiles are drawn at 596 px and zoomed to fit);
     // --pad: the container's side padding at that width.
     <section className="relative [--hero-gap:32px] lg:[--pad:40px] lg:[--panel:430px] xl:[--pad:72px] xl:[--panel:524px] wide:[--panel:596px]">
-      <div className="group/tiles absolute inset-y-0 right-0 hidden w-[calc(var(--panel)+max(0px,(100%-1440px)/2))] overflow-hidden rounded-bl-[48px] bg-navy-panel-wide lg:block">
+      <div className="group/tiles absolute inset-y-0 right-0 hidden w-(--panel) overflow-hidden rounded-bl-[48px] bg-navy-panel-wide lg:block">
         <Topo name="hero-panel" className="opacity-[0.12]" />
         <div
           aria-hidden="true"

@@ -18,7 +18,7 @@ export function ClosingCta() {
     <div className="mt-10 max-lg:-mb-16 lg:mt-24 lg:px-8">
       <section
         aria-labelledby="cta-title"
-        className="relative mx-auto max-w-[1376px] overflow-hidden rounded-t-[28px] bg-navy-panel px-5 pt-10 pb-9 sm:px-8 lg:rounded-[48px] lg:bg-navy-panel-wide lg:px-20 lg:py-[72px]"
+        className="relative overflow-hidden rounded-t-[28px] bg-navy-panel px-5 pt-10 pb-9 sm:px-8 lg:rounded-[48px] lg:bg-navy-panel-wide lg:px-20 lg:py-[72px]"
       >
         <Topo
           name="hero-panel"

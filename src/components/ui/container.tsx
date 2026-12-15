@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils";
 
 const sizes = {
   default: "max-w-7xl px-4 sm:px-6 lg:px-8",
-  /** The 2026 site design: a 1440 px canvas with 72 px side margins (20 px on phones). */
-  wide: "max-w-[1440px] px-5 sm:px-8 lg:px-10 xl:px-[72px]",
+  /** The 2026 site design: full width with 72 px side margins (20 px on phones), at any width. */
+  wide: "px-5 sm:px-8 lg:px-10 xl:px-[72px]",
 };
 
 export function Container({

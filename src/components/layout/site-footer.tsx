@@ -89,7 +89,7 @@ export function SiteFooter() {
 
   return (
     <div className="mt-[72px] lg:px-8">
-      <footer className="relative mx-auto max-w-[1376px] overflow-hidden rounded-t-[28px] bg-surface px-5 pt-10 lg:rounded-t-[48px] lg:px-12 lg:pt-16">
+      <footer className="relative overflow-hidden rounded-t-[28px] bg-surface px-5 pt-10 lg:rounded-t-[48px] lg:px-12 lg:pt-16">
         <Topo name="footer" mobile="footer-mobile" className="opacity-50 lg:opacity-55" />
 
         <div className="relative lg:grid lg:grid-cols-[1.35fr_0.9fr_0.8fr_1fr] lg:gap-10">
