@@ -112,9 +112,11 @@ export interface HomeContent {
   hero: {
     eyebrow: string;
     headline: { accent: string; rest: string }[];
+    /** One sentence, on phones and desktops. */
     intro: string;
-    mobileIntro: string;
-    /** Category ids for the shortcuts under the intro, in display order. */
+    /** Label before the category shortcuts (desktop). */
+    browseLabel: string;
+    /** Category ids for the shortcuts under the search field, in display order. */
     shortcuts: string[];
     volume: { before: string; highlight: string; after: string };
     mobileVolume: string;

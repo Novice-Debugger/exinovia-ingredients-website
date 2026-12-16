@@ -13,10 +13,10 @@ export const homeContent = {
       { accent: "Evolve", rest: "formulations." },
       { accent: "Empower", rest: "brands." },
     ],
-    intro: "Natural, functional and specialty ingredients for",
-    mobileIntro:
+    intro:
       "Natural, functional and specialty ingredients for cosmetics, personal care, nutraceutical and pharma brands.",
-    // Category shortcuts, by category id, in the order shown.
+    // Category shortcuts under the search field (desktop), by category id, in the order shown.
+    browseLabel: "Browse",
     shortcuts: [
       "cosmetics-personal-care",
       "nutraceuticals",

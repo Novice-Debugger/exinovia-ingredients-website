@@ -9,6 +9,7 @@ import { Icon } from "@/components/ui/icon";
 import { Topo } from "@/components/ui/topo";
 import { getCatalog, type Segment } from "@/lib/catalog";
 import { segmentHref } from "@/lib/catalog/links";
+import { cn } from "@/lib/utils";
 
 const copy = homeContent.hero;
 
@@ -38,30 +39,38 @@ export function HomeHero() {
   });
 
   return (
-    // --panel: width of the navy tile panel (its tiles are drawn at 596 px and zoomed to fit);
-    // --pad: the container's side padding at that width. From 1440 px the panel and the text
-    // column both zoom by --s (see `hero-scale` in globals.css).
-    <section className="relative flex min-h-[calc(100svh-61px)] flex-col hero-scale [--hero-gap:32px] lg:min-h-[calc(100svh-85px)] lg:[--pad:40px] lg:[--panel:430px] xl:[--pad:72px] xl:[--panel:524px] wide:[--panel:596px]">
-      <div className="group/tiles absolute inset-y-0 right-0 hidden w-(--panel) flex-col justify-center overflow-hidden rounded-bl-[48px] bg-navy-panel-wide lg:flex wide:[zoom:var(--s)]">
+    // From `lg` the hero fills the screen below the header: the text column (zoomed by --s to fit)
+    // on the left and the navy tile panel (--panel wide, tiles zoomed by --t) on the right. Sizes
+    // and variables: `hero-scale` in globals.css.
+    <section className="relative flex min-h-[calc(100svh-61px)] flex-col hero-scale lg:h-(--hero-h) lg:min-h-0">
+      <div className="group/tiles absolute inset-y-0 right-0 hidden w-(--panel) flex-col items-center justify-center overflow-hidden rounded-bl-[48px] bg-navy-panel-wide lg:flex">
         <Topo name="hero-panel" className="opacity-[0.12]" />
         <div
           aria-hidden="true"
           className="absolute -top-40 -right-30 size-[520px] rounded-full bg-cyan-glow"
         />
-        <div className="relative h-[776px] w-[596px] shrink-0 [zoom:0.72] xl:[zoom:0.88] wide:[zoom:1]">
+        <div className="relative h-[776px] w-[596px] shrink-0 [zoom:var(--t)]">
           {segments.map((segment, index) => (
             <HeroTile key={segment.id} segment={segment} place={START_PLACE[index] ?? index} />
           ))}
         </div>
       </div>
 
-      <Container size="wide" className="relative lg:flex lg:flex-1 lg:items-center">
-        <div className="pt-6 lg:w-[min(600px,calc(100%+var(--pad)-var(--panel)-var(--hero-gap)))] lg:pt-10 lg:pb-[50px] wide:w-[600px] wide:[zoom:var(--s)]">
-          <h1 className="border-l-2 border-accent pl-2.5 font-sans text-[13px] leading-[1.35] font-semibold text-teal-text lg:flex lg:items-center lg:gap-2.5 lg:border-0 lg:pl-0 lg:text-sm lg:leading-[1.2] lg:tracking-[0.02em]">
+      <Container size="wide" className="relative lg:flex lg:min-h-0 lg:flex-1">
+        {/*
+         * From `lg` the column fills the hero's height and the width up to the panel (the reserve
+         * after it keeps the panel and gap clear). The spacers hold the design's gaps and shrink
+         * towards their minimum on shorter screens; the top and bottom ones also take any extra
+         * height, so the content stays centred.
+         */}
+        <div className="pt-6 lg:flex lg:min-w-0 lg:flex-1 lg:[zoom:var(--s)] lg:flex-col lg:pt-0">
+          <Spacer className="min-h-4 flex-[1_1_40px]" />
+          <h1 className="border-l-2 border-accent pl-2.5 font-sans text-[13px] leading-[1.35] font-semibold text-teal-text lg:flex lg:items-center lg:gap-2.5 lg:border-0 lg:pl-0 lg:text-(length:--hero-eyebrow) lg:leading-[1.2] lg:tracking-[0.02em]">
             <span aria-hidden="true" className="hidden h-0.5 w-6 shrink-0 bg-accent lg:block" />
             {copy.eyebrow}
           </h1>
-          <p className="mt-3 font-display text-[32px] leading-[1.1] font-bold tracking-[-0.02em] whitespace-nowrap text-primary lg:mt-7 lg:text-[52px] lg:leading-[1.06] xl:text-[64px]">
+          <Spacer className="min-h-3.5 flex-[0_1_36px]" />
+          <p className="mt-3 font-display text-[32px] leading-[1.1] font-bold tracking-[-0.02em] whitespace-nowrap text-primary lg:mt-0 lg:text-(length:--hero-headline) lg:leading-[1.05]">
             {copy.headline.map((line, index) => (
               <span key={line.accent}>
                 {index > 0 && <br />}
@@ -70,35 +79,15 @@ export function HomeHero() {
             ))}
           </p>
 
-          <p className="mt-4 text-[15px] leading-normal text-ink-muted lg:hidden">
-            {copy.mobileIntro}
+          <Spacer className="min-h-3.5 flex-[0_1_41px]" />
+          <p className="mt-4 text-[15px] leading-normal text-ink-muted lg:mt-0 lg:max-w-(--hero-intro-width) lg:text-(length:--hero-intro) lg:leading-[1.55]">
+            {copy.intro}
           </p>
           <p className="mt-3 inline-flex items-center gap-[7px] rounded-full bg-ice py-1.5 pr-3 pl-[9px] text-[12.5px] font-semibold text-teal-text lg:hidden">
             <Icon name="weight" strokeWidth={1.8} className="size-[15px] text-teal" />
             {copy.mobileVolume}
           </p>
-
-          <div className="max-lg:hidden">
-            <p className="mt-[47px] ml-2 text-[17px] leading-[1.55] text-ink-muted">{copy.intro}</p>
-            <ul className="mt-2.5 flex flex-wrap gap-2">
-              {shortcuts.map((segment) => (
-                <li key={segment.id}>
-                  <Link
-                    href={segmentHref(segment)}
-                    title={`View ${segment.shortLabel}`}
-                    className="inline-flex items-center gap-[7px] rounded-full border border-divider bg-canvas py-1.5 pr-3.5 pl-2.5 text-sm font-semibold text-primary shadow-[0_1px_2px_rgb(32_75_138/0.06)] transition-[border-color,background-color,box-shadow,translate] duration-200 hover:-translate-y-px hover:border-accent hover:bg-accent-soft/50 hover:shadow-[0_6px_14px_-8px_rgb(33_168_193/0.55)]"
-                  >
-                    <Icon name={segment.icon} className="size-4 text-teal" />
-                    {segment.shortLabel}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-2.5 ml-2 text-[15px] leading-[1.55] text-ink-subtle">
-              {copy.volume.before} <b className="text-teal-text">{copy.volume.highlight}</b>{" "}
-              {copy.volume.after}
-            </p>
-          </div>
+          <Spacer className="min-h-5 flex-[0_1_59px]" />
 
           {/* Two search fields: the desktop one has a button and a longer placeholder. */}
           <Form
@@ -119,7 +108,7 @@ export function HomeHero() {
           <Form
             action="/products"
             role="search"
-            className="mt-14 flex items-center gap-3 rounded-2xl bg-canvas py-2 pr-2 pl-[22px] shadow-float focus-within:ring-2 focus-within:ring-accent max-lg:hidden"
+            className="flex items-center gap-3 rounded-2xl bg-canvas py-2 pr-2 pl-[22px] shadow-float focus-within:ring-2 focus-within:ring-accent max-lg:hidden"
           >
             <Icon name="search" strokeWidth={1.75} className="size-[22px] shrink-0 text-primary" />
             <input
@@ -128,7 +117,7 @@ export function HomeHero() {
               enterKeyHint="search"
               aria-label="Search ingredients by name or INCI name"
               placeholder={copy.searchPlaceholder}
-              className="h-[52px] min-w-0 flex-1 bg-transparent text-[17px] text-ink outline-none placeholder:text-ink-subtle"
+              className="h-(--hero-input-h) min-w-0 flex-1 bg-transparent text-(length:--hero-input) text-ink outline-none placeholder:text-ink-subtle"
             />
             <button
               type="submit"
@@ -138,30 +127,67 @@ export function HomeHero() {
             </button>
           </Form>
 
-          <ul className="mt-[18px] flex items-center gap-2.5 lg:mt-[62px] lg:gap-7">
-            {company.certifications.map((cert, index) => (
-              <li
-                key={cert.name}
-                className="flex flex-1 items-center gap-2.5 lg:flex-none lg:gap-7"
-              >
-                {index > 0 && <span aria-hidden="true" className="h-[30px] w-px bg-line lg:h-11" />}
-                <span className="flex items-center gap-[9px] lg:gap-3.5">
-                  <CertBadge lines={cert.seal} className="size-10 lg:size-[60px]" />
-                  <span className="flex flex-col lg:gap-0.5">
-                    <span className="font-display text-[12.5px] leading-tight font-bold text-primary lg:text-[15px] lg:leading-[1.2]">
-                      {cert.name}
-                      <span className="max-lg:hidden"> {cert.status}</span>
-                    </span>
-                    <span className="text-[11.5px] leading-[1.3] font-medium text-ink-muted lg:text-[13px]">
-                      <span className="lg:hidden">{cert.status}</span>
-                      <span className="max-lg:hidden">{cert.description}</span>
+          <Spacer className="min-h-3 flex-[0_1_18px]" />
+          {/* The label and the chips wrap as one row, so narrower columns split them evenly. */}
+          <div className="flex flex-wrap items-center gap-2 max-lg:hidden">
+            <span className="mr-1.5 text-xs font-bold tracking-[0.14em] text-ink-subtle uppercase">
+              {copy.browseLabel}
+            </span>
+            <ul role="list" className="contents">
+              {shortcuts.map((segment) => (
+                <li key={segment.id}>
+                  <Link
+                    href={segmentHref(segment)}
+                    title={`View ${segment.shortLabel}`}
+                    className="inline-flex items-center gap-[7px] rounded-full border border-divider bg-canvas py-(--hero-chip-y) pr-(--hero-chip-r) pl-(--hero-chip-l) text-(length:--hero-chip) font-semibold text-primary shadow-[0_1px_2px_rgb(32_75_138/0.06)] transition-[border-color,background-color,box-shadow,translate] duration-200 hover:-translate-y-px hover:border-accent hover:bg-accent-soft/50 hover:shadow-[0_6px_14px_-8px_rgb(33_168_193/0.55)]"
+                  >
+                    <Icon name={segment.icon} className="size-4 text-teal" />
+                    {segment.shortLabel}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <Spacer className="min-h-5 flex-[0_1_44px]" />
+          {/* Desktop: the volume note and the certifications share a row under a divider. */}
+          <div className="lg:flex lg:flex-wrap lg:items-center lg:justify-between lg:gap-6 lg:border-t lg:border-line lg:pt-6">
+            <p className="text-(length:--hero-volume) leading-[1.55] text-ink-subtle max-lg:hidden">
+              {copy.volume.before} <b className="text-teal-text">{copy.volume.highlight}</b>{" "}
+              {copy.volume.after}
+            </p>
+            <ul className="mt-[18px] flex items-center gap-2.5 lg:mt-0 lg:gap-7">
+              {company.certifications.map((cert, index) => (
+                <li
+                  key={cert.name}
+                  className="flex flex-1 items-center gap-2.5 lg:flex-none lg:gap-7"
+                >
+                  {index > 0 && (
+                    <span aria-hidden="true" className="h-[30px] w-px bg-line lg:h-11" />
+                  )}
+                  <span className="flex items-center gap-[9px] lg:gap-3.5">
+                    <CertBadge lines={cert.seal} className="size-10 lg:size-[60px]" />
+                    <span className="flex flex-col lg:gap-0.5">
+                      <span className="font-display text-[12.5px] leading-tight font-bold text-primary lg:text-[15px] lg:leading-[1.2]">
+                        {cert.name}
+                        <span className="max-lg:hidden"> {cert.status}</span>
+                      </span>
+                      <span className="text-[11.5px] leading-[1.3] font-medium text-ink-muted lg:text-[13px]">
+                        <span className="lg:hidden">{cert.status}</span>
+                        <span className="max-lg:hidden">{cert.description}</span>
+                      </span>
                     </span>
                   </span>
-                </span>
-              </li>
-            ))}
-          </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Spacer className="min-h-4 flex-[1_1_40px]" />
         </div>
+        <div
+          aria-hidden="true"
+          className="hidden shrink-0 lg:block lg:w-[calc(var(--panel)+var(--hero-gap)-var(--pad))]"
+        />
       </Container>
 
       {/* Phones and tablets: the categories follow the introduction on a navy panel. */}
@@ -212,6 +238,11 @@ export function HomeHero() {
       </section>
     </section>
   );
+}
+
+/** A flexible vertical gap in the desktop text column (hidden on phones and tablets). */
+function Spacer({ className }: { className: string }) {
+  return <span aria-hidden="true" className={cn("hidden lg:block", className)} />;
 }
 
 function HeroTile({ segment, place }: { segment: Segment; place: number }) {

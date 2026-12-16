@@ -153,15 +153,47 @@
 }
 
 /*
- * Home hero scale: above 1440 px the text column and the tile panel grow with the screen, so the
- * hero keeps the design's proportions at any width. The scale follows the width, or the height
- * left below the 85 px header when that is smaller (the hero still fits the screen), and stops at
- * 1920 px (× 1.3333). tan(atan2(a, b)) is a / b as a plain number.
+ * Home hero fit (from `lg`), after the "F · 1920 px screen" design: below the 85 px header, a text
+ * column from the container's left margin to a gap before the navy tile panel, which takes 40% of
+ * the width and the full hero height.
+ *
+ * --hero-h  the hero fills the screen below the header (never shorter than 540 px).
+ * --pad     the container's side padding (see `wide` in container.tsx).
+ * --panel   width of the navy panel; --hero-gap the space between the column and the panel
+ *           (66 px at 1440 px, 88 px at 1920 px).
+ * --p       0 up to 1440 px, 1 from 1920 px: type and spacing in the column move from the
+ *           1440 px sizes to the 1920 px design's sizes in between (the --hero-* sizes below).
+ * --s       zoom of the text column. Shrinks below 1440 px wide, or when the screen is too short
+ *           for the column (about 670 px at its smallest gaps), to no less than 0.8.
+ * --t       zoom of the 596 × 776 px tile arrangement, fitted inside the panel (× 1.284 at
+ *           1920 × 1080, as in the design).
+ *
+ * tan(atan2(a, b)) is a / b as a plain number.
  */
 @utility hero-scale {
-  --s: 1;
-  @media (width >= 90rem) {
-    --s: clamp(1, min(tan(atan2(100vw, 1440px)), tan(atan2(100svh - 85px, 776px))), 1.3333);
+  @media (width >= 64rem) {
+    --hero-h: max(calc(100svh - 85px), 540px);
+    --pad: 40px;
+    --panel: 40vw;
+    --hero-gap: 4.6vw;
+    --p: tan(atan2(clamp(0px, 100vw - 1440px, 480px), 480px));
+    --s: clamp(0.8, min(tan(atan2(100vw, 1440px)), tan(atan2(var(--hero-h), 670px))), 1);
+    --t: clamp(0.5, min(tan(atan2(var(--panel), 596px)), tan(atan2(var(--hero-h), 776px))), 1.3333);
+
+    --hero-eyebrow: calc(14px + 1px * var(--p));
+    --hero-headline: calc(64px + 14px * var(--p));
+    --hero-intro: calc(17px + 2px * var(--p));
+    --hero-intro-width: calc(640px + 120px * var(--p));
+    --hero-input: calc(17px + 1px * var(--p));
+    --hero-input-h: calc(52px + 8px * var(--p));
+    --hero-chip: calc(14px + 1px * var(--p));
+    --hero-chip-y: calc(6px + 2px * var(--p));
+    --hero-chip-l: calc(10px + 2px * var(--p));
+    --hero-chip-r: calc(14px + 2px * var(--p));
+    --hero-volume: calc(15px + 1px * var(--p));
+  }
+  @media (width >= 80rem) {
+    --pad: clamp(72px, 5vw, 96px);
   }
 }
 
