@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/products"), priority: 0.9 },
     ...catalog.segments.map((segment) => ({ url: url(segmentHref(segment)), priority: 0.85 })),
     ...catalog.products.map((product) => ({ url: url(productHref(product.slug)), priority: 0.6 })),
-    ...["/about", "/approach", "/custom-sourcing", "/contact", "/faq"].map((path) => ({
+    ...["/about", "/contact", "/faq"].map((path) => ({
       url: url(path),
       priority: 0.5,
     })),

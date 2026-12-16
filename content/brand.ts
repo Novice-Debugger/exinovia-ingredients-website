@@ -4,9 +4,9 @@ import type { BrandFoundation } from "@/lib/content/types";
  * Approved brand foundation: Exinovia Ingredients Master Brand Foundation & Strategy, v1.0
  * (18 components approved 11 December 2026).
  *
- * Statements are reproduced from the approved document. Edit wording only against a newer approved
- * version of that document. Customer-facing summaries derived from its frameworks (approach steps,
- * differentiators, personas) are marked "derived" and should be reviewed with the brand owner.
+ * Statements follow that document, with the positioning from the owner's developer handoff
+ * (16 December 2026), which takes precedence: Exinovia is an "ingredient partner", never a trader,
+ * distributor or manufacturer, and the site does not say where or how ingredients are made or sourced.
  *
  * Claim boundaries from the document apply to everything here: no response-time, availability,
  * pricing, certification, therapeutic or "everything manufactured in-house" claims.
@@ -23,20 +23,19 @@ export const brand = {
   essence: {
     statement: "Progress Through Adaptability.",
     elaboration:
-      "Empowering businesses to develop, innovate and grow by adapting ingredient manufacturing and supply to their individual requirements.",
+      "Empowering businesses to develop, innovate and grow by adapting ingredient supply to their individual requirements.",
   },
 
-  // Component 02, option D, without "customised packaging", which is not offered.
   oneLiner:
-    "Exinovia Ingredients is a requirement-driven manufacturer and supplier of natural, functional and specialty ingredients, offering flexible quantities and custom ingredient sourcing.",
+    "Exinovia Ingredients is an ingredient partner in India for natural, functional and specialty ingredients, from 1 kg for feasible ingredients.",
 
   // Component 03.
   corporateDescription: {
     title: "About Exinovia Ingredients",
     paragraphs: [
-      "Exinovia Ingredients is a requirement-driven manufacturer and supplier of natural, functional and specialty ingredients, headquartered in Vadodara, Gujarat, India. With a diverse product portfolio spanning cosmetics and personal care ingredients, essential oils, herbal extracts, nutraceutical ingredients, vitamins and minerals, the company caters to the evolving requirements of product development and manufacturing across multiple industries.",
-      "Recognising that ingredient requirements vary significantly depending on the nature, scale and stage of product development, Exinovia Ingredients adopts a flexible and customer-centric business approach. Through customisable quantities and custom ingredient sourcing, the company aims to bridge the gap between conventional bulk procurement practices and the individual requirements of businesses, without imposing unnecessary purchasing commitments.",
-      "From research and development, formulation trials and product sampling to small-batch and commercial-scale manufacturing, Exinovia Ingredients is positioned to serve diverse ingredient requirements. Its extensive product portfolio, complemented by customised ingredient sourcing capabilities, enables customers to explore a broad spectrum of raw materials through a single business partner.",
+      "Exinovia Ingredients is an India-based ingredient partner for natural, functional and specialty ingredients. With a diverse product portfolio spanning cosmetics and personal care ingredients, essential oils, herbal extracts, nutraceutical ingredients, vitamins and minerals, the company caters to the evolving requirements of product development and manufacturing across multiple industries.",
+      "Recognising that ingredient requirements vary significantly depending on the nature, scale and stage of product development, Exinovia Ingredients adopts a flexible and customer-centric business approach. Through customisable quantities, the company aims to bridge the gap between conventional bulk procurement practices and the individual requirements of businesses, without imposing unnecessary purchasing commitments.",
+      "From research and development, formulation trials and product sampling to small-batch and commercial-scale manufacturing, Exinovia Ingredients is positioned to serve diverse ingredient requirements. Its extensive product portfolio enables customers to explore a broad spectrum of raw materials through a single business partner.",
       "At the core of Exinovia Ingredients lies a philosophy of accessibility, adaptability and customer-centricity. The company strives to simplify ingredient procurement through transparent communication, responsive service and a thorough understanding of individual customer requirements.",
       "With a progressive outlook and a commitment to continuous improvement, Exinovia Ingredients aspires to build enduring business relationships founded on integrity, reliability and mutual growth, while contributing to the evolving landscape of ingredient-driven innovation.",
     ],
@@ -47,11 +46,11 @@ export const brand = {
     headline: "Every Innovation Begins with an Ingredient.",
     paragraphs: [
       "Behind every innovative formulation, breakthrough product and emerging brand lies a fundamental requirement: access to the right ingredients.",
-      "Yet, in an industry driven by continuous innovation, ingredient procurement is often governed by conventional bulk purchasing practices, standardised packaging quantities and limited commercial flexibility. These constraints can create unnecessary barriers for businesses, particularly when their requirements evolve across different stages of product development and manufacturing.",
+      "Yet, in an industry driven by continuous innovation, ingredient procurement is often governed by conventional bulk purchasing practices and limited commercial flexibility. These constraints can create unnecessary barriers for businesses, particularly when their requirements evolve across different stages of product development and manufacturing.",
       "Exinovia Ingredients is founded on the belief that ingredient procurement should adapt to the requirements of businesses, rather than businesses having to adapt their requirements to conventional procurement practices.",
-      "With this philosophy at its core, Exinovia Ingredients brings together a diverse portfolio of natural, functional and specialty ingredients, complemented by customisable quantities, custom ingredient sourcing and a requirement-driven approach to manufacturing and supply.",
+      "With this philosophy at its core, Exinovia Ingredients brings together a diverse portfolio of natural, functional and specialty ingredients, complemented by customisable quantities and a requirement-driven approach.",
       "We recognise that every formulation is different, every business has its own aspirations, and every innovation follows a unique journey. Whether the requirement arises from an initial concept, a formulation trial, an emerging product line or established commercial production, we believe that access to suitable ingredients should facilitate progress rather than restrict it.",
-      "Beyond manufacturing and supplying ingredients, our aspiration is to create meaningful business relationships by understanding individual requirements, embracing adaptability and delivering value through a customer-centric approach.",
+      "Beyond supplying ingredients, our aspiration is to create meaningful business relationships by understanding individual requirements, embracing adaptability and delivering value through a customer-centric approach.",
       "As Exinovia Ingredients evolves, our commitment remains centred on making ingredient procurement more accessible, flexible and responsive to the changing needs of businesses.",
       "Because when businesses have the freedom to source according to their requirements, they have greater freedom to innovate.",
     ],
@@ -72,7 +71,7 @@ export const brand = {
   // Component 06. Aspirational; not a claim of current export operations or market leadership.
   vision: {
     statement:
-      "To become a globally recognised and trusted ingredient manufacturing and supply partner, redefining conventional procurement through accessibility, adaptability and customer-centric innovation.",
+      "To become a globally recognised and trusted ingredient partner, redefining conventional procurement through accessibility, adaptability and customer-centric innovation.",
     paragraphs: [
       "We aspire to contribute towards an ingredient industry where procurement is no longer unnecessarily constrained by conventional purchasing practices, standardised quantities or limited commercial flexibility.",
     ],
@@ -81,31 +80,7 @@ export const brand = {
   // Component 07.
   mission: {
     statement:
-      "To manufacture and supply a diverse portfolio of natural, functional and specialty ingredients through requirement-driven solutions, flexible quantities, custom sourcing and responsive service, while upholding quality, integrity and reliability to enable customer innovation and sustainable business growth.",
-    pillars: [
-      {
-        title: "Manufacturing & Supply",
-        body: "Strengthen responsible manufacturing and supply capabilities.",
-      },
-      { title: "Portfolio Diversity", body: "Develop a relevant, diverse ingredient portfolio." },
-      {
-        title: "Requirement-Driven Customisation",
-        body: "Evaluate quantity and sourcing needs.",
-      },
-      {
-        title: "Quality & Reliability",
-        body: "Protect material integrity and honour agreed commitments.",
-      },
-      {
-        title: "Customer Service & Responsiveness",
-        body: "Understand requirements and communicate transparently.",
-      },
-      {
-        title: "Continuous Improvement",
-        body: "Refine processes and capabilities as needs evolve.",
-      },
-      { title: "Partnership & Mutual Growth", body: "Build enduring commercial relationships." },
-    ],
+      "To bring together a diverse portfolio of natural, functional and specialty ingredients through requirement-driven solutions, flexible quantities and responsive service, while upholding quality, integrity and reliability to enable customer innovation and sustainable business growth.",
   },
 
   // Component 08.
@@ -133,7 +108,7 @@ export const brand = {
     {
       title: "Quality Consciousness",
       principle: "Recognising quality as a fundamental responsibility.",
-      body: "We recognise the importance of ingredient quality in product development, manufacturing and customer success. We are committed to quality-conscious practices, appropriate product specifications, responsible material handling and continuous improvement throughout our manufacturing and supply activities.",
+      body: "We recognise the importance of ingredient quality in product development, manufacturing and customer success. We are committed to quality-conscious practices, appropriate product specifications, responsible material handling and continuous improvement throughout our supply activities.",
     },
     {
       title: "Reliability",
@@ -158,129 +133,13 @@ export const brand = {
       "We believe that business should be driven by requirements rather than restrictions, relationships rather than transactions, and long-term value rather than short-term commercial gains. By embracing adaptability, accessibility and responsible business practices, we strive to create meaningful opportunities for innovation, collaboration and mutual growth.",
   },
 
-  // Derived from the component 09 decision-making framework.
-  approach: {
-    steps: [
-      {
-        title: "Understand",
-        body: "We establish your needs, intended application, specifications and expectations.",
-      },
-      {
-        title: "Evaluate",
-        body: "We assess suitability, availability, feasibility and commercial terms.",
-      },
-      {
-        title: "Adapt",
-        body: "We evaluate ingredient, quantity and sourcing options around your requirement.",
-      },
-      {
-        title: "Communicate",
-        body: "We state realistic commitments, terms and limitations before you commit.",
-      },
-      {
-        title: "Deliver",
-        body: "We fulfil agreed requirements responsibly, with applicable documentation as agreed.",
-      },
-      {
-        title: "Strengthen",
-        body: "We learn from your feedback and continue to support you as your requirements evolve.",
-      },
-    ],
-  },
-
-  // Derived from component 12 (four dimensions of differentiation and core USPs).
-  differentiators: [
-    {
-      icon: "layers",
-      title: "What you need",
-      expression: "Diverse ingredients. Diverse possibilities.",
-      body: "A diversified portfolio of natural, functional and specialty ingredients, complemented by custom sourcing for requirements beyond the standard catalogue.",
-    },
-    {
-      icon: "custom-quantity",
-      title: "How much you need",
-      expression: "Procure according to your requirements.",
-      body: "Customisable procurement quantities, from formulation trials to commercial-scale supply, without unnecessary bulk purchasing commitments.",
-    },
-    {
-      icon: "scale-up",
-      title: "As your needs evolve",
-      expression: "From formulation trials to commercial production.",
-      body: "Continuing supply as your requirements grow in scale, complexity and commercial significance, subject to specifications and feasibility.",
-    },
-  ],
-
-  // Component 10, lifecycle stages.
-  lifecycle: {
-    stages: [
-      "Concept & Exploration",
-      "Research & Formulation",
-      "Product Validation",
-      "Commercial Launch",
-      "Established Manufacturing",
-      "Expansion & Diversification",
-    ],
-  },
-
-  // Derived from component 10 buyer personas; messages are the approved example messages.
-  customers: [
-    {
-      icon: "factory",
-      title: "Manufacturers",
-      message: "Ingredient supply aligned with your production needs.",
-      body: "Established, contract and private-label manufacturers seeking dependable supply across multiple ingredient categories.",
-    },
-    {
-      icon: "sparkles",
-      title: "Brand owners & emerging brands",
-      message: "Ingredient solutions that evolve with your brand.",
-      body: "Brands developing new products and scaling supply as their portfolio grows.",
-    },
-    {
-      icon: "rocket",
-      title: "Entrepreneurs & start-ups",
-      message: "Start with what you need. Grow at your own pace.",
-      body: "New ventures that need flexibility while managing initial investment.",
-    },
-    {
-      icon: "flask-conical",
-      title: "Formulation professionals",
-      message: "Explore ingredients that meet your formulation requirements.",
-      body: "Formulators who need trial quantities, material suitability and clear specifications.",
-    },
-    {
-      icon: "clipboard-check",
-      title: "Procurement professionals",
-      message: "Simplify your ingredient procurement.",
-      body: "Teams focused on availability, documentation, pricing and consolidated sourcing.",
-    },
-    {
-      icon: "shield-check",
-      title: "Quality & regulatory teams",
-      message: "Clarity and responsibility in ingredient supply.",
-      body: "Professionals who rely on accurate product information and appropriate documentation.",
-    },
-    {
-      icon: "microscope",
-      title: "Research & institutions",
-      message: "Source ingredients according to your research requirements.",
-      body: "R&D organisations, educational and research institutions and project-based buyers.",
-    },
-    {
-      icon: "package",
-      title: "Independent makers",
-      message: "Source what your creations require.",
-      body: "Independent and artisanal makers seeking accessible quantities and clear information.",
-    },
-  ],
-
   // Component 18, Three-E philosophy.
   threeE: [
     {
       word: "Explore.",
       theme: "Possibility",
       value: "Freedom to discover",
-      body: "Access a diverse portfolio of natural, functional and specialty ingredients, with customisable quantities and customised sourcing, to evaluate alternatives and experiment without unnecessary purchasing commitments.",
+      body: "Access a diverse portfolio of natural, functional and specialty ingredients, in customisable quantities, to evaluate alternatives and experiment without unnecessary purchasing commitments.",
     },
     {
       word: "Evolve.",
@@ -308,59 +167,6 @@ export const brand = {
     "From the first idea to the next innovation. From initial experimentation to commercial manufacturing. From individual aspirations to shared progress.",
     "We aspire to be a partner in the possibilities of tomorrow.",
   ],
-
-  // Component 14.
-  promise: {
-    statement:
-      "We promise to understand your requirements, adapt our ingredient manufacturing and supply solutions to your evolving needs, and deliver meaningful value through responsible flexibility, quality-conscious practices, transparent communication and dependable service, supporting your journey from initial development to commercial growth.",
-    narrative: "Your Requirements, Understood. Your Commitments, Respected. Your Progress, Valued.",
-  },
-
-  // Component 14, the Exinovia Customer Commitment Charter.
-  charter: {
-    intro:
-      "At Exinovia Ingredients, we commit ourselves to the following principles in every customer relationship:",
-    items: [
-      {
-        title: "Respect Every Requirement",
-        body: "We will approach customer requirements with professionalism and respect, irrespective of the customer's business size or procurement quantity.",
-      },
-      {
-        title: "Understand Before Offering",
-        body: "We will seek to understand individual requirements before proposing suitable ingredient manufacturing, supply or sourcing solutions.",
-      },
-      {
-        title: "Facilitate Responsible Flexibility",
-        body: "We will endeavour to accommodate customised quantities and supply requirements wherever feasible, without compromising product integrity or applicable requirements.",
-      },
-      {
-        title: "Communicate Transparently",
-        body: "We will strive to provide clear and accurate information regarding products, specifications, availability, pricing, commercial terms and relevant limitations.",
-      },
-      {
-        title: "Uphold Quality-Conscious Practices",
-        body: "We will recognise product quality, appropriate specifications, responsible handling and material integrity as fundamental business responsibilities.",
-      },
-      {
-        title: "Make Realistic Commitments",
-        body: "We will evaluate operational and commercial feasibility before confirming supply arrangements, avoiding commitments that exceed our capabilities.",
-      },
-      {
-        title: "Take Responsibility",
-        body: "We will approach customer concerns, discrepancies and unforeseen challenges with accountability, responsiveness and a genuine intention to identify appropriate resolutions.",
-      },
-      {
-        title: "Value Long-Term Relationships",
-        body: "We will strive to create meaningful business relationships founded on integrity, mutual respect, dependable service and shared growth.",
-      },
-    ],
-    closing:
-      "Through these commitments, Exinovia Ingredients endeavours to deliver a customer experience that reflects its fundamental values, business philosophy and requirement-driven approach.",
-  },
-
-  // Derived from the component 14 promise boundaries.
-  responsibleFlexibility:
-    "Every appropriate requirement receives careful consideration, although not every requirement can be fulfilled. Availability, quantities, packaging and timelines are confirmed before we commit.",
 
   // Derived from component 17 (availability) and component 18 (clearance and operational boundaries).
   catalogueNotice:

@@ -16,7 +16,7 @@ export function HomeFaq() {
     <section aria-labelledby="faq-title" className="pt-12 lg:pt-24">
       <Container
         size="wide"
-        className="lg:grid lg:grid-cols-[430px_1fr] lg:items-start lg:gap-[72px]"
+        className="lg:grid lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start lg:gap-10 xl:grid-cols-[430px_minmax(0,1fr)] xl:gap-[72px]"
       >
         <div className="lg:sticky lg:top-[124px]">
           <SectionEyebrow>

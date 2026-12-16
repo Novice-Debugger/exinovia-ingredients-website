@@ -25,20 +25,11 @@ export interface CompanyProfile {
     /** WhatsApp number in international format, digits only (e.g. 919876543210). `null` hides WhatsApp links. */
     whatsapp: string | null;
   };
-  address: {
-    lines: string[];
-    city: string;
-    region: string;
-    postalCode: string;
+  location: {
     country: string;
     /** ISO 3166-1 alpha-2, used in structured data. */
     countryCode: string;
   };
-  /** Optional embeddable map URL for the contact page. `null` hides the map. */
-  mapEmbedUrl: string | null;
-  registration: { gstin: string | null; cin: string | null };
-  /** e.g. "Mon–Sat, 10 am – 6 pm IST". `null` hides it. */
-  businessHours: string | null;
   /** Social profiles; `icon` names an icon from `src/components/ui/icon.tsx`. */
   social: (Link & { icon: string })[];
   /**
@@ -75,19 +66,12 @@ export interface BrandFoundation {
   story: { headline: string; paragraphs: string[]; centralBelief: string };
   purpose: { statement: string; paragraphs: string[] };
   vision: { statement: string; paragraphs: string[] };
-  mission: { statement: string; pillars: TitledText[] };
+  mission: { statement: string };
   values: { title: string; principle: string; body: string }[];
   philosophy: { statement: string };
-  approach: { steps: TitledText[] };
-  differentiators: (IconCard & { expression: string })[];
-  lifecycle: { stages: string[] };
-  customers: (IconCard & { message: string })[];
   threeE: { word: string; theme: string; value: string; body: string }[];
   progressCycle: string;
   manifesto: string[];
-  promise: { statement: string; narrative: string };
-  charter: { intro: string; items: TitledText[]; closing: string };
-  responsibleFlexibility: string;
   catalogueNotice: string;
   enquiryChecklist: string[];
 }
@@ -114,16 +98,14 @@ export interface HomeContent {
     headline: { accent: string; rest: string }[];
     /** One sentence, on phones and desktops. */
     intro: string;
-    /** Label before the category shortcuts (desktop). */
-    browseLabel: string;
-    /** Category ids for the shortcuts under the search field, in display order. */
-    shortcuts: string[];
     volume: { before: string; highlight: string; after: string };
-    mobileVolume: string;
+    mobileVolumeBefore: string;
     searchPlaceholder: string;
     mobileSearchPlaceholder: string;
     searchButton: string;
+    /** Link text on the category cards. */
     tileAction: string;
+    /** Heading and link above the category cards (phones and tablets). */
     categoriesTitle: string;
     viewAll: string;
   };

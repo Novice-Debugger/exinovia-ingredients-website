@@ -5,9 +5,10 @@ const sizes = {
   default: "max-w-7xl px-4 sm:px-6 lg:px-8",
   /**
    * The 2026 site design: full width with side margins of 20 px on phones, 72 px from 1280 px,
-   * growing with the screen to 96 px at 1920 px (5vw). Keep in step with --pad in `hero-scale`.
+   * growing with the screen to 96 px at 1920 px (5vw). On wider screens the content stays 1728 px wide
+   * and centred. Keep in step with --pad in `hero-scale`.
    */
-  wide: "px-5 sm:px-8 lg:px-10 xl:px-[clamp(72px,5vw,96px)]",
+  wide: "px-5 sm:px-8 lg:px-10 xl:px-[max(72px,min(5vw,96px),(100vw-1728px)/2)]",
 };
 
 export function Container({

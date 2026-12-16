@@ -105,7 +105,7 @@ function CatalogueMenuView({ segments, active }: { segments: MenuSegment[]; acti
           id="catalogue-menu"
           inert={!open}
           className={cn(
-            "absolute top-[74px] left-1/2 w-[780px] -translate-x-1/2 rounded-3xl border border-line bg-canvas p-3.5 font-sans shadow-menu transition-[opacity,translate,visibility] duration-200",
+            "absolute top-[74px] left-1/2 w-[700px] -translate-x-1/2 rounded-3xl border border-line bg-canvas p-3.5 font-sans shadow-menu transition-[opacity,translate,visibility] duration-200",
             open ? "visible translate-y-0 opacity-100" : "invisible translate-y-2 opacity-0",
           )}
         >
@@ -173,7 +173,7 @@ function CatalogueMenuView({ segments, active }: { segments: MenuSegment[]; acti
           <div className="mt-3 flex items-center justify-between gap-4 rounded-[14px] bg-surface/70 px-4 py-3">
             <span className="inline-flex items-center gap-2.5 text-sm font-medium text-ink-muted">
               <Icon name="search" strokeWidth={1.8} className="size-[17px] shrink-0 text-teal" />
-              Looking for something specific? Search by ingredient or INCI name.
+              Looking for something specific? Search by INCI name.
             </span>
             <Link
               href={enquiryLink.href}

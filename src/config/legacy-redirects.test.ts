@@ -24,11 +24,11 @@ describe("legacyCategoryRedirects", () => {
 });
 
 describe("retiredPageRedirects", () => {
-  it("sends the former industries page to the home page", () => {
-    expect(retiredPageRedirects()).toContainEqual({
-      source: "/industries",
-      destination: "/",
-      permanent: true,
-    });
+  it.each([
+    ["/industries", "/"],
+    ["/approach", "/about"],
+    ["/custom-sourcing", "/quote"],
+  ])("sends %s to %s", (source, destination) => {
+    expect(retiredPageRedirects()).toContainEqual({ source, destination, permanent: true });
   });
 });

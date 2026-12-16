@@ -24,7 +24,7 @@ const styles = {
   // The 2026 design: an equal-width track on phones, a pill bar with counts from lg.
   pills: {
     list: "flex w-full gap-1 rounded-[14px] bg-haze p-1 lg:inline-flex lg:w-auto lg:gap-1.5 lg:rounded-full lg:border lg:border-line lg:bg-surface lg:p-[5px]",
-    tab: "flex h-[42px] flex-1 items-center justify-center gap-2 rounded-[11px] text-sm font-semibold whitespace-nowrap transition-colors lg:h-[46px] lg:flex-none lg:rounded-full lg:px-5 lg:text-[15px]",
+    tab: "flex h-[42px] flex-1 items-center justify-center gap-2 rounded-[11px] text-sm font-semibold whitespace-nowrap transition-colors lg:h-[46px] lg:flex-none lg:rounded-full lg:px-3.5 xl:px-5 xl:text-[15px]",
     active: "bg-primary text-white shadow-pill",
     idle: "text-primary hover:text-teal",
   },

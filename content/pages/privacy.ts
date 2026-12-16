@@ -8,7 +8,7 @@ export const privacyContent = {
     {
       heading: "What we collect",
       paragraphs: [
-        "When you request a quotation, submit a sourcing requirement or send us a message, we collect the details you enter in the form, such as your name, email address, phone number, organisation, delivery location and the ingredients you are interested in.",
+        "When you request a quotation, submit an enquiry or send us a message, we collect the details you enter in the form, such as your name, email address, phone number, organisation, delivery location and the ingredients you are interested in.",
         "Your requirements list is stored only in your own browser until you submit it.",
       ],
     },

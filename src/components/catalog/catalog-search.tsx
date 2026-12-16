@@ -89,7 +89,7 @@ export function CatalogSearch({
                 Try a different spelling, an INCI or a botanical name. {microcopy.noResultsBody}
               </p>
               <Link
-                href={`/custom-sourcing?q=${encodeURIComponent(deferred.trim())}`}
+                href={`/quote?q=${encodeURIComponent(deferred.trim())}`}
                 className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
               >
                 {microcopy.noResultsAction} <ArrowRight className="size-4" aria-hidden="true" />

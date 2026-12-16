@@ -9,7 +9,6 @@ import {
   catalogueLink,
   enquiryLink,
   type FooterItem,
-  footerCategoryLinks,
   footerCompany,
   footerLegal,
 } from "@/config/navigation";
@@ -53,9 +52,9 @@ export function SiteFooter() {
   const ingredients: FooterItem[] = [
     ...getCatalog().segments.map((segment) => ({
       label: segment.label,
-      href: footerCategoryLinks ? segmentHref(segment) : null,
+      href: segmentHref(segment),
     })),
-    { label: "Product catalogue", href: footerCategoryLinks ? catalogueLink.href : null },
+    { label: "Product catalogue", href: catalogueLink.href },
   ];
   const columns = [
     { title: "Ingredients", items: ingredients },
@@ -178,7 +177,7 @@ export function SiteFooter() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Icon name="map-pin" strokeWidth={1.75} className="size-[17px] text-teal" />
-                <span>{company.address.country}</span>
+                <span>{company.location.country}</span>
               </li>
             </ul>
             <Link
@@ -191,7 +190,7 @@ export function SiteFooter() {
             <SocialLinks />
           </div>
 
-          {/* Phones: certifications, GSTIN and social profiles close the footer. */}
+          {/* Phones: certifications and social profiles close the footer. */}
           <div className="lg:hidden">
             <div className="mt-5">{certifications}</div>
             <div className="mt-[22px] flex items-center justify-between">
@@ -206,7 +205,7 @@ export function SiteFooter() {
         <div className="relative mt-6 border-t border-divider pt-[18px] pb-7 text-[12.5px] leading-[1.7] font-medium text-ink-subtle lg:mt-14 lg:flex lg:h-16 lg:items-center lg:justify-between lg:py-0 lg:text-[13px] lg:leading-normal">
           <p>
             © <CopyrightYear /> {company.name}
-            <span className="lg:hidden"> · {company.address.country}</span>
+            <span className="lg:hidden"> · {company.location.country}</span>
             <span className="max-lg:hidden">. All rights reserved.</span>
           </p>
           <ul className="mt-1.5 flex gap-[18px] lg:mt-0 lg:gap-6">

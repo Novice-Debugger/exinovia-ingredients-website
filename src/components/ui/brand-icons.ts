@@ -45,6 +45,9 @@ export const brandIconPaths: Record<string, string> = {
   filter: "M4 5h16l-6 7.5V19l-4 2v-8.5z",
   search: "M4.5 11a6.5 6.5 0 1 0 13.0 0a6.5 6.5 0 1 0 -13.0 0M20 20l-4.4-4.4",
   chat: "M4 5h16v11H9.5L4 20zM8 9.5h8M8 12.5h5",
+  // Hero marker (phones and tablets)
+  "cosmetic-items":
+    "M6 9.5h5v10.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zM7.3 6.5h2.4v3H7.3zM8.5 6.5V4.5h3M13 14.5h7.5v4.5a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2zM12.5 12h8.5v2.5h-8.5z",
   refresh: "M20 11a8 8 0 0 0-14.6-4.6M4 13a8 8 0 0 0 14.6 4.6M5.4 2.8v3.6H9M18.6 21.2v-3.6H15",
   "map-pin":
     "M12 21s-6.5-6.2-6.5-11.5a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21zM9.7 9.5a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0",

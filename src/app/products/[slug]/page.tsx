@@ -37,7 +37,7 @@ export async function generateMetadata({
   const aka = product.aka?.length ? ` Also known as ${product.aka.slice(0, 3).join(", ")}.` : "";
   return pageMetadata({
     title: product.name,
-    description: `${product.name}${segment ? `, ${segment.name.toLowerCase()}` : ""} from ${company.name}, Vadodara. Request a quotation for customisable quantities.${aka}`,
+    description: `${product.name}${segment ? `, ${segment.name.toLowerCase()}` : ""} from ${company.name}, India. Request a quotation for customisable quantities.${aka}`,
     path: `/products/${product.slug}`,
   });
 }

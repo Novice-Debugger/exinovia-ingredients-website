@@ -7,7 +7,7 @@ export const microcopy = {
   searchHint: "Search by ingredient, INCI or botanical name.",
   noResultsTitle: "Looking for something beyond our catalogue?",
   noResultsBody:
-    "Share the ingredient and specification you require, and we will evaluate suitable sourcing options.",
+    "Share the ingredient and specification you require, and we will check availability for you.",
   noResultsAction: "Share Your Ingredient Requirements",
   quantityHelp:
     "Usually from 1 kg; smaller quantities are considered case by case. Leave blank if not finalised.",

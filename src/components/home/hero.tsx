@@ -6,6 +6,7 @@ import Link from "next/link";
 import { CertBadge } from "@/components/ui/cert-badge";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
+import { brandIconPaths } from "@/components/ui/brand-icons";
 import { Topo } from "@/components/ui/topo";
 import { getCatalog, type Segment } from "@/lib/catalog";
 import { segmentHref } from "@/lib/catalog/links";
@@ -14,8 +15,8 @@ import { cn } from "@/lib/utils";
 const copy = homeContent.hero;
 
 /**
- * The six places the hero tiles move through, clockwise (see `tile-step` in globals.css), and the
- * place each category's tile starts at, in catalogue order.
+ * The six places the category cards move through, clockwise (see `tile-step` in globals.css), and
+ * the place each category starts at, in catalogue order.
  */
 const PLACES = [
   [42, 34],
@@ -26,51 +27,40 @@ const PLACES = [
   [42, 252],
 ] as const;
 const START_PLACE = [0, 1, 5, 2, 4, 3];
-/** Seconds each tile spends on one place, including the move to the next. */
+/** Seconds each card spends on one place, including the move to the next. */
 const STEP = 3.2;
 
 export function HomeHero() {
-  const segments = getCatalog().segments;
-  const byId = new Map(segments.map((segment) => [segment.id, segment]));
-  const shortcuts = copy.shortcuts.map((id) => {
-    const segment = byId.get(id);
-    if (!segment) throw new Error(`content/pages/home.ts hero.shortcuts: no category "${id}"`);
-    return segment;
-  });
+  const { segments } = getCatalog();
 
   return (
-    // From `lg` the hero fills the screen below the header: the text column (zoomed by --s to fit)
-    // on the left and the navy tile panel (--panel wide, tiles zoomed by --t) on the right. Sizes
-    // and variables: `hero-scale` in globals.css.
-    <section className="relative flex min-h-[calc(100svh-61px)] flex-col hero-scale lg:h-(--hero-h) lg:min-h-0">
-      <div className="group/tiles absolute inset-y-0 right-0 hidden w-(--panel) flex-col items-center justify-center overflow-hidden rounded-bl-[48px] bg-navy-panel-wide lg:flex">
-        <Topo name="hero-panel" className="opacity-[0.12]" />
-        <div
-          aria-hidden="true"
-          className="absolute -top-40 -right-30 size-[520px] rounded-full bg-cyan-glow"
-        />
-        <div className="relative h-[776px] w-[596px] shrink-0 [zoom:var(--t)]">
-          {segments.map((segment, index) => (
-            <HeroTile key={segment.id} segment={segment} place={START_PLACE[index] ?? index} />
-          ))}
-        </div>
+    // From `lg` the hero fills the screen below the header: the text column (zoomed by --s) on the
+    // left and the blue panel of moving category cards (--panel wide, zoomed by --t) on the right.
+    // Variables: `hero-scale` in globals.css.
+    <div className="relative flex flex-col hero-scale lg:h-(--hero-h)">
+      {/* Phones and tablets: contour lines behind the text, fading out towards the panel. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[430px] mask-[linear-gradient(#000_80%,transparent_96%)] lg:hidden"
+      >
+        <div className="absolute inset-0 bg-[url(/patterns/hero-mobile.svg)] bg-cover bg-top-right sm:bg-[url(/patterns/hero.svg)]" />
+        <MobileMarker />
       </div>
 
       <Container size="wide" className="relative lg:flex lg:min-h-0 lg:flex-1">
         {/*
-         * From `lg` the column fills the hero's height and the width up to the panel (the reserve
-         * after it keeps the panel and gap clear). The spacers hold the design's gaps and shrink
-         * towards their minimum on shorter screens; the top and bottom ones also take any extra
-         * height, so the content stays centred.
+         * The column fills the hero's height and the width up to the panel (the reserve after it
+         * keeps the panel and gap clear). The spacers hold the design's gaps and shrink towards
+         * their minimum on shorter screens; the first and last also take any extra height.
          */}
         <div className="pt-6 lg:flex lg:min-w-0 lg:flex-1 lg:[zoom:var(--s)] lg:flex-col lg:pt-0">
-          <Spacer className="min-h-4 flex-[1_1_40px]" />
-          <h1 className="border-l-2 border-accent pl-2.5 font-sans text-[13px] leading-[1.35] font-semibold text-teal-text lg:flex lg:items-center lg:gap-2.5 lg:border-0 lg:pl-0 lg:text-(length:--hero-eyebrow) lg:leading-[1.2] lg:tracking-[0.02em]">
+          <Spacer className="min-h-7 flex-[1_1_38px]" />
+          <h1 className="border-l-2 border-accent pl-2.5 font-sans text-[13px] leading-[1.35] font-semibold text-teal-text lg:flex lg:items-center lg:gap-2.5 lg:border-0 lg:pl-0 lg:text-sm lg:leading-[1.2] lg:tracking-[0.02em]">
             <span aria-hidden="true" className="hidden h-0.5 w-6 shrink-0 bg-accent lg:block" />
             {copy.eyebrow}
           </h1>
-          <Spacer className="min-h-3.5 flex-[0_1_36px]" />
-          <p className="mt-3 font-display text-[32px] leading-[1.1] font-bold tracking-[-0.02em] whitespace-nowrap text-primary lg:mt-0 lg:text-(length:--hero-headline) lg:leading-[1.05]">
+          <Spacer className="min-h-5 flex-[0_1_35px]" />
+          <p className="mt-3 font-display text-[clamp(26px,8.2vw,32px)] leading-[1.1] font-bold tracking-[-0.02em] whitespace-nowrap text-primary lg:mt-0 lg:text-[64px] lg:leading-[1.05]">
             {copy.headline.map((line, index) => (
               <span key={line.accent}>
                 {index > 0 && <br />}
@@ -78,22 +68,17 @@ export function HomeHero() {
               </span>
             ))}
           </p>
-
-          <Spacer className="min-h-3.5 flex-[0_1_41px]" />
-          <p className="mt-4 text-[15px] leading-normal text-ink-muted lg:mt-0 lg:max-w-(--hero-intro-width) lg:text-(length:--hero-intro) lg:leading-[1.55]">
+          <Spacer className="min-h-6 flex-[0_1_39px]" />
+          <p className="mt-4 text-[15px] leading-normal text-ink-muted lg:mt-0 lg:max-w-[600px] lg:text-[17px] lg:leading-[1.55]">
             {copy.intro}
           </p>
-          <p className="mt-3 inline-flex items-center gap-[7px] rounded-full bg-ice py-1.5 pr-3 pl-[9px] text-[12.5px] font-semibold text-teal-text lg:hidden">
-            <Icon name="weight" strokeWidth={1.8} className="size-[15px] text-teal" />
-            {copy.mobileVolume}
-          </p>
-          <Spacer className="min-h-5 flex-[0_1_59px]" />
+          <Spacer className="min-h-7 flex-[0_1_58px]" />
 
           {/* Two search fields: the desktop one has a button and a longer placeholder. */}
           <Form
             action="/products"
             role="search"
-            className="mt-[18px] flex h-[54px] items-center gap-2.5 rounded-[14px] border border-divider bg-canvas px-4 shadow-[0_18px_36px_-22px_rgb(12_30_60/0.45)] focus-within:border-accent lg:hidden"
+            className="mt-5 flex h-[54px] items-center gap-2.5 rounded-[14px] border border-divider bg-canvas px-4 shadow-[0_18px_36px_-22px_rgb(12_30_60/0.45)] focus-within:border-accent lg:hidden"
           >
             <Icon name="search" strokeWidth={1.75} className="size-5 shrink-0 text-primary" />
             <input
@@ -108,7 +93,7 @@ export function HomeHero() {
           <Form
             action="/products"
             role="search"
-            className="flex items-center gap-3 rounded-2xl bg-canvas py-2 pr-2 pl-[22px] shadow-float focus-within:ring-2 focus-within:ring-accent max-lg:hidden"
+            className="flex items-center gap-3 rounded-2xl bg-canvas py-2 pr-2 pl-[22px] shadow-float focus-within:ring-2 focus-within:ring-accent max-lg:hidden lg:max-w-[600px]"
           >
             <Icon name="search" strokeWidth={1.75} className="size-[22px] shrink-0 text-primary" />
             <input
@@ -117,7 +102,7 @@ export function HomeHero() {
               enterKeyHint="search"
               aria-label="Search ingredients by name or INCI name"
               placeholder={copy.searchPlaceholder}
-              className="h-(--hero-input-h) min-w-0 flex-1 bg-transparent text-(length:--hero-input) text-ink outline-none placeholder:text-ink-subtle"
+              className="h-[52px] min-w-0 flex-1 bg-transparent text-[17px] text-ink outline-none placeholder:text-ink-subtle"
             />
             <button
               type="submit"
@@ -126,41 +111,19 @@ export function HomeHero() {
               {copy.searchButton}
             </button>
           </Form>
+          <Spacer className="min-h-7 flex-[0_1_94px]" />
 
-          <Spacer className="min-h-3 flex-[0_1_18px]" />
-          {/* The label and the chips wrap as one row, so narrower columns split them evenly. */}
-          <div className="flex flex-wrap items-center gap-2 max-lg:hidden">
-            <span className="mr-1.5 text-xs font-bold tracking-[0.14em] text-ink-subtle uppercase">
-              {copy.browseLabel}
-            </span>
-            <ul role="list" className="contents">
-              {shortcuts.map((segment) => (
-                <li key={segment.id}>
-                  <Link
-                    href={segmentHref(segment)}
-                    title={`View ${segment.shortLabel}`}
-                    className="inline-flex items-center gap-[7px] rounded-full border border-divider bg-canvas py-(--hero-chip-y) pr-(--hero-chip-r) pl-(--hero-chip-l) text-(length:--hero-chip) font-semibold text-primary shadow-[0_1px_2px_rgb(32_75_138/0.06)] transition-[border-color,background-color,box-shadow,translate] duration-200 hover:-translate-y-px hover:border-accent hover:bg-accent-soft/50 hover:shadow-[0_6px_14px_-8px_rgb(33_168_193/0.55)]"
-                  >
-                    <Icon name={segment.icon} className="size-4 text-teal" />
-                    {segment.shortLabel}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <Spacer className="min-h-5 flex-[0_1_44px]" />
-          {/* Desktop: the volume note and the certifications share a row under a divider. */}
-          <div className="lg:flex lg:flex-wrap lg:items-center lg:justify-between lg:gap-6 lg:border-t lg:border-line lg:pt-6">
-            <p className="text-(length:--hero-volume) leading-[1.55] text-ink-subtle max-lg:hidden">
-              {copy.volume.before} <b className="text-teal-text">{copy.volume.highlight}</b>{" "}
-              {copy.volume.after}
+          <div className="mt-5 border-t border-line pt-3.5 lg:mt-0 lg:pt-[18px]">
+            <p className="text-sm leading-[1.55] text-ink-subtle lg:text-[15px]">
+              <span className="lg:hidden">{copy.mobileVolumeBefore}</span>
+              <span className="max-lg:hidden">{copy.volume.before}</span>{" "}
+              <b className="text-teal-text">{copy.volume.highlight}</b> {copy.volume.after}
             </p>
-            <ul className="mt-[18px] flex items-center gap-2.5 lg:mt-0 lg:gap-7">
+            <ul className="mt-3 flex items-center gap-2.5 lg:mt-6 lg:gap-7">
               {company.certifications.map((cert, index) => (
                 <li
                   key={cert.name}
-                  className="flex flex-1 items-center gap-2.5 lg:flex-none lg:gap-7"
+                  className="flex flex-1 items-center gap-2.5 sm:flex-none lg:gap-7"
                 >
                   {index > 0 && (
                     <span aria-hidden="true" className="h-[30px] w-px bg-line lg:h-11" />
@@ -182,7 +145,7 @@ export function HomeHero() {
               ))}
             </ul>
           </div>
-          <Spacer className="min-h-4 flex-[1_1_40px]" />
+          <Spacer className="min-h-6 flex-[1_1_46px]" />
         </div>
         <div
           aria-hidden="true"
@@ -190,30 +153,33 @@ export function HomeHero() {
         />
       </Container>
 
-      {/* Phones and tablets: the categories follow the introduction on a navy panel. */}
+      {/* Phones and tablets: the category cards in a still grid below the text. */}
       <section
         aria-labelledby="hero-categories"
-        className="relative mt-6 flex-1 overflow-hidden rounded-t-[28px] bg-navy-panel px-5 pt-5 pb-7 sm:px-8 lg:hidden"
+        className="relative mt-6 overflow-hidden rounded-t-[28px] bg-navy-panel px-5 pt-6 pb-8 sm:px-8 lg:hidden"
       >
         <Topo name="hero-panel-mobile" className="opacity-10" />
         <div
           aria-hidden="true"
           className="absolute -top-[140px] -right-[140px] size-[360px] rounded-full bg-cyan-glow opacity-90"
         />
-        <div className="relative flex items-baseline justify-between">
-          <h2 id="hero-categories" className="font-display text-[17px] font-bold text-white">
+        <div className="relative flex items-center justify-between gap-4">
+          <h2 id="hero-categories" className="font-display text-lg font-bold text-white">
             {copy.categoriesTitle}
           </h2>
-          <Link href="/products" className="text-[13px] font-semibold text-cyan-light">
+          <Link
+            href="/products"
+            className="-my-3 shrink-0 py-3 text-sm font-semibold text-cyan-light focus-visible:outline-white"
+          >
             {copy.viewAll}
           </Link>
         </div>
-        <ul className="relative mt-3.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+        <ul role="list" className="relative mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
           {segments.map((segment) => (
             <li key={segment.id}>
               <Link
                 href={segmentHref(segment)}
-                className="flex min-h-16 items-center gap-2 rounded-[14px] border border-line bg-canvas py-2 pr-1.5 pl-2 shadow-[0_10px_22px_-18px_rgb(32_75_138/0.55)]"
+                className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-canvas shadow-tile focus-visible:outline-white"
               >
                 <Image
                   src={segment.image}
@@ -221,22 +187,37 @@ export function HomeHero() {
                   width={490}
                   height={224}
                   unoptimized
-                  className="size-11 shrink-0 rounded-[10px] object-cover"
+                  className="aspect-[490/224] w-full object-cover"
                 />
-                <span className="min-w-0 flex-1 font-display text-[13.5px] leading-[1.2] font-bold text-primary">
-                  {segment.shortLabel}
+                <span className="flex flex-col gap-1 px-3.5 py-3">
+                  <span className="font-display text-[15px] leading-[1.3] font-bold text-primary">
+                    {segment.shortLabel}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-teal-text">
+                    {copy.tileAction}{" "}
+                    <Icon name="arrow-right" strokeWidth={1.75} className="size-[13px]" />
+                  </span>
                 </span>
-                <Icon
-                  name="chevron-right"
-                  strokeWidth={2}
-                  className="size-3.5 shrink-0 text-teal"
-                />
               </Link>
             </li>
           ))}
         </ul>
       </section>
-    </section>
+
+      {/* Desktop: the category cards. They pause while the panel is hovered or focused. */}
+      <div className="group/tiles absolute inset-y-0 right-0 hidden w-(--panel) flex-col items-center justify-center overflow-hidden rounded-bl-[48px] bg-navy-panel-wide lg:flex">
+        <Topo name="hero-panel" className="opacity-12" />
+        <div
+          aria-hidden="true"
+          className="absolute -top-40 -right-30 size-[520px] rounded-full bg-cyan-glow"
+        />
+        <div className="relative h-[776px] w-[596px] shrink-0 [zoom:var(--t)]">
+          {segments.map((segment, index) => (
+            <HeroTile key={segment.id} segment={segment} place={START_PLACE[index] ?? index} />
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -266,13 +247,42 @@ function HeroTile({ segment, place }: { segment: Segment; place: number }) {
         className="h-28 w-full object-cover"
       />
       <span className="flex flex-col gap-1.5 px-[18px] py-3.5">
-        <span className="font-display text-[17px] font-bold text-primary">
+        {/* The card text stays readable when a short screen shrinks the cards. */}
+        <span className="font-display text-[max(17px,13px/var(--t))] leading-[1.4] font-bold text-primary">
           {segment.shortLabel}
         </span>
-        <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-teal-text">
+        <span className="inline-flex items-center gap-1.5 text-[max(13px,11px/var(--t))] leading-[1.4] font-semibold text-teal-text">
           {copy.tileAction} <Icon name="arrow-right" strokeWidth={1.75} className="size-[13px]" />
         </span>
       </span>
     </Link>
+  );
+}
+
+/** Phones and tablets: a single marker beside the headline's last line. */
+function MobileMarker() {
+  return (
+    <svg
+      viewBox="330 60 60 160"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="absolute top-[60px] right-0 h-40 w-[60px]"
+    >
+      <path
+        d="M354 118C354 90 374 80 394 70M354 162C354 190 378 196 394 204"
+        stroke="#9fc3e2"
+        strokeDasharray="3 5"
+        strokeWidth="1.1"
+      />
+      <circle cx="354" cy="140" r="22" fill="#fff" fillOpacity=".9" stroke="#bfe3ec" />
+      <circle cx="354" cy="140" r="16" className="fill-ice" />
+      <path
+        d={brandIconPaths["cosmetic-items"]}
+        transform="translate(345.5 131.5) scale(.7083)"
+        strokeWidth="2.03"
+        className="stroke-teal"
+      />
+    </svg>
   );
 }

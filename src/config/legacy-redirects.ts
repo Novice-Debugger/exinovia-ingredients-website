@@ -49,8 +49,13 @@ export function legacyCategoryRedirects(): Redirect[] {
 
 /**
  * Pages removed from the site, sent to the page that now covers them. Industries are shown on the
- * home page ("Industries we serve") and have no page of their own.
+ * home page ("Industries we serve") and have no page of their own; custom sourcing requests are made
+ * with the enquiry form.
  */
 export function retiredPageRedirects(): Redirect[] {
-  return [{ source: "/industries", destination: "/", permanent: true }];
+  return [
+    { source: "/industries", destination: "/", permanent: true },
+    { source: "/approach", destination: "/about", permanent: true },
+    { source: "/custom-sourcing", destination: "/quote", permanent: true },
+  ];
 }

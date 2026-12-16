@@ -14,26 +14,17 @@ export const homeContent = {
       { accent: "Empower", rest: "brands." },
     ],
     intro:
-      "Natural, functional and specialty ingredients for cosmetics, personal care, nutraceutical and pharma brands.",
-    // Category shortcuts under the search field (desktop), by category id, in the order shown.
-    browseLabel: "Browse",
-    shortcuts: [
-      "cosmetics-personal-care",
-      "nutraceuticals",
-      "essential-oils",
-      "herbal-extracts",
-      "vitamins",
-      "minerals",
-    ],
+      "Natural, functional and specialty ingredients for cosmetics, nutraceuticals and herbal formulations.",
     volume: {
       before: "Customised volumes, starting from",
       highlight: "1 kg",
       after: "for feasible ingredients.",
     },
-    mobileVolume: "From 1 kg for feasible ingredients",
+    mobileVolumeBefore: "Customised volumes from",
     searchPlaceholder: "Search by ingredient name or INCI name",
     mobileSearchPlaceholder: "Search ingredient or INCI name",
     searchButton: "Search",
+    // Category cards on the blue panel; the title and link above them show on phones and tablets.
     tileAction: "Explore",
     categoriesTitle: "Ingredients by category",
     viewAll: "View all",

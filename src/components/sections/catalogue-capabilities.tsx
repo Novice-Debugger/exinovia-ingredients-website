@@ -16,7 +16,7 @@ export function CatalogueCapabilities({ className }: { className?: string }) {
       >
         {eyebrow}
       </h2>
-      <ul className="mt-5 grid gap-4 @lg:grid-cols-2 @4xl:grid-cols-4">
+      <ul className="mt-5 grid gap-4 @lg:grid-cols-2 @4xl:grid-cols-3">
         {items.map((item) => (
           <li
             key={item.pillar}

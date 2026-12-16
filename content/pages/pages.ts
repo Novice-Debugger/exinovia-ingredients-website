@@ -6,7 +6,7 @@ export const pageContent = {
   about: {
     title: "About Exinovia Ingredients",
     description:
-      "A requirement-driven manufacturer and supplier of natural, functional and specialty ingredients, headquartered in Vadodara, Gujarat, India.",
+      "An India-based ingredient partner for natural, functional and specialty ingredients, from first batch to full scale.",
     // The page's two tabs; `id` is also the address that opens the tab (/about#our-story).
     tabs: {
       company: { id: "about-exinovia", label: "About Exinovia" },
@@ -20,46 +20,10 @@ export const pageContent = {
     philosophyEyebrow: "Business philosophy",
     manifestoEyebrow: "The Exinovia manifesto",
   },
-  approach: {
-    title: "How we work",
-    description:
-      "Requirement-driven ingredient manufacturing and supply: we understand your requirement first, then adapt ingredient, quantity and sourcing options around it.",
-    processTitle: "From enquiry to dependable supply",
-    differentiatorsTitle: "Three dimensions of flexibility",
-    lifecycleTitle: "Supporting every stage of development",
-    charterEyebrow: "Our promise to you",
-    charterTitle: "The Exinovia Customer Commitment Charter",
-  },
-  customSourcing: {
-    title: "Custom ingredient sourcing",
-    description:
-      "Explore ingredient possibilities beyond the catalogue. Share your requirement and we will evaluate suitable sourcing options.",
-    stepsTitle: "How custom sourcing works",
-    steps: [
-      {
-        title: "Share your requirement",
-        body: "Tell us the ingredient, specification, quantity and intended application.",
-      },
-      {
-        title: "Feasibility evaluation",
-        body: "We assess sourcing possibilities, specifications, availability and commercial feasibility.",
-      },
-      {
-        title: "Options and quotation",
-        body: "We communicate the available options, commercial terms and any relevant limitations.",
-      },
-      {
-        title: "Supply",
-        body: "Agreed requirements are fulfilled responsibly, with applicable documentation as agreed.",
-      },
-    ],
-    formTitle: "Submit a sourcing requirement",
-    formIntro: "The more detail you can share, the better we can evaluate suitable options.",
-  },
   contact: {
     title: "Connect with Exinovia",
     description:
-      "Discuss your ingredient requirements, request product information or explore custom sourcing.",
+      "Discuss your ingredient requirements, request product information or ask a question.",
     checklistTitle: "To help us prepare a quotation, please share:",
     formTitle: "Send us a message",
     formIntro:
@@ -140,13 +104,6 @@ export const pageContent = {
           link: { label: "Submit Your Requirements", href: "/quote" },
         },
         {
-          icon: "custom-sourcing",
-          pillar: "Custom ingredient sourcing",
-          headline: "Beyond what is listed.",
-          body: "Share specific requirements for ingredients or specifications that are not in the catalogue.",
-          link: { label: "Explore Custom Sourcing", href: "/custom-sourcing" },
-        },
-        {
           icon: "consolidation",
           pillar: "Consolidated procurement",
           headline: "Multiple ingredients. One coordinated enquiry.",
@@ -158,16 +115,26 @@ export const pageContent = {
           pillar: "From development to scale",
           headline: "From exploration to commercial progression.",
           body: "Development requirements today, commercial-scale supply as your requirements evolve.",
-          link: { label: "Learn How We Work", href: "/approach" },
+          link: { label: "About Exinovia", href: "/about" },
         },
       ],
     },
     segmentListing: { title: "All {segment}" },
     sourcingInvite: {
       title: "Requirement not listed?",
-      body: "Explore ingredient possibilities beyond the catalogue. Share the ingredient, specification and quantity, and we will evaluate suitable sourcing options.",
-      primary: { label: "Explore Custom Sourcing", href: "/custom-sourcing" },
-      secondary: { label: "Submit Your Requirements", href: "/quote" },
+      body: "Our catalogue keeps growing. Share the ingredient, specification and quantity, and we will check availability for you.",
+      primary: { label: "Send an enquiry", href: "/quote" },
+      secondary: { label: "Browse the catalogue", href: "/products" },
+    },
+  },
+  // Shown at /blogs until the first articles are published.
+  articles: {
+    title: "Blogs & Articles",
+    description:
+      "Easy-to-read articles on cosmetic, herbal and nutraceutical ingredients: what they are, how they are commonly used and what to check when you buy them.",
+    comingSoon: {
+      title: "Our first articles are on their way",
+      body: "Until then, browse the catalogue or ask our team about an ingredient.",
     },
   },
   products: {

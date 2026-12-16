@@ -1,7 +1,7 @@
 import { brand } from "@content/brand";
 import { company } from "@content/company";
 import { pageContent } from "@content/pages/pages";
-import { CircleCheck, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { CircleCheck, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { EnquiryForm } from "@/components/enquiry/enquiry-form";
@@ -14,7 +14,7 @@ const copy = pageContent.contact;
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
-  description: `Connect with ${company.name} in ${company.address.city} by phone, WhatsApp Business or email to discuss your ingredient requirements.`,
+  description: `Connect with ${company.name} by phone, WhatsApp Business or email to discuss your ingredient requirements.`,
   path: "/contact",
 });
 
@@ -41,7 +41,7 @@ function ContactItem({
 }
 
 export default function ContactPage() {
-  const { contact, address, businessHours, mapEmbedUrl, registration } = company;
+  const { contact, location } = company;
   return (
     <>
       <PageHeader
@@ -77,24 +77,9 @@ export default function ContactPage() {
                 {contact.email}
               </a>
             </ContactItem>
-            <ContactItem icon={<MapPin className="size-5" aria-hidden="true" />} label="Address">
-              <address className="not-italic">
-                {address.lines.map((line) => (
-                  <span key={line} className="block">
-                    {line}
-                  </span>
-                ))}
-                {address.city}, {address.region} {address.postalCode}, {address.country}
-              </address>
-              {registration.gstin && (
-                <p className="mt-2 text-sm text-ink-muted">GSTIN: {registration.gstin}</p>
-              )}
+            <ContactItem icon={<MapPin className="size-5" aria-hidden="true" />} label="Location">
+              {location.country}
             </ContactItem>
-            {businessHours && (
-              <ContactItem icon={<Clock className="size-5" aria-hidden="true" />} label="Hours">
-                {businessHours}
-              </ContactItem>
-            )}
           </ul>
 
           <div className="mt-10 rounded-card bg-surface p-6">
@@ -108,16 +93,6 @@ export default function ContactPage() {
               ))}
             </ul>
           </div>
-
-          {mapEmbedUrl && (
-            <iframe
-              title={`Map showing ${company.name}`}
-              src={mapEmbedUrl}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="mt-10 aspect-[4/3] w-full rounded-card border border-line"
-            />
-          )}
         </div>
         <div className="self-start rounded-card border border-line p-6 shadow-card sm:p-8">
           <h2 className="text-xl font-bold text-ink">{copy.formTitle}</h2>

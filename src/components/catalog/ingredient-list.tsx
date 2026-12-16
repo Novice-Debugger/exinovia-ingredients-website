@@ -133,7 +133,7 @@ export function IngredientList({
           )}{" "}
           Looking for something beyond our catalogue?{" "}
           <Link
-            href={query ? `/custom-sourcing?q=${encodeURIComponent(query)}` : "/custom-sourcing"}
+            href={query ? `/quote?q=${encodeURIComponent(query)}` : "/quote"}
             className="font-semibold text-primary underline"
           >
             Share your ingredient requirements

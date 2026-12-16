@@ -10,8 +10,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Frequently asked questions",
-  description:
-    "Quantities, packaging, quotations, custom sourcing, documentation, payment and delivery.",
+  description: "Quantities, quotations, availability, documentation, payment and delivery.",
   path: "/faq",
 });
 

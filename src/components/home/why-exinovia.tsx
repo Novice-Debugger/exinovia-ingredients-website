@@ -123,7 +123,7 @@ function CardDetail({ detail }: { detail: (typeof copy.cards)[number]["detail"] 
     ) : (
       <p className="inline-flex items-center gap-2 text-[13px] font-semibold text-primary">
         <Icon name="map-pin" className="size-[18px] text-teal" />
-        {company.address.country}
+        {company.location.country}
       </p>
     );
   // Phones show the reason only; the details join from md.

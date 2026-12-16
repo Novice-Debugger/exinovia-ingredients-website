@@ -30,7 +30,7 @@ export function pageMetadata({
 }
 
 export function organizationJsonLd() {
-  const { address, contact, registration } = company;
+  const { location, contact } = company;
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -41,15 +41,7 @@ export function organizationJsonLd() {
     slogan: brand.tagline.text,
     email: contact.email,
     telephone: contact.phone,
-    ...(registration.gstin ? { taxID: registration.gstin } : {}),
     ...(company.social.length > 0 ? { sameAs: company.social.map((profile) => profile.href) } : {}),
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: address.lines.join(", "),
-      addressLocality: address.city,
-      addressRegion: address.region,
-      postalCode: address.postalCode,
-      addressCountry: address.countryCode,
-    },
+    address: { "@type": "PostalAddress", addressCountry: location.countryCode },
   };
 }
