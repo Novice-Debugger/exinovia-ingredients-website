@@ -2,7 +2,7 @@ import { pageContent } from "@content/pages/pages";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { EnquiryForm } from "@/components/enquiry/enquiry-form";
-import { RequirementsFormFromUrl } from "@/components/enquiry/prefilled-forms";
+import { RequirementsForm } from "@/components/enquiry/prefilled-forms";
 import { PageHeader } from "@/components/layout/page-header";
 import { CatalogueNotice } from "@/components/sections/catalogue-notice";
 import { Container } from "@/components/ui/container";
@@ -30,7 +30,7 @@ export default function SubmitRequirementsPage() {
         <div className="rounded-card border border-line bg-canvas p-5 shadow-card sm:p-8">
           <h2 className="mb-6 text-xl font-bold text-ink">{copy.formTitle}</h2>
           <Suspense fallback={<EnquiryForm kind="requirements" catalogue={catalogue} />}>
-            <RequirementsFormFromUrl catalogue={catalogue} />
+            <RequirementsForm catalogue={catalogue} />
           </Suspense>
         </div>
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">

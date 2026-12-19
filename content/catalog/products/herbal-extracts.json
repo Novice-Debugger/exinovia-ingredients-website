@@ -3,458 +3,2367 @@
   "products": [
     {
       "slug": "aloe-extract-100x-200x-dried",
-      "name": "Aloe Extract 100X / 200X Dried"
+      "name": "Aloe Extract 100X / 200X Dried",
+      "inci": "Aloe Barbadensis Leaf Juice Powder",
+      "cas": "85507-69-3",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "nutraceuticals-and-supplements",
+        "ayurvedic-and-herbal",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Aloe juices and drinks",
+        "face creams",
+        "gels",
+        "shampoos",
+        "capsules"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white to beige powder"
+        },
+        {
+          "label": "Description",
+          "value": "100:1 or 200:1 concentrate"
+        },
+        {
+          "label": "Polysaccharides",
+          "value": "≥10%"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤8%"
+        },
+        {
+          "label": "Aloin",
+          "value": "≤0.1 ppm (decolourised)"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "natural-vitamin-e-oil",
+        "green-tea-extract-45-70-95-polyphenols",
+        "xanthan-gum",
+        "hyaluronic-acid-non-animal"
+      ],
+      "alsoUsedWith": [
+        "cucumber extract"
+      ]
     },
     {
       "slug": "aloe-leaf-powder",
-      "name": "Aloe Leaf Powder"
+      "name": "Aloe Leaf Powder",
+      "inci": "Aloe Barbadensis Leaf Powder",
+      "cas": "85507-69-3",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "ayurvedic-and-herbal",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Face packs",
+        "hair masks",
+        "herbal powders",
+        "capsules",
+        "bath powders",
+        "scrubs"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Green to brownish powder"
+        },
+        {
+          "label": "Mesh size",
+          "value": "60–80"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤10%"
+        },
+        {
+          "label": "Ash",
+          "value": "≤15%"
+        }
+      ],
+      "formulatedWith": [
+        "fuller-s-earth-multani-mitti"
+      ],
+      "alsoUsedWith": [
+        "sandalwood powder",
+        "neem powder",
+        "turmeric",
+        "rose petal powder",
+        "honey"
+      ]
     },
     {
       "slug": "amla-extract-40-50",
       "name": "Amla Extract (40%, 50%)",
-      "attributes": {
-        "inci": "Emblica Officinalis Fruit Extract"
-      }
-    },
-    {
-      "slug": "amla-oil",
-      "name": "Amla Oil"
+      "inci": "Emblica Officinalis Fruit Extract",
+      "form": "Powder",
+      "industries": [
+        "ayurvedic-and-herbal",
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Chyawanprash",
+        "hair oils and shampoos",
+        "juices",
+        "vitamin C tablets"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Tannins",
+          "value": "40% or 50% (titration)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "80"
+        },
+        {
+          "label": "Total ash",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "ascorbic-acid-vitamin-c",
+        "haritaki-extract-30-tannins",
+        "baheda-extract-30-tannins",
+        "ashwagandha-extract",
+        "tulsi-extract-2-5"
+      ],
+      "alsoUsedWith": [
+        "bhringraj",
+        "reetha"
+      ]
     },
     {
       "slug": "arjuna-extract-30-tannins",
       "name": "Arjuna Extract (30% Tannins)",
-      "attributes": {
-        "inci": "Terminalia Arjuna Bark Extract"
-      }
+      "inci": "Terminalia Arjuna Bark Extract",
+      "form": "Powder",
+      "industries": [
+        "ayurvedic-and-herbal",
+        "nutraceuticals-and-supplements",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Ayurvedic tablets (Arjunarishta)",
+        "capsules",
+        "herbal teas"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Reddish-brown powder"
+        },
+        {
+          "label": "Tannins",
+          "value": "≥30% (titration)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "80"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "Within limits"
+        }
+      ],
+      "formulatedWith": [
+        "ashwagandha-extract",
+        "coenzyme-q10-98"
+      ],
+      "alsoUsedWith": [
+        "guggul",
+        "garlic extract",
+        "hawthorn"
+      ]
     },
     {
       "slug": "ashwagandha-extract",
-      "name": "Ashwagandha Extract"
-    },
-    {
-      "slug": "ashwagandha-oil",
-      "name": "Ashwagandha Oil"
+      "name": "Ashwagandha Extract",
+      "inci": "Withania Somnifera Root Extract",
+      "cas": "90147-43-6",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "ayurvedic-and-herbal",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Sports nutrition",
+        "ayurvedic tablets",
+        "energy drinks"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Withanolides",
+          "value": "1.5–5% (HPLC)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "80"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "Within limits"
+        }
+      ],
+      "formulatedWith": [
+        "tulsi-extract-2-5",
+        "piperine-98-powder"
+      ],
+      "alsoUsedWith": [
+        "brahmi",
+        "shatavari",
+        "magnesium",
+        "L-theanine"
+      ]
     },
     {
       "slug": "baheda-extract-30-tannins",
       "name": "Baheda Extract (30% Tannins)",
-      "attributes": {
-        "inci": "Terminalia Bellerica Fruit Extract"
-      }
+      "inci": "Terminalia Bellerica Fruit Extract",
+      "form": "Powder",
+      "industries": [
+        "ayurvedic-and-herbal",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Triphala",
+        "hair care herbal blends"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Tannins",
+          "value": "≥30% (titration)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "80"
+        }
+      ],
+      "formulatedWith": [
+        "amla-extract-40-50",
+        "haritaki-extract-30-tannins",
+        "trikatu-extract",
+        "licorice-extract",
+        "tulsi-extract-2-5"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "beetroot-extract-5-nitrate",
       "name": "Beetroot Extract (5% Nitrate)",
-      "attributes": {
-        "inci": "Beta Vulgaris Root Extract"
-      }
-    },
-    {
-      "slug": "bhringraj-oil",
-      "name": "Bhringraj Oil"
+      "inci": "Beta Vulgaris Root Extract",
+      "cas": "89957-89-1",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Sports pre-workouts",
+        "beetroot juices",
+        "food colouring"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Red-purple powder"
+        },
+        {
+          "label": "Nitrate",
+          "value": "≥5%"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤6%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "80"
+        }
+      ],
+      "formulatedWith": [
+        "l-arginine",
+        "natural-caffeine-98",
+        "ascorbic-acid-vitamin-c"
+      ],
+      "alsoUsedWith": [
+        "L-citrulline",
+        "beta-alanine"
+      ]
     },
     {
       "slug": "bitter-melon-extract-2",
       "name": "Bitter Melon Extract (2%)",
-      "attributes": {
-        "inci": "Momordica Charantia Fruit Extract"
-      }
+      "inci": "Momordica Charantia Fruit Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Ayurvedic tablets",
+        "herbal teas"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown-yellow powder"
+        },
+        {
+          "label": "Bitter principles",
+          "value": "≥2% (charantin)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "80"
+        }
+      ],
+      "formulatedWith": [
+        "gymnema-sylvestre-extract-25-75",
+        "fenugreek-extract"
+      ],
+      "alsoUsedWith": [
+        "cinnamon",
+        "jamun",
+        "chromium"
+      ]
     },
     {
       "slug": "black-pepper-extract-95-piperine",
       "name": "Black Pepper Extract (95% Piperine)",
-      "attributes": {
-        "inci": "Piper Nigrum Fruit Extract or Piperine; confirm composition"
-      }
-    },
-    {
-      "slug": "black-pepper-oleoresin",
-      "name": "Black Pepper Oleoresin"
-    },
-    {
-      "slug": "black-pepper-oleoresin-oil",
-      "name": "Black Pepper Oleoresin / Oil",
-      "attributes": {
-        "inci": "Piper Nigrum Fruit Extract / Piper Nigrum Fruit Oil"
-      }
-    },
-    {
-      "slug": "brahmi-oil",
-      "name": "Brahmi Oil"
-    },
-    {
-      "slug": "calendula-oil",
-      "name": "Calendula Oil"
-    },
-    {
-      "slug": "capsicum-oleoresin",
-      "name": "Capsicum Oleoresin"
-    },
-    {
-      "slug": "cardamom-oleoresin",
-      "name": "Cardamom Oleoresin"
-    },
-    {
-      "slug": "cinnamon-oil-oleoresin",
-      "name": "Cinnamon Oil / Oleoresin"
+      "cas": "94-62-2",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "pharmaceuticals",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Curcumin formulas",
+        "flavour"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow crystalline powder"
+        },
+        {
+          "label": "Piperine",
+          "value": "≥95% (HPLC)"
+        },
+        {
+          "label": "Melting point",
+          "value": "128–131 °C"
+        }
+      ],
+      "formulatedWith": [
+        "curcumin-95",
+        "coenzyme-q10-98",
+        "resveratrol-98",
+        "ashwagandha-extract"
+      ],
+      "alsoUsedWith": [
+        "vitamin B12"
+      ]
     },
     {
       "slug": "cocoa-extract-10",
-      "name": "Cocoa Extract (10%)"
-    },
-    {
-      "slug": "cumin-oil-oleoresin",
-      "name": "Cumin Oil / Oleoresin",
-      "attributes": {
-        "inci": "Cuminum Cyminum Seed Oil / Seed Extract"
-      }
+      "name": "Cocoa Extract (10%)",
+      "inci": "Theobroma Cacao Extract",
+      "cas": "84649-99-0",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Antioxidant supplements",
+        "beverages",
+        "anti-ageing creams",
+        "sports nutrition"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Polyphenols",
+          "value": "10% (UV) or theobromine per grade"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "green-tea-extract-45-70-95-polyphenols",
+        "natural-caffeine-98",
+        "resveratrol-98",
+        "ascorbic-acid-vitamin-c"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "curcumin-95-curcuminoids",
       "name": "Curcumin – 95% curcuminoids",
-      "attributes": {
-        "inci": "Curcumin (if isolated); botanical extract/carriers as applicable"
-      }
+      "cas": "458-37-7",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Supplements",
+        "beverages",
+        "food colour",
+        "skin brightening creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Orange-yellow powder"
+        },
+        {
+          "label": "Curcuminoids",
+          "value": "95% (HPLC)"
+        },
+        {
+          "label": "Loss on drying",
+          "value": "≤2%"
+        }
+      ],
+      "formulatedWith": [
+        "piperine-98-powder",
+        "ginger-extract",
+        "ascorbic-acid-vitamin-c"
+      ],
+      "alsoUsedWith": [
+        "boswellia"
+      ]
     },
     {
       "slug": "curcumin-95",
       "name": "Curcumin 95%",
-      "attributes": {
-        "inci": "Curcumin or Curcuma Longa Root Extract; confirm composition"
-      }
+      "cas": "458-37-7",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Turmeric capsules",
+        "golden milk",
+        "food colour",
+        "creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Orange-yellow powder"
+        },
+        {
+          "label": "Total curcuminoids",
+          "value": "≥95% (HPLC)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤2%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "80"
+        }
+      ],
+      "formulatedWith": [
+        "piperine-98-powder",
+        "ginger-extract"
+      ],
+      "alsoUsedWith": [
+        "boswellia",
+        "omega-3",
+        "vitamin D3"
+      ]
     },
     {
       "slug": "fenugreek-extract",
       "name": "Fenugreek Extract",
-      "attributes": {
-        "inci": "Trigonella Foenum-Graecum Seed Extract"
-      }
+      "inci": "Trigonella Foenum-Graecum Seed Extract",
+      "cas": "84625-40-1",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "ayurvedic-and-herbal",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Hair care",
+        "sports nutrition"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Saponins",
+          "value": "50% or furostanolic saponins per grade"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "gymnema-sylvestre-extract-25-75",
+        "bitter-melon-extract-2",
+        "ashwagandha-extract"
+      ],
+      "alsoUsedWith": [
+        "cinnamon",
+        "chromium"
+      ]
     },
     {
       "slug": "garcinia-cambogia-extract",
       "name": "Garcinia Cambogia Extract",
-      "attributes": {
-        "inci": "Garcinia Cambogia Fruit Extract"
-      }
+      "inci": "Garcinia Cambogia Fruit Extract",
+      "cas": "90045-23-1",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Sports nutrition"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white to light brown powder"
+        },
+        {
+          "label": "HCA",
+          "value": "50–60% (HPLC)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤8%"
+        }
+      ],
+      "formulatedWith": [
+        "green-coffee-bean-extract",
+        "green-tea-extract-45-70-95-polyphenols"
+      ],
+      "alsoUsedWith": [
+        "chromium",
+        "L-carnitine"
+      ]
     },
     {
       "slug": "giloy-extract-5",
       "name": "Giloy Extract (5%)",
-      "attributes": {
-        "inci": "Tinospora Cordifolia Extract"
-      }
+      "inci": "Tinospora Cordifolia Extract",
+      "form": "Powder",
+      "industries": [
+        "ayurvedic-and-herbal",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Ayurvedic tablets",
+        "juices"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Bitters",
+          "value": "5% (gravimetric)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "80"
+        }
+      ],
+      "formulatedWith": [
+        "tulsi-extract-2-5",
+        "amla-extract-40-50",
+        "ashwagandha-extract"
+      ],
+      "alsoUsedWith": [
+        "turmeric",
+        "neem"
+      ]
     },
     {
       "slug": "ginger-extract",
       "name": "Ginger Extract",
-      "attributes": {
-        "inci": "Zingiber Officinale Root Extract"
-      }
-    },
-    {
-      "slug": "ginger-extract-oleoresin-oil",
-      "name": "Ginger Extract / Oleoresin / Oil",
-      "attributes": {
-        "inci": "Zingiber Officinale Root Extract / Zingiber Officinale Root Oil"
-      }
-    },
-    {
-      "slug": "ginger-oleoresin",
-      "name": "Ginger Oleoresin"
+      "inci": "Zingiber Officinale Root Extract",
+      "cas": "84696-15-1",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "ayurvedic-and-herbal",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Beverages"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Gingerols",
+          "value": "5% (HPLC)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "80"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "turmeric",
+        "black pepper",
+        "honey",
+        "lemon",
+        "boswellia"
+      ]
     },
     {
       "slug": "gingerol-up-to-40-oleoresin-and-25-grade",
-      "name": "Gingerol – Up to 40% oleoresin and 25% grade"
+      "name": "Gingerol – Up to 40% oleoresin and 25% grade",
+      "inci": "Gingerol / Zingiber Officinale (Ginger) Root Extract",
+      "cas": "23513-14-6",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Supplements",
+        "beverages"
+      ],
+      "specifications": [
+        {
+          "label": "Gingerols",
+          "value": "Up to 25% (powder) or 40% (oleoresin) by HPLC"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "turmeric",
+        "black pepper",
+        "honey",
+        "lemon"
+      ]
     },
     {
       "slug": "ginkgo-biloba-24",
       "name": "Ginkgo Biloba (24%)",
-      "attributes": {
-        "inci": "Ginkgo Biloba Leaf Extract"
-      }
+      "inci": "Ginkgo Biloba Leaf Extract",
+      "cas": "90045-36-6",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "pharmaceuticals"
+      ],
+      "uses": [],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow-brown powder"
+        },
+        {
+          "label": "Flavone glycosides",
+          "value": "≥24%"
+        },
+        {
+          "label": "Terpene lactones",
+          "value": "≥6%"
+        },
+        {
+          "label": "Ginkgolic acids",
+          "value": "≤5 ppm"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "bacopa",
+        "phosphatidylserine",
+        "vitamin B12",
+        "omega-3"
+      ]
     },
     {
       "slug": "ginkgo-biloba-extract-24",
       "name": "Ginkgo Biloba Extract (24%)",
-      "attributes": {
-        "inci": "Ginkgo Biloba Leaf Extract"
-      }
+      "inci": "Ginkgo Biloba Leaf Extract",
+      "cas": "90045-36-6",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "pharmaceuticals"
+      ],
+      "uses": [],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow-brown powder"
+        },
+        {
+          "label": "Flavone glycosides",
+          "value": "≥24%"
+        },
+        {
+          "label": "Terpene lactones",
+          "value": "≥6%"
+        },
+        {
+          "label": "Ginkgolic acids",
+          "value": "≤5 ppm"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "bacopa",
+        "phosphatidylserine",
+        "vitamin B12",
+        "omega-3"
+      ]
     },
     {
       "slug": "ginseng-extract-30",
-      "name": "Ginseng Extract (30%)"
+      "name": "Ginseng Extract (30%)",
+      "inci": "Panax Ginseng Root Extract",
+      "cas": "84650-12-4",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Skincare"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Light yellow powder"
+        },
+        {
+          "label": "Ginsenosides",
+          "value": "30% (UV) or per HPLC grade"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "ashwagandha-extract",
+        "natural-caffeine-98"
+      ],
+      "alsoUsedWith": [
+        "maca",
+        "vitamin B complex"
+      ]
     },
     {
       "slug": "grape-seed-extract-95-proanthocyanidins",
       "name": "Grape Seed Extract (95% Proanthocyanidins)",
-      "attributes": {
-        "inci": "Vitis Vinifera Seed Extract"
-      }
+      "inci": "Vitis Vinifera Seed Extract",
+      "cas": "84929-27-1",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Antioxidant capsules",
+        "anti-ageing creams",
+        "beverages"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Reddish-brown powder"
+        },
+        {
+          "label": "Proanthocyanidins",
+          "value": "≥95% (UV)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "ascorbic-acid-vitamin-c",
+        "resveratrol-98",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "pine bark"
+      ]
     },
     {
       "slug": "grape-seed-extract-95",
       "name": "Grape Seed Extract (95%)",
-      "attributes": {
-        "inci": "Vitis Vinifera Seed Extract"
-      }
+      "inci": "Vitis Vinifera Seed Extract",
+      "cas": "84929-27-1",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Antioxidant capsules",
+        "skin supplements",
+        "beverages"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Reddish-brown powder"
+        },
+        {
+          "label": "Proanthocyanidins",
+          "value": "≥95% (UV)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "ascorbic-acid-vitamin-c",
+        "resveratrol-98",
+        "natural-vitamin-e-oil",
+        "lutein-up-to-40-oil-20-powder"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "green-coffee-bean-extract",
-      "name": "Green Coffee Bean Extract"
+      "name": "Green Coffee Bean Extract",
+      "inci": "Coffea Arabica Seed Extract",
+      "cas": "84650-00-0",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Beverages"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Light brown powder"
+        },
+        {
+          "label": "Chlorogenic acids",
+          "value": "45–50% (HPLC)"
+        },
+        {
+          "label": "Caffeine",
+          "value": "≤2%"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "garcinia-cambogia-extract",
+        "green-tea-extract-45-70-95-polyphenols"
+      ],
+      "alsoUsedWith": [
+        "L-carnitine",
+        "chromium"
+      ]
     },
     {
       "slug": "green-coffee-bean-extract-50",
-      "name": "Green Coffee Bean Extract (50%)"
+      "name": "Green Coffee Bean Extract (50%)",
+      "inci": "Coffea Arabica Seed Extract",
+      "cas": "84650-00-0",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Beverages"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Light brown powder"
+        },
+        {
+          "label": "Chlorogenic acids",
+          "value": "≥50% (HPLC)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "garcinia-cambogia-extract",
+        "green-tea-extract-45-70-95-polyphenols"
+      ],
+      "alsoUsedWith": [
+        "L-carnitine",
+        "chromium"
+      ]
     },
     {
       "slug": "green-tea-extract-45-70-95-polyphenols",
       "name": "Green Tea Extract (45%, 70%, 95% Polyphenols)",
-      "attributes": {
-        "inci": "Camellia Sinensis Leaf Extract"
-      }
+      "inci": "Camellia Sinensis Leaf Extract",
+      "cas": "84650-60-2",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Antioxidant capsules",
+        "anti-ageing creams",
+        "beverages"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Polyphenols",
+          "value": "45/70/95% (UV)"
+        },
+        {
+          "label": "EGCG",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "natural-caffeine-98",
+        "ascorbic-acid-vitamin-c",
+        "garcinia-cambogia-extract",
+        "niacinamide-vitamin-b3"
+      ],
+      "alsoUsedWith": [
+        "L-theanine"
+      ]
     },
     {
       "slug": "griffonia-seed-extract-95-5-htp",
-      "name": "Griffonia Seed Extract (95% 5-HTP)"
+      "name": "Griffonia Seed Extract (95% 5-HTP)",
+      "inci": "Griffonia Simplicifolia Seed Extract",
+      "cas": "56-69-9",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white to beige powder"
+        },
+        {
+          "label": "5-HTP",
+          "value": "≥95% (HPLC)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "magnesium",
+        "vitamin B6",
+        "L-theanine",
+        "melatonin"
+      ]
     },
     {
       "slug": "griffonia-simplicifolia-extract-98-5-htp",
       "name": "Griffonia Simplicifolia Extract (98% 5-HTP)",
-      "attributes": {
-        "inci": "Griffonia Simplicifolia Seed Extract"
-      }
+      "inci": "Griffonia Simplicifolia Seed Extract",
+      "cas": "56-69-9",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Capsules",
+        "tablets"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White to off-white powder"
+        },
+        {
+          "label": "5-HTP",
+          "value": "≥98% (HPLC)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤1%"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "magnesium",
+        "vitamin B6",
+        "L-theanine",
+        "melatonin"
+      ]
     },
     {
       "slug": "guarana-extract-22",
       "name": "Guarana Extract (22%)",
-      "attributes": {
-        "inci": "Paullinia Cupana Seed Extract"
-      }
+      "inci": "Paullinia Cupana Seed Extract",
+      "cas": "84929-28-2",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Energy drinks",
+        "pre-workouts"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Caffeine",
+          "value": "≥22% (HPLC)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "natural-caffeine-98",
+        "ginseng-extract-30",
+        "green-tea-extract-45-70-95-polyphenols"
+      ],
+      "alsoUsedWith": [
+        "taurine",
+        "vitamin B"
+      ]
     },
     {
       "slug": "gymnema-sylvestre-extract-25-75",
       "name": "Gymnema Sylvestre Extract (25%, 75%)",
-      "attributes": {
-        "inci": "Gymnema Sylvestre Leaf Extract"
-      }
+      "inci": "Gymnema Sylvestre Leaf Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Ayurvedic tablets",
+        "herbal teas"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Gymnemic acids",
+          "value": "25% or 75% (gravimetric)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "bitter-melon-extract-2",
+        "fenugreek-extract"
+      ],
+      "alsoUsedWith": [
+        "cinnamon",
+        "chromium",
+        "jamun"
+      ]
     },
     {
       "slug": "haritaki-extract-30-tannins",
       "name": "Haritaki Extract (30% Tannins)",
-      "attributes": {
-        "inci": "Terminalia Chebula Fruit Extract"
-      }
-    },
-    {
-      "slug": "jasmine-absolute",
-      "name": "Jasmine Absolute"
+      "inci": "Terminalia Chebula Fruit Extract",
+      "form": "Powder",
+      "industries": [
+        "ayurvedic-and-herbal",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Triphala",
+        "oral care",
+        "hair care"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Tannins",
+          "value": "≥30% (titration)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "80"
+        }
+      ],
+      "formulatedWith": [
+        "amla-extract-40-50",
+        "baheda-extract-30-tannins",
+        "licorice-extract",
+        "tulsi-extract-2-5"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "lemon-peel-powder",
       "name": "Lemon Peel Powder",
-      "attributes": {
-        "inci": "Citrus Limon (Lemon) Peel Powder"
-      }
+      "inci": "Citrus Limon (Lemon) Peel Powder",
+      "cas": "84929-31-7",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Face packs",
+        "scrubs",
+        "tea blends",
+        "ubtans"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Light yellow powder"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤8%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "80"
+        }
+      ],
+      "formulatedWith": [
+        "fuller-s-earth-multani-mitti",
+        "orange-peel-powder"
+      ],
+      "alsoUsedWith": [
+        "sandalwood",
+        "turmeric"
+      ]
     },
     {
       "slug": "licorice-extract",
       "name": "Licorice Extract",
-      "attributes": {
-        "inci": "Glycyrrhiza Glabra Root Extract"
-      }
+      "inci": "Glycyrrhiza Glabra Root Extract",
+      "cas": "84775-66-6",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care",
+        "ayurvedic-and-herbal",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Throat lozenges",
+        "brightening creams",
+        "sweeteners"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Glycyrrhizic acid",
+          "value": "10–25% (HPLC)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "ginger-extract",
+        "tulsi-extract-2-5",
+        "niacinamide-vitamin-b3"
+      ],
+      "alsoUsedWith": [
+        "glycyrrhizin",
+        "honey"
+      ]
     },
     {
       "slug": "licorice-powder",
-      "name": "Licorice Powder"
+      "name": "Licorice Powder",
+      "inci": "Glycyrrhiza Glabra (Licorice) Root Powder",
+      "cas": "84775-66-6",
+      "form": "Powder",
+      "industries": [
+        "ayurvedic-and-herbal",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Ayurvedic powders",
+        "face packs",
+        "herbal teas"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow-brown powder"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤8%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "80"
+        }
+      ],
+      "formulatedWith": [
+        "amla-extract-40-50",
+        "tulsi-extract-2-5",
+        "ginger-extract"
+      ],
+      "alsoUsedWith": [
+        "honey"
+      ]
     },
     {
       "slug": "liposomal-berberine-10-25",
-      "name": "Liposomal Berberine (10–25%)"
+      "name": "Liposomal Berberine (10–25%)",
+      "cas": "633-65-8",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow powder"
+        },
+        {
+          "label": "Berberine",
+          "value": "10–25% (HPLC) in liposomal carrier"
+        }
+      ],
+      "formulatedWith": [
+        "alpha-lipoic-acid-99",
+        "milk-thistle-extract-80-40-50-silymarin"
+      ],
+      "alsoUsedWith": [
+        "chromium",
+        "cinnamon"
+      ]
     },
     {
       "slug": "liposomal-ginger-5",
-      "name": "Liposomal Ginger (5%)"
+      "name": "Liposomal Ginger (5%)",
+      "cas": "84696-15-1",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Beverages"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Powder"
+        },
+        {
+          "label": "Gingerols",
+          "value": "≥5% in liposomal carrier"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "turmeric",
+        "vitamin B6",
+        "peppermint",
+        "lemon"
+      ]
     },
     {
       "slug": "long-pepper-extract-5",
       "name": "Long Pepper Extract (5%)",
-      "attributes": {
-        "inci": "Piper Longum Fruit Extract"
-      }
+      "inci": "Piper Longum Fruit Extract",
+      "form": "Powder",
+      "industries": [
+        "ayurvedic-and-herbal",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Trikatu"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Piperine",
+          "value": "≥5% (HPLC)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "ginger-extract",
+        "tulsi-extract-2-5",
+        "licorice-extract",
+        "curcumin-95"
+      ],
+      "alsoUsedWith": [
+        "black pepper"
+      ]
     },
     {
       "slug": "mangosteen-extract-10-30",
       "name": "Mangosteen Extract (10–30%)",
-      "attributes": {
-        "inci": "Garcinia Mangostana Peel Extract"
-      }
+      "inci": "Garcinia Mangostana Peel Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Antioxidant supplements",
+        "skincare"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Alpha-mangostin",
+          "value": "10–30% (HPLC)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "green-tea-extract-45-70-95-polyphenols",
+        "ascorbic-acid-vitamin-c",
+        "resveratrol-98"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "marigold-extract-10-70",
-      "name": "Marigold Extract (10–70%)"
+      "name": "Marigold Extract (10–70%)",
+      "inci": "Tagetes Erecta Flower Extract",
+      "cas": "8016-84-0",
+      "form": "Powder or resin",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage",
+        "animal-and-pet-nutrition"
+      ],
+      "uses": [
+        "Food colour",
+        "poultry feed"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Orange powder/oleoresin"
+        },
+        {
+          "label": "Xanthophylls/lutein",
+          "value": "10–70% (UV)"
+        }
+      ],
+      "formulatedWith": [
+        "lutein-up-to-40-oil-20-powder",
+        "zeaxanthin-10-powder"
+      ],
+      "alsoUsedWith": [
+        "omega-3"
+      ]
     },
     {
       "slug": "milk-thistle-extract-80-40-50-silymarin",
       "name": "Milk Thistle Extract (80%, 40–50% Silymarin)",
-      "attributes": {
-        "inci": "Silybum Marianum Extract"
-      }
-    },
-    {
-      "slug": "mimosa-absolute",
-      "name": "Mimosa Absolute"
+      "inci": "Silybum Marianum Extract",
+      "cas": "84604-20-6",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "pharmaceuticals"
+      ],
+      "uses": [],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow-brown powder"
+        },
+        {
+          "label": "Silymarin",
+          "value": "80% (UV) or 40–50% (HPLC)"
+        }
+      ],
+      "formulatedWith": [
+        "alpha-lipoic-acid-99"
+      ],
+      "alsoUsedWith": [
+        "dandelion",
+        "turmeric",
+        "NAC"
+      ]
     },
     {
       "slug": "moringa-extract",
-      "name": "Moringa Extract"
+      "name": "Moringa Extract",
+      "inci": "Moringa Oleifera Leaf Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Superfood capsules",
+        "nutrition powders",
+        "skincare"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Green powder"
+        },
+        {
+          "label": "Extract ratio",
+          "value": "Per grade"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤8%"
+        }
+      ],
+      "formulatedWith": [
+        "spirulina-60-protein",
+        "amla-extract-40-50",
+        "ashwagandha-extract",
+        "ascorbic-acid-vitamin-c"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "mucuna-pruriens-extract-10-60",
       "name": "Mucuna Pruriens Extract (10–60%)",
-      "attributes": {
-        "inci": "Mucuna Pruriens Seed Extract"
-      }
+      "inci": "Mucuna Pruriens Seed Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Ayurvedic tablets"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "L-DOPA",
+          "value": "10–60% (HPLC)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "ashwagandha-extract",
+        "shilajit-extract",
+        "tribulus-terrestris-extract-50-saponins"
+      ],
+      "alsoUsedWith": [
+        "safed musli"
+      ]
     },
     {
       "slug": "mulberry-extract-1",
-      "name": "Mulberry Extract (1%)"
+      "name": "Mulberry Extract (1%)",
+      "inci": "Morus Alba Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Skin brightening creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "DNJ",
+          "value": "1% (HPLC)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "gymnema-sylvestre-extract-25-75",
+        "bitter-melon-extract-2",
+        "licorice-extract"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "noni-extract-40",
       "name": "Noni Extract (40%)",
-      "attributes": {
-        "inci": "Morinda Citrifolia Fruit Extract"
-      }
-    },
-    {
-      "slug": "nutmeg-oleoresin",
-      "name": "Nutmeg Oleoresin"
+      "inci": "Morinda Citrifolia Fruit Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Juices",
+        "beverages"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Polysaccharides",
+          "value": "40% (UV)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "ascorbic-acid-vitamin-c",
+        "amla-extract-40-50",
+        "ginger-extract"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "olive-leaf-extract-40-oleuropein",
       "name": "Olive Leaf Extract (40% Oleuropein)",
-      "attributes": {
-        "inci": "Olea Europaea Leaf Extract"
-      }
+      "inci": "Olea Europaea Leaf Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Skincare"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Oleuropein",
+          "value": "≥40% (HPLC)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "ascorbic-acid-vitamin-c"
+      ],
+      "alsoUsedWith": [
+        "zinc",
+        "garlic",
+        "hawthorn"
+      ]
     },
     {
       "slug": "orange-peel-powder",
-      "name": "Orange Peel Powder"
+      "name": "Orange Peel Powder",
+      "inci": "Citrus Aurantium Dulcis (Orange) Peel Powder",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Face packs",
+        "scrubs",
+        "ubtans",
+        "teas"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Orange powder"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤8%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "80"
+        }
+      ],
+      "formulatedWith": [
+        "lemon-peel-powder",
+        "fuller-s-earth-multani-mitti"
+      ],
+      "alsoUsedWith": [
+        "sandalwood"
+      ]
     },
     {
       "slug": "phyllanthus-niruri-extract-2-5",
       "name": "Phyllanthus Niruri Extract (2.5%)",
-      "attributes": {
-        "inci": "Phyllanthus Niruri Extract"
-      }
+      "inci": "Phyllanthus Niruri Extract",
+      "form": "Powder",
+      "industries": [
+        "ayurvedic-and-herbal",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Ayurvedic tablets"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Bitters",
+          "value": "2.5% (gravimetric)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "milk-thistle-extract-80-40-50-silymarin"
+      ],
+      "alsoUsedWith": [
+        "kutki",
+        "punarnava",
+        "bhumi amla"
+      ]
     },
     {
       "slug": "pomegranate-extract-40-ellagic-acid",
-      "name": "Pomegranate Extract (40% Ellagic Acid)"
+      "name": "Pomegranate Extract (40% Ellagic Acid)",
+      "inci": "Punica Granatum Fruit Extract",
+      "cas": "84961-57-9",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Antioxidant supplements",
+        "skincare",
+        "juices"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Ellagic acid",
+          "value": "≥40% (HPLC)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "grape-seed-extract-95",
+        "ascorbic-acid-vitamin-c",
+        "resveratrol-98"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "protodioscin-20-and-40",
-      "name": "Protodioscin – 20% & 40%"
+      "name": "Protodioscin – 20% & 40%",
+      "inci": "Protodioscin",
+      "cas": "55056-80-9",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Sports supplements"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Protodioscin",
+          "value": "20% or 40% (HPLC)"
+        }
+      ],
+      "formulatedWith": [
+        "tribulus-terrestris-extract-50-saponins",
+        "ashwagandha-extract",
+        "fenugreek-extract"
+      ],
+      "alsoUsedWith": [
+        "zinc"
+      ]
     },
     {
       "slug": "pterocarpus-marsupium-extract-5-90",
-      "name": "Pterocarpus Marsupium Extract (5–90%)"
+      "name": "Pterocarpus Marsupium Extract (5–90%)",
+      "inci": "Pterocarpus Marsupium Extract",
+      "form": "Powder",
+      "industries": [
+        "ayurvedic-and-herbal",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Ayurvedic tablets"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown-red powder"
+        },
+        {
+          "label": "Pterostilbene/total phenolics",
+          "value": "5–90% per grade"
+        }
+      ],
+      "formulatedWith": [
+        "gymnema-sylvestre-extract-25-75",
+        "bitter-melon-extract-2"
+      ],
+      "alsoUsedWith": [
+        "jamun"
+      ]
     },
     {
       "slug": "rosa-canina-hip-extract-20-vitamin-c",
       "name": "Rosa Canina Hip Extract (20% Vitamin C)",
-      "attributes": {
-        "inci": "Rosa Canina Fruit Extract"
-      }
+      "inci": "Rosa Canina Fruit Extract",
+      "cas": "84696-47-9",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Vitamin C supplements",
+        "skincare"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Orange-brown powder"
+        },
+        {
+          "label": "Vitamin C",
+          "value": "≥20% (HPLC)"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "acerola",
+        "zinc"
+      ]
     },
     {
       "slug": "rose-hip-extract-20-polyphenols",
-      "name": "Rose Hip Extract (20% Polyphenols)"
+      "name": "Rose Hip Extract (20% Polyphenols)",
+      "inci": "Rosa Canina Fruit Extract",
+      "cas": "84696-47-9",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Antioxidant supplements",
+        "skincare"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Polyphenols",
+          "value": "≥20% (UV)"
+        }
+      ],
+      "formulatedWith": [
+        "ascorbic-acid-vitamin-c",
+        "glucosamine-98"
+      ],
+      "alsoUsedWith": [
+        "collagen"
+      ]
     },
     {
       "slug": "rosemary-extract-20-10",
       "name": "Rosemary Extract (20%, 10%)",
-      "attributes": {
-        "inci": "Rosmarinus Officinalis Leaf Extract"
-      }
+      "inci": "Rosmarinus Officinalis Leaf Extract",
+      "cas": "84604-14-8",
+      "form": "Powder or liquid",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Natural antioxidant for oils",
+        "meat",
+        "cosmetics",
+        "supplements"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder/liquid"
+        },
+        {
+          "label": "Carnosic acid",
+          "value": "10% or 20% (HPLC)"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "ascorbyl-palmitate",
+        "green-tea-extract-45-70-95-polyphenols"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "salacia-reticulata-extract-0-5-salacinol",
-      "name": "Salacia Reticulata Extract (0.5% Salacinol)"
+      "name": "Salacia Reticulata Extract (0.5% Salacinol)",
+      "inci": "Salacia Reticulata Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Ayurvedic tablets"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Salacinol",
+          "value": "≥0.5% (HPLC)"
+        }
+      ],
+      "formulatedWith": [
+        "gymnema-sylvestre-extract-25-75",
+        "bitter-melon-extract-2"
+      ],
+      "alsoUsedWith": [
+        "cinnamon"
+      ]
     },
     {
       "slug": "saw-palmetto-90-oil-and-45-powder",
-      "name": "Saw Palmetto – 90% oil & 45% powder"
+      "name": "Saw Palmetto – 90% oil & 45% powder",
+      "inci": "Serenoa Serrulata Fruit Extract / Serenoa Serrulata Fruit Oil",
+      "cas": "84604-15-9",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Capsules"
+      ],
+      "specifications": [
+        {
+          "label": "Fatty acids (oil)",
+          "value": "≥90%"
+        },
+        {
+          "label": "Fatty acids (powder)",
+          "value": "≥45%"
+        }
+      ],
+      "formulatedWith": [
+        "lycopene-10"
+      ],
+      "alsoUsedWith": [
+        "pumpkin seed oil",
+        "zinc",
+        "beta-sitosterol"
+      ]
     },
     {
       "slug": "shilajit-extract",
       "name": "Shilajit Extract",
-      "attributes": {
-        "inci": "Shilajit; INCI confirmation required"
-      }
+      "form": "Powder or resin",
+      "industries": [
+        "ayurvedic-and-herbal",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Ayurvedic tablets"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Black-brown powder/resin"
+        },
+        {
+          "label": "Fulvic acid",
+          "value": "≥20%"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "Tested"
+        }
+      ],
+      "formulatedWith": [
+        "ashwagandha-extract"
+      ],
+      "alsoUsedWith": [
+        "safed musli",
+        "gokshura"
+      ]
     },
     {
       "slug": "silymarin-80",
-      "name": "Silymarin (80%)"
+      "name": "Silymarin (80%)",
+      "inci": "Silymarin / Silybum Marianum Extract",
+      "cas": "65666-07-1",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "pharmaceuticals"
+      ],
+      "uses": [],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow powder"
+        },
+        {
+          "label": "Silymarin",
+          "value": "≥80% (UV)"
+        }
+      ],
+      "formulatedWith": [
+        "milk-thistle-extract-80-40-50-silymarin"
+      ],
+      "alsoUsedWith": [
+        "dandelion",
+        "NAC"
+      ]
     },
     {
       "slug": "soapnut-extract-20",
       "name": "Soapnut Extract (20%)",
-      "attributes": {
-        "inci": "Sapindus Mukorossi Fruit Extract"
-      }
+      "inci": "Sapindus Mukorossi Fruit Extract",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Herbal shampoos",
+        "detergents",
+        "face washes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Saponins",
+          "value": "≥20% (UV)"
+        }
+      ],
+      "formulatedWith": [
+        "amla-extract-40-50",
+        "aloe-vera-gel",
+        "coco-glucoside"
+      ],
+      "alsoUsedWith": [
+        "shikakai"
+      ]
     },
     {
       "slug": "soy-isoflavones-40",
       "name": "Soy Isoflavones – 40%",
-      "attributes": {
-        "inci": "Soy Isoflavones"
-      }
+      "inci": "Soy Isoflavones",
+      "cas": "574-12-9",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Light yellow powder"
+        },
+        {
+          "label": "Total isoflavones",
+          "value": "≥40% (HPLC)"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "calcium",
+        "vitamin D3",
+        "red clover",
+        "black cohosh"
+      ]
     },
     {
       "slug": "tribulus-terrestris-extract-50-saponins",
       "name": "Tribulus Terrestris Extract (50% Saponins)",
-      "attributes": {
-        "inci": "Tribulus Terrestris Extract"
-      }
+      "inci": "Tribulus Terrestris Extract",
+      "cas": "90131-68-3",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Sports supplements"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Saponins",
+          "value": "≥50% (UV)"
+        }
+      ],
+      "formulatedWith": [
+        "ashwagandha-extract",
+        "fenugreek-extract"
+      ],
+      "alsoUsedWith": [
+        "maca",
+        "zinc"
+      ]
     },
     {
       "slug": "trikatu-extract",
-      "name": "Trikatu Extract"
+      "name": "Trikatu Extract",
+      "inci": "Piper Longum Fruit Extract, Piper Nigrum Fruit Extract, Zingiber Officinale Root Extract",
+      "form": "Powder",
+      "industries": [
+        "ayurvedic-and-herbal",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Piperine",
+          "value": "≥2.5%"
+        },
+        {
+          "label": "Gingerols",
+          "value": "Per assay"
+        }
+      ],
+      "formulatedWith": [
+        "tulsi-extract-2-5",
+        "licorice-extract"
+      ],
+      "alsoUsedWith": [
+        "trikatu with honey"
+      ]
     },
     {
       "slug": "triphala-extract-30-tannins",
-      "name": "Triphala Extract (30% Tannins)"
-    },
-    {
-      "slug": "tuberose-oil",
-      "name": "Tuberose Oil"
+      "name": "Triphala Extract (30% Tannins)",
+      "inci": "Emblica Officinalis Fruit Extract, Terminalia Bellerica Fruit Extract, Terminalia Chebula Fruit Extract",
+      "form": "Powder",
+      "industries": [
+        "ayurvedic-and-herbal",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Oral care"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Tannins",
+          "value": "≥30% (titration)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "licorice-extract",
+        "aloe-vera-gel"
+      ],
+      "alsoUsedWith": [
+        "isabgol"
+      ]
     },
     {
       "slug": "tulsi-extract-2-5",
       "name": "Tulsi Extract (2.5%)",
-      "attributes": {
-        "inci": "Ocimum Sanctum Leaf Extract"
-      }
+      "inci": "Ocimum Sanctum Leaf Extract",
+      "form": "Powder",
+      "industries": [
+        "ayurvedic-and-herbal",
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Teas",
+        "face washes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Green-brown powder"
+        },
+        {
+          "label": "Ursolic acid",
+          "value": "≥2.5% (HPLC)"
+        }
+      ],
+      "formulatedWith": [
+        "ginger-extract",
+        "giloy-extract-5",
+        "amla-extract-40-50"
+      ],
+      "alsoUsedWith": [
+        "turmeric"
+      ]
     },
     {
       "slug": "valerian-extract-0-8",
       "name": "Valerian Extract (0.8%)",
-      "attributes": {
-        "inci": "Valeriana Officinalis Root Extract"
-      }
-    },
-    {
-      "slug": "vanilla-oil",
-      "name": "Vanilla Oil"
+      "inci": "Valeriana Officinalis Root Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Herbal teas"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Valerenic acids",
+          "value": "≥0.8% (HPLC)"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "melatonin",
+        "chamomile",
+        "L-theanine",
+        "passionflower"
+      ]
     },
     {
       "slug": "vitex-negundo-extract-0-8-agnuside",
-      "name": "Vitex Negundo Extract (0.8% Agnuside)"
+      "name": "Vitex Negundo Extract (0.8% Agnuside)",
+      "inci": "Vitex Negundo Extract",
+      "form": "Powder",
+      "industries": [
+        "ayurvedic-and-herbal",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Agnuside",
+          "value": "≥0.8% (HPLC)"
+        }
+      ],
+      "formulatedWith": [
+        "ginger-extract"
+      ],
+      "alsoUsedWith": [
+        "boswellia",
+        "turmeric"
+      ]
     },
     {
       "slug": "witch-hazel",
-      "name": "Witch Hazel"
+      "name": "Witch Hazel",
+      "inci": "Hamamelis Virginiana (Witch Hazel) Water / Extract",
+      "form": "Liquid or powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Toners",
+        "astringents",
+        "after-shaves"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid (distillate) or brown powder (extract)"
+        },
+        {
+          "label": "Tannins",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "aloe-vera-gel",
+        "glycerine",
+        "salicylic-acid"
+      ],
+      "alsoUsedWith": [
+        "rose water"
+      ]
     }
   ]
 }

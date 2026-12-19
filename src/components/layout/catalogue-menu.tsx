@@ -10,9 +10,6 @@ import { cn } from "@/lib/utils";
 import { isActivePath } from "./header-nav-link";
 import type { MenuSegment } from "./menu-types";
 
-/** Pages that belong to the Product Catalogue section of the site. */
-const CATALOGUE_PATHS = ["/products", "/segments"];
-
 /**
  * Desktop "Product Catalogue" menu: the whole catalogue on the left and the six categories beside
  * it. Opens on hover or click; Escape, a click outside or choosing a link closes it. The section
@@ -27,7 +24,7 @@ export function CatalogueMenu({ segments }: { segments: MenuSegment[] }) {
 }
 
 function CatalogueMenuWithPath({ segments }: { segments: MenuSegment[] }) {
-  const active = isActivePath(usePathname(), CATALOGUE_PATHS);
+  const active = isActivePath(usePathname(), catalogueLink.href);
   return <CatalogueMenuView segments={segments} active={active} />;
 }
 

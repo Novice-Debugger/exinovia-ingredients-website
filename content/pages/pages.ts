@@ -4,9 +4,12 @@
  */
 export const pageContent = {
   about: {
-    title: "About Exinovia Ingredients",
+    title: "Your ingredient partner, from first batch to full scale",
     description:
       "An India-based ingredient partner for natural, functional and specialty ingredients, from first batch to full scale.",
+    seoTitle: "About Exinovia Ingredients | Ingredient Partner in India",
+    seoDescription:
+      "India-based ingredient partner for cosmetic, personal care, nutraceutical and herbal brands. ISO 9001:2015 certified, WHO-GMP compliant. From 1 kg for feasible ingredients.",
     // The page's two tabs; `id` is also the address that opens the tab (/about#our-story).
     tabs: {
       company: { id: "about-exinovia", label: "About Exinovia" },
@@ -22,12 +25,12 @@ export const pageContent = {
   },
   contact: {
     title: "Connect with Exinovia",
+    seoTitle: "Contact Exinovia Ingredients | Cosmetic & Nutraceutical Ingredients, India",
     description:
       "Discuss your ingredient requirements, request product information or ask a question.",
     checklistTitle: "To help us prepare a quotation, please share:",
     formTitle: "Send us a message",
-    formIntro:
-      "For quotations, use Submit Your Requirements or the enquiry panel on any ingredient page.",
+    formIntro: "For quotations, use Submit Your Requirements or the enquiry list in the catalogue.",
   },
   quote: {
     title: "Submit Your Requirements",
@@ -43,89 +46,39 @@ export const pageContent = {
     ],
   },
 
-  product: {
-    // Tokens: {name} {segment} plus the site-wide tokens. Used when a product has no description of
-    // its own, so every product page carries its own introduction.
-    introTemplate:
-      "{name} is part of the {companyName} {segment} portfolio. It is available for requirement-driven supply in customisable quantities, from formulation trials to commercial production. Share your grade, specification and quantity requirements to receive a commercial quotation.",
-    // The three information depths of an ingredient profile (Blueprint WS06).
-    profile: {
-      identify: { step: "01 Identify", title: "Ingredient identity" },
-      understand: {
-        step: "02 Understand",
-        title: "Characteristics and context",
-        contextLabel: "Category context",
-      },
-      evaluate: {
-        step: "03 Evaluate",
-        title: "Specification and quotation",
-        intro:
-          "Grade, specification and documentation are confirmed for your specific requirement at quotation.",
-        // `tab` opens that form in the enquiry panel: rfq or documentation.
-        items: [
-          {
-            icon: "quotation",
-            title: "Specification",
-            body: "Share the grade, specification or standard you require, and we will confirm what can be supplied.",
-            action: { label: "Request a Quotation", tab: "rfq" },
-          },
-          {
-            icon: "documents",
-            title: "Documentation",
-            body: "Request a technical data sheet, safety data sheet or certificate of analysis for this ingredient.",
-            action: { label: "Request Documents", tab: "documentation" },
-          },
-          {
-            icon: "sample",
-            title: "Samples",
-            body: "Samples are arranged as your enquiry progresses. Mention any sample requirement in your quotation request.",
-            action: { label: "Request a Quotation", tab: "rfq" },
-          },
-          {
-            icon: "custom-quantity",
-            title: "Quantity",
-            body: "Customisable quantities from development to commercial supply, usually from 1 kg. Smaller quantities are considered case by case.",
-            action: { label: "Request a Quotation", tab: "rfq" },
-          },
-        ],
-      },
+  // The catalogue (/ingredients) and its six category pages.
+  catalogue: {
+    title: "Product Catalogue",
+    seoTitle: "Cosmetic, Herbal & Nutraceutical Ingredients Catalogue",
+    seoDescription:
+      "Browse cosmetic raw materials, essential oils, herbal extracts, nutraceutical ingredients, vitamins and minerals. From 1 kg for feasible ingredients.",
+    description:
+      "Browse cosmetic raw materials, essential oils, herbal extracts, nutraceutical ingredients, vitamins and minerals.",
+    /** Follows the introduction. */
+    listHint: "Add ingredients to your enquiry list and request one quotation for all of them.",
+    ask: {
+      title: "Can’t find an ingredient?",
+      accent: "Ask us.",
+      body: "Our catalogue keeps growing. Share the ingredient, INCI or CAS number and we’ll check availability for you.",
+      action: "Request an ingredient",
     },
   },
-  // Category and segment landing pages (Blueprint WS06 category content).
-  catalogue: {
-    capabilities: {
-      eyebrow: "Arranged around your requirement",
-      items: [
-        {
-          icon: "custom-quantity",
-          pillar: "Customisable quantities",
-          headline: "The quantity you require.",
-          body: "Communicate your actual requirement, from formulation trials to commercial procurement.",
-          link: { label: "Submit Your Requirements", href: "/quote" },
-        },
-        {
-          icon: "consolidation",
-          pillar: "Consolidated procurement",
-          headline: "Multiple ingredients. One coordinated enquiry.",
-          body: "List several ingredients, or paste a prepared list, and submit them together.",
-          link: { label: "Submit Your Requirements", href: "/quote" },
-        },
-        {
-          icon: "scale-up",
-          pillar: "From development to scale",
-          headline: "From exploration to commercial progression.",
-          body: "Development requirements today, commercial-scale supply as your requirements evolve.",
-          link: { label: "About Exinovia", href: "/about" },
-        },
-      ],
+  // Wording shared by every ingredient page; the rest comes from the catalogue data.
+  ingredient: {
+    quote: {
+      title: "Request a quotation",
+      body: "Tell us how much you need. A real person replies to every enquiry.",
+      note: "Product specification shared with your quotation",
     },
-    segmentListing: { title: "All {segment}" },
-    sourcingInvite: {
-      title: "Requirement not listed?",
-      body: "Our catalogue keeps growing. Share the ingredient, specification and quantity, and we will check availability for you.",
-      primary: { label: "Send an enquiry", href: "/quote" },
-      secondary: { label: "Browse the catalogue", href: "/products" },
+    specificationNote:
+      "Typical values for reference. The exact specification is shared with your quotation.",
+    more: {
+      title: "Sourcing more than one ingredient?",
+      body: "Add every ingredient you need to your enquiry list and get one quotation for all of them.",
+      action: "Browse the catalogue",
     },
+    relatedIntro:
+      "Ingredients formulators often combine with it. Add them to the same enquiry for one quotation.",
   },
   // Shown at /blogs until the first articles are published.
   articles: {
@@ -136,10 +89,5 @@ export const pageContent = {
       title: "Our first articles are on their way",
       body: "Until then, browse the catalogue or ask our team about an ingredient.",
     },
-  },
-  products: {
-    title: "Ingredient portfolio",
-    description:
-      "Explore {productCount}+ natural, functional and specialty ingredients across {segmentCount} portfolio segments.",
   },
 };

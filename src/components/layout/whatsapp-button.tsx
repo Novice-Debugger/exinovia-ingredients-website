@@ -14,7 +14,7 @@ export function WhatsAppButton() {
       )}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed right-4 bottom-4 z-30 inline-flex size-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-lg transition-transform hover:scale-105 sm:right-6 sm:bottom-6"
+      className="fixed right-4 bottom-4 lift-for-enquiry-bar z-30 inline-flex size-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-lg transition-transform hover:scale-105 sm:right-6 sm:bottom-6"
     >
       <MessageCircle className="size-7" aria-hidden="true" />
       <span className="sr-only">Chat with us on WhatsApp</span>

@@ -5,24 +5,21 @@ import { submitEnquiry, type EnquiryServiceDeps } from "./service";
 import { createMemoryStore } from "./store/memory";
 
 const catalog = createCatalog({
-  attributes: {},
   categories: {
     segments: [
       {
-        id: "g",
+        id: "butters",
         name: "Butters & Waxes",
         label: "Butters & Waxes",
         shortLabel: "Butters & Waxes",
+        noun: "a butter",
         image: "/categories/test.svg",
         imageAlt: "Butters & Waxes",
-        headline: "h",
         icon: "leaf",
-        accent: "#123456",
-        summary: "s",
         description: "d",
       },
     ],
-    categories: [{ slug: "butters", name: "Butters", segment: "g" }],
+    industries: [{ id: "food", name: "Food", icon: "leaf" }],
   },
   productFiles: [
     {

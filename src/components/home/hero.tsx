@@ -76,7 +76,7 @@ export function HomeHero() {
 
           {/* Two search fields: the desktop one has a button and a longer placeholder. */}
           <Form
-            action="/products"
+            action="/ingredients"
             role="search"
             className="mt-5 flex h-[54px] items-center gap-2.5 rounded-[14px] border border-divider bg-canvas px-4 shadow-[0_18px_36px_-22px_rgb(12_30_60/0.45)] focus-within:border-accent lg:hidden"
           >
@@ -91,7 +91,7 @@ export function HomeHero() {
             />
           </Form>
           <Form
-            action="/products"
+            action="/ingredients"
             role="search"
             className="flex items-center gap-3 rounded-2xl bg-canvas py-2 pr-2 pl-[22px] shadow-float focus-within:ring-2 focus-within:ring-accent max-lg:hidden lg:max-w-[600px]"
           >
@@ -168,7 +168,7 @@ export function HomeHero() {
             {copy.categoriesTitle}
           </h2>
           <Link
-            href="/products"
+            href="/ingredients"
             className="-my-3 shrink-0 py-3 text-sm font-semibold text-cyan-light focus-visible:outline-white"
           >
             {copy.viewAll}

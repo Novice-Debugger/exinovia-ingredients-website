@@ -4,107 +4,657 @@
     {
       "slug": "ascorbic-acid-vitamin-c",
       "name": "Ascorbic Acid – Vitamin C",
-      "attributes": {
-        "inci": "Ascorbic Acid"
-      }
+      "inci": "Ascorbic Acid",
+      "cas": "50-81-7",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "pharmaceuticals",
+        "animal-and-pet-nutrition"
+      ],
+      "uses": [
+        "Vitamin C tablets",
+        "effervescents",
+        "serums",
+        "juices (antioxidant)",
+        "animal feed premixes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystalline powder"
+        },
+        {
+          "label": "Assay",
+          "value": "99.0–100.5%"
+        },
+        {
+          "label": "Specific rotation",
+          "value": "+20.5° to +21.5°"
+        },
+        {
+          "label": "pH (5%)",
+          "value": "2.1–2.6"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "≤10 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "citric-acid-anhydrous-powder",
+        "citrus-bioflavonoids-90",
+        "hyaluronic-acid-non-animal"
+      ],
+      "alsoUsedWith": [
+        "ferulic acid",
+        "zinc"
+      ]
     },
     {
       "slug": "ascorbyl-palmitate",
       "name": "Ascorbyl Palmitate",
-      "attributes": {
-        "inci": "Ascorbyl Palmitate"
-      }
+      "inci": "Ascorbyl Palmitate",
+      "cas": "137-66-6",
+      "form": "Powder",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Oil antioxidant",
+        "creams and serums",
+        "supplements",
+        "edible oils",
+        "fat-based foods"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White to yellowish powder"
+        },
+        {
+          "label": "Assay",
+          "value": "95.0–100.5%"
+        },
+        {
+          "label": "Melting point",
+          "value": "107–117 °C"
+        },
+        {
+          "label": "Specific rotation",
+          "value": "+21° to +24°"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "rosemary-extract-20-10",
+        "bht-butylated-hydroxytoluene",
+        "citric-acid-anhydrous-powder",
+        "ascorbic-acid-vitamin-c"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "beta-carotene-up-to-30-oil-40-powder",
       "name": "Beta Carotene – Up to 30% oil / 40% powder",
-      "attributes": {
-        "inci": "Beta-Carotene"
-      }
+      "inci": "Beta-Carotene",
+      "cas": "7235-40-7",
+      "form": "Liquid or powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "animal-and-pet-nutrition"
+      ],
+      "uses": [
+        "Softgels",
+        "beverages",
+        "margarine and dairy colour",
+        "gummies",
+        "cosmetics"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Orange-red oil suspension (up to 30%) or CWS powder (up to 40%)"
+        },
+        {
+          "label": "Assay",
+          "value": "By HPLC"
+        }
+      ],
+      "formulatedWith": [
+        "vitamin-a-oil-retinyl-palmitate",
+        "natural-vitamin-e-oil",
+        "sunflower-oil",
+        "lutein-up-to-40-oil-20-powder",
+        "lycopene-10"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "beta-carotene-10-30",
       "name": "Beta Carotene (10–30%)",
-      "attributes": {
-        "inci": "Beta-Carotene"
-      }
+      "inci": "Beta-Carotene",
+      "cas": "7235-40-7",
+      "form": "Powder or liquid",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "animal-and-pet-nutrition"
+      ],
+      "uses": [
+        "Multivitamin tablets",
+        "food colour",
+        "poultry feed"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Orange-red powder or suspension"
+        },
+        {
+          "label": "Beta-carotene",
+          "value": "10–30% (HPLC)"
+        },
+        {
+          "label": "Loss on drying",
+          "value": "≤3%"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "lutein-up-to-40-oil-20-powder",
+        "ascorbic-acid-vitamin-c",
+        "astaxanthin-10"
+      ],
+      "alsoUsedWith": [
+        "zinc"
+      ]
     },
     {
       "slug": "d-panthenol-liquid",
-      "name": "D-Panthenol Liquid"
+      "name": "D-Panthenol Liquid",
+      "inci": "Panthenol",
+      "cas": "81-13-0",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Hair conditioners",
+        "moisturisers",
+        "baby care"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear viscous liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "98.0–102.0%"
+        },
+        {
+          "label": "Refractive index",
+          "value": "1.495–1.502"
+        },
+        {
+          "label": "Aminopropanol",
+          "value": "≤1%"
+        }
+      ],
+      "formulatedWith": [
+        "niacinamide-vitamin-b3",
+        "glycerine",
+        "hyaluronic-acid-non-animal",
+        "allantoin",
+        "aloe-vera-gel"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "dl-panthenol-powder",
       "name": "DL-Panthenol Powder",
-      "attributes": {
-        "inci": "Panthenol"
-      }
+      "inci": "Panthenol",
+      "cas": "16485-10-2",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Hair conditioners",
+        "moisturisers",
+        "baby care",
+        "supplements"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystalline powder"
+        },
+        {
+          "label": "Assay",
+          "value": "99.0–102.0%"
+        },
+        {
+          "label": "Melting point",
+          "value": "64.5–68.5 °C"
+        },
+        {
+          "label": "Water content",
+          "value": "≤1%"
+        }
+      ],
+      "formulatedWith": [
+        "niacinamide-vitamin-b3",
+        "glycerine",
+        "hyaluronic-acid-non-animal",
+        "allantoin"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "liposomal-vitamin-c-10",
-      "name": "Liposomal Vitamin C (10%)"
-    },
-    {
-      "slug": "natural-vitamin-e-oil",
-      "name": "Natural Vitamin E Oil"
+      "name": "Liposomal Vitamin C (10%)",
+      "cas": "50-81-7",
+      "form": "Powder or liquid",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Beverages"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Powder/liquid"
+        },
+        {
+          "label": "Vitamin C",
+          "value": "≥10% in liposomal carrier"
+        }
+      ],
+      "formulatedWith": [
+        "glutathione-97"
+      ],
+      "alsoUsedWith": [
+        "zinc",
+        "vitamin D3",
+        "elderberry"
+      ]
     },
     {
       "slug": "niacinamide-vitamin-b3",
       "name": "Niacinamide – Vitamin B3",
-      "attributes": {
-        "inci": "Niacinamide"
-      }
+      "inci": "Niacinamide",
+      "cas": "98-92-0",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "nutraceuticals-and-supplements",
+        "pharmaceuticals",
+        "animal-and-pet-nutrition"
+      ],
+      "uses": [
+        "Serums",
+        "moisturisers",
+        "multivitamins",
+        "feed premixes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystalline powder"
+        },
+        {
+          "label": "Assay",
+          "value": "98.5–101.5%"
+        },
+        {
+          "label": "Nicotinic acid",
+          "value": "≤100 ppm (cosmetic grade)"
+        }
+      ],
+      "formulatedWith": [
+        "hyaluronic-acid-non-animal",
+        "alpha-arbutin",
+        "d-panthenol-liquid"
+      ],
+      "alsoUsedWith": [
+        "zinc PCA"
+      ]
     },
     {
       "slug": "vitamin-a-sweet-potato-extract",
-      "name": "Vitamin A – Sweet Potato Extract"
-    },
-    {
-      "slug": "vitamin-a-oil-retinyl-palmitate",
-      "name": "Vitamin A Oil – Retinyl Palmitate"
+      "name": "Vitamin A – Sweet Potato Extract",
+      "inci": "Ipomoea Batatas Root Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Natural vitamin A blends",
+        "superfood supplements"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Orange powder"
+        },
+        {
+          "label": "Description",
+          "value": "Sweet potato extract"
+        },
+        {
+          "label": "Vitamin A/beta-carotene",
+          "value": "Per assay"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "carrot extract",
+        "zinc"
+      ]
     },
     {
       "slug": "vitamin-b1-papaya-leaf-extract",
-      "name": "Vitamin B1 – Papaya Leaf Extract"
+      "name": "Vitamin B1 – Papaya Leaf Extract",
+      "inci": "Carica Papaya Leaf Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Natural B-vitamin blends"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Green powder"
+        },
+        {
+          "label": "Vitamin B1",
+          "value": "Per assay"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "other natural B-vitamin extracts",
+        "zinc"
+      ]
     },
     {
       "slug": "vitamin-b2-papaya-leaf-extract",
-      "name": "Vitamin B2 – Papaya Leaf Extract"
+      "name": "Vitamin B2 – Papaya Leaf Extract",
+      "inci": "Carica Papaya Leaf Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Natural B-vitamin blends"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Green powder"
+        },
+        {
+          "label": "Vitamin B2",
+          "value": "Per assay"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "other natural B-vitamin extracts"
+      ]
     },
     {
       "slug": "vitamin-b3-papaya-leaf-extract",
-      "name": "Vitamin B3 – Papaya Leaf Extract"
+      "name": "Vitamin B3 – Papaya Leaf Extract",
+      "inci": "Carica Papaya Leaf Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Natural B-vitamin blends"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Green powder"
+        },
+        {
+          "label": "Vitamin B3",
+          "value": "Per assay"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "other natural B-vitamin extracts"
+      ]
     },
     {
       "slug": "vitamin-b5-sunflower-seed-extract",
-      "name": "Vitamin B5 – Sunflower Seed Extract"
+      "name": "Vitamin B5 – Sunflower Seed Extract",
+      "inci": "Helianthus Annuus Seed Extract",
+      "cas": "84776-03-4",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Natural B-vitamin blends"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Powder"
+        },
+        {
+          "label": "Vitamin B5",
+          "value": "Per assay"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "other natural B-vitamin extracts"
+      ]
     },
     {
       "slug": "vitamin-b6-lemon-peel-extract",
-      "name": "Vitamin B6 – Lemon Peel Extract"
+      "name": "Vitamin B6 – Lemon Peel Extract",
+      "inci": "Citrus Limon Peel Extract",
+      "cas": "84929-31-7",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Natural B-vitamin blends"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Powder"
+        },
+        {
+          "label": "Vitamin B6",
+          "value": "Per assay"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "other natural B-vitamin extracts"
+      ]
     },
     {
       "slug": "vitamin-b7-biotin-agati-extract",
-      "name": "Vitamin B7 (Biotin) – Agati Extract"
+      "name": "Vitamin B7 (Biotin) – Agati Extract",
+      "inci": "Sesbania Grandiflora Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Natural biotin blends",
+        "hair & nail supplements"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Powder"
+        },
+        {
+          "label": "Biotin",
+          "value": "Per assay"
+        }
+      ],
+      "formulatedWith": [
+        "hydrolysed-keratin"
+      ],
+      "alsoUsedWith": [
+        "zinc",
+        "collagen"
+      ]
     },
     {
       "slug": "vitamin-b9-lemon-peel-extract",
-      "name": "Vitamin B9 – Lemon Peel Extract"
+      "name": "Vitamin B9 – Lemon Peel Extract",
+      "inci": "Citrus Limon Peel Extract",
+      "cas": "84929-31-7",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Natural folate blends"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Powder"
+        },
+        {
+          "label": "Folate",
+          "value": "Per assay"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "iron",
+        "vitamin B12"
+      ]
     },
     {
       "slug": "vitamin-c-amla-extract",
-      "name": "Vitamin C – Amla Extract"
+      "name": "Vitamin C – Amla Extract",
+      "inci": "Emblica Officinalis Fruit Extract",
+      "cas": "90028-23-2",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Natural vitamin C supplements",
+        "chyawanprash"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Vitamin C",
+          "value": "Per assay"
+        },
+        {
+          "label": "Tannins",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "zinc",
+        "vitamin D3"
+      ]
     },
     {
       "slug": "vitamin-c-powder",
       "name": "Vitamin C Powder",
-      "attributes": {
-        "inci": "Ascorbic Acid if pure L-vitamin C; verify derivative"
-      }
+      "cas": "50-81-7",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Vitamin C tablets",
+        "serums",
+        "beverages"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Assay",
+          "value": "99.0–100.5%"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "zinc",
+        "ferulic acid"
+      ]
     },
     {
       "slug": "vitamin-e-annatto-seed-extract",
-      "name": "Vitamin E – Annatto Seed Extract"
+      "name": "Vitamin E – Annatto Seed Extract",
+      "inci": "Bixa Orellana Seed Extract",
+      "form": "Oil or powder",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Natural vitamin E blends",
+        "tocotrienol softgels"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Orange oil/powder"
+        },
+        {
+          "label": "Tocotrienols",
+          "value": "Per assay"
+        }
+      ],
+      "formulatedWith": [
+        "ascorbic-acid-vitamin-c"
+      ],
+      "alsoUsedWith": [
+        "omega-3"
+      ]
     }
   ]
 }

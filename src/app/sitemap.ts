@@ -8,9 +8,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => `${siteConfig.url}${path}`;
   return [
     { url: url("/"), priority: 1 },
-    { url: url("/products"), priority: 0.9 },
+    { url: url("/ingredients"), priority: 0.9 },
     ...catalog.segments.map((segment) => ({ url: url(segmentHref(segment)), priority: 0.85 })),
-    ...catalog.products.map((product) => ({ url: url(productHref(product.slug)), priority: 0.6 })),
+    ...catalog.products.map((product) => ({ url: url(productHref(product)), priority: 0.6 })),
     ...["/about", "/contact", "/faq"].map((path) => ({
       url: url(path),
       priority: 0.5,

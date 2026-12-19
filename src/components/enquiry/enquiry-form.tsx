@@ -35,6 +35,7 @@ export function EnquiryForm({
   initialFields,
   initialLines,
   catalogue,
+  onSuccess,
 }: {
   kind: EnquiryKindId;
   product?: ProductSummary;
@@ -42,6 +43,8 @@ export function EnquiryForm({
   initialLines?: LineState[];
   /** Catalogue names offered as suggestions in multiple-requirement rows. */
   catalogue?: { slug: string; name: string }[];
+  /** Called once the enquiry is registered. */
+  onSuccess?: () => void;
 }) {
   const kind = enquiryKinds[kindId];
   const idPrefix = `${kind.id}-${useId().replace(/:/g, "")}`;
@@ -117,7 +120,8 @@ export function EnquiryForm({
       );
       return;
     }
-    await submit(payload);
+    const result = await submit(payload);
+    if (result?.ok) onSuccess?.();
   }
 
   function startAnother() {

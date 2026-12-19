@@ -41,6 +41,10 @@ export const brandIconPaths: Record<string, string> = {
   "chevron-down": "M6 9l6 6 6-6",
   "chevron-right": "M9 6l6 6-6 6",
   close: "M6 6l12 12M18 6L6 18",
+  plus: "M12 5v14M5 12h14",
+  check: "M5 12.5l4.5 4.5L19 7.5",
+  specification:
+    "M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1M14 3v5h5M9 13h6M9 17h6",
   menu: "M4 7h16M4 12h16M4 17h10",
   filter: "M4 5h16l-6 7.5V19l-4 2v-8.5z",
   search: "M4.5 11a6.5 6.5 0 1 0 13.0 0a6.5 6.5 0 1 0 -13.0 0M20 20l-4.4-4.4",

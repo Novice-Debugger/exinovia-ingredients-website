@@ -1,42 +1,37 @@
 {
   "segments": [
     {
-      "id": "cosmetics-personal-care",
+      "id": "cosmetics",
       "name": "Cosmetics & Personal Care Ingredients",
       "label": "Cosmetic ingredients",
       "shortLabel": "Cosmetics",
+      "noun": "a cosmetic ingredient",
       "image": "/categories/cosmetics-personal-care.svg",
       "imageAlt": "Cosmetic ingredients and raw materials",
-      "headline": "The Art & Science of Formulation.",
       "icon": "cosmetics",
-      "accent": "#80557C",
-      "summary": "Ingredients for relevant cosmetic and personal care applications.",
       "description": "Actives, emulsifiers, surfactants, preservatives, texturising agents, oils, butters and supporting materials for skin care, hair care and personal care formulation."
     },
     {
       "id": "essential-oils",
       "name": "Essential Oils",
       "label": "Essential oils",
+      "listLabel": "Essential oils & others",
       "shortLabel": "Essential oils",
+      "noun": "an ingredient",
       "image": "/categories/essential-oils.svg",
       "imageAlt": "Essential oils in amber bottles",
-      "headline": "The Essence of Discovery.",
       "icon": "essential-oils",
-      "accent": "#93651E",
-      "summary": "Essential oil ingredients, subject to product-specific suitability.",
-      "description": "Essential oils and other volatile aromatic oils for fragrance and formulation applications."
+      "description": "Essential oils, carrier oils, oleoresins and absolutes for fragrance, flavour, cosmetic and formulation applications."
     },
     {
       "id": "herbal-extracts",
       "name": "Herbal Extracts",
       "label": "Herbal extracts",
       "shortLabel": "Herbal extracts",
+      "noun": "a herbal ingredient",
       "image": "/categories/herbal-extracts.svg",
       "imageAlt": "Herbal extracts and plant powders",
-      "headline": "Nature Revealed Through Science.",
       "icon": "herbal-extracts",
-      "accent": "#4C7047",
-      "summary": "Botanical and herbal ingredient offerings.",
       "description": "Botanical extracts, powders, oleoresins, infusions and absolutes, with specifications confirmed at quotation."
     },
     {
@@ -44,12 +39,10 @@
       "name": "Nutraceutical Ingredients",
       "label": "Nutraceutical ingredients",
       "shortLabel": "Nutraceuticals",
+      "noun": "a nutraceutical ingredient",
       "image": "/categories/nutraceuticals.svg",
       "imageAlt": "Nutraceutical ingredients for supplements",
-      "headline": "Possibilities in Functional Ingredients.",
       "icon": "nutraceuticals",
-      "accent": "#24756D",
-      "summary": "Ingredients for relevant nutraceutical applications.",
       "description": "Nutrition-led actives, many standardised to defined levels of active compounds, supplied as powders, oils or oleoresins."
     },
     {
@@ -57,12 +50,10 @@
       "name": "Vitamins",
       "label": "Vitamins",
       "shortLabel": "Vitamins",
+      "noun": "a vitamin ingredient",
       "image": "/categories/vitamins.svg",
       "imageAlt": "Vitamin ingredients",
-      "headline": "Precision in Every Possibility.",
       "icon": "vitamins",
-      "accent": "#A34D43",
-      "summary": "Vitamin ingredients of confirmed grades and specifications.",
       "description": "Vitamins and vitamin derivatives for formulation and manufacturing applications, with grades and specifications confirmed at quotation."
     },
     {
@@ -70,45 +61,53 @@
       "name": "Minerals",
       "label": "Minerals",
       "shortLabel": "Minerals",
+      "noun": "a mineral ingredient",
       "image": "/categories/minerals.svg",
       "imageAlt": "Mineral ingredients and powders",
-      "headline": "The Foundations of Possibility.",
       "icon": "minerals",
-      "accent": "#626C7A",
-      "summary": "Mineral ingredients of confirmed grades and specifications.",
       "description": "Mineral salts, mineral powders, cosmetic clays and earths, and plant-sourced mineral grades, with grades and specifications confirmed at quotation."
     }
   ],
-  "categories": [
+  "industries": [
     {
-      "slug": "cosmetics-personal-care",
-      "name": "Cosmetics & Personal Care Ingredients",
-      "segment": "cosmetics-personal-care"
+      "id": "cosmetics-and-personal-care",
+      "name": "Cosmetics & personal care",
+      "icon": "personal-care"
     },
     {
-      "slug": "essential-oils",
-      "name": "Essential Oils",
-      "segment": "essential-oils"
+      "id": "nutraceuticals-and-supplements",
+      "name": "Nutraceuticals & supplements",
+      "icon": "supplements"
     },
     {
-      "slug": "herbal-extracts",
-      "name": "Herbal Extracts",
-      "segment": "herbal-extracts"
+      "id": "pharmaceuticals",
+      "name": "Pharmaceuticals",
+      "icon": "nutraceuticals"
     },
     {
-      "slug": "nutraceuticals",
-      "name": "Nutraceutical Ingredients",
-      "segment": "nutraceuticals"
+      "id": "ayurvedic-and-herbal",
+      "name": "Ayurvedic & herbal",
+      "icon": "herbal-extracts"
     },
     {
-      "slug": "vitamins",
-      "name": "Vitamins",
-      "segment": "vitamins"
+      "id": "food-and-beverage",
+      "name": "Food & beverage",
+      "icon": "food-beverage"
     },
     {
-      "slug": "minerals",
-      "name": "Minerals",
-      "segment": "minerals"
+      "id": "animal-and-pet-nutrition",
+      "name": "Animal & pet nutrition",
+      "icon": "animal-nutrition"
+    },
+    {
+      "id": "home-care",
+      "name": "Home care",
+      "icon": "home-care"
+    },
+    {
+      "id": "aromatherapy-and-fragrance",
+      "name": "Aromatherapy & fragrance",
+      "icon": "fragrance"
     }
   ]
 }

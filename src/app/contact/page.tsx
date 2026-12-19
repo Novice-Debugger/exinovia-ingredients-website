@@ -13,7 +13,7 @@ import { telLink, whatsappLink } from "@/lib/utils";
 const copy = pageContent.contact;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact",
+  absoluteTitle: copy.seoTitle,
   description: `Connect with ${company.name} by phone, WhatsApp Business or email to discuss your ingredient requirements.`,
   path: "/contact",
 });

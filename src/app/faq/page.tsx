@@ -57,7 +57,7 @@ export default function FaqPage() {
         title="Discuss your ingredient requirements"
         body="Connect with us to discuss specific ingredients, grades or quantities."
         primary={{ label: "Connect with Exinovia", href: "/contact" }}
-        secondary={{ label: "Explore Our Ingredients", href: "/products" }}
+        secondary={{ label: "Explore Our Ingredients", href: "/ingredients" }}
       />
     </>
   );

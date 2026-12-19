@@ -26,7 +26,7 @@ export default function ArticlesPage() {
         <div className="rounded-card border border-line bg-surface p-8 sm:p-12">
           <h2 className="text-2xl font-bold text-primary">{copy.comingSoon.title}</h2>
           <p className="mt-2 max-w-xl text-ink-muted">{copy.comingSoon.body}</p>
-          <ButtonLink href="/products" className="mt-6">
+          <ButtonLink href="/ingredients" className="mt-6">
             Browse the catalogue <ArrowRight className="size-4" aria-hidden="true" />
           </ButtonLink>
         </div>

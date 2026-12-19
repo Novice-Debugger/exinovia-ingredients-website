@@ -1,5 +1,9 @@
 import type { NextConfig } from "next";
-import { legacyCategoryRedirects, retiredPageRedirects } from "./src/config/legacy-redirects";
+import {
+  catalogueRedirects,
+  legacyCategoryRedirects,
+  retiredPageRedirects,
+} from "./src/config/legacy-redirects";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -21,7 +25,7 @@ const nextConfig: NextConfig = {
     },
   },
   async redirects() {
-    return [...legacyCategoryRedirects(), ...retiredPageRedirects()];
+    return [...catalogueRedirects(), ...legacyCategoryRedirects(), ...retiredPageRedirects()];
   },
   async headers() {
     // Until ALLOW_INDEXING=true (founder release authorisation), every response carries noindex.

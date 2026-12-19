@@ -3,672 +3,7670 @@
   "products": [
     {
       "slug": "ajwain-oil",
-      "name": "Ajwain Oil"
+      "name": "Ajwain Oil",
+      "inci": "Trachyspermum Ammi Seed Oil",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "ayurvedic-and-herbal",
+        "pharmaceuticals",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Foot care balms",
+        "antibacterial soaps",
+        "inhalants",
+        "food flavouring",
+        "oral care"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow to brownish liquid"
+        },
+        {
+          "label": "Thymol",
+          "value": "35–60%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.900–0.930"
+        },
+        {
+          "label": "Refractive index",
+          "value": "1.495–1.505"
+        }
+      ],
+      "formulatedWith": [
+        "thymol-bp",
+        "eucalyptus-oil",
+        "peppermint-oil",
+        "camphor",
+        "clove-bud-oil-bp",
+        "coconut-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "almond-oil-bp",
+      "name": "Almond Oil (BP)",
+      "inci": "Prunus Amygdalus Dulcis (Sweet Almond) Oil",
+      "cas": "8007-69-0",
+      "form": "Oil",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Hair oils",
+        "body oils",
+        "baby massage oils",
+        "lip balms",
+        "lotions",
+        "ear-drop bases"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow clear oil"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤0.6"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤5"
+        },
+        {
+          "label": "Iodine value",
+          "value": "95–105"
+        },
+        {
+          "label": "Saponification value",
+          "value": "183–207"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "jojoba-oil",
+        "coconut-oil",
+        "shea-butter",
+        "yellow-beeswax",
+        "lavender-oil",
+        "rosemary-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "amla-oil",
+      "name": "Amla Oil",
+      "cas": "90028-23-2",
+      "form": "Oil",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "ayurvedic-and-herbal",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Hair oils",
+        "scalp oils",
+        "ayurvedic tailas",
+        "massage oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Green to yellow oil"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤5"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤10"
+        }
+      ],
+      "formulatedWith": [
+        "bhringraj-oil",
+        "coconut-oil",
+        "sesame-oil",
+        "rosemary-oil",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "brahmi"
+      ]
     },
     {
       "slug": "amyris-oil",
       "name": "Amyris Oil",
-      "attributes": {
-        "inci": "Amyris Balsamifera Bark Oil"
-      }
+      "inci": "Amyris Balsamifera Bark Oil",
+      "cas": "8015-65-4",
+      "form": "Oil",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "incense",
+        "soaps",
+        "woody fragrances",
+        "sandalwood replacements"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow viscous oil"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.946–0.966"
+        },
+        {
+          "label": "Refractive index",
+          "value": "1.503–1.512"
+        }
+      ],
+      "formulatedWith": [
+        "vetiver-oil",
+        "cedarwood-oil",
+        "patchouli-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil",
+        "benzoin"
+      ]
     },
     {
       "slug": "anise-oil",
       "name": "Anise Oil",
-      "attributes": {
-        "inci": "Pimpinella Anisum (Anise) Seed Oil"
-      }
+      "inci": "Pimpinella Anisum (Anise) Seed Oil",
+      "cas": "8007-70-3",
+      "form": "Liquid",
+      "industries": [
+        "food-and-beverage",
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Flavours",
+        "liqueurs",
+        "oral care",
+        "cough syrups",
+        "soaps",
+        "perfumes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless to pale yellow liquid"
+        },
+        {
+          "label": "Trans-anethole",
+          "value": "87–94%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.980–0.990"
+        },
+        {
+          "label": "Refractive index",
+          "value": "1.552–1.559"
+        }
+      ],
+      "formulatedWith": [
+        "fennel-oil-sweet",
+        "star-anise-oil",
+        "peppermint-oil",
+        "menthol",
+        "eucalyptus-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "apricot-oil",
+      "name": "Apricot Oil",
+      "inci": "Prunus Armeniaca (Apricot) Kernel Oil",
+      "cas": "72869-69-3",
+      "form": "Oil",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Massage oils",
+        "body oils",
+        "facial oils",
+        "baby oils",
+        "lip balms",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow oil"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤0.5"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤5"
+        },
+        {
+          "label": "Iodine value",
+          "value": "95–115"
+        },
+        {
+          "label": "Saponification value",
+          "value": "185–195"
+        }
+      ],
+      "formulatedWith": [
+        "sweet-almond-oil",
+        "jojoba-oil",
+        "natural-vitamin-e-oil",
+        "shea-butter",
+        "rose-hip-seed-oil"
+      ],
+      "alsoUsedWith": [
+        "essential oils"
+      ]
+    },
+    {
+      "slug": "arachis-oil-bp-usp",
+      "name": "Arachis Oil (BP/USP)",
+      "inci": "Arachis Hypogaea (Peanut) Oil",
+      "cas": "8002-03-7",
+      "form": "Oil",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Ointment bases",
+        "massage oils",
+        "baby oils",
+        "food oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow oil (BP/USP)"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤0.5"
+        },
+        {
+          "label": "Iodine value",
+          "value": "84–100"
+        },
+        {
+          "label": "Saponification value",
+          "value": "188–196"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤5"
+        }
+      ],
+      "formulatedWith": [
+        "light-liquid-paraffin",
+        "castor-oil-usp",
+        "natural-vitamin-e-oil",
+        "anhydrous-lanolin",
+        "yellow-beeswax"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "argan-oil",
+      "name": "Argan Oil",
+      "inci": "Argania Spinosa Kernel Oil",
+      "cas": "223747-87-3",
+      "form": "Oil",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Hair serums",
+        "face oils",
+        "body butters",
+        "nail oils",
+        "shampoos",
+        "conditioners"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Golden yellow oil"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤1.0"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤10"
+        },
+        {
+          "label": "Iodine value",
+          "value": "92–102"
+        },
+        {
+          "label": "Oleic acid",
+          "value": "43–49%"
+        }
+      ],
+      "formulatedWith": [
+        "jojoba-oil",
+        "natural-vitamin-e-oil",
+        "rose-hip-seed-oil",
+        "shea-butter",
+        "cyclomethicone",
+        "hydrolysed-keratin"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "artemisia-oil",
-      "name": "Artemisia Oil"
+      "name": "Artemisia Oil",
+      "cas": "8008-93-3",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Aromatherapy",
+        "insect repellents",
+        "balms",
+        "perfumes",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow to greenish liquid"
+        },
+        {
+          "label": "Thujone/camphor profile",
+          "value": "Per species"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.900–0.940"
+        }
+      ],
+      "formulatedWith": [
+        "camphor",
+        "eucalyptus-oil",
+        "citronella-oil",
+        "lavender-oil",
+        "cedarwood-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "ashwagandha-oil",
+      "name": "Ashwagandha Oil",
+      "cas": "90147-43-6",
+      "form": "Oil",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "ayurvedic-and-herbal",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Massage oils",
+        "ayurvedic tailas",
+        "hair oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown to yellow oil"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤5"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤10"
+        }
+      ],
+      "formulatedWith": [
+        "sesame-oil",
+        "camphor",
+        "wintergreen-oil"
+      ],
+      "alsoUsedWith": [
+        "bala",
+        "mahanarayan herbs"
+      ]
+    },
+    {
+      "slug": "avocado-oil",
+      "name": "Avocado Oil",
+      "inci": "Persea Gratissima (Avocado) Oil",
+      "cas": "8024-32-6",
+      "form": "Oil",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Face oils",
+        "hair oils",
+        "body butters",
+        "lotions",
+        "salad and cooking oil"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Green to yellow oil (refined: pale yellow)"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤1"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤10"
+        },
+        {
+          "label": "Oleic acid",
+          "value": "60–75%"
+        }
+      ],
+      "formulatedWith": [
+        "shea-butter",
+        "jojoba-oil",
+        "natural-vitamin-e-oil",
+        "aloe-vera-gel",
+        "rose-hip-seed-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "basil-oil",
       "name": "Basil Oil",
-      "attributes": {
-        "inci": "Ocimum Basilicum (Basil) Oil"
-      }
+      "inci": "Ocimum Basilicum (Basil) Oil",
+      "cas": "8015-73-4",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Aromatherapy",
+        "perfumes",
+        "food flavouring",
+        "soaps",
+        "hair oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Methyl chavicol/linalool",
+          "value": "Per chemotype"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.950–0.973"
+        }
+      ],
+      "formulatedWith": [
+        "lavender-oil",
+        "bergamot-oil",
+        "lime-oil",
+        "rosemary-oil",
+        "geranium-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "bay-oil",
-      "name": "Bay Oil"
+      "name": "Bay Oil",
+      "inci": "Pimenta Racemosa Leaf Oil / Laurus Nobilis Leaf Oil",
+      "cas": "8006-78-8",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Aftershaves",
+        "perfumes",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow to brown liquid"
+        },
+        {
+          "label": "Eugenol",
+          "value": "40–55% (bay rum type)"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.950–0.990"
+        }
+      ],
+      "formulatedWith": [
+        "clove-bud-oil-bp",
+        "lime-oil",
+        "cinnamon-bark-oil",
+        "rosemary-oil"
+      ],
+      "alsoUsedWith": [
+        "alcohol"
+      ]
     },
     {
       "slug": "bergamot-oil",
       "name": "Bergamot Oil",
-      "attributes": {
-        "inci": "Citrus Aurantium Bergamia (Bergamot) Peel Oil"
-      }
+      "inci": "Citrus Aurantium Bergamia (Bergamot) Peel Oil",
+      "cas": "8007-75-8",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Perfumes",
+        "colognes",
+        "Earl Grey tea flavour",
+        "soaps",
+        "aromatherapy"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Green to yellow liquid"
+        },
+        {
+          "label": "Linalyl acetate",
+          "value": "30–45%"
+        },
+        {
+          "label": "Bergapten",
+          "value": "≤0.2%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.875–0.880"
+        }
+      ],
+      "formulatedWith": [
+        "lavender-oil",
+        "neroli-oil",
+        "sweet-orange-oil",
+        "lemon-oil-lemon-oil-bp"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil"
+      ]
     },
     {
       "slug": "betel-leaf-oil",
       "name": "Betel Leaf Oil",
-      "attributes": {
-        "inci": "Piper Betle Leaf Oil"
-      }
+      "inci": "Piper Betle Leaf Oil",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "ayurvedic-and-herbal",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Ayurvedic preparations",
+        "oral care",
+        "perfumery",
+        "massage oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow to brownish liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Chavibetol/eugenol rich"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "1.024–1.030"
+        }
+      ],
+      "formulatedWith": [
+        "clove-bud-oil-bp",
+        "cardamom-oil",
+        "camphor",
+        "menthol",
+        "peppermint-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "betel-nut-oil",
+      "name": "Betel Nut Oil",
+      "inci": "Areca Catechu Seed Oil",
+      "form": "Oil",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "ayurvedic-and-herbal",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Ayurvedic oils",
+        "massage oils",
+        "hair oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown oil"
+        }
+      ],
+      "formulatedWith": [
+        "sesame-oil",
+        "coconut-oil",
+        "camphor",
+        "neem-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "bhringraj-oil",
+      "name": "Bhringraj Oil",
+      "form": "Oil",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "ayurvedic-and-herbal",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Hair oils",
+        "scalp oils",
+        "ayurvedic tailas"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Dark green oil"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤5"
+        }
+      ],
+      "formulatedWith": [
+        "amla-extract-40-50",
+        "coconut-oil",
+        "sesame-oil"
+      ],
+      "alsoUsedWith": [
+        "brahmi",
+        "neem"
+      ]
+    },
+    {
+      "slug": "bilberry-oil",
+      "name": "Bilberry Oil",
+      "inci": "Vaccinium Myrtillus Seed Oil",
+      "form": "Oil",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Face oils",
+        "serums",
+        "body oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Dark green to yellow oil"
+        }
+      ],
+      "formulatedWith": [
+        "rose-hip-seed-oil",
+        "natural-vitamin-e-oil",
+        "jojoba-oil",
+        "squalane"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "bitter-orange-oil",
       "name": "Bitter Orange Oil",
-      "attributes": {
-        "inci": "Citrus Aurantium Amara (Bitter Orange) Peel Oil"
-      }
+      "inci": "Citrus Aurantium Amara (Bitter Orange) Peel Oil",
+      "cas": "8028-48-6",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "colognes",
+        "flavours",
+        "liqueurs",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Orange to yellow liquid"
+        },
+        {
+          "label": "Limonene",
+          "value": "≥90%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.845–0.851"
+        },
+        {
+          "label": "Refractive index",
+          "value": "1.472–1.476"
+        }
+      ],
+      "formulatedWith": [
+        "neroli-oil",
+        "petitgrain-oil",
+        "bergamot-oil",
+        "lemon-oil-lemon-oil-bp",
+        "lavender-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "black-pepper-oil",
       "name": "Black Pepper Oil",
-      "attributes": {
-        "inci": "Piper Nigrum (Pepper) Fruit Oil"
-      }
+      "inci": "Piper Nigrum (Pepper) Fruit Oil",
+      "cas": "8006-82-4",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Food flavours",
+        "warming massage oils",
+        "perfumes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale greenish liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Caryophyllene/pinenes rich"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.864–0.884"
+        }
+      ],
+      "formulatedWith": [
+        "ginger-oil",
+        "clove-bud-oil-bp",
+        "cinnamon-bark-oil",
+        "frankincense-oil",
+        "rosemary-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "black-pepper-oleoresin",
+      "name": "Black Pepper Oleoresin",
+      "inci": "Piper Nigrum (Pepper) Fruit Extract",
+      "cas": "84929-41-9",
+      "form": "Liquid",
+      "industries": [
+        "food-and-beverage",
+        "nutraceuticals-and-supplements",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Seasonings",
+        "sauces",
+        "meat processing",
+        "supplements",
+        "pharma (piperine)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Dark green viscous liquid"
+        },
+        {
+          "label": "Piperine",
+          "value": "40–50%"
+        },
+        {
+          "label": "Volatile oil",
+          "value": "15–25 mL/100 g"
+        }
+      ],
+      "formulatedWith": [
+        "ginger-oleoresin",
+        "capsicum-oleoresin"
+      ],
+      "alsoUsedWith": [
+        "cumin oleoresin",
+        "salt"
+      ]
+    },
+    {
+      "slug": "black-pepper-oleoresin-oil",
+      "name": "Black Pepper Oleoresin / Oil",
+      "inci": "Piper Nigrum Fruit Extract / Piper Nigrum Fruit Oil",
+      "cas": "84929-41-9",
+      "industries": [
+        "food-and-beverage",
+        "nutraceuticals-and-supplements",
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Seasonings",
+        "processed meats",
+        "beverages",
+        "supplements",
+        "aromatherapy"
+      ],
+      "specifications": [
+        {
+          "label": "Piperine (oleoresin)",
+          "value": "≥40%"
+        },
+        {
+          "label": "Caryophyllene-rich, specific gravity (oil)",
+          "value": "0.864–0.884"
+        }
+      ],
+      "formulatedWith": [
+        "ginger-oleoresin",
+        "capsicum-oleoresin",
+        "clove-bud-oil-bp"
+      ],
+      "alsoUsedWith": [
+        "salt"
+      ]
+    },
+    {
+      "slug": "black-seed-oil",
+      "name": "Black Seed Oil",
+      "inci": "Nigella Sativa Seed Oil",
+      "cas": "90064-32-7",
+      "form": "Oil",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "nutraceuticals-and-supplements",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Hair oils",
+        "face oils",
+        "softgels",
+        "culinary oils",
+        "ayurvedic preparations"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Dark amber oil"
+        },
+        {
+          "label": "Thymoquinone",
+          "value": "≥0.5%"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤5"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤10"
+        }
+      ],
+      "formulatedWith": [
+        "coconut-oil",
+        "castor-oil-usp",
+        "rosemary-oil",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "honey"
+      ]
     },
     {
       "slug": "blue-chamomile-oil",
       "name": "Blue Chamomile Oil",
-      "attributes": {
-        "inci": "Chamomilla Recutita (Matricaria) Flower Oil"
-      }
+      "inci": "Chamomilla Recutita (Matricaria) Flower Oil",
+      "cas": "8002-66-2",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Baby care",
+        "aromatherapy",
+        "after-sun",
+        "perfumes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Deep blue liquid"
+        },
+        {
+          "label": "Chamazulene",
+          "value": "≥1%"
+        },
+        {
+          "label": "Bisabolol oxides",
+          "value": "Per grade"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.910–0.950"
+        }
+      ],
+      "formulatedWith": [
+        "lavender-oil",
+        "aloe-vera-gel",
+        "jojoba-oil"
+      ],
+      "alsoUsedWith": [
+        "bisabolol",
+        "calendula"
+      ]
+    },
+    {
+      "slug": "borage-seed-oil-gla-20",
+      "name": "Borage Seed Oil (GLA 20%)",
+      "inci": "Borago Officinalis Seed Oil",
+      "cas": "84012-16-8",
+      "form": "Oil",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "GLA softgels",
+        "face oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow oil"
+        },
+        {
+          "label": "GLA",
+          "value": "≥20%"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤0.5"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤5"
+        }
+      ],
+      "formulatedWith": [
+        "evening-primrose-oil",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "fish oil",
+        "ceramides"
+      ]
+    },
+    {
+      "slug": "brahmi-oil",
+      "name": "Brahmi Oil",
+      "form": "Oil",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "ayurvedic-and-herbal",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Hair oils",
+        "massage oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Green oil"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤5"
+        }
+      ],
+      "formulatedWith": [
+        "amla-extract-40-50",
+        "coconut-oil",
+        "sesame-oil"
+      ],
+      "alsoUsedWith": [
+        "bhringraj",
+        "jatamansi"
+      ]
     },
     {
       "slug": "cade-oil",
-      "name": "Cade Oil"
+      "name": "Cade Oil",
+      "inci": "Juniperus Oxycedrus Wood Oil",
+      "cas": "8013-10-3",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Anti-dandruff shampoos",
+        "soaps",
+        "leather fragrances"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Dark brown viscous liquid"
+        },
+        {
+          "label": "Phenols",
+          "value": "≥15%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.970–1.030"
+        }
+      ],
+      "formulatedWith": [
+        "salicylic-acid",
+        "tea-tree-oil"
+      ],
+      "alsoUsedWith": [
+        "coal tar",
+        "birch tar oil"
+      ]
     },
     {
       "slug": "cajeput-oil",
-      "name": "Cajeput Oil"
+      "name": "Cajeput Oil",
+      "inci": "Melaleuca Leucadendron Cajuputi Leaf Oil",
+      "cas": "8008-98-8",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "pharmaceuticals",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Inhalants",
+        "cough rubs",
+        "insect repellents"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale green liquid"
+        },
+        {
+          "label": "1,8-cineole",
+          "value": "45–65%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.908–0.925"
+        }
+      ],
+      "formulatedWith": [
+        "eucalyptus-oil",
+        "menthol",
+        "camphor",
+        "peppermint-oil",
+        "clove-bud-oil-bp"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "cajuput-oil",
-      "name": "Cajuput Oil"
+      "name": "Cajuput Oil",
+      "inci": "Melaleuca Leucadendron Cajuputi Leaf Oil",
+      "cas": "8008-98-8",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "pharmaceuticals",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Inhalants",
+        "cough rubs",
+        "insect repellents"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale green liquid"
+        },
+        {
+          "label": "1,8-cineole",
+          "value": "45–65%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.908–0.925"
+        }
+      ],
+      "formulatedWith": [
+        "eucalyptus-oil",
+        "menthol",
+        "camphor",
+        "peppermint-oil",
+        "clove-bud-oil-bp"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "calamus-oil",
       "name": "Calamus Oil",
-      "attributes": {
-        "inci": "Acorus Calamus Root Oil"
-      }
+      "inci": "Acorus Calamus Root Oil",
+      "cas": "8015-79-0",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Perfumery (traditional attars)",
+        "ayurvedic preparations",
+        "incense",
+        "hair oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow-brown liquid"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.940–1.080"
+        }
+      ],
+      "formulatedWith": [
+        "vetiver-oil",
+        "cedarwood-oil",
+        "patchouli-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil"
+      ]
+    },
+    {
+      "slug": "calendula-oil",
+      "name": "Calendula Oil",
+      "cas": "84776-23-8",
+      "form": "Oil",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Baby oils",
+        "face oils",
+        "lip balms"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Golden-orange oil"
+        },
+        {
+          "label": "Description",
+          "value": "Calendula infused in carrier oil"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤2"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤10"
+        }
+      ],
+      "formulatedWith": [
+        "sunflower-oil",
+        "yellow-beeswax",
+        "roman-chamomile-oil",
+        "lavender-oil",
+        "natural-vitamin-e-oil",
+        "shea-butter"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "camphor-oil",
-      "name": "Camphor Oil"
+      "name": "Camphor Oil",
+      "inci": "Cinnamomum Camphora Oil",
+      "cas": "8008-51-3",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Massage oils",
+        "insect repellents",
+        "balms",
+        "cleaning products"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless to pale yellow liquid (white camphor oil)"
+        },
+        {
+          "label": "Description",
+          "value": "Camphor/cineole profile"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.870–0.910"
+        }
+      ],
+      "formulatedWith": [
+        "eucalyptus-oil",
+        "rosemary-oil",
+        "peppermint-oil",
+        "camphor"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "capsicum-oleoresin",
+      "name": "Capsicum Oleoresin",
+      "inci": "Capsicum Annuum Fruit Extract",
+      "cas": "8023-77-6",
+      "form": "Liquid",
+      "industries": [
+        "food-and-beverage",
+        "pharmaceuticals",
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Sauces",
+        "seasonings",
+        "warming gels",
+        "food colour"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Red-brown viscous liquid"
+        },
+        {
+          "label": "Capsaicin",
+          "value": "1–6.6% or SHU per grade"
+        },
+        {
+          "label": "Residual solvent",
+          "value": "Within limits"
+        }
+      ],
+      "formulatedWith": [
+        "menthol",
+        "camphor",
+        "methyl-salicylate",
+        "black-pepper-oleoresin"
+      ],
+      "alsoUsedWith": [
+        "paprika oleoresin"
+      ]
     },
     {
       "slug": "caraway-oil",
       "name": "Caraway Oil",
-      "attributes": {
-        "inci": "Carum Carvi (Caraway) Seed Oil"
-      }
+      "inci": "Carum Carvi (Caraway) Seed Oil",
+      "cas": "8000-42-8",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Flavours (rye bread, liqueurs)",
+        "oral care",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Carvone",
+          "value": "≥50%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.900–0.910"
+        }
+      ],
+      "formulatedWith": [
+        "dill-oil-extra-distilled",
+        "fennel-oil-sweet",
+        "anise-oil",
+        "peppermint-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "cardamom-oil",
       "name": "Cardamom Oil",
-      "attributes": {
-        "inci": "Elettaria Cardamomum Seed Oil"
-      }
+      "inci": "Elettaria Cardamomum Seed Oil",
+      "cas": "8000-66-6",
+      "form": "Liquid",
+      "industries": [
+        "food-and-beverage",
+        "aromatherapy-and-fragrance",
+        "ayurvedic-and-herbal",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Flavours",
+        "sweets and mithai",
+        "tea",
+        "oral care",
+        "perfumes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless to pale yellow liquid"
+        },
+        {
+          "label": "1,8-cineole",
+          "value": "25–40%"
+        },
+        {
+          "label": "α-terpinyl acetate",
+          "value": "30–45%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.917–0.947"
+        }
+      ],
+      "formulatedWith": [
+        "cinnamon-bark-oil",
+        "clove-bud-oil-bp",
+        "ginger-oil",
+        "rose-oil",
+        "black-pepper-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "cardamom-oleoresin",
+      "name": "Cardamom Oleoresin",
+      "inci": "Elettaria Cardamomum Seed Extract",
+      "cas": "8000-66-6",
+      "form": "Liquid",
+      "industries": [
+        "food-and-beverage",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Spice blends",
+        "beverages",
+        "bakery",
+        "confectionery",
+        "tea premixes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Dark green viscous liquid"
+        },
+        {
+          "label": "Volatile oil",
+          "value": "50–60 mL/100 g"
+        },
+        {
+          "label": "Residual solvent",
+          "value": "Within limits"
+        }
+      ],
+      "formulatedWith": [
+        "ginger-oleoresin",
+        "black-pepper-oleoresin"
+      ],
+      "alsoUsedWith": [
+        "cinnamon oleoresin",
+        "clove oleoresin"
+      ]
     },
     {
       "slug": "carrot-seed-oil",
       "name": "Carrot Seed Oil",
-      "attributes": {
-        "inci": "Daucus Carota Sativa (Carrot) Seed Oil"
-      }
+      "inci": "Daucus Carota Sativa (Carrot) Seed Oil",
+      "cas": "8015-88-1",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Anti-ageing face oils",
+        "serums",
+        "perfumes",
+        "aromatherapy",
+        "liqueur flavour"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow to amber liquid"
+        },
+        {
+          "label": "Carotol",
+          "value": "30–50%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.900–0.945"
+        }
+      ],
+      "formulatedWith": [
+        "rose-hip-seed-oil",
+        "frankincense-oil",
+        "lavender-oil",
+        "jojoba-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "cashew-nut-oil",
+      "name": "Cashew Nut Oil",
+      "inci": "Anacardium Occidentale Seed Oil",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Hair oils",
+        "soaps",
+        "body oils",
+        "lubricants"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow oil"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤2"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤10"
+        }
+      ],
+      "formulatedWith": [
+        "coconut-oil",
+        "castor-oil-usp",
+        "natural-vitamin-e-oil",
+        "shea-butter"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "cassia-oil",
-      "name": "Cassia Oil"
+      "name": "Cassia Oil",
+      "inci": "Cinnamomum Cassia Leaf Oil",
+      "cas": "8007-80-5",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Flavours (cola, bakery)",
+        "oral care",
+        "perfumes",
+        "warming balms"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow-brown liquid"
+        },
+        {
+          "label": "Cinnamaldehyde",
+          "value": "≥80%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "1.045–1.063"
+        }
+      ],
+      "formulatedWith": [
+        "clove-bud-oil-bp",
+        "sweet-orange-oil",
+        "nutmeg-oil",
+        "ginger-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "castor-oil-cold-pressed",
+      "name": "Castor Oil (Cold Pressed)",
+      "inci": "Ricinus Communis (Castor) Seed Oil",
+      "cas": "8001-79-4",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Hair oils",
+        "lip balms",
+        "soaps",
+        "eyebrow oils",
+        "laxatives (pharma grade)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow viscous oil"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤2"
+        },
+        {
+          "label": "Hydroxyl value",
+          "value": "160–168"
+        },
+        {
+          "label": "Iodine value",
+          "value": "82–90"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.952–0.966"
+        }
+      ],
+      "formulatedWith": [
+        "coconut-oil",
+        "sweet-almond-oil",
+        "rosemary-oil",
+        "natural-vitamin-e-oil",
+        "yellow-beeswax"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "castor-oil-usp",
+      "name": "Castor Oil (USP)",
+      "inci": "Ricinus Communis (Castor) Seed Oil",
+      "cas": "8001-79-4",
+      "form": "Oil",
+      "industries": [
+        "pharmaceuticals",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Laxatives",
+        "ointment bases",
+        "eye-drop vehicles",
+        "lipsticks",
+        "hair oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless to pale yellow oil (USP)"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤2"
+        },
+        {
+          "label": "Hydroxyl value",
+          "value": "160–168"
+        },
+        {
+          "label": "Iodine value",
+          "value": "83–88"
+        }
+      ],
+      "formulatedWith": [
+        "zinc-oxide",
+        "yellow-beeswax",
+        "white-petroleum-jelly",
+        "anhydrous-lanolin",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "cedarwood-oil",
-      "name": "Cedarwood Oil"
+      "name": "Cedarwood Oil",
+      "inci": "Cedrus Atlantica Bark Oil / Juniperus Virginiana Oil",
+      "cas": "8000-27-9",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "beard oils",
+        "insect repellents",
+        "soaps",
+        "wood polishes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow to amber liquid"
+        },
+        {
+          "label": "Cedrol/himachalenes",
+          "value": "Per species"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.940–0.965"
+        }
+      ],
+      "formulatedWith": [
+        "vetiver-oil",
+        "patchouli-oil",
+        "lavender-oil",
+        "rosemary-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil"
+      ]
     },
     {
       "slug": "celery-seed-oil",
       "name": "Celery Seed Oil",
-      "attributes": {
-        "inci": "Apium Graveolens (Celery) Seed Oil"
-      }
+      "inci": "Apium Graveolens (Celery) Seed Oil",
+      "cas": "8015-90-5",
+      "form": "Liquid",
+      "industries": [
+        "food-and-beverage",
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Flavours (soups, pickles)",
+        "seasonings",
+        "perfumes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow liquid"
+        },
+        {
+          "label": "Limonene",
+          "value": "60–75%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.870–0.910"
+        }
+      ],
+      "formulatedWith": [
+        "parsley-seed-oil",
+        "cumin-oil",
+        "black-pepper-oil"
+      ],
+      "alsoUsedWith": [
+        "lovage oil"
+      ]
     },
     {
       "slug": "chempaka-oil",
-      "name": "Chempaka Oil"
+      "name": "Chempaka Oil",
+      "inci": "Michelia Champaca Flower Oil",
+      "form": "Liquid or absolute",
+      "industries": [
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Perfumes",
+        "attars",
+        "incense",
+        "luxury soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Orange-brown viscous liquid/absolute"
+        },
+        {
+          "label": "Description",
+          "value": "Floral"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.904–0.975"
+        }
+      ],
+      "formulatedWith": [
+        "jasmine-absolute",
+        "rose-oil",
+        "ylang-ylang-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil"
+      ]
     },
     {
       "slug": "cinnamon-bark-oil",
       "name": "Cinnamon Bark Oil",
-      "attributes": {
-        "inci": "Cinnamomum Zeylanicum Bark Oil"
-      }
+      "inci": "Cinnamomum Zeylanicum Bark Oil",
+      "cas": "8015-91-6",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Flavours",
+        "bakery",
+        "oral care",
+        "perfumes",
+        "warming massage blends"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow to brown liquid"
+        },
+        {
+          "label": "Cinnamaldehyde",
+          "value": "55–75%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "1.010–1.030"
+        }
+      ],
+      "formulatedWith": [
+        "clove-bud-oil-bp",
+        "sweet-orange-oil",
+        "cardamom-oil",
+        "ginger-oil"
+      ],
+      "alsoUsedWith": [
+        "vanilla"
+      ]
     },
     {
       "slug": "cinnamon-leaf-oil",
       "name": "Cinnamon Leaf Oil",
-      "attributes": {
-        "inci": "Cinnamomum Zeylanicum Leaf Oil"
-      }
+      "inci": "Cinnamomum Zeylanicum Leaf Oil",
+      "cas": "8015-91-6",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "home-care"
+      ],
+      "uses": [
+        "Soaps",
+        "room fresheners",
+        "oral care",
+        "flavours",
+        "eugenol source"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow to brownish liquid"
+        },
+        {
+          "label": "Eugenol",
+          "value": "70–85%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "1.030–1.050"
+        }
+      ],
+      "formulatedWith": [
+        "clove-leaf-oil",
+        "sweet-orange-oil",
+        "eucalyptus-oil",
+        "lemongrass-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "cinnamon-oil",
-      "name": "Cinnamon Oil"
+      "name": "Cinnamon Oil",
+      "inci": "Cinnamomum Zeylanicum Bark Oil / Leaf Oil",
+      "cas": "8015-91-6",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Flavours",
+        "oral care",
+        "perfumes",
+        "warming balms",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Cinnamaldehyde (bark oil)",
+          "value": "55–75%"
+        },
+        {
+          "label": "Eugenol (leaf oil)",
+          "value": "70–85%"
+        }
+      ],
+      "formulatedWith": [
+        "clove-bud-oil-bp",
+        "sweet-orange-oil",
+        "cardamom-oil",
+        "ginger-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "cinnamon-oil-oleoresin",
+      "name": "Cinnamon Oil / Oleoresin",
+      "inci": "Cinnamomum Zeylanicum Bark Oil / Bark Extract",
+      "cas": "84649-98-9",
+      "form": "Resin",
+      "industries": [
+        "food-and-beverage",
+        "nutraceuticals-and-supplements",
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Seasonings",
+        "bakery",
+        "beverages",
+        "supplements",
+        "flavours"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Oleoresin: dark brown viscous"
+        },
+        {
+          "label": "Volatile oil",
+          "value": "20–60 mL/100 g"
+        },
+        {
+          "label": "Oil",
+          "value": "Per bark/leaf grade"
+        }
+      ],
+      "formulatedWith": [
+        "ginger-oleoresin",
+        "cardamom-oleoresin"
+      ],
+      "alsoUsedWith": [
+        "clove oleoresin",
+        "vanilla"
+      ]
     },
     {
       "slug": "citronella-oil",
-      "name": "Citronella Oil"
+      "name": "Citronella Oil",
+      "inci": "Cymbopogon Nardus Oil / Cymbopogon Winterianus Oil",
+      "cas": "8000-29-1",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "home-care",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Mosquito repellents",
+        "soaps",
+        "agarbatti",
+        "floor cleaners",
+        "candles"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Geraniol (total alcohols)",
+          "value": "≥85% (Java type)"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.880–0.895"
+        }
+      ],
+      "formulatedWith": [
+        "lemongrass-oil",
+        "eucalyptus-oil",
+        "cedarwood-oil",
+        "camphor"
+      ],
+      "alsoUsedWith": [
+        "geraniol"
+      ]
     },
     {
       "slug": "clary-sage-oil",
       "name": "Clary Sage Oil",
-      "attributes": {
-        "inci": "Salvia Sclarea (Clary) Oil"
-      }
+      "inci": "Salvia Sclarea (Clary) Oil",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "aromatherapy",
+        "hair care"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Linalyl acetate",
+          "value": "56–78%"
+        },
+        {
+          "label": "Linalool",
+          "value": "6–25%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.890–0.908"
+        }
+      ],
+      "formulatedWith": [
+        "lavender-oil",
+        "bergamot-oil",
+        "geranium-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil"
+      ]
     },
     {
       "slug": "clove-bud-oil-bp",
       "name": "Clove Bud Oil (BP)",
-      "attributes": {
-        "inci": "Eugenia Caryophyllus (Clove) Bud Oil"
-      }
+      "inci": "Eugenia Caryophyllus (Clove) Bud Oil",
+      "cas": "8000-34-8",
+      "form": "Liquid",
+      "industries": [
+        "pharmaceuticals",
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Oral care",
+        "flavours",
+        "perfumes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid (BP)"
+        },
+        {
+          "label": "Eugenol",
+          "value": "75–88%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "1.038–1.060"
+        }
+      ],
+      "formulatedWith": [
+        "peppermint-oil",
+        "menthol",
+        "cinnamon-bark-oil",
+        "camphor",
+        "eucalyptus-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "clove-leaf-oil",
       "name": "Clove Leaf Oil",
-      "attributes": {
-        "inci": "Eugenia Caryophyllus (Clove) Leaf Oil"
-      }
+      "inci": "Eugenia Caryophyllus (Clove) Leaf Oil",
+      "cas": "8000-34-8",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "home-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Soaps",
+        "room fresheners",
+        "oral care",
+        "eugenol source",
+        "insect repellents"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow to brown liquid"
+        },
+        {
+          "label": "Eugenol",
+          "value": "80–90%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "1.036–1.046"
+        }
+      ],
+      "formulatedWith": [
+        "cinnamon-leaf-oil",
+        "eucalyptus-oil",
+        "sweet-orange-oil",
+        "citronella-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "clove-seed-oil",
-      "name": "Clove Seed Oil"
+      "name": "Clove Seed Oil",
+      "inci": "Eugenia Caryophyllus Oil",
+      "cas": "8000-34-8",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Flavours",
+        "oral care",
+        "perfumes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow liquid"
+        },
+        {
+          "label": "Eugenol",
+          "value": "≥80%"
+        }
+      ],
+      "formulatedWith": [
+        "cinnamon-bark-oil",
+        "peppermint-oil",
+        "camphor",
+        "sweet-orange-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "coconut-oil",
+      "name": "Coconut Oil",
+      "inci": "Cocos Nucifera (Coconut) Oil",
+      "cas": "8001-31-8",
+      "form": "Liquid or solid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "aromatherapy-and-fragrance",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Hair oils",
+        "baby oils",
+        "soaps",
+        "cooking",
+        "body lotions"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless liquid/white solid"
+        },
+        {
+          "label": "Melting point",
+          "value": "23–26 °C"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤0.5 (refined)"
+        },
+        {
+          "label": "Iodine value",
+          "value": "7.5–10.5"
+        },
+        {
+          "label": "Saponification value",
+          "value": "248–265"
+        }
+      ],
+      "formulatedWith": [
+        "sweet-almond-oil",
+        "amla-extract-40-50",
+        "curry-leaf-oil",
+        "natural-vitamin-e-oil",
+        "shea-butter"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "coriander-oil",
       "name": "Coriander Oil",
-      "attributes": {
-        "inci": "Coriandrum Sativum (Coriander) Seed Oil"
-      }
+      "inci": "Coriandrum Sativum (Coriander) Seed Oil",
+      "cas": "8008-52-4",
+      "form": "Liquid",
+      "industries": [
+        "food-and-beverage",
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Flavours",
+        "perfumes",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless to pale yellow liquid"
+        },
+        {
+          "label": "Linalool",
+          "value": "65–78%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.862–0.878"
+        }
+      ],
+      "formulatedWith": [
+        "sweet-orange-oil",
+        "black-pepper-oil",
+        "cardamom-oil",
+        "bergamot-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "corn-oil",
+      "name": "Corn Oil",
+      "inci": "Zea Mays (Corn) Oil",
+      "cas": "8001-30-7",
+      "form": "Oil",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Cooking oil",
+        "massage oils",
+        "creams",
+        "soaps",
+        "vitamin carriers"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow oil"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤0.6"
+        },
+        {
+          "label": "Iodine value",
+          "value": "103–135"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤10"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "sunflower-oil",
+        "yellow-beeswax",
+        "shea-butter"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "cucumber-oil",
+      "name": "Cucumber Oil",
+      "inci": "Cucumis Sativus (Cucumber) Seed Oil",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Face oils",
+        "eye creams",
+        "serums",
+        "lotions"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow oil"
+        },
+        {
+          "label": "Description",
+          "value": "Cucumber seed oil"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤2"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤10"
+        }
+      ],
+      "formulatedWith": [
+        "jojoba-oil",
+        "aloe-vera-gel",
+        "natural-vitamin-e-oil",
+        "hyaluronic-acid-non-animal"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "cumin-oil",
       "name": "Cumin Oil",
-      "attributes": {
-        "inci": "Cuminum Cyminum Seed Oil"
-      }
+      "inci": "Cuminum Cyminum Seed Oil",
+      "cas": "8014-13-9",
+      "form": "Liquid",
+      "industries": [
+        "food-and-beverage",
+        "aromatherapy-and-fragrance",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Seasonings",
+        "flavours",
+        "perfumes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow to brown liquid"
+        },
+        {
+          "label": "Cuminaldehyde",
+          "value": "20–40%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.900–0.935"
+        }
+      ],
+      "formulatedWith": [
+        "coriander-oil",
+        "black-pepper-oil",
+        "caraway-oil",
+        "fennel-oil-sweet"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "cumin-oil-oleoresin",
+      "name": "Cumin Oil / Oleoresin",
+      "inci": "Cuminum Cyminum Seed Oil / Seed Extract",
+      "cas": "8014-13-9",
+      "industries": [
+        "food-and-beverage",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Spice blends",
+        "sauces",
+        "ready meals",
+        "beverages"
+      ],
+      "specifications": [
+        {
+          "label": "Volatile oil (oleoresin)",
+          "value": "25–50 mL/100 g"
+        },
+        {
+          "label": "Cuminaldehyde (oil)",
+          "value": "20–40%"
+        }
+      ],
+      "formulatedWith": [
+        "black-pepper-oleoresin",
+        "ginger-oleoresin"
+      ],
+      "alsoUsedWith": [
+        "coriander oleoresin"
+      ]
     },
     {
       "slug": "curry-leaf-oil",
       "name": "Curry Leaf Oil",
-      "attributes": {
-        "inci": "Murraya Koenigii Leaf Oil"
-      }
+      "inci": "Murraya Koenigii Leaf Oil",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "ayurvedic-and-herbal",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Hair oils",
+        "ayurvedic preparations",
+        "flavours"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Caryophyllene/pinene rich"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.860–0.920"
+        }
+      ],
+      "formulatedWith": [
+        "coconut-oil",
+        "amla-extract-40-50"
+      ],
+      "alsoUsedWith": [
+        "bhringraj",
+        "hibiscus"
+      ]
+    },
+    {
+      "slug": "custard-apple-seed-oil",
+      "name": "Custard Apple Seed Oil",
+      "inci": "Annona Squamosa Seed Oil",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Hair oils",
+        "soaps",
+        "ayurvedic preparations"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow oil"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤5"
+        }
+      ],
+      "formulatedWith": [
+        "neem-oil",
+        "coconut-oil",
+        "karanj-oil",
+        "tea-tree-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "cyperiol-oil-nagarmotha",
       "name": "Cyperiol Oil (Nagarmotha)",
-      "attributes": {
-        "inci": "Cyperus Scariosus Root Oil"
-      }
+      "inci": "Cyperus Scariosus Root Oil",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Perfumes",
+        "attars",
+        "incense",
+        "ayurvedic preparations"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown viscous liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Cyperene rich"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.950–0.990"
+        }
+      ],
+      "formulatedWith": [
+        "vetiver-oil",
+        "patchouli-oil",
+        "cedarwood-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil"
+      ]
     },
     {
       "slug": "cypress-oil",
       "name": "Cypress Oil",
-      "attributes": {
-        "inci": "Cupressus Sempervirens Oil"
-      }
+      "inci": "Cupressus Sempervirens Oil",
+      "cas": "8013-86-3",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "men's grooming",
+        "aromatherapy",
+        "deodorants"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless to pale yellow liquid"
+        },
+        {
+          "label": "Alpha-pinene",
+          "value": "40–65%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.863–0.885"
+        }
+      ],
+      "formulatedWith": [
+        "cedarwood-oil",
+        "juniper-oil",
+        "lavender-oil",
+        "bergamot-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "davana-oil",
-      "name": "Davana Oil"
+      "name": "Davana Oil",
+      "inci": "Artemisia Pallens Flower Oil",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Perfumes",
+        "attars",
+        "flavours",
+        "cosmetics"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown viscous liquid"
+        },
+        {
+          "label": "Davanone",
+          "value": "50–60%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.950–0.970"
+        }
+      ],
+      "formulatedWith": [
+        "rose-oil",
+        "jasmine-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil",
+        "vanilla"
+      ]
     },
     {
       "slug": "dementholised-mint-oil-bp",
-      "name": "Dementholised Mint Oil (BP)"
+      "name": "Dementholised Mint Oil (BP)",
+      "inci": "Mentha Arvensis Leaf Oil",
+      "cas": "68917-18-0",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Oral care",
+        "chewing gum",
+        "flavours",
+        "balms",
+        "cough drops"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Menthol",
+          "value": "30–45%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.890–0.910"
+        }
+      ],
+      "formulatedWith": [
+        "menthol",
+        "peppermint-oil",
+        "spearmint-oil-60-70-80-99",
+        "eucalyptus-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "dill-oil-extra-distilled",
-      "name": "Dill Oil (Extra Distilled)"
+      "name": "Dill Oil (Extra Distilled)",
+      "inci": "Anethum Graveolens Oil",
+      "cas": "8006-75-5",
+      "form": "Liquid",
+      "industries": [
+        "food-and-beverage",
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Pickles",
+        "flavours",
+        "perfumes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless to pale yellow liquid"
+        },
+        {
+          "label": "Carvone",
+          "value": "30–60%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.890–0.915"
+        }
+      ],
+      "formulatedWith": [
+        "caraway-oil",
+        "fennel-oil-sweet",
+        "cumin-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "dill-seed-oil-bp",
       "name": "Dill Seed Oil (BP)",
-      "attributes": {
-        "inci": "Anethum Graveolens (Dill) Seed Oil"
-      }
+      "inci": "Anethum Graveolens (Dill) Seed Oil",
+      "form": "Liquid",
+      "industries": [
+        "pharmaceuticals",
+        "food-and-beverage",
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Flavours",
+        "pickles"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid (BP)"
+        },
+        {
+          "label": "Carvone",
+          "value": "40–60%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.895–0.915"
+        }
+      ],
+      "formulatedWith": [
+        "fennel-oil-sweet",
+        "caraway-oil",
+        "peppermint-oil",
+        "sodium-bicarbonate"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "double-distilled-turpentine-oil",
-      "name": "Double-Distilled Turpentine Oil"
+      "name": "Double-Distilled Turpentine Oil",
+      "inci": "Turpentine",
+      "cas": "8006-64-2",
+      "form": "Liquid",
+      "industries": [
+        "home-care",
+        "pharmaceuticals",
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Paints and varnishes",
+        "cleaners",
+        "pine oil manufacture"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless liquid"
+        },
+        {
+          "label": "Alpha-pinene",
+          "value": "≥65%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.855–0.870"
+        },
+        {
+          "label": "Distillation range",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "camphor",
+        "methyl-salicylate",
+        "eucalyptus-oil",
+        "pine-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "elemi-oil",
       "name": "Elemi Oil",
-      "attributes": {
-        "inci": "Canarium Luzonicum Gum Oil"
-      }
+      "inci": "Canarium Luzonicum Gum Oil",
+      "cas": "8023-89-0",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "aromatherapy",
+        "skincare oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless to pale yellow liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Limonene/elemol rich"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.850–0.910"
+        }
+      ],
+      "formulatedWith": [
+        "frankincense-oil",
+        "myrrh-oil",
+        "lavender-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil"
+      ]
     },
     {
       "slug": "eucalyptus-citriodora-oil",
       "name": "Eucalyptus Citriodora Oil",
-      "attributes": {
-        "inci": "Eucalyptus Citriodora Oil"
-      }
+      "inci": "Eucalyptus Citriodora Oil",
+      "cas": "85203-56-1",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "home-care"
+      ],
+      "uses": [
+        "Mosquito repellents",
+        "room fresheners",
+        "soaps",
+        "disinfectants"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless to pale yellow liquid"
+        },
+        {
+          "label": "Citronellal",
+          "value": "65–85%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.858–0.877"
+        }
+      ],
+      "formulatedWith": [
+        "citronella-oil",
+        "lemongrass-oil",
+        "eucalyptus-oil",
+        "cedarwood-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "eucalyptus-oil",
-      "name": "Eucalyptus Oil"
+      "name": "Eucalyptus Oil",
+      "inci": "Eucalyptus Globulus Leaf Oil",
+      "cas": "8000-48-4",
+      "form": "Liquid",
+      "industries": [
+        "pharmaceuticals",
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Vapour rubs",
+        "inhalants",
+        "cough syrups",
+        "oral care",
+        "cleaners"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless to pale yellow liquid"
+        },
+        {
+          "label": "1,8-cineole",
+          "value": "≥70%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.905–0.925"
+        }
+      ],
+      "formulatedWith": [
+        "menthol",
+        "camphor",
+        "peppermint-oil",
+        "thymol-bp",
+        "wintergreen-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "eucalyptus-oil-nilgiri-cineole-60-70-99",
-      "name": "Eucalyptus Oil (Nilgiri), Cineole 60%, 70%, 99%"
+      "name": "Eucalyptus Oil (Nilgiri), Cineole 60%, 70%, 99%",
+      "inci": "Eucalyptus Globulus Leaf Oil / Eucalyptol",
+      "cas": "8000-48-4",
+      "form": "Liquid",
+      "industries": [
+        "pharmaceuticals",
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Inhalants",
+        "balms",
+        "cough drops",
+        "mouthwashes",
+        "flavours"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Liquid"
+        },
+        {
+          "label": "1,8-cineole",
+          "value": "60%/70%/99% per grade (GC)"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.905–0.925"
+        }
+      ],
+      "formulatedWith": [
+        "menthol",
+        "camphor",
+        "peppermint-oil",
+        "thymol-bp"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "evening-primrose-oil",
+      "name": "Evening Primrose Oil",
+      "inci": "Oenothera Biennis (Evening Primrose) Oil",
+      "cas": "90028-66-3",
+      "form": "Oil",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "GLA softgels",
+        "face oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow oil"
+        },
+        {
+          "label": "GLA",
+          "value": "8–10%"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤0.5"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤5"
+        }
+      ],
+      "formulatedWith": [
+        "borage-seed-oil-gla-20",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "fish oil",
+        "ceramides"
+      ]
+    },
+    {
+      "slug": "evening-primrose-oil-nlt-10",
+      "name": "Evening Primrose Oil (NLT 10%)",
+      "inci": "Oenothera Biennis Oil",
+      "cas": "90028-66-3",
+      "form": "Oil",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "GLA softgels",
+        "skin oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow oil"
+        },
+        {
+          "label": "GLA",
+          "value": "≥10% (GC)"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤5"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "borage-seed-oil-gla-20"
+      ],
+      "alsoUsedWith": [
+        "fish oil"
+      ]
+    },
+    {
+      "slug": "extra-virgin-olive-oil",
+      "name": "Extra Virgin Olive Oil",
+      "inci": "Olea Europaea (Olive) Fruit Oil",
+      "cas": "8001-25-0",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Body oils",
+        "hair oils",
+        "soaps",
+        "cooking",
+        "massage oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Golden-green oil"
+        },
+        {
+          "label": "Acidity",
+          "value": "≤0.8% (as oleic)"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤20 meq/kg"
+        },
+        {
+          "label": "K232/K270",
+          "value": "Per IOC"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "shea-butter",
+        "yellow-beeswax",
+        "rosemary-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "fennel-oil-usp",
-      "name": "Fennel Oil (USP)"
+      "name": "Fennel Oil (USP)",
+      "inci": "Foeniculum Vulgare (Fennel) Oil",
+      "cas": "8006-84-6",
+      "form": "Liquid",
+      "industries": [
+        "pharmaceuticals",
+        "food-and-beverage",
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Flavours",
+        "oral care"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless to pale yellow liquid (USP)"
+        },
+        {
+          "label": "Trans-anethole",
+          "value": "≥60%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.953–0.973"
+        }
+      ],
+      "formulatedWith": [
+        "dill-oil-extra-distilled",
+        "anise-oil",
+        "peppermint-oil",
+        "caraway-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "fennel-oil-bitter",
-      "name": "Fennel Oil Bitter"
+      "name": "Fennel Oil Bitter",
+      "inci": "Foeniculum Vulgare (Fennel) Oil",
+      "cas": "8006-84-6",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Flavours",
+        "perfumes",
+        "aromatherapy"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Fenchone",
+          "value": "12–25%"
+        },
+        {
+          "label": "Anethole",
+          "value": "50–75%"
+        }
+      ],
+      "formulatedWith": [
+        "anise-oil",
+        "dill-oil-extra-distilled",
+        "black-pepper-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "fennel-oil-sweet",
-      "name": "Fennel Oil Sweet"
+      "name": "Fennel Oil Sweet",
+      "inci": "Foeniculum Vulgare Dulce (Fennel) Oil",
+      "cas": "8006-84-6",
+      "form": "Liquid",
+      "industries": [
+        "food-and-beverage",
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Flavours",
+        "confectionery",
+        "oral care",
+        "perfumes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Anethole",
+          "value": "≥80%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.960–0.975"
+        }
+      ],
+      "formulatedWith": [
+        "anise-oil",
+        "star-anise-oil",
+        "peppermint-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "fenugreek-oil",
+      "name": "Fenugreek Oil",
+      "inci": "Trigonella Foenum-Graecum Seed Oil",
+      "cas": "84625-40-1",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Hair oils",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow-brown oil"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤5"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤10"
+        }
+      ],
+      "formulatedWith": [
+        "coconut-oil",
+        "castor-oil-usp",
+        "amla-extract-40-50",
+        "onion-oil",
+        "rosemary-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "flax-seed-oil",
+      "name": "Flax Seed Oil",
+      "inci": "Linum Usitatissimum (Linseed) Seed Oil",
+      "cas": "8001-26-1",
+      "form": "Oil",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "home-care"
+      ],
+      "uses": [
+        "Omega-3 softgels",
+        "hair oils",
+        "face oils",
+        "paints",
+        "wood finishes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Golden yellow oil"
+        },
+        {
+          "label": "ALA",
+          "value": "50–60%"
+        },
+        {
+          "label": "Iodine value",
+          "value": "170–200"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤5"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "evening-primrose-oil",
+        "borage-seed-oil-gla-20"
+      ],
+      "alsoUsedWith": [
+        "fish oil"
+      ]
     },
     {
       "slug": "frankincense-oil",
-      "name": "Frankincense Oil"
+      "name": "Frankincense Oil",
+      "inci": "Boswellia Carterii Oil / Boswellia Serrata Oil",
+      "cas": "8016-36-2",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Anti-ageing serums",
+        "aromatherapy",
+        "perfumes",
+        "meditation blends"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless to pale yellow liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Alpha-pinene/limonene rich"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.862–0.889"
+        }
+      ],
+      "formulatedWith": [
+        "myrrh-oil",
+        "lavender-oil",
+        "rose-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil"
+      ]
     },
     {
       "slug": "galangal-oil",
-      "name": "Galangal Oil"
+      "name": "Galangal Oil",
+      "inci": "Alpinia Galanga Root Oil",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Flavours",
+        "perfumes",
+        "ayurvedic preparations"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "1,8-cineole rich"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.870–0.900"
+        }
+      ],
+      "formulatedWith": [
+        "ginger-oil",
+        "black-pepper-oil",
+        "cardamom-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "garlic-oil",
       "name": "Garlic Oil",
-      "attributes": {
-        "inci": "Allium Sativum Bulb Oil"
-      }
+      "inci": "Allium Sativum Bulb Oil",
+      "cas": "8000-78-0",
+      "form": "Liquid",
+      "industries": [
+        "food-and-beverage",
+        "nutraceuticals-and-supplements",
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Garlic softgels",
+        "seasonings",
+        "sauces",
+        "animal feed"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow to orange liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Diallyl disulphide rich"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "1.050–1.095"
+        }
+      ],
+      "formulatedWith": [
+        "black-pepper-oil",
+        "onion-oil",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "omega-3"
+      ]
     },
     {
       "slug": "geranium-oil",
       "name": "Geranium Oil",
-      "attributes": {
-        "inci": "Pelargonium Graveolens Flower Oil"
-      }
+      "inci": "Pelargonium Graveolens Flower Oil",
+      "cas": "8000-46-2",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "skin oils",
+        "soaps",
+        "insect repellents",
+        "aromatherapy"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Amber to greenish liquid"
+        },
+        {
+          "label": "Citronellol + geraniol",
+          "value": "40–60%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.883–0.900"
+        }
+      ],
+      "formulatedWith": [
+        "rose-oil",
+        "lavender-oil",
+        "bergamot-oil"
+      ],
+      "alsoUsedWith": [
+        "palmarosa oil"
+      ]
+    },
+    {
+      "slug": "ginger-extract-oleoresin-oil",
+      "name": "Ginger Extract / Oleoresin / Oil",
+      "inci": "Zingiber Officinale Root Extract / Zingiber Officinale Root Oil",
+      "cas": "84696-15-1",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage",
+        "aromatherapy-and-fragrance",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Supplements",
+        "flavours",
+        "beverages",
+        "massage oils"
+      ],
+      "specifications": [
+        {
+          "label": "Gingerols (extract)",
+          "value": "5%"
+        },
+        {
+          "label": "Gingerols (oleoresin)",
+          "value": "Per grade"
+        },
+        {
+          "label": "Zingiberene (oil)",
+          "value": "25–40%"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "turmeric",
+        "black pepper",
+        "cinnamon",
+        "lemon"
+      ]
     },
     {
       "slug": "ginger-grass-oil",
-      "name": "Ginger Grass Oil"
+      "name": "Ginger Grass Oil",
+      "inci": "Cymbopogon Martini Oil",
+      "cas": "8014-19-5",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "home-care"
+      ],
+      "uses": [
+        "Soaps",
+        "perfumes",
+        "agarbatti",
+        "room fresheners"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Geraniol/perillyl alcohol rich"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.930–0.950"
+        }
+      ],
+      "formulatedWith": [
+        "lemongrass-oil",
+        "citronella-oil",
+        "geranium-oil"
+      ],
+      "alsoUsedWith": [
+        "palmarosa oil"
+      ]
     },
     {
       "slug": "ginger-lily-oil",
-      "name": "Ginger Lily Oil"
+      "name": "Ginger Lily Oil",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Perfumes",
+        "attars",
+        "incense"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Liquid"
+        },
+        {
+          "label": "Description",
+          "value": "Hedychium coronarium/spicatum oil"
+        }
+      ],
+      "formulatedWith": [
+        "jasmine-absolute",
+        "rose-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil"
+      ]
     },
     {
       "slug": "ginger-oil",
       "name": "Ginger Oil",
-      "attributes": {
-        "inci": "Zingiber Officinale (Ginger) Root Oil"
-      }
+      "inci": "Zingiber Officinale (Ginger) Root Oil",
+      "cas": "8007-08-7",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Flavours",
+        "beverages",
+        "warming massage oils",
+        "perfumes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Zingiberene",
+          "value": "25–40%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.870–0.882"
+        }
+      ],
+      "formulatedWith": [
+        "black-pepper-oil",
+        "lemon-oil-lemon-oil-bp",
+        "cardamom-oil",
+        "turmeric-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "ginger-oleoresin",
+      "name": "Ginger Oleoresin",
+      "inci": "Zingiber Officinale (Ginger) Root Extract",
+      "cas": "84696-15-1",
+      "form": "Liquid",
+      "industries": [
+        "food-and-beverage",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Beverages",
+        "sauces",
+        "confectionery",
+        "supplements"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Dark brown viscous liquid"
+        },
+        {
+          "label": "Volatile oil",
+          "value": "25–35 mL/100 g"
+        },
+        {
+          "label": "Gingerols",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "black-pepper-oleoresin",
+        "capsicum-oleoresin"
+      ],
+      "alsoUsedWith": [
+        "cinnamon oleoresin"
+      ]
     },
     {
       "slug": "grapefruit-oil",
       "name": "Grapefruit Oil",
-      "attributes": {
-        "inci": "Citrus Paradisi (Grapefruit) Peel Oil"
-      }
+      "inci": "Citrus Paradisi (Grapefruit) Peel Oil",
+      "cas": "8016-20-4",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "body mists",
+        "flavours",
+        "room fresheners"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow to orange liquid"
+        },
+        {
+          "label": "Limonene",
+          "value": "88–95%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.848–0.856"
+        }
+      ],
+      "formulatedWith": [
+        "lemon-oil-lemon-oil-bp",
+        "sweet-orange-oil",
+        "bergamot-oil",
+        "rosemary-oil",
+        "juniper-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "grapeseed-oil",
+      "name": "Grapeseed Oil",
+      "inci": "Vitis Vinifera (Grape) Seed Oil",
+      "cas": "8024-22-4",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Massage oils",
+        "face oils",
+        "hair serums",
+        "cooking oil"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale green-yellow oil"
+        },
+        {
+          "label": "Linoleic acid",
+          "value": "65–75%"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤0.5"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤5"
+        }
+      ],
+      "formulatedWith": [
+        "jojoba-oil",
+        "natural-vitamin-e-oil",
+        "rose-hip-seed-oil"
+      ],
+      "alsoUsedWith": [
+        "essential oils"
+      ]
+    },
+    {
+      "slug": "hazelnut-oil",
+      "name": "Hazelnut Oil",
+      "inci": "Corylus Avellana (Hazel) Seed Oil",
+      "cas": "90028-54-9",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Face oils",
+        "body oils",
+        "massage oils",
+        "cooking"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow oil"
+        },
+        {
+          "label": "Oleic acid",
+          "value": "70–85%"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤0.5"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤5"
+        }
+      ],
+      "formulatedWith": [
+        "jojoba-oil",
+        "natural-vitamin-e-oil",
+        "grapeseed-oil",
+        "shea-butter"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "heavy-liquid-paraffin",
+      "name": "Heavy Liquid Paraffin",
+      "inci": "Paraffinum Liquidum / Mineral Oil",
+      "cas": "8042-47-5",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Baby oils",
+        "hair oils",
+        "ointments",
+        "laxatives",
+        "creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear colourless oil"
+        },
+        {
+          "label": "Viscosity",
+          "value": "64–70 cSt at 40 °C"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.860–0.905"
+        },
+        {
+          "label": "PAH test",
+          "value": "Passes"
+        }
+      ],
+      "formulatedWith": [
+        "white-petroleum-jelly",
+        "anhydrous-lanolin",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "fragrance"
+      ]
+    },
+    {
+      "slug": "hemp-seed-oil",
+      "name": "Hemp Seed Oil",
+      "inci": "Cannabis Sativa Seed Oil",
+      "cas": "8016-24-8",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "nutraceuticals-and-supplements",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Face oils",
+        "hair oils",
+        "softgels",
+        "salad oils",
+        "balms"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Green-yellow oil"
+        },
+        {
+          "label": "Omega-6:omega-3",
+          "value": "~3:1"
+        },
+        {
+          "label": "THC",
+          "value": "≤10 ppm"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤5"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "jojoba-oil",
+        "shea-butter",
+        "rose-hip-seed-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "holy-basil-oil",
-      "name": "Holy Basil Oil"
+      "name": "Holy Basil Oil",
+      "inci": "Ocimum Sanctum Leaf Oil",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "ayurvedic-and-herbal",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Ayurvedic preparations",
+        "oral care",
+        "perfumes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Eugenol",
+          "value": "30–70%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.950–1.050"
+        }
+      ],
+      "formulatedWith": [
+        "eucalyptus-oil",
+        "clove-bud-oil-bp",
+        "peppermint-oil",
+        "ginger-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "hydrogenated-castor-oil-flakes",
+      "name": "Hydrogenated Castor Oil Flakes",
+      "inci": "Hydrogenated Castor Oil",
+      "cas": "8001-78-3",
+      "form": "Flakes",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Lipsticks",
+        "antiperspirant sticks",
+        "creams",
+        "coatings"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White flakes"
+        },
+        {
+          "label": "Melting point",
+          "value": "85–88 °C"
+        },
+        {
+          "label": "Hydroxyl value",
+          "value": "154–162"
+        },
+        {
+          "label": "Iodine value",
+          "value": "≤5"
+        }
+      ],
+      "formulatedWith": [
+        "castor-oil-usp",
+        "yellow-beeswax",
+        "candelilla-wax",
+        "cetyl-alcohol"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "indian-piperita-oil",
-      "name": "Indian Piperita Oil"
+      "name": "Indian Piperita Oil",
+      "inci": "Mentha Piperita Oil",
+      "cas": "8006-90-4",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "pharmaceuticals",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Oral care",
+        "chewing gum",
+        "flavours",
+        "balms"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Menthol",
+          "value": "≥40%"
+        },
+        {
+          "label": "Menthone",
+          "value": "15–30%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.896–0.908"
+        }
+      ],
+      "formulatedWith": [
+        "menthol",
+        "spearmint-oil-60-70-80-99",
+        "eucalyptus-oil",
+        "camphor"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "jasmine-absolute",
+      "name": "Jasmine Absolute",
+      "inci": "Jasminum Grandiflorum (Jasmine) Flower Extract",
+      "cas": "84776-64-7",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "attars",
+        "luxury creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Orange-brown viscous liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Benzyl acetate/benzyl benzoate rich"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.940–0.970"
+        }
+      ],
+      "formulatedWith": [
+        "ylang-ylang-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil",
+        "rose absolute",
+        "vanilla"
+      ]
     },
     {
       "slug": "jasmine-oil",
-      "name": "Jasmine Oil"
+      "name": "Jasmine Oil",
+      "inci": "Jasminum Officinale Oil / Jasminum Grandiflorum Flower Oil",
+      "cas": "8022-96-6",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "hair oils",
+        "attars",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow to brown liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Benzyl acetate rich"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "rose-oil",
+        "jasmine-absolute"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil",
+        "vanilla"
+      ]
+    },
+    {
+      "slug": "jojoba-oil",
+      "name": "Jojoba Oil",
+      "inci": "Simmondsia Chinensis (Jojoba) Seed Oil",
+      "cas": "61789-91-1",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Face oils",
+        "hair serums",
+        "lip balms",
+        "beard oils",
+        "creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Golden liquid wax"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤2"
+        },
+        {
+          "label": "Iodine value",
+          "value": "79–90"
+        },
+        {
+          "label": "Saponification value",
+          "value": "88–98"
+        }
+      ],
+      "formulatedWith": [
+        "argan-oil",
+        "natural-vitamin-e-oil",
+        "shea-butter",
+        "squalane",
+        "rose-hip-seed-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "jojoba-oil-colourless",
+      "name": "Jojoba Oil (Colourless)",
+      "inci": "Simmondsia Chinensis (Jojoba) Seed Oil",
+      "cas": "61789-91-1",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Clear serums",
+        "cosmetic oils",
+        "makeup"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless liquid wax"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤1"
+        },
+        {
+          "label": "Iodine value",
+          "value": "79–90"
+        }
+      ],
+      "formulatedWith": [
+        "squalane",
+        "natural-vitamin-e-oil",
+        "argan-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "jojoba-oil-golden",
+      "name": "Jojoba Oil (Golden)",
+      "inci": "Simmondsia Chinensis (Jojoba) Seed Oil",
+      "cas": "61789-91-1",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Face oils",
+        "hair oils",
+        "balms"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Golden liquid wax"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤2"
+        },
+        {
+          "label": "Iodine value",
+          "value": "79–90"
+        }
+      ],
+      "formulatedWith": [
+        "argan-oil",
+        "natural-vitamin-e-oil",
+        "rose-hip-seed-oil",
+        "shea-butter"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "juniper-berry-oil",
       "name": "Juniper Berry Oil",
-      "attributes": {
-        "inci": "Juniperus Communis Fruit Oil"
-      }
+      "inci": "Juniperus Communis Fruit Oil",
+      "cas": "8002-68-4",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "gin flavour",
+        "aromatherapy"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless to pale yellow liquid"
+        },
+        {
+          "label": "Alpha-pinene",
+          "value": "25–50%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.854–0.879"
+        }
+      ],
+      "formulatedWith": [
+        "cypress-oil",
+        "grapefruit-oil",
+        "lavender-oil",
+        "cedarwood-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "juniper-oil",
-      "name": "Juniper Oil"
+      "name": "Juniper Oil",
+      "inci": "Juniperus Communis Fruit Oil",
+      "cas": "8002-68-4",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "flavours",
+        "aromatherapy"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless to pale yellow liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Alpha-pinene rich"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.854–0.879"
+        }
+      ],
+      "formulatedWith": [
+        "cypress-oil",
+        "grapefruit-oil",
+        "lavender-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "jyotismati-oil",
+      "name": "Jyotismati Oil",
+      "inci": "Celastrus Paniculatus Seed Oil",
+      "form": "Oil",
+      "industries": [
+        "ayurvedic-and-herbal",
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Massage oils",
+        "hair oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Dark brown viscous oil"
+        },
+        {
+          "label": "Acid value",
+          "value": "Per grade"
+        },
+        {
+          "label": "Description",
+          "value": "Ayurvedic grade"
+        }
+      ],
+      "formulatedWith": [
+        "ashwagandha-extract",
+        "sesame-oil"
+      ],
+      "alsoUsedWith": [
+        "brahmi",
+        "ghee"
+      ]
     },
     {
       "slug": "kapoor-kachrai-oil",
-      "name": "Kapoor Kachrai Oil"
+      "name": "Kapoor Kachrai Oil",
+      "inci": "Hedychium Spicatum Root Oil",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Perfumes",
+        "incense",
+        "ayurvedic preparations"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Liquid"
+        },
+        {
+          "label": "Description",
+          "value": "Hedychium spicatum rhizome oil"
+        }
+      ],
+      "formulatedWith": [
+        "cedarwood-oil",
+        "vetiver-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil"
+      ]
+    },
+    {
+      "slug": "karanj-oil",
+      "name": "Karanj Oil",
+      "inci": "Pongamia Glabra Seed Oil",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "ayurvedic-and-herbal",
+        "animal-and-pet-nutrition"
+      ],
+      "uses": [
+        "Anti-dandruff hair oils",
+        "skin oils",
+        "soaps",
+        "organic pesticides"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow-brown oil"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤10"
+        }
+      ],
+      "formulatedWith": [
+        "neem-oil",
+        "coconut-oil",
+        "tea-tree-oil",
+        "camphor"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "laurel-berry-oil",
+      "name": "Laurel Berry Oil",
+      "inci": "Laurus Nobilis Fruit Oil",
+      "cas": "84603-73-6",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Aleppo-style soaps",
+        "hair oils",
+        "balms"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Green-brown oil"
+        },
+        {
+          "label": "Acid value",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "olive-oil-bp-usp",
+        "castor-oil-usp",
+        "rosemary-oil",
+        "shea-butter"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "laurel-leaf-oil",
       "name": "Laurel Leaf Oil",
-      "attributes": {
-        "inci": "Laurus Nobilis Leaf Oil"
-      }
+      "inci": "Laurus Nobilis Leaf Oil",
+      "cas": "8002-41-3",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "flavours",
+        "hair care",
+        "aromatherapy"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "1,8-cineole",
+          "value": "35–50%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.905–0.929"
+        }
+      ],
+      "formulatedWith": [
+        "rosemary-oil",
+        "eucalyptus-oil",
+        "juniper-oil",
+        "lavender-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "lavender-oil",
       "name": "Lavender Oil",
-      "attributes": {
-        "inci": "Lavandula Angustifolia (Lavender) Oil"
-      }
+      "inci": "Lavandula Angustifolia (Lavender) Oil",
+      "cas": "8000-28-0",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Perfumes",
+        "creams",
+        "soaps",
+        "hair oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless to pale yellow liquid"
+        },
+        {
+          "label": "Linalool",
+          "value": "25–45%"
+        },
+        {
+          "label": "Linalyl acetate",
+          "value": "25–46%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.878–0.892"
+        }
+      ],
+      "formulatedWith": [
+        "bergamot-oil",
+        "roman-chamomile-oil",
+        "tea-tree-oil",
+        "rosemary-oil",
+        "geranium-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "lemon-balm-melissa-oil",
       "name": "Lemon Balm (Melissa) Oil",
-      "attributes": {
-        "inci": "Melissa Officinalis Leaf Oil"
-      }
+      "inci": "Melissa Officinalis Leaf Oil",
+      "cas": "84082-61-1",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "skincare"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Citral",
+          "value": "30–60%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.890–0.925"
+        }
+      ],
+      "formulatedWith": [
+        "lavender-oil",
+        "roman-chamomile-oil",
+        "rose-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "lemon-oil-lemon-oil-bp",
       "name": "Lemon Oil / Lemon Oil (BP)",
-      "attributes": {
-        "inci": "Citrus Limon (Lemon) Peel Oil"
-      }
+      "inci": "Citrus Limon (Lemon) Peel Oil",
+      "cas": "8008-56-8",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Flavours",
+        "beverages",
+        "cleaners",
+        "perfumes",
+        "hand washes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Limonene",
+          "value": "60–75%"
+        },
+        {
+          "label": "Citral",
+          "value": "2–4%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.849–0.858"
+        }
+      ],
+      "formulatedWith": [
+        "sweet-orange-oil",
+        "lime-oil",
+        "grapefruit-oil",
+        "peppermint-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "lemon-peel-oil",
       "name": "Lemon Peel Oil",
-      "attributes": {
-        "inci": "Citrus Limon Peel Oil"
-      }
+      "inci": "Citrus Limon Peel Oil",
+      "cas": "8008-56-8",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "home-care"
+      ],
+      "uses": [
+        "Flavours",
+        "cleaners",
+        "perfumes",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Limonene",
+          "value": "60–75%"
+        },
+        {
+          "label": "Citral",
+          "value": "2–4%"
+        }
+      ],
+      "formulatedWith": [
+        "sweet-orange-oil",
+        "lime-oil",
+        "grapefruit-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "lemongrass-oil",
-      "name": "Lemongrass Oil"
+      "name": "Lemongrass Oil",
+      "inci": "Cymbopogon Citratus Leaf Oil",
+      "cas": "8007-02-1",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "home-care",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Soaps",
+        "mosquito repellents",
+        "cleaners",
+        "tea flavour",
+        "perfumes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow liquid"
+        },
+        {
+          "label": "Citral",
+          "value": "≥75%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.890–0.910"
+        }
+      ],
+      "formulatedWith": [
+        "citronella-oil",
+        "eucalyptus-oil",
+        "lime-oil",
+        "ginger-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "light-liquid-paraffin",
+      "name": "Light Liquid Paraffin",
+      "inci": "Paraffinum Liquidum / Mineral Oil",
+      "cas": "8042-47-5",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Baby oils",
+        "hair oils",
+        "makeup removers",
+        "creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear colourless oil"
+        },
+        {
+          "label": "Viscosity",
+          "value": "25–80 mPa·s"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.810–0.875"
+        }
+      ],
+      "formulatedWith": [
+        "white-petroleum-jelly",
+        "anhydrous-lanolin",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "fragrance"
+      ]
     },
     {
       "slug": "lime-oil",
-      "name": "Lime Oil"
+      "name": "Lime Oil",
+      "inci": "Citrus Aurantifolia (Lime) Oil",
+      "cas": "8008-26-2",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Beverages",
+        "flavours",
+        "perfumes",
+        "cleaners"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid (distilled/expressed)"
+        },
+        {
+          "label": "Limonene",
+          "value": "45–60%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.855–0.865"
+        }
+      ],
+      "formulatedWith": [
+        "lemon-oil-lemon-oil-bp",
+        "sweet-orange-oil",
+        "grapefruit-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "linseed-oil-bp",
+      "name": "Linseed Oil (BP)",
+      "inci": "Linum Usitatissimum (Linseed) Seed Oil",
+      "cas": "8001-26-1",
+      "form": "Oil",
+      "industries": [
+        "pharmaceuticals",
+        "nutraceuticals-and-supplements",
+        "home-care"
+      ],
+      "uses": [
+        "Pharmaceutical oils",
+        "omega-3 capsules",
+        "paints",
+        "varnishes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Golden yellow oil (BP)"
+        },
+        {
+          "label": "Iodine value",
+          "value": "≥170"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤4.5"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "turpentine-oil"
+      ],
+      "alsoUsedWith": [
+        "fish oil"
+      ]
     },
     {
       "slug": "mace-oil",
-      "name": "Mace Oil"
+      "name": "Mace Oil",
+      "inci": "Myristica Fragrans (Nutmeg) Aril Oil",
+      "cas": "8007-12-3",
+      "form": "Liquid",
+      "industries": [
+        "food-and-beverage",
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Flavours",
+        "perfumes",
+        "bakery"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless to pale yellow liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Myristicin/sabinene rich"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.880–0.930"
+        }
+      ],
+      "formulatedWith": [
+        "nutmeg-oil",
+        "clove-bud-oil-bp",
+        "cinnamon-bark-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "malkangani-oil",
+      "name": "Malkangani Oil",
+      "inci": "Celastrus Paniculatus Seed Oil",
+      "form": "Oil",
+      "industries": [
+        "ayurvedic-and-herbal",
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Massage oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Dark brown viscous oil"
+        },
+        {
+          "label": "Description",
+          "value": "Ayurvedic grade"
+        }
+      ],
+      "formulatedWith": [
+        "ashwagandha-extract",
+        "sesame-oil"
+      ],
+      "alsoUsedWith": [
+        "brahmi"
+      ]
     },
     {
       "slug": "mandarin-oil",
-      "name": "Mandarin Oil"
+      "name": "Mandarin Oil",
+      "inci": "Citrus Reticulata (Tangerine) Peel Oil",
+      "cas": "8008-31-9",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "flavours",
+        "kids' aromatherapy"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Orange-yellow liquid"
+        },
+        {
+          "label": "Limonene",
+          "value": "65–75%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.846–0.854"
+        }
+      ],
+      "formulatedWith": [
+        "sweet-orange-oil",
+        "lavender-oil",
+        "neroli-oil",
+        "grapefruit-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "marjoram-oil",
-      "name": "Marjoram Oil"
+      "name": "Marjoram Oil",
+      "inci": "Origanum Majorana Leaf Oil",
+      "cas": "8015-01-8",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Massage oils",
+        "aromatherapy"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Terpinen-4-ol",
+          "value": "15–30%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.890–0.906"
+        }
+      ],
+      "formulatedWith": [
+        "lavender-oil",
+        "roman-chamomile-oil",
+        "rosemary-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "melissa-oil",
       "name": "Melissa Oil",
-      "attributes": {
-        "inci": "Melissa Officinalis Leaf Oil"
-      }
+      "inci": "Melissa Officinalis Leaf Oil",
+      "cas": "84082-61-1",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "skincare"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Citral",
+          "value": "30–60%"
+        }
+      ],
+      "formulatedWith": [
+        "lavender-oil",
+        "roman-chamomile-oil",
+        "rose-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "mentha-arvensis-oil-ip",
-      "name": "Mentha Arvensis Oil (IP)"
+      "name": "Mentha Arvensis Oil (IP)",
+      "inci": "Mentha Arvensis Leaf Oil",
+      "cas": "68917-18-0",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Menthol production",
+        "balms",
+        "oral care",
+        "flavours"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid (IP)"
+        },
+        {
+          "label": "Menthol",
+          "value": "≥70% (crude) or per grade"
+        }
+      ],
+      "formulatedWith": [
+        "menthol",
+        "peppermint-oil",
+        "camphor",
+        "eucalyptus-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "mentha-citrate-oil",
-      "name": "Mentha Citrate Oil"
+      "name": "Mentha Citrate Oil",
+      "inci": "Mentha Citrata Oil",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Perfumes",
+        "flavours",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Linalyl acetate/linalool rich"
+        }
+      ],
+      "formulatedWith": [
+        "lavender-oil",
+        "bergamot-oil",
+        "peppermint-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "mimosa-absolute",
+      "name": "Mimosa Absolute",
+      "inci": "Acacia Decurrens Flower Extract",
+      "cas": "8031-03-6",
+      "form": "Wax",
+      "industries": [
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Perfumes",
+        "attars",
+        "luxury soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow-brown waxy liquid"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "jasmine-absolute"
+      ],
+      "alsoUsedWith": [
+        "rose absolute",
+        "sandalwood oil"
+      ]
+    },
+    {
+      "slug": "moringa-oil",
+      "name": "Moringa Oil",
+      "inci": "Moringa Oleifera Seed Oil",
+      "cas": "93165-54-9",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Face oils",
+        "hair oils",
+        "lip balms",
+        "cooking"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow oil"
+        },
+        {
+          "label": "Behenic acid",
+          "value": "5–8%"
+        },
+        {
+          "label": "Oleic acid",
+          "value": "≥70%"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤2"
+        }
+      ],
+      "formulatedWith": [
+        "jojoba-oil",
+        "natural-vitamin-e-oil",
+        "argan-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "musk-melon-oil",
+      "name": "Musk Melon Oil",
+      "inci": "Cucumis Melo (Melon) Seed Oil",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Face oils",
+        "hair oils",
+        "creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow oil"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤2"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤10"
+        }
+      ],
+      "formulatedWith": [
+        "jojoba-oil",
+        "natural-vitamin-e-oil",
+        "aloe-vera-gel"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "myrrh-oil",
       "name": "Myrrh Oil",
-      "attributes": {
-        "inci": "Commiphora Myrrha Oil"
-      }
+      "inci": "Commiphora Myrrha Oil",
+      "cas": "8016-37-3",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Oral care",
+        "perfumes",
+        "skincare",
+        "aromatherapy"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Amber viscous liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Furanosesquiterpenes rich"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.985–1.014"
+        }
+      ],
+      "formulatedWith": [
+        "frankincense-oil",
+        "clove-bud-oil-bp"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil"
+      ]
     },
     {
       "slug": "myrtle-oil",
       "name": "Myrtle Oil",
-      "attributes": {
-        "inci": "Myrtus Communis Oil"
-      }
+      "inci": "Myrtus Communis Oil",
+      "cas": "8008-46-6",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Skincare",
+        "perfumes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "1,8-cineole/alpha-pinene rich"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.890–0.920"
+        }
+      ],
+      "formulatedWith": [
+        "eucalyptus-oil",
+        "lavender-oil",
+        "tea-tree-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "natural-vitamin-e-oil",
+      "name": "Natural Vitamin E Oil",
+      "inci": "Tocopherol",
+      "cas": "59-02-9",
+      "form": "Oil",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Softgels",
+        "skin oils",
+        "hair oils",
+        "food antioxidant"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown-red viscous oil"
+        },
+        {
+          "label": "Mixed tocopherols",
+          "value": "Per grade"
+        },
+        {
+          "label": "Assay",
+          "value": "By HPLC"
+        }
+      ],
+      "formulatedWith": [
+        "ascorbic-acid-vitamin-c",
+        "jojoba-oil"
+      ],
+      "alsoUsedWith": [
+        "omega-3",
+        "selenium"
+      ]
+    },
+    {
+      "slug": "neem-oil",
+      "name": "Neem Oil",
+      "inci": "Azadirachta Indica Seed Oil",
+      "cas": "8002-65-1",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "ayurvedic-and-herbal",
+        "animal-and-pet-nutrition"
+      ],
+      "uses": [
+        "Anti-dandruff oils",
+        "soaps",
+        "organic pesticides",
+        "pet care"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow-brown oil"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤20"
+        }
+      ],
+      "formulatedWith": [
+        "karanj-oil",
+        "tea-tree-oil",
+        "coconut-oil",
+        "camphor"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "neroli-oil",
       "name": "Neroli Oil",
-      "attributes": {
-        "inci": "Citrus Aurantium Amara (Bitter Orange) Flower Oil"
-      }
+      "inci": "Citrus Aurantium Amara (Bitter Orange) Flower Oil",
+      "cas": "8016-38-4",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "anti-ageing serums",
+        "colognes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Linalool",
+          "value": "30–50%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.863–0.880"
+        }
+      ],
+      "formulatedWith": [
+        "petitgrain-oil",
+        "bergamot-oil",
+        "rose-oil",
+        "jasmine-absolute"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "niaouli-oil",
-      "name": "Niaouli Oil"
+      "name": "Niaouli Oil",
+      "inci": "Melaleuca Quinquenervia Oil",
+      "cas": "8014-68-4",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Skincare",
+        "aromatherapy"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "1,8-cineole",
+          "value": "35–60%"
+        }
+      ],
+      "formulatedWith": [
+        "eucalyptus-oil",
+        "tea-tree-oil",
+        "peppermint-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "nutmeg-oil",
-      "name": "Nutmeg Oil"
+      "name": "Nutmeg Oil",
+      "inci": "Myristica Fragrans (Nutmeg) Kernel Oil",
+      "cas": "8008-45-5",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Flavours",
+        "perfumes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Sabinene/myristicin rich"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.880–0.910"
+        }
+      ],
+      "formulatedWith": [
+        "clove-bud-oil-bp",
+        "cinnamon-bark-oil",
+        "mace-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "nutmeg-oleoresin",
+      "name": "Nutmeg Oleoresin",
+      "inci": "Myristica Fragrans (Nutmeg) Extract",
+      "cas": "84082-68-8",
+      "form": "Liquid",
+      "industries": [
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Bakery",
+        "sauces",
+        "spice blends"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Viscous liquid"
+        },
+        {
+          "label": "Volatile oil",
+          "value": "20–30 mL/100 g"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "mace oleoresin",
+        "cinnamon oleoresin",
+        "clove oleoresin"
+      ]
     },
     {
       "slug": "olibanum-oil",
-      "name": "Olibanum Oil"
+      "name": "Olibanum Oil",
+      "inci": "Boswellia Carterii Oil",
+      "cas": "8016-36-2",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "incense",
+        "anti-ageing skincare"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless to pale yellow liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Alpha-pinene rich"
+        }
+      ],
+      "formulatedWith": [
+        "myrrh-oil",
+        "lavender-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil"
+      ]
+    },
+    {
+      "slug": "olive-oil-bp-usp",
+      "name": "Olive Oil (BP/USP)",
+      "inci": "Olea Europaea (Olive) Fruit Oil",
+      "cas": "8001-25-0",
+      "form": "Oil",
+      "industries": [
+        "pharmaceuticals",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Ear drops",
+        "ointment bases",
+        "soaps",
+        "massage oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow oil (BP/USP)"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤2"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤20"
+        },
+        {
+          "label": "Iodine value",
+          "value": "79–88"
+        }
+      ],
+      "formulatedWith": [
+        "yellow-beeswax",
+        "anhydrous-lanolin",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "onion-oil",
-      "name": "Onion Oil"
+      "name": "Onion Oil",
+      "inci": "Allium Cepa Bulb Oil",
+      "cas": "8002-73-1",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Seasonings",
+        "flavours"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Sulphides rich"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "1.040–1.070"
+        }
+      ],
+      "formulatedWith": [
+        "castor-oil-usp",
+        "coconut-oil",
+        "rosemary-oil"
+      ],
+      "alsoUsedWith": [
+        "bhringraj"
+      ]
     },
     {
       "slug": "oregano-oil",
       "name": "Oregano Oil",
-      "attributes": {
-        "inci": "Origanum Vulgare Leaf Oil"
-      }
+      "inci": "Origanum Vulgare Leaf Oil",
+      "cas": "8007-11-2",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Soaps",
+        "flavours",
+        "softgels"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow liquid"
+        },
+        {
+          "label": "Carvacrol",
+          "value": "60–75%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.935–0.960"
+        }
+      ],
+      "formulatedWith": [
+        "thyme-oil",
+        "clove-bud-oil-bp",
+        "tea-tree-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "papaya-seed-oil",
+      "name": "Papaya Seed Oil",
+      "inci": "Carica Papaya (Papaya) Seed Oil",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Face oils",
+        "scrubs",
+        "soaps",
+        "hair care"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow oil"
+        },
+        {
+          "label": "Oleic acid",
+          "value": "70–80%"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤2"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "jojoba-oil"
+      ],
+      "alsoUsedWith": [
+        "papaya extract"
+      ]
     },
     {
       "slug": "parsley-seed-oil",
       "name": "Parsley Seed Oil",
-      "attributes": {
-        "inci": "Petroselinum Crispum (Parsley) Seed Oil"
-      }
+      "inci": "Petroselinum Crispum (Parsley) Seed Oil",
+      "cas": "8000-68-8",
+      "form": "Liquid",
+      "industries": [
+        "food-and-beverage",
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Flavours",
+        "perfumes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Apiol/myristicin rich"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "1.040–1.080"
+        }
+      ],
+      "formulatedWith": [
+        "celery-seed-oil",
+        "dill-oil-extra-distilled"
+      ],
+      "alsoUsedWith": [
+        "lovage oil"
+      ]
     },
     {
       "slug": "patchouli-oil",
       "name": "Patchouli Oil",
-      "attributes": {
-        "inci": "Pogostemon Cablin Oil"
-      }
+      "inci": "Pogostemon Cablin Oil",
+      "cas": "8014-09-3",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "attars",
+        "soaps",
+        "incense"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Dark amber viscous liquid"
+        },
+        {
+          "label": "Patchoulol",
+          "value": "≥30%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.950–0.975"
+        }
+      ],
+      "formulatedWith": [
+        "vetiver-oil",
+        "rose-oil",
+        "cedarwood-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil"
+      ]
+    },
+    {
+      "slug": "peach-kernel-oil",
+      "name": "Peach Kernel Oil",
+      "inci": "Prunus Persica (Peach) Kernel Oil",
+      "cas": "8023-98-1",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Face oils",
+        "massage oils",
+        "baby oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow oil"
+        },
+        {
+          "label": "Oleic acid",
+          "value": "55–75%"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤0.5"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "rose-hip-seed-oil",
+        "jojoba-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "peg-40-hydrogenated-castor-oil",
+      "name": "PEG-40 Hydrogenated Castor Oil",
+      "inci": "PEG-40 Hydrogenated Castor Oil",
+      "cas": "61788-85-0",
+      "form": "Paste",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Solubiliser for perfumes",
+        "toners",
+        "sprays",
+        "oral care"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White to yellow paste"
+        },
+        {
+          "label": "Saponification value",
+          "value": "50–60"
+        },
+        {
+          "label": "pH (5%)",
+          "value": "6–7"
+        }
+      ],
+      "formulatedWith": [
+        "tween-20",
+        "glycerine"
+      ],
+      "alsoUsedWith": [
+        "fragrance oils",
+        "essential oils"
+      ]
     },
     {
       "slug": "peppermint-oil",
       "name": "Peppermint Oil",
-      "attributes": {
-        "inci": "Mentha Piperita Oil"
-      }
+      "inci": "Mentha Piperita Oil",
+      "cas": "8006-90-4",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "pharmaceuticals",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Oral care",
+        "chewing gum",
+        "cooling balms",
+        "flavours"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Menthol",
+          "value": "30–55%"
+        },
+        {
+          "label": "Menthone",
+          "value": "14–32%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.896–0.908"
+        }
+      ],
+      "formulatedWith": [
+        "menthol",
+        "eucalyptus-oil",
+        "spearmint-oil-60-70-80-99",
+        "camphor"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "peppermint-oil-bp-ep",
       "name": "Peppermint Oil BP/EP",
-      "attributes": {
-        "inci": "Mentha Piperita (Peppermint) Oil"
-      }
+      "inci": "Mentha Piperita (Peppermint) Oil",
+      "cas": "8006-90-4",
+      "form": "Liquid",
+      "industries": [
+        "pharmaceuticals",
+        "food-and-beverage",
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Oral care",
+        "flavours"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid (BP/EP)"
+        },
+        {
+          "label": "Menthol",
+          "value": "30–55%"
+        },
+        {
+          "label": "Menthone",
+          "value": "14–32%"
+        }
+      ],
+      "formulatedWith": [
+        "menthol",
+        "caraway-oil",
+        "fennel-oil-sweet"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "peppermint-oil-ip",
       "name": "Peppermint Oil IP",
-      "attributes": {
-        "inci": "Mentha Piperita (Peppermint) Oil"
-      }
+      "inci": "Mentha Piperita (Peppermint) Oil",
+      "cas": "8006-90-4",
+      "form": "Liquid",
+      "industries": [
+        "pharmaceuticals",
+        "food-and-beverage",
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Oral care",
+        "balms",
+        "flavours"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid (IP)"
+        },
+        {
+          "label": "Menthol",
+          "value": "Per IP"
+        }
+      ],
+      "formulatedWith": [
+        "menthol",
+        "eucalyptus-oil",
+        "camphor"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "peppermint-oil-usp",
       "name": "Peppermint Oil USP",
-      "attributes": {
-        "inci": "Mentha Piperita (Peppermint) Oil"
-      }
+      "inci": "Mentha Piperita (Peppermint) Oil",
+      "cas": "8006-90-4",
+      "form": "Liquid",
+      "industries": [
+        "pharmaceuticals",
+        "food-and-beverage",
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Oral care",
+        "flavours"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid (USP)"
+        },
+        {
+          "label": "Total menthol",
+          "value": "≥44%"
+        },
+        {
+          "label": "Esters",
+          "value": "≥5%"
+        }
+      ],
+      "formulatedWith": [
+        "menthol",
+        "caraway-oil",
+        "fennel-oil-sweet"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "peru-balsam-oil",
-      "name": "Peru Balsam Oil"
+      "name": "Peru Balsam Oil",
+      "inci": "Myroxylon Pereirae (Balsam Peru) Oil",
+      "cas": "8007-00-9",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Perfumes",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown viscous liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Benzyl benzoate/cinnamate rich"
+        }
+      ],
+      "formulatedWith": [
+        "tolu-balsam-oil"
+      ],
+      "alsoUsedWith": [
+        "benzoin",
+        "vanilla"
+      ]
     },
     {
       "slug": "petitgrain-oil",
       "name": "Petitgrain Oil",
-      "attributes": {
-        "inci": "Citrus Aurantium Amara (Bitter Orange) Leaf/Twig Oil"
-      }
+      "inci": "Citrus Aurantium Amara (Bitter Orange) Leaf/Twig Oil",
+      "cas": "8014-17-3",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "colognes",
+        "soaps",
+        "aromatherapy"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Linalyl acetate",
+          "value": "45–60%"
+        }
+      ],
+      "formulatedWith": [
+        "neroli-oil",
+        "bergamot-oil",
+        "lavender-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "pine-oil",
-      "name": "Pine Oil"
+      "name": "Pine Oil",
+      "cas": "8002-09-3",
+      "form": "Liquid",
+      "industries": [
+        "home-care",
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Floor cleaners",
+        "disinfectants",
+        "perfumes",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Terpene alcohols",
+          "value": "≥65%"
+        }
+      ],
+      "formulatedWith": [
+        "eucalyptus-oil",
+        "citronella-oil",
+        "turpentine-oil",
+        "alpha-terpineol"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "pine-oil-pumilio",
-      "name": "Pine Oil (Pumilio)"
+      "name": "Pine Oil (Pumilio)",
+      "inci": "Pinus Pumilio Branch/Leaf Oil",
+      "cas": "8000-26-8",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "pharmaceuticals",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Inhalants",
+        "bath oils",
+        "saunas",
+        "perfumes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Alpha/beta-pinene, delta-3-carene rich"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.857–0.869"
+        }
+      ],
+      "formulatedWith": [
+        "eucalyptus-oil",
+        "peppermint-oil",
+        "camphor",
+        "menthol"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "pomegranate-seed-oil",
+      "name": "Pomegranate Seed Oil",
+      "inci": "Punica Granatum Seed Oil",
+      "cas": "84961-57-9",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Anti-ageing face oils",
+        "serums",
+        "softgels"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow oil"
+        },
+        {
+          "label": "Punicic acid",
+          "value": "≥65%"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤2"
+        }
+      ],
+      "formulatedWith": [
+        "rose-hip-seed-oil",
+        "natural-vitamin-e-oil",
+        "sea-buckthorn-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "refined-castor-oil",
+      "name": "Refined Castor Oil",
+      "inci": "Ricinus Communis (Castor) Seed Oil",
+      "cas": "8001-79-4",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Hair oils",
+        "soaps",
+        "lubricants",
+        "pharmaceuticals"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow oil"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤1"
+        },
+        {
+          "label": "Hydroxyl value",
+          "value": "160–168"
+        }
+      ],
+      "formulatedWith": [
+        "coconut-oil",
+        "sweet-almond-oil",
+        "natural-vitamin-e-oil",
+        "yellow-beeswax"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "refined-palm-oil",
+      "name": "Refined Palm Oil",
+      "inci": "Elaeis Guineensis (Palm) Oil",
+      "cas": "8002-75-3",
+      "form": "Oil",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Soaps",
+        "margarine",
+        "cooking oil",
+        "candles"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Orange to pale yellow (refined) oil"
+        },
+        {
+          "label": "Free fatty acid",
+          "value": "≤0.1%"
+        },
+        {
+          "label": "Iodine value",
+          "value": "50–55"
+        }
+      ],
+      "formulatedWith": [
+        "coconut-oil",
+        "stearic-acid",
+        "sodium-hydroxide-flakes-98"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "roman-chamomile-oil",
       "name": "Roman Chamomile Oil",
-      "attributes": {
-        "inci": "Anthemis Nobilis Flower Oil"
-      }
+      "inci": "Anthemis Nobilis Flower Oil",
+      "cas": "8015-92-7",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Baby care",
+        "perfumes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale blue to yellow liquid"
+        },
+        {
+          "label": "Esters",
+          "value": "≥70%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.900–0.915"
+        }
+      ],
+      "formulatedWith": [
+        "lavender-oil",
+        "bergamot-oil",
+        "clary-sage-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "rose-geranium-oil",
-      "name": "Rose Geranium Oil"
+      "name": "Rose Geranium Oil",
+      "inci": "Pelargonium Graveolens Flower Oil",
+      "cas": "8000-46-2",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "rose-type soaps",
+        "skincare"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Greenish liquid"
+        },
+        {
+          "label": "Citronellol + geraniol",
+          "value": "40–60%"
+        }
+      ],
+      "formulatedWith": [
+        "rose-oil",
+        "lavender-oil",
+        "bergamot-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "rose-hip-seed-oil",
+      "name": "Rose Hip Seed Oil",
+      "inci": "Rosa Canina Seed Oil / Rosa Rubiginosa Seed Oil",
+      "cas": "84603-93-0",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Anti-ageing face oils",
+        "serums"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Golden to orange oil"
+        },
+        {
+          "label": "Linoleic + linolenic acid",
+          "value": "≥75%"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤10"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "jojoba-oil",
+        "sea-buckthorn-oil",
+        "carrot-seed-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "rose-oil",
-      "name": "Rose Oil"
+      "name": "Rose Oil",
+      "inci": "Rosa Damascena Flower Oil",
+      "cas": "8007-01-0",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Perfumes",
+        "attars",
+        "luxury skincare",
+        "flavours"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Citronellol + geraniol",
+          "value": "35–60%"
+        },
+        {
+          "label": "Congealing point",
+          "value": "~20 °C"
+        }
+      ],
+      "formulatedWith": [
+        "jasmine-absolute",
+        "geranium-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil"
+      ]
     },
     {
       "slug": "rosemary-oil",
       "name": "Rosemary Oil",
-      "attributes": {
-        "inci": "Rosmarinus Officinalis (Rosemary) Leaf Oil"
-      }
+      "inci": "Rosmarinus Officinalis (Rosemary) Leaf Oil",
+      "cas": "8000-25-7",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Shampoos",
+        "perfumes",
+        "flavours"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless to pale yellow liquid"
+        },
+        {
+          "label": "1,8-cineole",
+          "value": "15–50%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.894–0.912"
+        }
+      ],
+      "formulatedWith": [
+        "peppermint-oil",
+        "lavender-oil",
+        "cedarwood-oil",
+        "castor-oil-usp"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "rosewood-oil",
       "name": "Rosewood Oil",
-      "attributes": {
-        "inci": "Aniba Rosaeodora (Rosewood) Wood Oil"
-      }
+      "inci": "Aniba Rosaeodora (Rosewood) Wood Oil",
+      "cas": "8015-77-8",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "soaps",
+        "aromatherapy"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless liquid"
+        },
+        {
+          "label": "Linalool",
+          "value": "80–97%"
+        }
+      ],
+      "formulatedWith": [
+        "lavender-oil",
+        "cedarwood-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil"
+      ]
+    },
+    {
+      "slug": "safflower-oil",
+      "name": "Safflower Oil",
+      "inci": "Carthamus Tinctorius (Safflower) Seed Oil",
+      "cas": "8001-23-8",
+      "form": "Oil",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Cooking",
+        "face oils",
+        "massage oils",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow oil"
+        },
+        {
+          "label": "High-linoleic or high-oleic",
+          "value": "Per grade"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤0.5"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "jojoba-oil",
+        "grapeseed-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "sage-oil",
       "name": "Sage Oil",
-      "attributes": {
-        "inci": "Salvia Officinalis (Sage) Oil"
-      }
+      "inci": "Salvia Officinalis (Sage) Oil",
+      "cas": "8022-56-8",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Oral care",
+        "flavours",
+        "perfumes",
+        "hair care"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Thujone",
+          "value": "25–50%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.910–0.930"
+        }
+      ],
+      "formulatedWith": [
+        "rosemary-oil",
+        "lavender-oil",
+        "thyme-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "saw-palmetto-oil",
+      "name": "Saw Palmetto Oil",
+      "inci": "Serenoa Serrulata Fruit Oil",
+      "cas": "84604-15-9",
+      "form": "Oil",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow oil"
+        },
+        {
+          "label": "Total fatty acids",
+          "value": "85–95% (GC)"
+        }
+      ],
+      "formulatedWith": [
+        "lycopene-10"
+      ],
+      "alsoUsedWith": [
+        "pumpkin seed oil",
+        "zinc",
+        "beta-sitosterol"
+      ]
+    },
+    {
+      "slug": "sea-buckthorn-oil",
+      "name": "Sea Buckthorn Oil",
+      "inci": "Hippophae Rhamnoides Seed Oil / Fruit Oil",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Face oils",
+        "softgels",
+        "after-sun care",
+        "hair care"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Orange-red oil"
+        },
+        {
+          "label": "Omega-7",
+          "value": "≥25% (fruit oil)"
+        },
+        {
+          "label": "Carotenoids",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "rose-hip-seed-oil",
+        "natural-vitamin-e-oil",
+        "carrot-seed-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "sesame-oil",
+      "name": "Sesame Oil",
+      "inci": "Sesamum Indicum (Sesame) Seed Oil",
+      "cas": "8008-74-0",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Ayurvedic oils",
+        "massage oils",
+        "cooking",
+        "hair oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow oil"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤2"
+        },
+        {
+          "label": "Iodine value",
+          "value": "103–120"
+        }
+      ],
+      "formulatedWith": [
+        "coconut-oil",
+        "ashwagandha-extract",
+        "camphor"
+      ],
+      "alsoUsedWith": [
+        "ghee"
+      ]
+    },
+    {
+      "slug": "sesame-seed-oil-bp-usp",
+      "name": "Sesame Seed Oil (BP/USP)",
+      "inci": "Sesamum Indicum (Sesame) Seed Oil",
+      "cas": "8008-74-0",
+      "form": "Oil",
+      "industries": [
+        "pharmaceuticals",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Ointments",
+        "massage oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow oil (BP/USP)"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤0.5"
+        },
+        {
+          "label": "Iodine value",
+          "value": "104–120"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "benzyl alcohol"
+      ]
+    },
+    {
+      "slug": "silicone-oil-350",
+      "name": "Silicone Oil 350",
+      "inci": "Dimethicone",
+      "cas": "63148-62-9",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Hair serums",
+        "creams",
+        "lubricants",
+        "antifoam"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "Viscosity",
+          "value": "350 cSt"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.965–0.975"
+        }
+      ],
+      "formulatedWith": [
+        "cyclomethicone",
+        "natural-vitamin-e-oil",
+        "argan-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "spearmint-oil-60-70-80-99",
-      "name": "Spearmint Oil (60%, 70%, 80%, 99%)"
+      "name": "Spearmint Oil (60%, 70%, 80%, 99%)",
+      "inci": "Mentha Viridis (Spearmint) Leaf Oil",
+      "cas": "8008-79-5",
+      "form": "Liquid",
+      "industries": [
+        "food-and-beverage",
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Oral care",
+        "chewing gum",
+        "flavours",
+        "cooling shampoos"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Carvone",
+          "value": "60/70/80/99% per grade (GC)"
+        }
+      ],
+      "formulatedWith": [
+        "peppermint-oil",
+        "menthol",
+        "eucalyptus-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "spike-lavender-oil",
-      "name": "Spike Lavender Oil"
+      "name": "Spike Lavender Oil",
+      "inci": "Lavandula Latifolia Herb Oil",
+      "cas": "8016-78-2",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Soaps",
+        "insect repellents",
+        "perfumes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "1,8-cineole",
+          "value": "25–35%"
+        },
+        {
+          "label": "Linalool",
+          "value": "30–50%"
+        }
+      ],
+      "formulatedWith": [
+        "lavender-oil",
+        "rosemary-oil",
+        "eucalyptus-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "spikenard-oil-jatamansi",
       "name": "Spikenard Oil (Jatamansi)",
-      "attributes": {
-        "inci": "Nardostachys Jatamansi Root Oil"
-      }
+      "inci": "Nardostachys Jatamansi Root Oil",
+      "cas": "8022-22-8",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "ayurvedic-and-herbal",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "attars",
+        "ayurvedic hair oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Amber liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Jatamansone rich"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.940–0.990"
+        }
+      ],
+      "formulatedWith": [
+        "vetiver-oil",
+        "lavender-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil"
+      ]
     },
     {
       "slug": "star-anise-oil",
       "name": "Star Anise Oil",
-      "attributes": {
-        "inci": "Illicium Verum (Anise) Fruit Oil"
-      }
+      "inci": "Illicium Verum (Anise) Fruit Oil",
+      "cas": "68952-43-2",
+      "form": "Liquid",
+      "industries": [
+        "food-and-beverage",
+        "aromatherapy-and-fragrance",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Flavours",
+        "liqueurs",
+        "oral care",
+        "cough syrups"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Trans-anethole",
+          "value": "≥86%"
+        },
+        {
+          "label": "Congealing point",
+          "value": "15–19 °C"
+        }
+      ],
+      "formulatedWith": [
+        "anise-oil",
+        "fennel-oil-sweet",
+        "peppermint-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "sugandh-kokila-oil",
-      "name": "Sugandh Kokila Oil"
+      "name": "Sugandh Kokila Oil",
+      "inci": "Cinnamomum Glaucescens Fruit Oil",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Perfumes",
+        "ayurvedic oils",
+        "massage blends"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Description",
+          "value": "Cinnamomum glaucescens berry oil"
+        }
+      ],
+      "formulatedWith": [
+        "cinnamon-bark-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil"
+      ]
     },
     {
       "slug": "sugandhmantri-oil",
-      "name": "Sugandhmantri Oil"
+      "name": "Sugandhmantri Oil",
+      "inci": "Homalomena Aromatica Root Oil",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Perfumes",
+        "ayurvedic preparations"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Linalool-rich"
+        }
+      ],
+      "formulatedWith": [
+        "vetiver-oil"
+      ],
+      "alsoUsedWith": [
+        "agarwood oil",
+        "sandalwood oil"
+      ]
+    },
+    {
+      "slug": "sunflower-oil",
+      "name": "Sunflower Oil",
+      "inci": "Helianthus Annuus (Sunflower) Seed Oil",
+      "cas": "8001-21-6",
+      "form": "Oil",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Cooking",
+        "massage oils",
+        "creams",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow oil"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤0.5"
+        },
+        {
+          "label": "Iodine value",
+          "value": "118–141"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "jojoba-oil",
+        "shea-butter"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "sweet-almond-oil",
+      "name": "Sweet Almond Oil",
+      "inci": "Prunus Amygdalus Dulcis (Sweet Almond) Oil",
+      "cas": "8007-69-0",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "aromatherapy-and-fragrance",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Baby oils",
+        "massage oils",
+        "hair oils",
+        "lip balms"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow oil"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤0.6"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤5"
+        },
+        {
+          "label": "Iodine value",
+          "value": "95–105"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "jojoba-oil",
+        "lavender-oil",
+        "shea-butter"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "sweet-orange-oil",
       "name": "Sweet Orange Oil",
-      "attributes": {
-        "inci": "Citrus Aurantium Dulcis (Orange) Peel Oil"
-      }
+      "inci": "Citrus Aurantium Dulcis (Orange) Peel Oil",
+      "cas": "8028-48-6",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "home-care",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Flavours",
+        "beverages",
+        "cleaners",
+        "perfumes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Orange liquid"
+        },
+        {
+          "label": "Limonene",
+          "value": "≥90%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.842–0.850"
+        }
+      ],
+      "formulatedWith": [
+        "lemon-oil-lemon-oil-bp",
+        "cinnamon-bark-oil",
+        "clove-bud-oil-bp"
+      ],
+      "alsoUsedWith": [
+        "vanilla"
+      ]
     },
     {
       "slug": "tagetes-oil",
-      "name": "Tagetes Oil"
+      "name": "Tagetes Oil",
+      "inci": "Tagetes Minuta Flower Oil",
+      "cas": "8016-84-0",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Perfumes",
+        "attars"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Tagetones/ocimene rich"
+        }
+      ],
+      "formulatedWith": [
+        "rose-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil"
+      ]
     },
     {
       "slug": "tarragon-oil",
       "name": "Tarragon Oil",
-      "attributes": {
-        "inci": "Artemisia Dracunculus (Tarragon) Oil"
-      }
+      "inci": "Artemisia Dracunculus (Tarragon) Oil",
+      "cas": "8016-88-4",
+      "form": "Liquid",
+      "industries": [
+        "food-and-beverage",
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Flavours",
+        "liqueurs",
+        "perfumes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Methyl chavicol",
+          "value": "60–80%"
+        }
+      ],
+      "formulatedWith": [
+        "basil-oil",
+        "anise-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "tea-tree-oil",
       "name": "Tea Tree Oil",
-      "attributes": {
-        "inci": "Melaleuca Alternifolia (Tea Tree) Leaf Oil"
-      }
+      "inci": "Melaleuca Alternifolia (Tea Tree) Leaf Oil",
+      "cas": "68647-73-4",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "aromatherapy-and-fragrance",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Anti-dandruff shampoos",
+        "antiseptic creams",
+        "mouthwashes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless to pale yellow liquid"
+        },
+        {
+          "label": "Terpinen-4-ol",
+          "value": "35–48%"
+        },
+        {
+          "label": "1,8-cineole",
+          "value": "≤10% (ISO 4730)"
+        }
+      ],
+      "formulatedWith": [
+        "salicylic-acid",
+        "neem-oil",
+        "niacinamide-vitamin-b3",
+        "lavender-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "thyme-oil",
       "name": "Thyme Oil",
-      "attributes": {
-        "inci": "Thymus Vulgaris (Thyme) Oil"
-      }
+      "inci": "Thymus Vulgaris (Thyme) Oil",
+      "cas": "8007-46-3",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Mouthwashes",
+        "antiseptic soaps",
+        "flavours"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Red/white liquid"
+        },
+        {
+          "label": "Thymol",
+          "value": "36–55%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.910–0.937"
+        }
+      ],
+      "formulatedWith": [
+        "clove-bud-oil-bp",
+        "oregano-oil",
+        "tea-tree-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "tolu-balsam-oil",
-      "name": "Tolu Balsam Oil"
+      "name": "Tolu Balsam Oil",
+      "inci": "Myroxylon Balsamum Balsam Oil",
+      "cas": "8024-03-1",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Perfumes",
+        "cough syrups",
+        "balms"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Benzyl benzoate/cinnamate rich"
+        }
+      ],
+      "formulatedWith": [
+        "peru-balsam-oil"
+      ],
+      "alsoUsedWith": [
+        "benzoin",
+        "vanilla"
+      ]
+    },
+    {
+      "slug": "tuberose-oil",
+      "name": "Tuberose Oil",
+      "inci": "Polianthes Tuberosa Flower Extract",
+      "cas": "8024-05-3",
+      "form": "Absolute",
+      "industries": [
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Perfumes",
+        "attars",
+        "luxury toiletries"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown-orange absolute"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "jasmine-absolute",
+        "ylang-ylang-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil"
+      ]
     },
     {
       "slug": "turmeric-oil",
-      "name": "Turmeric Oil"
+      "name": "Turmeric Oil",
+      "inci": "Curcuma Longa (Turmeric) Root Oil",
+      "cas": "8024-37-1",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Skincare oils",
+        "flavours",
+        "ayurvedic preparations"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow liquid"
+        },
+        {
+          "label": "Ar-turmerone",
+          "value": "40–60%"
+        }
+      ],
+      "formulatedWith": [
+        "ginger-oil",
+        "coconut-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil"
+      ]
     },
     {
       "slug": "turmeric-root-oil",
       "name": "Turmeric Root Oil",
-      "attributes": {
-        "inci": "Curcuma Longa (Turmeric) Root Oil"
-      }
+      "inci": "Curcuma Longa (Turmeric) Root Oil",
+      "cas": "8024-37-1",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Skincare oils",
+        "flavours",
+        "ayurvedic preparations"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow liquid"
+        },
+        {
+          "label": "Ar-turmerone",
+          "value": "40–60%"
+        }
+      ],
+      "formulatedWith": [
+        "ginger-oil",
+        "coconut-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil"
+      ]
     },
     {
       "slug": "turpentine-oil",
       "name": "Turpentine Oil",
-      "attributes": {
-        "inci": "Turpentine"
-      }
+      "inci": "Turpentine",
+      "cas": "8006-64-2",
+      "form": "Liquid",
+      "industries": [
+        "home-care",
+        "pharmaceuticals",
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Paints",
+        "cleaners",
+        "liniments",
+        "pine oil manufacture"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless liquid"
+        },
+        {
+          "label": "Alpha-pinene",
+          "value": "≥60%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.855–0.870"
+        }
+      ],
+      "formulatedWith": [
+        "camphor",
+        "methyl-salicylate",
+        "pine-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "turpentine-oil-bp-pinus-pinaster",
-      "name": "Turpentine Oil (BP), Pinus Pinaster"
+      "name": "Turpentine Oil (BP), Pinus Pinaster",
+      "inci": "Turpentine",
+      "cas": "8006-64-2",
+      "form": "Liquid",
+      "industries": [
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless liquid (BP)"
+        },
+        {
+          "label": "Distillation",
+          "value": "155–170 °C"
+        }
+      ],
+      "formulatedWith": [
+        "camphor",
+        "methyl-salicylate",
+        "menthol"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "valerian-root-oil-sugandhbala",
-      "name": "Valerian Root Oil (Sugandhbala)"
+      "name": "Valerian Root Oil (Sugandhbala)",
+      "inci": "Valeriana Jatamansi Root Oil / Valeriana Officinalis Root Oil",
+      "cas": "8008-88-6",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Perfumes",
+        "ayurvedic oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Amber liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Patchoulol/valeranone rich"
+        }
+      ],
+      "formulatedWith": [
+        "lavender-oil",
+        "spikenard-oil-jatamansi",
+        "vetiver-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "vanilla-oil",
+      "name": "Vanilla Oil",
+      "inci": "Vanilla Planifolia Fruit Extract",
+      "cas": "8024-06-4",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "flavours",
+        "lip balms",
+        "candles"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown liquid (absolute/extract in carrier)"
+        },
+        {
+          "label": "Vanillin",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "cocoa-butter-unrefined"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil",
+        "cinnamon"
+      ]
+    },
+    {
+      "slug": "vegetarian-dha-oil-40",
+      "name": "Vegetarian DHA Oil (40%)",
+      "cas": "6217-54-5",
+      "form": "Oil",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Vegetarian softgels",
+        "fortified foods"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Oil"
+        },
+        {
+          "label": "DHA",
+          "value": "≥40% (GC)"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤5"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "lutein-up-to-40-oil-20-powder"
+      ],
+      "alsoUsedWith": [
+        "EPA"
+      ]
     },
     {
       "slug": "verbena-oil",
-      "name": "Verbena Oil"
+      "name": "Verbena Oil",
+      "inci": "Lippia Citriodora Leaf Oil",
+      "cas": "8024-12-2",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "soaps",
+        "teas"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow liquid"
+        },
+        {
+          "label": "Profile",
+          "value": "Citral rich"
+        }
+      ],
+      "formulatedWith": [
+        "lemongrass-oil",
+        "bergamot-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "vetiver-oil",
       "name": "Vetiver Oil",
-      "attributes": {
-        "inci": "Vetiveria Zizanoides Root Oil"
-      }
+      "inci": "Vetiveria Zizanoides Root Oil",
+      "cas": "8016-96-4",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Perfumes",
+        "attars",
+        "soaps",
+        "cooling oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Amber viscous liquid"
+        },
+        {
+          "label": "Vetiverol",
+          "value": "≥50%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.980–1.040"
+        }
+      ],
+      "formulatedWith": [
+        "patchouli-oil",
+        "rose-oil",
+        "cedarwood-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil"
+      ]
+    },
+    {
+      "slug": "virgin-cold-pressed-coconut-oil",
+      "name": "Virgin Cold-Pressed Coconut Oil",
+      "inci": "Cocos Nucifera (Coconut) Oil",
+      "cas": "8001-31-8",
+      "form": "Liquid or solid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Hair oils",
+        "baby oils",
+        "cooking",
+        "lip balms"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless liquid/white solid"
+        },
+        {
+          "label": "Free fatty acid",
+          "value": "≤0.2%"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤0.1%"
+        }
+      ],
+      "formulatedWith": [
+        "sweet-almond-oil",
+        "curry-leaf-oil",
+        "shea-butter"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "virgin-olive-oil",
+      "name": "Virgin Olive Oil",
+      "inci": "Olea Europaea (Olive) Fruit Oil",
+      "cas": "8001-25-0",
+      "form": "Oil",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Cooking",
+        "soaps",
+        "body oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Golden-green oil"
+        },
+        {
+          "label": "Acidity",
+          "value": "≤2.0% (as oleic)"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "yellow-beeswax",
+        "shea-butter"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "vitamin-a-oil-retinyl-palmitate",
+      "name": "Vitamin A Oil – Retinyl Palmitate",
+      "inci": "Retinyl Palmitate",
+      "cas": "79-81-2",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "nutraceuticals-and-supplements",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Anti-ageing creams",
+        "softgels",
+        "food fortification"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow oil"
+        },
+        {
+          "label": "Potency",
+          "value": "1.0–1.7 million IU/g"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "niacinamide-vitamin-b3"
+      ],
+      "alsoUsedWith": [
+        "vitamin D3"
+      ]
+    },
+    {
+      "slug": "walnut-oil",
+      "name": "Walnut Oil",
+      "inci": "Juglans Regia (Walnut) Seed Oil",
+      "cas": "8024-09-7",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Face oils",
+        "hair oils",
+        "cooking"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow oil"
+        },
+        {
+          "label": "Linoleic acid",
+          "value": "50–60%"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤0.5"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "jojoba-oil",
+        "argan-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "watermelon-seed-oil",
+      "name": "Watermelon Seed Oil",
+      "inci": "Citrullus Lanatus (Watermelon) Seed Oil",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Face oils",
+        "hair oils",
+        "baby care"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow oil"
+        },
+        {
+          "label": "Linoleic acid",
+          "value": "50–70%"
+        }
+      ],
+      "formulatedWith": [
+        "jojoba-oil",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "wheat-germ-oil",
+      "name": "Wheat Germ Oil",
+      "inci": "Triticum Vulgare (Wheat) Germ Oil",
+      "cas": "8006-95-9",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Face oils",
+        "anti-ageing creams",
+        "softgels",
+        "hair oils"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Golden-orange oil"
+        },
+        {
+          "label": "Natural tocopherols",
+          "value": "≥1500 mg/kg"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "sweet-almond-oil",
+        "rose-hip-seed-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "wheat-germ-oil-bp",
+      "name": "Wheat Germ Oil (BP)",
+      "inci": "Triticum Vulgare (Wheat) Germ Oil",
+      "cas": "8006-95-9",
+      "form": "Oil",
+      "industries": [
+        "pharmaceuticals",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Pharmaceutical oils",
+        "softgels",
+        "skincare"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Golden oil (BP)"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤20"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤10"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "sweet-almond-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "wintergreen-oil",
       "name": "Wintergreen Oil",
-      "attributes": {
-        "inci": "Gaultheria Procumbens (Wintergreen) Leaf Oil"
-      }
+      "inci": "Gaultheria Procumbens (Wintergreen) Leaf Oil",
+      "cas": "68917-75-9",
+      "form": "Liquid",
+      "industries": [
+        "pharmaceuticals",
+        "aromatherapy-and-fragrance",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Liniments",
+        "oral care",
+        "flavours"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless to pale yellow liquid"
+        },
+        {
+          "label": "Methyl salicylate",
+          "value": "≥98%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "1.176–1.182"
+        }
+      ],
+      "formulatedWith": [
+        "menthol",
+        "camphor",
+        "eucalyptus-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "ylang-ylang-oil",
       "name": "Ylang Ylang Oil",
-      "attributes": {
-        "inci": "Cananga Odorata Flower Oil"
-      }
+      "inci": "Cananga Odorata Flower Oil",
+      "cas": "8006-81-3",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "hair oils",
+        "soaps",
+        "aromatherapy"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Esters",
+          "value": "Per grade (extra/I/II/III)"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.906–0.965"
+        }
+      ],
+      "formulatedWith": [
+        "jasmine-absolute",
+        "bergamot-oil",
+        "rose-oil"
+      ],
+      "alsoUsedWith": [
+        "sandalwood oil"
+      ]
+    },
+    {
+      "slug": "zeaxanthin-20-oleoresin",
+      "name": "Zeaxanthin – 20% oleoresin",
+      "inci": "Zeaxanthin",
+      "cas": "144-68-3",
+      "form": "Resin",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Softgels"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Orange-red oleoresin"
+        },
+        {
+          "label": "Zeaxanthin",
+          "value": "≥20% (HPLC)"
+        }
+      ],
+      "formulatedWith": [
+        "lutein-up-to-40-oil-20-powder",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "omega-3"
+      ]
     }
   ]
 }

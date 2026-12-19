@@ -6,6 +6,11 @@ import type { HomeContent } from "@/lib/content/types";
  * `content/catalog/categories.json`. "Mobile" fields are the shorter wording used on phones.
  */
 export const homeContent = {
+  seo: {
+    title: "Cosmetic & Nutraceutical Ingredients in India | Exinovia",
+    description:
+      "Cosmetic raw materials, herbal extracts, essential oils, vitamins and nutraceutical ingredients, from 1 kg for feasible ingredients. ISO 9001 & WHO-GMP.",
+  },
   hero: {
     eyebrow: "Cosmetic, nutraceutical & herbal ingredients in India",
     headline: [
@@ -164,7 +169,7 @@ export const homeContent = {
       title: "Have a requirement ready?",
       body: "Tell us the ingredient, grade and quantity. A real person replies to every enquiry.",
     },
-    search: { label: "Search ingredients", href: "/products" },
+    search: { label: "Search ingredients", href: "/ingredients" },
     mobileSearchLabel: "or search ingredients",
   },
   faq: {
@@ -250,6 +255,6 @@ export const homeContent = {
     body: "Share the ingredient, grade and quantity. Get a clear quotation for cosmetic, herbal and nutraceutical ingredients, from 1 kg for feasible ingredients.",
     mobileBody:
       "Share the ingredient, grade and quantity, and get a clear quotation. From 1 kg for feasible ingredients.",
-    search: { label: "Search ingredients", href: "/products" },
+    search: { label: "Search ingredients", href: "/ingredients" },
   },
 } satisfies HomeContent;

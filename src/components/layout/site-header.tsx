@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
+import { EnquiryCount } from "@/components/enquiry/enquiry-count";
 import { Container } from "@/components/ui/container";
 import { enquiryLink, mainNavigation } from "@/config/navigation";
 import { buildMenu } from "./build-menu";
@@ -38,6 +39,7 @@ export function SiteHeader() {
           >
             <span className="lg:hidden">Enquire</span>
             <span className="hidden lg:inline">Enquire now</span>
+            <EnquiryCount />
           </Link>
           <MobileNav segments={segments} items={mainNavigation} />
         </div>

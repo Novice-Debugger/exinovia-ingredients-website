@@ -1,5 +1,7 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
+import { getCatalog } from "@/lib/catalog";
+import { CATALOGUE_PATH, productHref } from "@/lib/catalog/links";
 
 /** Constant-time comparison of two strings (hashing first equalises lengths). */
 function safeEqual(a: string, b: string): boolean {
@@ -7,12 +9,36 @@ function safeEqual(a: string, b: string): boolean {
   return timingSafeEqual(hash(a), hash(b));
 }
 
+export function proxy(request: NextRequest) {
+  return request.nextUrl.pathname.startsWith(`${CATALOGUE_PATH}/`)
+    ? checkCatalogueAddress(request)
+    : protectInbox(request);
+}
+
+/**
+ * Catalogue pages start streaming before they can report a missing ingredient, which would answer
+ * 200. Deciding here gives unknown addresses a real 404, and sends an ingredient requested under
+ * the wrong category to its own address.
+ */
+function checkCatalogueAddress(request: NextRequest) {
+  const [category = "", slug] = request.nextUrl.pathname
+    .slice(CATALOGUE_PATH.length + 1)
+    .split("/");
+  const catalog = getCatalog();
+  const product = slug ? catalog.getProduct(slug) : undefined;
+  if (product && product.category !== category) {
+    return NextResponse.redirect(new URL(productHref(product), request.url), 308);
+  }
+  if (product || (!slug && catalog.getSegment(category))) return NextResponse.next();
+  return NextResponse.rewrite(new URL("/not-found", request.url), { status: 404 });
+}
+
 /**
  * Protects the enquiry inbox (/admin, /api/admin) with HTTP Basic authentication over HTTPS.
  * Credentials: ADMIN_USER (default "admin") and ADMIN_PASSWORD. Without ADMIN_PASSWORD the inbox
  * is disabled entirely (404), so it can never be exposed by accident.
  */
-export function proxy(request: NextRequest) {
+function protectInbox(request: NextRequest) {
   const password = process.env.ADMIN_PASSWORD;
   if (!password) return new NextResponse("Not found", { status: 404 });
   const user = process.env.ADMIN_USER?.trim() || "admin";
@@ -39,5 +65,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/api/admin/:path*"],
+  matcher: ["/admin/:path*", "/api/admin/:path*", "/ingredients/:category/:slug?"],
 };

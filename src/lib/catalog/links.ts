@@ -1,5 +1,7 @@
 /** URL helpers, so route structure is defined in one place. */
-export const productHref = (slug: string) => `/products/${slug}`;
+export const CATALOGUE_PATH = "/ingredients";
 
-/** Every segment has its own page listing all of its ingredients. */
-export const segmentHref = (segment: { id: string }) => `/segments/${segment.id}`;
+export const segmentHref = (segment: { id: string }) => `${CATALOGUE_PATH}/${segment.id}`;
+
+export const productHref = (product: { slug: string; category: string }) =>
+  `${CATALOGUE_PATH}/${product.category}/${product.slug}`;

@@ -1,93 +1,139 @@
 import { strToU8, zipSync } from "fflate";
 import { describe, expect, it } from "vitest";
-import { convertIngredientMaster, slugify } from "./ingredient-master.mjs";
+import {
+  cleanCas,
+  cleanInci,
+  cleanSpecifications,
+  cleanUses,
+  convertIngredientMaster,
+  formFrom,
+  isValidCas,
+  slugify,
+} from "./ingredient-master.mjs";
 import { columnIndex, decodeXml, readXlsx } from "./xlsx.mjs";
 
 type Rows = (string | null)[][];
 
-const masterHeader = [
+const header = [
   "Sr. No.",
-  "Category of Ingredient",
-  "Name of Ingredient",
-  "INCI Name of the Ingredient",
-  "Natural / Ideal / Base Form",
+  "Category",
+  "Name",
+  "INCI Name",
+  "CAS Number",
+  "Industries Used In",
+  "Used For (Top Products)",
+  "Generally Used Together With",
+  "Generic Specification",
 ];
-const researchHeader = ["Master Sr. No.", "Original Sr. No.", "Verification status"];
-
-function workbook(master: Rows, research: Rows) {
-  return {
-    "Ingredient Master": [masterHeader, ...master],
-    "Research & Traceability": [researchHeader, ...research],
-  };
-}
+const workbook = (rows: Rows) => ({ "Ingredient Master": [header, ...rows] });
 
 describe("convertIngredientMaster", () => {
-  const sheets = workbook(
-    [
-      ["1", "Cosmetic", "Almond Oil (BP)", "Prunus Amygdalus Dulcis (Sweet Almond) Oil", "Oil"],
-      ["2", "Essential Oils", "Ajwain Oil", "Trachyspermum Ammi Seed Oil [verify]", "Oil"],
-      ["3", "Vitamins", "Vitamin K2 – Spirulina Extract", "Spirulina Platensis Extract", "Powder"],
-      ["4", "Herbal Extract", "Curcumin – 95% curcuminoids", "", "Powder"],
-      ["5", "cosmetic", "  Acetone  ", "Acetone", "Liquid"],
-      [null, null, null, null, null],
-    ],
-    [
-      ["1", "1", "Catalogue + indicative technical classification; verify grade"],
-      ["2", "289", "Supplier verification required"],
-      ["3", "500", "HOLD — identity/specification unresolved"],
-      ["4", "12", "Supplier verification required"],
-      ["5", "7", "Catalogue + indicative technical classification; verify grade"],
-    ],
-  );
-
-  it("writes one file per segment, sorted by name, with only confirmed INCI names", () => {
-    const { files, held, flaggedInci } = convertIngredientMaster(sheets);
-    expect(files["cosmetics-personal-care"]).toEqual({
-      category: "cosmetics-personal-care",
-      products: [
-        { slug: "acetone", name: "Acetone", attributes: { inci: "Acetone" } },
-        {
-          slug: "almond-oil-bp",
-          name: "Almond Oil (BP)",
-          attributes: { inci: "Prunus Amygdalus Dulcis (Sweet Almond) Oil" },
-        },
-      ],
-    });
-    // A bracketed note means the INCI name is not confirmed yet, so it is left out.
-    expect(files["essential-oils"]!.products).toEqual([{ slug: "ajwain-oil", name: "Ajwain Oil" }]);
-    expect(files["herbal-extracts"]!.products).toEqual([
-      { slug: "curcumin-95-curcuminoids", name: "Curcumin – 95% curcuminoids" },
+  it("converts rows, links related ingredients and reports what it withheld", () => {
+    const { files, report } = convertIngredientMaster(
+      workbook([
+        ["1", "Cosmetic", "Zinc Oxide", "Zinc Oxide", "1314-13-2", "Home Care", "", "", ""],
+        [
+          "2",
+          "Cosmetic",
+          "  Allantoin ",
+          "Allantoin",
+          "97-59-6",
+          "Cosmetics & Personal Care, Pharmaceuticals",
+          "Creams, pain balms, lotions",
+          "zinc oxide, rose water",
+          "White powder; assay ≥98%",
+        ],
+        ["3", "Essential Oils & Others", "Fengchong", "To confirm", "", "", "", "", ""],
+        [null, null, null, null, null],
+      ]),
+    );
+    expect(files.cosmetics!.products).toEqual([
+      {
+        slug: "allantoin",
+        name: "Allantoin",
+        inci: "Allantoin",
+        cas: "97-59-6",
+        form: "Powder",
+        industries: ["cosmetics-and-personal-care", "pharmaceuticals"],
+        uses: ["Creams", "lotions"],
+        specifications: [
+          { label: "Appearance", value: "White powder" },
+          { label: "Assay", value: "≥98%" },
+        ],
+        formulatedWith: ["zinc-oxide"],
+        alsoUsedWith: ["rose water"],
+      },
+      expect.objectContaining({ slug: "zinc-oxide", formulatedWith: [], alsoUsedWith: [] }),
     ]);
-    expect(flaggedInci).toBe(1);
-    // Rows the workbook puts on hold are not listed.
-    expect(held).toEqual(["Vitamin K2 – Spirulina Extract"]);
-    expect(files.vitamins!.products).toEqual([]);
     expect(Object.keys(files)).toHaveLength(6);
+    expect(report.held).toEqual(["Fengchong"]);
+    expect(report.omittedUses).toEqual(["Allantoin: pain balms"]);
   });
 
   it("rejects unknown categories and names that would share a web address", () => {
-    const bad = workbook(
-      [
-        ["1", "Cosmetic", "Shea Butter", "", ""],
-        ["2", "Cosmetic", "Shea butter", "", ""],
-        ["3", "Pharma", "Lactose", "", ""],
-      ],
-      [],
-    );
+    const bad = workbook([
+      ["1", "Cosmetic", "Shea Butter"],
+      ["2", "Cosmetic", "Shea butter"],
+      ["3", "Pharma", "Lactose"],
+    ]);
     expect(() => convertIngredientMaster(bad)).toThrow(
       /row 3 \(Shea butter\): same web address as "Shea Butter"[\s\S]*row 4 \(Lactose\): unknown category "Pharma"/,
     );
   });
 
   it("names a missing sheet or column", () => {
-    expect(() => convertIngredientMaster({ "Ingredient Master": [masterHeader] })).toThrow(
-      /no sheet named "Research & Traceability"/,
+    expect(() => convertIngredientMaster({})).toThrow(/no sheet named "Ingredient Master"/);
+    expect(() => convertIngredientMaster({ "Ingredient Master": [header.slice(0, 3)] })).toThrow(
+      /no column "INCI Name"/,
     );
-    const noInci = workbook([], []);
-    noInci["Ingredient Master"][0] = masterHeader.slice(0, 3);
-    expect(() => convertIngredientMaster(noInci)).toThrow(
-      /no column "INCI Name of the Ingredient"/,
+  });
+});
+
+describe("cleaning rules", () => {
+  it("shows confirmed INCI names only", () => {
+    expect(cleanInci("Sesbania Grandiflora Extract; nutrient assay required")).toBe(
+      "Sesbania Grandiflora Extract",
     );
+    for (const open of ["To confirm with supplier", "Multi-ingredient blend", "PEG-8 (confirm)"]) {
+      expect(cleanInci(open)).toBeUndefined();
+    }
+  });
+
+  it("shows CAS numbers that are confirmed and have a correct check digit", () => {
+    expect(isValidCas("98-92-0")).toBe(true);
+    expect(cleanCas("98-92-0")).toEqual({ cas: "98-92-0" });
+    expect(cleanCas("98-92-0 (verify)")).toEqual({ withheld: "unverified" });
+    expect(cleanCas("8016-03-5")).toEqual({ withheld: "invalid" });
+    expect(cleanCas("Not applicable (blend)")).toEqual({ withheld: "none" });
+  });
+
+  it("leaves out health claims and working notes from the uses", () => {
+    expect(cleanUses("Immunity supplements, chyawanprash, paints (restricted in EU)")).toEqual({
+      uses: ["Chyawanprash", "paints"],
+      omitted: ["Immunity supplements"],
+    });
+  });
+
+  it("turns specification text into rows", () => {
+    const rows = cleanSpecifications(
+      "Pale yellow liquid; 1,8-cineole 60–70%; pH (1%) 5–7; mesh per grade; INCI per supplier label; melting point 132 °C (check local limits)",
+    );
+    expect(rows).toEqual([
+      { label: "Appearance", value: "Pale yellow liquid" },
+      { label: "1,8-cineole", value: "60–70%" },
+      { label: "pH (1%)", value: "5–7" },
+      { label: "Mesh size", value: "Per grade" },
+      { label: "Melting point", value: "132 °C" },
+    ]);
+    expect(cleanSpecifications("Oleoresin: piperine ≥40%")).toEqual([
+      { label: "Piperine (oleoresin)", value: "≥40%" },
+    ]);
+  });
+
+  it("reads the physical form from the appearance", () => {
+    expect(formFrom("White crystalline powder")).toBe("Powder");
+    expect(formFrom("Colourless liquid/white solid")).toBe("Liquid or solid");
+    expect(formFrom(undefined)).toBeUndefined();
   });
 
   it("makes readable slugs", () => {

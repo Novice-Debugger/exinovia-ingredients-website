@@ -12,7 +12,7 @@ export const mainNavigation: (Link | "catalogue")[] = [
   { label: "Contact Us", href: "/contact" },
 ];
 
-export const catalogueLink: Link = { label: "Product Catalogue", href: "/products" };
+export const catalogueLink: Link = { label: "Product Catalogue", href: "/ingredients" };
 
 /** The enquiry call to action in the header, mobile menu and closing panels. */
 export const enquiryLink: Link = { label: "Send an enquiry", href: "/quote" };
@@ -31,7 +31,7 @@ export interface FooterItem {
 export const footerCompany: FooterItem[] = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Product Catalogue", href: "/products" },
+  { label: "Product Catalogue", href: "/ingredients" },
   { label: "Blogs & Articles", href: "/blogs" },
   { label: "Contact Us", href: "/contact" },
   { label: "FAQs", href: "/faq" },

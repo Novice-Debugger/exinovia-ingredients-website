@@ -89,6 +89,11 @@
   background-image: linear-gradient(120deg, var(--color-primary) 0%, #1a3f77 60%, #17406f 100%);
 }
 
+/* Compact band at the top of the catalogue, a deeper navy than the other panels. */
+@utility bg-navy-band {
+  background-image: linear-gradient(160deg, #1b3d69 0%, #15335a 100%);
+}
+
 @utility bg-cyan-glow {
   background-image: radial-gradient(circle, rgb(33 168 193 / 0.45), rgb(33 168 193 / 0) 70%);
 }
@@ -182,6 +187,19 @@
   }
 }
 
+/* Elements that make room for the floating enquiry bar (enquiry-bar.tsx) while it is shown. */
+@utility lift-for-enquiry-bar {
+  body:has([data-enquiry-bar]) & {
+    bottom: 5.5rem;
+  }
+}
+
+@utility pad-for-enquiry-bar {
+  body:has([data-enquiry-bar]) & {
+    padding-bottom: 6rem;
+  }
+}
+
 /* Mobile menu drawer. */
 @utility animate-drawer-in {
   animation: drawer-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -262,8 +280,12 @@
     outline-offset: 2px;
   }
 
-  :is(.bg-primary, .bg-brand-gradient) :focus-visible {
+  :is(.bg-primary, .bg-brand-gradient, .on-navy) :focus-visible {
     outline-color: #fff;
+  }
+
+  .on-navy .on-white :focus-visible {
+    outline-color: var(--color-accent-strong);
   }
 
   ::selection {

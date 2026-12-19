@@ -4,208 +4,1184 @@
     {
       "slug": "alpha-lipoic-acid-99",
       "name": "Alpha Lipoic Acid (99%)",
-      "attributes": {
-        "inci": "Thioctic Acid"
-      }
+      "inci": "Thioctic Acid",
+      "cas": "1077-28-7",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Antioxidant supplements",
+        "anti-ageing creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow crystalline powder"
+        },
+        {
+          "label": "Assay",
+          "value": "99.0–101.0%"
+        },
+        {
+          "label": "Melting point",
+          "value": "60–62 °C"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "≤10 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "ascorbic-acid-vitamin-c",
+        "natural-vitamin-e-oil",
+        "coenzyme-q10-98"
+      ],
+      "alsoUsedWith": [
+        "acetyl L-carnitine",
+        "biotin",
+        "chromium"
+      ]
     },
     {
       "slug": "astaxanthin-1-5-powder-5-and-10-oleoresin",
       "name": "Astaxanthin – 1.5% powder, 5% & 10% oleoresin",
-      "attributes": {
-        "inci": "Astaxanthin"
-      }
+      "inci": "Astaxanthin",
+      "cas": "472-61-7",
+      "form": "Powder or resin",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care",
+        "animal-and-pet-nutrition"
+      ],
+      "uses": [
+        "Softgels",
+        "beadlets",
+        "tablets",
+        "beverages",
+        "skincare",
+        "aquaculture and poultry feed"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Red powder 1.5% or oleoresin 5%/10%"
+        },
+        {
+          "label": "Astaxanthin",
+          "value": "By HPLC"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "lutein-up-to-40-oil-20-powder",
+        "coenzyme-q10-98"
+      ],
+      "alsoUsedWith": [
+        "omega-3 fish or algal oil"
+      ]
     },
     {
       "slug": "astaxanthin-10",
       "name": "Astaxanthin (10%)",
-      "attributes": {
-        "inci": "Astaxanthin"
-      }
+      "inci": "Astaxanthin",
+      "cas": "472-61-7",
+      "form": "Powder or resin",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care",
+        "animal-and-pet-nutrition"
+      ],
+      "uses": [
+        "Antioxidant softgels",
+        "skincare serums",
+        "aqua feed"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Dark red powder or oleoresin"
+        },
+        {
+          "label": "Astaxanthin",
+          "value": "10% (HPLC)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5% (powder)"
+        }
+      ],
+      "formulatedWith": [
+        "lutein-up-to-40-oil-20-powder",
+        "zeaxanthin-10-powder",
+        "natural-vitamin-e-oil",
+        "coenzyme-q10-98"
+      ],
+      "alsoUsedWith": [
+        "omega-3"
+      ]
     },
     {
       "slug": "bromelain-2400-gdu-g",
       "name": "Bromelain (2400 GDU/g)",
-      "attributes": {
-        "inci": "Bromelain"
-      }
+      "inci": "Bromelain",
+      "cas": "37189-34-7",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "pharmaceuticals",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Meat tenderisers"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white to beige powder"
+        },
+        {
+          "label": "Activity",
+          "value": "≥2400 GDU/g"
+        },
+        {
+          "label": "Loss on drying",
+          "value": "≤8%"
+        }
+      ],
+      "formulatedWith": [
+        "papain",
+        "quercetin-90",
+        "ascorbic-acid-vitamin-c"
+      ],
+      "alsoUsedWith": [
+        "turmeric",
+        "protease"
+      ]
     },
     {
       "slug": "chondroitin-sulphate-90-sodium",
       "name": "Chondroitin Sulphate (90% Sodium)",
-      "attributes": {
-        "inci": "Sodium Chondroitin Sulfate"
-      }
+      "inci": "Sodium Chondroitin Sulfate",
+      "cas": "9082-07-9",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "pharmaceuticals",
+        "animal-and-pet-nutrition"
+      ],
+      "uses": [
+        "Eye drops",
+        "combination tablets"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White to off-white powder"
+        },
+        {
+          "label": "Assay",
+          "value": "≥90% (CPC titration)"
+        },
+        {
+          "label": "Loss on drying",
+          "value": "≤12%"
+        },
+        {
+          "label": "Protein",
+          "value": "≤6%"
+        }
+      ],
+      "formulatedWith": [
+        "glucosamine-98",
+        "hyaluronic-acid-non-animal"
+      ],
+      "alsoUsedWith": [
+        "MSM",
+        "collagen type II",
+        "boswellia"
+      ]
     },
     {
       "slug": "citrus-bioflavonoids-90",
-      "name": "Citrus Bioflavonoids (90%)"
+      "name": "Citrus Bioflavonoids (90%)",
+      "inci": "Bioflavonoids",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Vitamin C combos",
+        "beverages"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow to light brown powder"
+        },
+        {
+          "label": "Total bioflavonoids",
+          "value": "≥90% (as hesperidin, HPLC)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "ascorbic-acid-vitamin-c",
+        "quercetin-90"
+      ],
+      "alsoUsedWith": [
+        "hesperidin",
+        "diosmin",
+        "zinc"
+      ]
     },
     {
       "slug": "coenzyme-q10-98",
       "name": "Coenzyme Q10 (98%)",
-      "attributes": {
-        "inci": "Ubiquinone"
-      }
+      "inci": "Ubiquinone",
+      "cas": "303-98-0",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Anti-ageing creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow to orange crystalline powder"
+        },
+        {
+          "label": "Assay",
+          "value": "≥98% (HPLC)"
+        },
+        {
+          "label": "Melting point",
+          "value": "48–52 °C"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "piperine-98-powder",
+        "alpha-lipoic-acid-99"
+      ],
+      "alsoUsedWith": [
+        "omega-3",
+        "L-carnitine"
+      ]
     },
     {
       "slug": "dha-algal-source-40-oil-and-10-powder",
-      "name": "DHA (Algal Source) – 40% oil & 10% powder"
+      "name": "DHA (Algal Source) – 40% oil & 10% powder",
+      "inci": "Docosahexaenoic Acid / DHA-rich Schizochytrium Oil",
+      "cas": "6217-54-5",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage",
+        "animal-and-pet-nutrition"
+      ],
+      "uses": [
+        "DHA softgels",
+        "fortified foods"
+      ],
+      "specifications": [
+        {
+          "label": "DHA (oil)",
+          "value": "≥40% (GC), peroxide ≤5"
+        },
+        {
+          "label": "DHA (powder)",
+          "value": "≥10%, moisture ≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "lutein-up-to-40-oil-20-powder"
+      ],
+      "alsoUsedWith": [
+        "EPA",
+        "folic acid",
+        "iron"
+      ]
     },
     {
       "slug": "docosahexaenoic-acid-10",
       "name": "Docosahexaenoic Acid (10%)",
-      "attributes": {
-        "inci": "Docosahexaenoic Acid"
-      }
+      "inci": "Docosahexaenoic Acid",
+      "cas": "6217-54-5",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Fortified foods",
+        "beverages",
+        "tablets"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Free-flowing powder"
+        },
+        {
+          "label": "DHA",
+          "value": "≥10% (GC)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤5"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "ARA",
+        "folic acid",
+        "iron"
+      ]
     },
     {
       "slug": "glucosamine-98",
-      "name": "Glucosamine (98%)"
+      "name": "Glucosamine (98%)",
+      "inci": "Glucosamine",
+      "cas": "3416-24-8",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "animal-and-pet-nutrition"
+      ],
+      "uses": [
+        "Sports nutrition"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystalline powder"
+        },
+        {
+          "label": "Assay",
+          "value": "≥98% (HPLC, as glucosamine HCl/sulphate)"
+        },
+        {
+          "label": "Loss on drying",
+          "value": "≤1%"
+        }
+      ],
+      "formulatedWith": [
+        "chondroitin-sulphate-90-sodium",
+        "ascorbic-acid-vitamin-c"
+      ],
+      "alsoUsedWith": [
+        "MSM",
+        "collagen",
+        "boswellia"
+      ]
     },
     {
       "slug": "glutathione-97",
       "name": "Glutathione (97%)",
-      "attributes": {
-        "inci": "Glutathione"
-      }
+      "inci": "Glutathione",
+      "cas": "70-18-8",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Antioxidant capsules",
+        "creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystalline powder"
+        },
+        {
+          "label": "Assay",
+          "value": "≥97% (HPLC)"
+        },
+        {
+          "label": "Specific rotation",
+          "value": "−15.5° to −17.5°"
+        }
+      ],
+      "formulatedWith": [
+        "ascorbic-acid-vitamin-c",
+        "alpha-lipoic-acid-99"
+      ],
+      "alsoUsedWith": [
+        "NAC",
+        "selenium"
+      ]
     },
     {
       "slug": "l-arginine",
       "name": "L-Arginine",
-      "attributes": {
-        "inci": "Arginine"
-      }
+      "inci": "Arginine",
+      "cas": "74-79-3",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "pharmaceuticals",
+        "food-and-beverage",
+        "animal-and-pet-nutrition"
+      ],
+      "uses": [
+        "Sports pre-workouts"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystalline powder"
+        },
+        {
+          "label": "Assay",
+          "value": "98.5–101.5%"
+        },
+        {
+          "label": "Specific rotation",
+          "value": "+26.3° to +27.7°"
+        }
+      ],
+      "formulatedWith": [
+        "beetroot-extract-5-nitrate",
+        "ascorbic-acid-vitamin-c"
+      ],
+      "alsoUsedWith": [
+        "L-citrulline",
+        "zinc"
+      ]
     },
     {
       "slug": "l-glutathione",
       "name": "L-Glutathione",
-      "attributes": {
-        "inci": "Glutathione"
-      }
+      "inci": "Glutathione",
+      "cas": "70-18-8",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Antioxidant capsules",
+        "creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystalline powder"
+        },
+        {
+          "label": "Assay",
+          "value": "≥98% (HPLC)"
+        },
+        {
+          "label": "Specific rotation",
+          "value": "−15.5° to −17.5°"
+        }
+      ],
+      "formulatedWith": [
+        "ascorbic-acid-vitamin-c",
+        "alpha-lipoic-acid-99"
+      ],
+      "alsoUsedWith": [
+        "NAC",
+        "selenium"
+      ]
     },
     {
       "slug": "liposomal-coenzyme-q10-10-25",
-      "name": "Liposomal Coenzyme Q10 (10–25%)"
+      "name": "Liposomal Coenzyme Q10 (10–25%)",
+      "cas": "303-98-0",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Beverages"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Orange powder"
+        },
+        {
+          "label": "CoQ10",
+          "value": "10–25% (HPLC) in liposomal carrier"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "omega-3",
+        "PQQ",
+        "L-carnitine"
+      ]
     },
     {
       "slug": "liposomal-curcumin-10-40",
-      "name": "Liposomal Curcumin (10–40%)"
+      "name": "Liposomal Curcumin (10–40%)",
+      "cas": "458-37-7",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Beverages"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow powder"
+        },
+        {
+          "label": "Curcumin",
+          "value": "10–40% (HPLC) in liposomal carrier"
+        }
+      ],
+      "formulatedWith": [
+        "ginger-extract"
+      ],
+      "alsoUsedWith": [
+        "boswellia",
+        "vitamin D3",
+        "black pepper"
+      ]
     },
     {
       "slug": "liposomal-dha-10",
-      "name": "Liposomal DHA (10%)"
+      "name": "Liposomal DHA (10%)",
+      "cas": "6217-54-5",
+      "form": "Powder or liquid",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Kids' nutrition"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Powder/liquid"
+        },
+        {
+          "label": "DHA",
+          "value": "≥10% in liposomal carrier"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "EPA",
+        "folic acid",
+        "choline"
+      ]
     },
     {
       "slug": "liposomal-glutathione-40-50",
-      "name": "Liposomal Glutathione (40–50%)"
+      "name": "Liposomal Glutathione (40–50%)",
+      "cas": "70-18-8",
+      "form": "Powder or liquid",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Antioxidant capsules"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Powder/liquid"
+        },
+        {
+          "label": "Glutathione",
+          "value": "40–50% (HPLC) in liposomal carrier"
+        }
+      ],
+      "formulatedWith": [
+        "ascorbic-acid-vitamin-c",
+        "alpha-lipoic-acid-99"
+      ],
+      "alsoUsedWith": [
+        "NAC",
+        "collagen"
+      ]
     },
     {
       "slug": "lutein-up-to-40-oil-20-powder",
-      "name": "Lutein – Up to 40% oil / 20% powder"
+      "name": "Lutein – Up to 40% oil / 20% powder",
+      "inci": "Lutein",
+      "cas": "127-40-2",
+      "form": "Liquid or powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Tablets",
+        "beverages"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Oil suspension up to 40% or powder up to 20%"
+        },
+        {
+          "label": "Lutein",
+          "value": "By HPLC"
+        }
+      ],
+      "formulatedWith": [
+        "zeaxanthin-10-powder",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "omega-3",
+        "zinc"
+      ]
     },
     {
       "slug": "lutein-esters-10-70",
       "name": "Lutein Esters (10–70%)",
-      "attributes": {
-        "inci": "Lutein Esters; exact INCI to confirm"
-      }
+      "cas": "547-17-1",
+      "form": "Powder or oil",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage",
+        "animal-and-pet-nutrition"
+      ],
+      "uses": [
+        "Tablets",
+        "food colour",
+        "poultry feed"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Orange-red powder or oil"
+        },
+        {
+          "label": "Lutein esters",
+          "value": "10–70% (UV/HPLC)"
+        }
+      ],
+      "formulatedWith": [
+        "zeaxanthin-10-powder",
+        "astaxanthin-10",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "omega-3",
+        "zinc"
+      ]
     },
     {
       "slug": "lycopene-6-and-10-oil-powder",
       "name": "Lycopene – 6% & 10% oil/powder",
-      "attributes": {
-        "inci": "Lycopene / CI 75125"
-      }
+      "inci": "Lycopene / CI 75125",
+      "cas": "502-65-8",
+      "form": "Liquid or powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Softgels",
+        "tablets",
+        "beverages",
+        "food colour"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Oil suspension or CWS powder"
+        },
+        {
+          "label": "Lycopene",
+          "value": "6% or 10% (HPLC)"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "beta-carotene-10-30",
+        "lutein-up-to-40-oil-20-powder"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "lycopene-10",
       "name": "Lycopene (10%)",
-      "attributes": {
-        "inci": "Lycopene"
-      }
+      "inci": "Lycopene",
+      "cas": "502-65-8",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Antioxidant supplements",
+        "food colour",
+        "skincare"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Dark red powder"
+        },
+        {
+          "label": "Lycopene",
+          "value": "≥10% (HPLC)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "saw-palmetto-90-oil-and-45-powder",
+        "beta-carotene-10-30"
+      ],
+      "alsoUsedWith": [
+        "zinc"
+      ]
     },
     {
       "slug": "natural-caffeine-98",
       "name": "Natural Caffeine (98%)",
-      "attributes": {
-        "inci": "Caffeine"
-      }
+      "inci": "Caffeine",
+      "cas": "58-08-2",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Energy drinks",
+        "pre-workouts",
+        "eye creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Assay",
+          "value": "98.5–101.0%"
+        },
+        {
+          "label": "Melting point",
+          "value": "234–239 °C"
+        }
+      ],
+      "formulatedWith": [
+        "guarana-extract-22"
+      ],
+      "alsoUsedWith": [
+        "L-theanine",
+        "taurine",
+        "vitamin B complex"
+      ]
     },
     {
       "slug": "natural-caffeine-extract-98",
       "name": "Natural Caffeine Extract (98%)",
-      "attributes": {
-        "inci": "Caffeine"
-      }
+      "inci": "Caffeine",
+      "cas": "58-08-2",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Energy drinks",
+        "pre-workouts",
+        "eye creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Assay",
+          "value": "≥98% (HPLC)"
+        }
+      ],
+      "formulatedWith": [
+        "guarana-extract-22",
+        "green-tea-extract-45-70-95-polyphenols"
+      ],
+      "alsoUsedWith": [
+        "L-theanine",
+        "taurine"
+      ]
     },
     {
       "slug": "papain-extract-1000-iu",
       "name": "Papain Extract (1000 IU)",
-      "attributes": {
-        "inci": "Papain"
-      }
+      "inci": "Papain",
+      "cas": "9001-73-4",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "pharmaceuticals",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Meat tenderisers"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white powder"
+        },
+        {
+          "label": "Activity",
+          "value": "≥1000 IU/mg"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤7%"
+        }
+      ],
+      "formulatedWith": [
+        "bromelain-2400-gdu-g"
+      ],
+      "alsoUsedWith": [
+        "amylase",
+        "protease"
+      ]
     },
     {
       "slug": "piperine-98-powder",
-      "name": "Piperine – 98% powder"
+      "name": "Piperine – 98% powder",
+      "inci": "Piperine",
+      "cas": "94-62-2",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Curcumin formulas"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow powder"
+        },
+        {
+          "label": "Piperine",
+          "value": "≥98% (HPLC)"
+        },
+        {
+          "label": "Melting point",
+          "value": "128–131 °C"
+        }
+      ],
+      "formulatedWith": [
+        "curcumin-95",
+        "coenzyme-q10-98",
+        "resveratrol-98",
+        "ashwagandha-extract"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "policosanol-90-powder",
-      "name": "Policosanol – 90% powder"
+      "name": "Policosanol – 90% powder",
+      "inci": "Policosanol / Sugar Cane Wax Alcohols",
+      "cas": "142583-61-7",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Policosanol",
+          "value": "≥90%"
+        },
+        {
+          "label": "Octacosanol",
+          "value": "≥60%"
+        }
+      ],
+      "formulatedWith": [
+        "coenzyme-q10-98"
+      ],
+      "alsoUsedWith": [
+        "red yeast rice",
+        "omega-3"
+      ]
     },
     {
       "slug": "policosanol-90",
       "name": "Policosanol (90%)",
-      "attributes": {
-        "inci": "Policosanol; exact composition required"
-      }
+      "cas": "142583-61-7",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Total fatty alcohols",
+          "value": "≥90% (GC)"
+        },
+        {
+          "label": "Octacosanol",
+          "value": "≥60%"
+        }
+      ],
+      "formulatedWith": [
+        "coenzyme-q10-98"
+      ],
+      "alsoUsedWith": [
+        "red yeast rice",
+        "omega-3",
+        "niacin"
+      ]
     },
     {
       "slug": "quercetin-90",
       "name": "Quercetin (90%)",
-      "attributes": {
-        "inci": "Quercetin"
-      }
+      "inci": "Quercetin",
+      "cas": "117-39-5",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Antioxidant capsules"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow powder"
+        },
+        {
+          "label": "Assay",
+          "value": "≥90% (HPLC)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤12%"
+        }
+      ],
+      "formulatedWith": [
+        "ascorbic-acid-vitamin-c",
+        "bromelain-2400-gdu-g",
+        "resveratrol-98"
+      ],
+      "alsoUsedWith": [
+        "zinc"
+      ]
     },
     {
       "slug": "resveratrol-98",
       "name": "Resveratrol (98%)",
-      "attributes": {
-        "inci": "Resveratrol"
-      }
+      "inci": "Resveratrol",
+      "cas": "501-36-0",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Serums"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Trans-resveratrol",
+          "value": "≥98% (HPLC)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤1%"
+        }
+      ],
+      "formulatedWith": [
+        "quercetin-90",
+        "grape-seed-extract-95",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "NMN"
+      ]
     },
     {
       "slug": "spirulina-60-protein",
-      "name": "Spirulina (60% Protein)"
+      "name": "Spirulina (60% Protein)",
+      "inci": "Spirulina Platensis Powder / Extract",
+      "cas": "724424-92-4",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage",
+        "animal-and-pet-nutrition"
+      ],
+      "uses": [
+        "Protein powders",
+        "superfood tablets",
+        "fish feed"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Dark green powder"
+        },
+        {
+          "label": "Protein",
+          "value": "≥60%"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤7%"
+        }
+      ],
+      "formulatedWith": [
+        "moringa-extract",
+        "ascorbic-acid-vitamin-c"
+      ],
+      "alsoUsedWith": [
+        "chlorella",
+        "wheatgrass"
+      ]
     },
     {
       "slug": "spirulina-extract-60-protein",
       "name": "Spirulina Extract (60% Protein)",
-      "attributes": {
-        "inci": "Spirulina Platensis Extract"
-      }
-    },
-    {
-      "slug": "vegetarian-dha-oil-40",
-      "name": "Vegetarian DHA Oil (40%)",
-      "attributes": {
-        "inci": "Docosahexaenoic Acid; oil composition required"
-      }
+      "inci": "Spirulina Platensis Extract",
+      "cas": "724424-92-4",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Protein supplements",
+        "superfood blends"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Dark green powder"
+        },
+        {
+          "label": "Protein",
+          "value": "≥60%"
+        },
+        {
+          "label": "Phycocyanin",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "moringa-extract"
+      ],
+      "alsoUsedWith": [
+        "chlorella",
+        "wheatgrass"
+      ]
     },
     {
       "slug": "white-kidney-bean-extract-10-000-iu",
       "name": "White Kidney Bean Extract (10,000 IU)",
-      "attributes": {
-        "inci": "Phaseolus Vulgaris Seed Extract"
-      }
+      "inci": "Phaseolus Vulgaris Seed Extract",
+      "cas": "85085-22-9",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white powder"
+        },
+        {
+          "label": "Alpha-amylase inhibitor",
+          "value": "≥10,000 IU/g"
+        }
+      ],
+      "formulatedWith": [
+        "garcinia-cambogia-extract",
+        "green-coffee-bean-extract"
+      ],
+      "alsoUsedWith": [
+        "chromium"
+      ]
     },
     {
       "slug": "zeaxanthin-10-powder",
-      "name": "Zeaxanthin – 10% powder"
-    },
-    {
-      "slug": "zeaxanthin-20-oleoresin",
-      "name": "Zeaxanthin – 20% oleoresin"
+      "name": "Zeaxanthin – 10% powder",
+      "inci": "Zeaxanthin",
+      "cas": "144-68-3",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Tablets",
+        "capsules"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Orange powder"
+        },
+        {
+          "label": "Zeaxanthin",
+          "value": "≥10% (HPLC)"
+        }
+      ],
+      "formulatedWith": [
+        "lutein-up-to-40-oil-20-powder",
+        "astaxanthin-10"
+      ],
+      "alsoUsedWith": [
+        "omega-3"
+      ]
     }
   ]
 }

@@ -39,8 +39,7 @@ content/                     ← business content (edit freely)
   company.ts                 name, contact details, location (country only), social profiles, certifications
   pages/                     page copy (home.ts: every home page section; pages.ts, FAQ, privacy)
   catalog/
-    categories.json          the six portfolio categories ("segments"): names, menu labels, icons, illustrations
-    attributes.json          attribute definitions (labels, formatting, public/internal)
+    categories.json          the six categories ("segments") and the industries used as filters
     products/<segment>.json  ingredients, generated from the ingredient master workbook (do not edit by hand)
     index.ts                 registry of product files
 scripts/catalog-import.mjs   ← rebuilds content/catalog/products/ from the ingredient master workbook
@@ -54,7 +53,7 @@ public/patterns/             ← topographic background drawings from the 2026 d
 public/categories/           ← category illustrations
 src/styles/fonts.ts          ← typefaces
 src/lib/                     ← framework-independent logic (unit tested)
-  catalog/                   schema validation, catalog index, search
+  catalog/                   schema validation, catalog index, list/search/filter logic, page text
   forms/                     config-driven field schemas
   enquiry/                   schema, service (register → notify → acknowledge), emails, stores (memory, Postgres)
   mail/                      email providers (console, SMTP, Resend)
@@ -66,47 +65,56 @@ src/app/                     ← routes and API endpoints
 
 ### Common changes
 
-| Change                                                         | Edit                                                                                                                                                                                                                                                 |
-| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Add, remove or rename ingredients; INCI names                  | Update the ingredient master workbook, then `npm run catalog:import -- path/to/workbook.xlsx` and `npm run check`. The import rewrites `content/catalog/products/`, so changes made there by hand are lost (see [Ingredient data](#ingredient-data)) |
-| Rename or reorder the six categories                           | `segments` in `categories.json` (order = display order)                                                                                                                                                                                              |
-| Hide an attribute from the website                             | `"visibility": "internal"` in `attributes.json` (data stays in the files; never rendered, searched or published)                                                                                                                                     |
-| Brand statements (tagline, values…)                            | `content/brand.ts`, only against an approved version of the brand foundation document                                                                                                                                                                |
-| Add a product field (e.g. CAS)                                 | Define it in `attributes.json` and read its workbook column in `scripts/lib/ingredient-master.mjs`                                                                                                                                                   |
-| Group a field on the product page                              | `"group": "identity"` (01 Identify: names and identifiers) or `"characteristics"` (02 Understand, the default) in `attributes.json`                                                                                                                  |
-| Show a field on category pages                                 | List attribute keys in the segment's `listingAttributes` (columns) or `filterAttributes` (filters; options and counts come from the data, and a filter with one value is hidden). INCI is deliberately shown on the product page only                |
-| Company name, phone, location, social profiles, certifications | `content/company.ts`                                                                                                                                                                                                                                 |
-| Page copy, FAQ                                                 | `content/pages/*`. Copy can use tokens such as `{productCount}`, `{segmentCount}`, `{companyEmail}`                                                                                                                                                  |
-| Colours / branding                                             | Tokens in `src/app/globals.css`, fonts in `src/styles/fonts.ts`, logo in `src/components/brand/`                                                                                                                                                     |
-| Form fields / new enquiry form                                 | `src/config/enquiries.ts`. Rendering, validation (browser and server), the `/api/enquiries/<kind>` endpoint and the emails follow automatically                                                                                                      |
-| Units or minimum quantity                                      | `src/config/quantities.ts`                                                                                                                                                                                                                           |
-| Where enquiries are emailed                                    | `NOTIFY_EMAIL_TO` environment variable                                                                                                                                                                                                               |
+| Change                                                             | Edit                                                                                                                                                                                                                                                 |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Add, remove or rename ingredients; INCI, CAS, uses, specifications | Update the ingredient master workbook, then `npm run catalog:import -- path/to/workbook.xlsx` and `npm run check`. The import rewrites `content/catalog/products/`, so changes made there by hand are lost (see [Ingredient data](#ingredient-data)) |
+| Rename or reorder the six categories                               | `segments` in `categories.json` (order = display order)                                                                                                                                                                                              |
+| Brand statements (tagline, values…)                                | `content/brand.ts`, only against an approved version of the brand foundation document                                                                                                                                                                |
+| Add a product field                                                | Add it to `productSchema` in `src/lib/catalog/schema.ts`, read its workbook column in `scripts/lib/ingredient-master.mjs` and show it on `src/app/ingredients/[category]/[slug]/page.tsx`                                                            |
+| Ingredients per catalogue page                                     | `PAGE_SIZES` (the first is the default) in `src/lib/catalog/listing.ts`                                                                                                                                                                              |
+| Sentences on ingredient pages                                      | `src/lib/catalog/copy.ts` (written from the data) and `ingredient` in `content/pages/pages.ts`                                                                                                                                                       |
+| Company name, phone, location, social profiles, certifications     | `content/company.ts`                                                                                                                                                                                                                                 |
+| Page copy, FAQ                                                     | `content/pages/*`. Copy can use tokens such as `{productCount}`, `{segmentCount}`, `{companyEmail}`                                                                                                                                                  |
+| Colours / branding                                                 | Tokens in `src/app/globals.css`, fonts in `src/styles/fonts.ts`, logo in `src/components/brand/`                                                                                                                                                     |
+| Form fields / new enquiry form                                     | `src/config/enquiries.ts`. Rendering, validation (browser and server), the `/api/enquiries/<kind>` endpoint and the emails follow automatically                                                                                                      |
+| Units or minimum quantity                                          | `src/config/quantities.ts`                                                                                                                                                                                                                           |
+| Where enquiries are emailed                                        | `NOTIFY_EMAIL_TO` environment variable                                                                                                                                                                                                               |
 
-Catalogue files are validated with Zod when the site builds and in `npm test`. A typo, a duplicate slug, an unknown attribute or an unregistered file fails with a message that names the file and the field.
+Catalogue files are validated with Zod when the site builds and in `npm test`. A typo, a duplicate slug, an unknown industry or an unregistered file fails with a message that names the file and the field.
 
-**Browsing structure:** Ingredients → one of six categories (`/segments/<id>`, every ingredient listed with search) → ingredient (`/products/<slug>`). Each category's ingredients are in `products/<segment>.json`, registered as that segment's single product group in `categories.json`. Ingredients used to be organised into smaller groups with pages at `/categories/<slug>`; those addresses redirect permanently to their category (`src/config/legacy-redirects.ts`).
+**Browsing structure:** the catalogue (`/ingredients`) → one of six categories (`/ingredients/<category>`) → ingredient (`/ingredients/<category>/<slug>`). Search, industry, product type ("Used for"), A–Z letter, sorting and page are in the address (`?q= &industry= &use= &letter= &sort= &show= &page=`): the server renders any such address, and in the browser the same links update the list in place. Search results, product types and empty lists are `noindex`; letters, pages and industries can be indexed. Former addresses (`/products`, `/products/<slug>`, `/segments/<id>`, `/categories/<slug>`) redirect permanently (`src/config/legacy-redirects.ts`, `src/app/products/[slug]/route.ts`).
+
+**Enquiry list:** "Enquire" buttons collect ingredients in the customer's browser (`src/lib/enquiry/list-store.ts`, localStorage, up to 50). The header shows the count, and `/quote` starts with the list filled in and clears it once the enquiry is registered.
 
 ### Ingredient data
 
-The founder's ingredient master workbook (`.xlsx`) is the single source of truth for which ingredients the site lists. `npm run catalog:import -- path/to/workbook.xlsx` converts it (`scripts/lib/ingredient-master.mjs`):
+The founder's ingredient master workbook (`.xlsx`) is the single source of truth for which ingredients the site lists. `npm run catalog:import -- path/to/workbook.xlsx` converts its `Ingredient Master` sheet (`scripts/lib/ingredient-master.mjs`) and prints everything it left out:
 
-- **One page per row** of the `Ingredient Master` sheet, named exactly as in the workbook. The web address comes from the name (`Almond Oil (BP)` → `/products/almond-oil-bp`), so renaming a row changes its address.
-- **Category** column → segment: Cosmetic, Essential Oils, Herbal Extract, Minerals, Nutraceutical, Vitamins.
-- **INCI** column → shown on the ingredient page only. A name with a bracketed note such as `[verify]` is left out until a later workbook removes the note.
-- **On hold:** rows whose `Verification status` in the `Research & Traceability` sheet starts with "HOLD" are not listed.
-- Not imported: the form, alternate form and uses columns, the research references and the `Non-ingredient Items` sheet.
+- **One page per row**, named exactly as in the workbook. The web address comes from the category and name (`Almond Oil (BP)` → `/ingredients/essential-oils/almond-oil-bp`), so renaming or moving a row changes its address.
+- **INCI name and CAS number** appear only when confirmed. Anything marked confirm, verify or blend, and any CAS number whose check digit is wrong, shows as "–".
+- **Used for:** uses that name a condition or health benefit are left out (the site makes no health claims).
+- **Generic specification** becomes the "Typical specifications" table; working notes ("per supplier label", "check local limits") are dropped.
+- **Used together with** links to the matching ingredient where there is one (`ALIASES` maps everyday names), otherwise it is plain text.
+- **Not listed:** the entries in `ON_HOLD`, and rows whose specification says "disputed" or "before listing".
 - An unknown category or two names with the same web address stop the import with the row number.
 
-Do not commit the workbook: its research tab and notes are internal. The generated files look like this:
+Do not commit the workbook: its notes are internal. The generated files look like this:
 
 ```json
 {
-  "category": "cosmetics-personal-care",
+  "category": "cosmetics",
   "products": [
     {
-      "slug": "almond-oil-bp",
-      "name": "Almond Oil (BP)",
-      "attributes": { "inci": "Prunus Amygdalus Dulcis (Sweet Almond) Oil" }
+      "slug": "allantoin",
+      "name": "Allantoin",
+      "inci": "Allantoin",
+      "cas": "97-59-6",
+      "form": "Powder",
+      "industries": ["cosmetics-and-personal-care"],
+      "uses": ["Creams", "lotions"],
+      "specifications": [{ "label": "Assay", "value": "98.5–101.0%" }],
+      "formulatedWith": ["glycerine"],
+      "alsoUsedWith": ["ceramides"]
     }
   ]
 }
@@ -116,7 +124,7 @@ The schema (`src/lib/catalog/schema.ts`) also supports `aka` (synonyms), `option
 
 ## How an enquiry flows
 
-1. The customer submits one of the enquiry families from `src/config/enquiries.ts` (product page tabs, Submit Your Requirements, Contact; the sample and sourcing families are kept for existing records but no page links to it). The browser validates with the same schema as the server.
+1. The customer submits one of the enquiry families from `src/config/enquiries.ts` (Submit Your Requirements, Contact; the sample and sourcing families are kept for existing records but no page links to it). The browser validates with the same schema as the server.
 2. `POST /api/enquiries/<kind>` → `submitEnquiry` (`src/lib/enquiry/service.ts`) validates, links ingredients to the catalogue, applies a per-visitor rate limit and **registers the enquiry first** (`EI-ENQ-YYYY-NNNNN`).
 3. Only then are the team notification and the customer acknowledgement sent. If an email fails, the enquiry stays registered and the failure is recorded (visible in the inbox).
 4. Each form attempt carries a submission id, so a retry after a network drop never creates a duplicate.

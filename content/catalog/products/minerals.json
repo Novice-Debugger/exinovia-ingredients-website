@@ -4,270 +4,1994 @@
     {
       "slug": "bentonite-clay-powder",
       "name": "Bentonite Clay Powder",
-      "attributes": {
-        "inci": "Bentonite"
-      }
+      "inci": "Bentonite",
+      "cas": "1302-78-9",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care",
+        "pharmaceuticals",
+        "animal-and-pet-nutrition"
+      ],
+      "uses": [
+        "Clay masks",
+        "cleansers",
+        "dry shampoos",
+        "cat litter",
+        "detergents",
+        "pharmaceutical suspensions"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Cream to grey powder"
+        },
+        {
+          "label": "Montmorillonite",
+          "value": "≥80%"
+        },
+        {
+          "label": "Swelling index",
+          "value": "≥24 mL/2 g"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤10%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "200"
+        }
+      ],
+      "formulatedWith": [
+        "kaolin-clay",
+        "activated-charcoal-powder-coconut-shell",
+        "tea-tree-oil",
+        "glycerine",
+        "xanthan-gum"
+      ],
+      "alsoUsedWith": [
+        "apple cider vinegar"
+      ]
     },
     {
       "slug": "borax",
       "name": "Borax",
-      "attributes": {
-        "inci": "Sodium Borate"
-      }
+      "inci": "Sodium Borate",
+      "cas": "1303-96-4",
+      "form": "Powder",
+      "industries": [
+        "home-care",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Slime and detergents",
+        "buffers in creams",
+        "cold creams (with beeswax)",
+        "insecticides"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystalline powder"
+        },
+        {
+          "label": "Na2B4O7·10H2O",
+          "value": "99.5–105.0%"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "≤10 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "boric-acid-powder",
+        "yellow-beeswax",
+        "sodium-carbonate",
+        "glycerine"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "boric-acid-powder",
       "name": "Boric Acid Powder",
-      "attributes": {
-        "inci": "Boric Acid"
-      }
+      "inci": "Boric Acid",
+      "cas": "10043-35-3",
+      "form": "Powder",
+      "industries": [
+        "pharmaceuticals",
+        "home-care",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Eye washes",
+        "antiseptic powders",
+        "insecticides",
+        "buffers",
+        "flame retardants"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystalline powder"
+        },
+        {
+          "label": "Assay",
+          "value": "99.5–100.5%"
+        },
+        {
+          "label": "pH (3.3%)",
+          "value": "3.8–4.8"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "≤10 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "borax",
+        "zinc-oxide",
+        "extra-fine-talc-powder",
+        "glycerine"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "brazilian-yellow-purple-clay",
-      "name": "Brazilian Yellow / Purple Clay"
+      "name": "Brazilian Yellow / Purple Clay",
+      "inci": "Mineral clay composition",
+      "cas": "1332-58-7",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Clay masks",
+        "cleansers",
+        "scrubs",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow or purple powder"
+        },
+        {
+          "label": "Description",
+          "value": "Mineral clay"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤10%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "≥200"
+        },
+        {
+          "label": "Microbial count",
+          "value": "Within limits"
+        }
+      ],
+      "formulatedWith": [
+        "kaolin-clay",
+        "bentonite-clay-powder",
+        "aloe-vera-gel",
+        "glycerine"
+      ],
+      "alsoUsedWith": [
+        "honey"
+      ]
     },
     {
       "slug": "calamine-powder",
       "name": "Calamine Powder",
-      "attributes": {
-        "inci": "Calamine"
-      }
+      "inci": "Calamine",
+      "cas": "8011-96-9",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Calamine lotion",
+        "after-sun lotions",
+        "face packs"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pink fine powder"
+        },
+        {
+          "label": "Zinc oxide",
+          "value": "98.0–100.5% (after ignition)"
+        },
+        {
+          "label": "Description",
+          "value": "Ferric oxide traces"
+        },
+        {
+          "label": "Mesh size",
+          "value": "200"
+        }
+      ],
+      "formulatedWith": [
+        "zinc-oxide",
+        "glycerine",
+        "bentonite-clay-powder",
+        "aloe-vera-gel"
+      ],
+      "alsoUsedWith": [
+        "phenol"
+      ]
     },
     {
       "slug": "calcium-cissus-quadrangularis-extract",
-      "name": "Calcium – Cissus Quadrangularis Extract"
+      "name": "Calcium – Cissus Quadrangularis Extract",
+      "inci": "Cissus Quadrangularis Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Ayurvedic tablets"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Ketosterones",
+          "value": "≥2.5% or calcium per assay"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "80"
+        }
+      ],
+      "formulatedWith": [
+        "calcium-carbonate-light",
+        "glucosamine-98"
+      ],
+      "alsoUsedWith": [
+        "vitamin D3",
+        "boswellia",
+        "collagen"
+      ]
     },
     {
       "slug": "calcium-carbonate-light",
       "name": "Calcium Carbonate Light",
-      "attributes": {
-        "inci": "Calcium Carbonate"
-      }
+      "inci": "Calcium Carbonate",
+      "cas": "471-34-1",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "nutraceuticals-and-supplements",
+        "food-and-beverage",
+        "home-care"
+      ],
+      "uses": [
+        "Toothpastes",
+        "face powders",
+        "calcium tablets",
+        "antacids",
+        "food fortification",
+        "paints"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White fine powder"
+        },
+        {
+          "label": "CaCO3",
+          "value": "≥98.5%"
+        },
+        {
+          "label": "Bulk density",
+          "value": "0.25–0.40 g/mL (light)"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "≤20 ppm"
+        },
+        {
+          "label": "Mesh size",
+          "value": "300+"
+        }
+      ],
+      "formulatedWith": [
+        "extra-fine-talc-powder",
+        "kaolin-clay",
+        "liquid-sorbitol",
+        "sodium-lauryl-sulphate-liquid",
+        "magnesium-oxide-light"
+      ],
+      "alsoUsedWith": [
+        "vitamin D3"
+      ]
     },
     {
       "slug": "calcium-hydroxide",
       "name": "Calcium Hydroxide",
-      "attributes": {
-        "inci": "Calcium Hydroxide"
-      }
+      "inci": "Calcium Hydroxide",
+      "cas": "1305-62-0",
+      "form": "Powder",
+      "industries": [
+        "food-and-beverage",
+        "pharmaceuticals",
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Hair relaxers",
+        "depilatories",
+        "food processing (pickling lime)",
+        "water treatment",
+        "dental materials"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Ca(OH)2",
+          "value": "≥95%"
+        },
+        {
+          "label": "CaCO3",
+          "value": "≤3%"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "≤20 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "white-petroleum-jelly"
+      ],
+      "alsoUsedWith": [
+        "thioglycolates",
+        "guanidine carbonate",
+        "calcium chloride"
+      ]
     },
     {
       "slug": "china-clay",
       "name": "China Clay",
-      "attributes": {
-        "inci": "Kaolin"
-      }
+      "inci": "Kaolin",
+      "cas": "1332-58-7",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Face packs",
+        "baby powders",
+        "toothpastes",
+        "tablets",
+        "ceramics",
+        "paper"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White to cream powder"
+        },
+        {
+          "label": "Kaolinite",
+          "value": "≥90%"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤2%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "325"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "Within limits"
+        }
+      ],
+      "formulatedWith": [
+        "bentonite-clay-powder",
+        "extra-fine-talc-powder",
+        "zinc-oxide",
+        "aloe-vera-gel"
+      ],
+      "alsoUsedWith": [
+        "rose water"
+      ]
     },
     {
       "slug": "chocolate-clay",
-      "name": "Chocolate Clay"
+      "name": "Chocolate Clay",
+      "inci": "Mineral clay composition",
+      "cas": "1332-58-7",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Clay masks",
+        "soaps",
+        "scrubs",
+        "body wraps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Description",
+          "value": "Mineral clay"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤10%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "≥200"
+        }
+      ],
+      "formulatedWith": [
+        "kaolin-clay",
+        "bentonite-clay-powder",
+        "aloe-vera-gel"
+      ],
+      "alsoUsedWith": [
+        "cocoa powder",
+        "honey"
+      ]
     },
     {
       "slug": "chromium-moringa-leaf-extract",
-      "name": "Chromium – Moringa Leaf Extract"
+      "name": "Chromium – Moringa Leaf Extract",
+      "inci": "Moringa Oleifera Leaf Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Mineral supplements",
+        "moringa capsules",
+        "superfood powders"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Green powder"
+        },
+        {
+          "label": "Description",
+          "value": "Moringa leaf extract"
+        },
+        {
+          "label": "Chromium",
+          "value": "Per assay"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤8%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "80"
+        }
+      ],
+      "formulatedWith": [
+        "gymnema-sylvestre-extract-25-75",
+        "spirulina-60-protein"
+      ],
+      "alsoUsedWith": [
+        "chromium picolinate",
+        "cinnamon"
+      ]
     },
     {
       "slug": "copper-sesame-seed-extract",
-      "name": "Copper – Sesame Seed Extract"
+      "name": "Copper – Sesame Seed Extract",
+      "inci": "Sesamum Indicum Seed Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Mineral supplements",
+        "ayurvedic formulas",
+        "superfood blends"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white to brown powder"
+        },
+        {
+          "label": "Description",
+          "value": "Sesame seed extract"
+        },
+        {
+          "label": "Copper",
+          "value": "Per assay"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤8%"
+        }
+      ],
+      "formulatedWith": [
+        "ascorbic-acid-vitamin-c",
+        "sesame-oil"
+      ],
+      "alsoUsedWith": [
+        "zinc",
+        "iron"
+      ]
     },
     {
       "slug": "epsom-salt",
       "name": "Epsom Salt",
-      "attributes": {
-        "inci": "Magnesium Sulfate"
-      }
+      "inci": "Magnesium Sulfate",
+      "cas": "10034-99-8",
+      "form": "Crystals",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "food-and-beverage",
+        "home-care"
+      ],
+      "uses": [
+        "Bath salts",
+        "foot soaks",
+        "laxatives",
+        "fertilisers",
+        "scrubs"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless crystals"
+        },
+        {
+          "label": "MgSO4·7H2O",
+          "value": "99.0–100.5%"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "≤10 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-chloride",
+        "sodium-bicarbonate"
+      ],
+      "alsoUsedWith": [
+        "essential oils",
+        "dead Sea salt"
+      ]
     },
     {
       "slug": "extra-fine-talc-powder",
       "name": "Extra-Fine Talc Powder",
-      "attributes": {
-        "inci": "Talc"
-      }
+      "inci": "Talc",
+      "cas": "14807-96-6",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Baby powders",
+        "face powders",
+        "tablets (glidant)",
+        "dusting powders"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White fine powder"
+        },
+        {
+          "label": "Asbestos",
+          "value": "Absent"
+        },
+        {
+          "label": "Whiteness",
+          "value": "≥90%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "400+"
+        },
+        {
+          "label": "Loss on ignition",
+          "value": "≤7%"
+        }
+      ],
+      "formulatedWith": [
+        "zinc-oxide",
+        "kaolin-clay",
+        "maize-corn-starch",
+        "calcium-carbonate-light"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "french-clay-green-red-pink",
-      "name": "French Clay – Green / Red / Pink"
+      "name": "French Clay – Green / Red / Pink",
+      "inci": "Mineral clay composition",
+      "cas": "1332-58-7",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Face masks",
+        "soaps",
+        "body wraps",
+        "cleansers"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Coloured powders"
+        },
+        {
+          "label": "Description",
+          "value": "Illite/montmorillonite"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤10%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "≥200"
+        }
+      ],
+      "formulatedWith": [
+        "kaolin-clay",
+        "bentonite-clay-powder",
+        "aloe-vera-gel"
+      ],
+      "alsoUsedWith": [
+        "rose water",
+        "essential oils"
+      ]
     },
     {
       "slug": "french-eco-certified-blue-clay",
-      "name": "French Eco-Certified Blue Clay"
+      "name": "French Eco-Certified Blue Clay",
+      "inci": "Mineral clay composition",
+      "cas": "1332-58-7",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Face masks",
+        "soothing body wraps",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Blue-grey powder"
+        },
+        {
+          "label": "Description",
+          "value": "Mineral clay"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤10%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "≥200"
+        }
+      ],
+      "formulatedWith": [
+        "kaolin-clay",
+        "aloe-vera-gel",
+        "glycerine",
+        "lavender-oil"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "fuller-s-earth-multani-mitti",
-      "name": "Fuller's Earth – Multani Mitti"
+      "name": "Fuller's Earth – Multani Mitti",
+      "inci": "Fuller's Earth",
+      "cas": "8031-18-3",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "ayurvedic-and-herbal",
+        "home-care"
+      ],
+      "uses": [
+        "Face packs",
+        "oil-control masks",
+        "ubtans",
+        "scrubs",
+        "absorbents"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Light brown powder"
+        },
+        {
+          "label": "Description",
+          "value": "Mineral clay"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤10%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "≥200"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "Within limits"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "rose water",
+        "sandalwood powder",
+        "turmeric",
+        "neem powder"
+      ]
     },
     {
       "slug": "fumed-silica",
       "name": "Fumed Silica",
-      "attributes": {
-        "inci": "Silica"
-      }
+      "inci": "Silica",
+      "cas": "112945-52-5",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Tablets (glidant)",
+        "toothpastes",
+        "gels",
+        "powders",
+        "anti-caking agent"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White fluffy powder"
+        },
+        {
+          "label": "SiO2",
+          "value": "≥99.8%"
+        },
+        {
+          "label": "BET surface area",
+          "value": "175–225 m²/g"
+        },
+        {
+          "label": "pH (4%)",
+          "value": "3.7–4.5"
+        }
+      ],
+      "formulatedWith": [
+        "extra-fine-talc-powder",
+        "magnesium-stearate",
+        "silicone-oil-350",
+        "carbopol-940"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "glacial-marine-clay",
-      "name": "Glacial Marine Clay"
+      "name": "Glacial Marine Clay",
+      "inci": "Marine mineral clay",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Face masks",
+        "body wraps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Grey-green powder"
+        },
+        {
+          "label": "Description",
+          "value": "Marine clay"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤10%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "≥200"
+        }
+      ],
+      "formulatedWith": [
+        "kaolin-clay",
+        "aloe-vera-gel"
+      ],
+      "alsoUsedWith": [
+        "sea salt",
+        "essential oils"
+      ]
     },
     {
       "slug": "iron-curry-leaf-extract",
-      "name": "Iron – Curry Leaf Extract"
+      "name": "Iron – Curry Leaf Extract",
+      "inci": "Murraya Koenigii Leaf Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Iron supplements",
+        "hair care supplements",
+        "ayurvedic formulas"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Green-brown powder"
+        },
+        {
+          "label": "Description",
+          "value": "Curry leaf extract"
+        },
+        {
+          "label": "Iron",
+          "value": "Per assay"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤8%"
+        }
+      ],
+      "formulatedWith": [
+        "ascorbic-acid-vitamin-c",
+        "amla-extract-40-50"
+      ],
+      "alsoUsedWith": [
+        "folic acid",
+        "vitamin B12"
+      ]
     },
     {
       "slug": "kaolin-clay",
       "name": "Kaolin Clay",
-      "attributes": {
-        "inci": "Kaolin"
-      }
+      "inci": "Kaolin",
+      "cas": "1332-58-7",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Face masks",
+        "deodorants",
+        "toothpastes",
+        "ceramics"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Kaolinite",
+          "value": "≥90%"
+        },
+        {
+          "label": "pH (10%)",
+          "value": "6–8"
+        },
+        {
+          "label": "Mesh size",
+          "value": "325"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "Within limits"
+        }
+      ],
+      "formulatedWith": [
+        "bentonite-clay-powder",
+        "zinc-oxide",
+        "aloe-vera-gel"
+      ],
+      "alsoUsedWith": [
+        "rose water"
+      ]
     },
     {
       "slug": "magnesium-moringa-leaf-extract",
-      "name": "Magnesium – Moringa Leaf Extract"
+      "name": "Magnesium – Moringa Leaf Extract",
+      "inci": "Moringa Oleifera Leaf Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Mineral supplements",
+        "superfood powders"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Green powder"
+        },
+        {
+          "label": "Description",
+          "value": "Moringa leaf extract"
+        },
+        {
+          "label": "Magnesium",
+          "value": "Per assay"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤8%"
+        }
+      ],
+      "formulatedWith": [
+        "spirulina-60-protein"
+      ],
+      "alsoUsedWith": [
+        "calcium",
+        "vitamin D3"
+      ]
     },
     {
       "slug": "magnesium-carbonate",
       "name": "Magnesium Carbonate",
-      "attributes": {
-        "inci": "Magnesium Carbonate"
-      }
+      "inci": "Magnesium Carbonate",
+      "cas": "546-93-0",
+      "form": "Powder",
+      "industries": [
+        "pharmaceuticals",
+        "cosmetics-and-personal-care",
+        "nutraceuticals-and-supplements",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Antacids",
+        "face powders",
+        "anti-caking agent",
+        "supplements"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White light powder"
+        },
+        {
+          "label": "MgO",
+          "value": "40–45%"
+        },
+        {
+          "label": "CaO",
+          "value": "≤0.6%"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "≤20 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "calcium-carbonate-light",
+        "extra-fine-talc-powder",
+        "zinc-oxide"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "magnesium-chloride-flakes",
       "name": "Magnesium Chloride Flakes",
-      "attributes": {
-        "inci": "Magnesium Chloride"
-      }
+      "inci": "Magnesium Chloride",
+      "cas": "7791-18-6",
+      "form": "Flakes",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "nutraceuticals-and-supplements",
+        "home-care"
+      ],
+      "uses": [
+        "Magnesium oils",
+        "bath flakes",
+        "supplements",
+        "de-icing"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White flakes"
+        },
+        {
+          "label": "MgCl2·6H2O",
+          "value": "≥98%"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "≤10 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "epsom-salt",
+        "aloe-vera-gel"
+      ],
+      "alsoUsedWith": [
+        "essential oils"
+      ]
     },
     {
       "slug": "magnesium-oxide-light",
       "name": "Magnesium Oxide Light",
-      "attributes": {
-        "inci": "Magnesium Oxide"
-      }
+      "inci": "Magnesium Oxide",
+      "cas": "1309-48-4",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "pharmaceuticals",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Magnesium supplements",
+        "antacids",
+        "laxatives",
+        "fortification"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White light powder"
+        },
+        {
+          "label": "MgO",
+          "value": "≥96%"
+        },
+        {
+          "label": "Loss on ignition",
+          "value": "≤10%"
+        }
+      ],
+      "formulatedWith": [
+        "calcium-carbonate-light"
+      ],
+      "alsoUsedWith": [
+        "vitamin D3",
+        "zinc",
+        "vitamin B6"
+      ]
     },
     {
       "slug": "magnesium-stearate",
       "name": "Magnesium Stearate",
-      "attributes": {
-        "inci": "Magnesium Stearate"
-      }
+      "inci": "Magnesium Stearate",
+      "cas": "557-04-0",
+      "form": "Powder",
+      "industries": [
+        "pharmaceuticals",
+        "nutraceuticals-and-supplements",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Tablet lubricant",
+        "capsules",
+        "face powders",
+        "pressed makeup"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White fine powder"
+        },
+        {
+          "label": "Mg",
+          "value": "4.0–5.0%"
+        },
+        {
+          "label": "Loss on drying",
+          "value": "≤6%"
+        }
+      ],
+      "formulatedWith": [
+        "extra-fine-talc-powder",
+        "silicon-dioxide"
+      ],
+      "alsoUsedWith": [
+        "microcrystalline cellulose"
+      ]
     },
     {
       "slug": "magnesium-sulphate-epsom-salt",
       "name": "Magnesium Sulphate – Epsom Salt",
-      "attributes": {
-        "inci": "Magnesium Sulfate"
-      }
+      "inci": "Magnesium Sulfate",
+      "cas": "10034-99-8",
+      "form": "Crystals",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Bath salts",
+        "foot soaks",
+        "laxatives",
+        "fertilisers"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless crystals"
+        },
+        {
+          "label": "MgSO4·7H2O",
+          "value": "99.0–100.5%"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-chloride",
+        "sodium-bicarbonate"
+      ],
+      "alsoUsedWith": [
+        "essential oils"
+      ]
     },
     {
       "slug": "manganese-bay-leaf-extract",
-      "name": "Manganese – Bay Leaf Extract"
+      "name": "Manganese – Bay Leaf Extract",
+      "inci": "Laurus Nobilis Leaf Extract",
+      "cas": "84603-73-6",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Mineral supplements"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Description",
+          "value": "Bay leaf extract"
+        },
+        {
+          "label": "Manganese",
+          "value": "Per assay"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤8%"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "zinc",
+        "iron",
+        "cinnamon"
+      ]
     },
     {
       "slug": "marine-french-rhassoul-clay",
-      "name": "Marine / French / Rhassoul Clay"
+      "name": "Marine / French / Rhassoul Clay",
+      "inci": "Mineral clay composition",
+      "cas": "1332-58-7",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Face masks",
+        "hair masks",
+        "soaps",
+        "body wraps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Coloured clay powder"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤10%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "≥200"
+        }
+      ],
+      "formulatedWith": [
+        "argan-oil",
+        "aloe-vera-gel"
+      ],
+      "alsoUsedWith": [
+        "rose water",
+        "essential oils"
+      ]
     },
     {
       "slug": "phosphorus-papaya-leaf-extract",
-      "name": "Phosphorus – Papaya Leaf Extract"
+      "name": "Phosphorus – Papaya Leaf Extract",
+      "inci": "Carica Papaya Leaf Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Green powder"
+        },
+        {
+          "label": "Description",
+          "value": "Papaya leaf extract"
+        },
+        {
+          "label": "Phosphorus",
+          "value": "Per assay"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤8%"
+        }
+      ],
+      "formulatedWith": [
+        "giloy-extract-5",
+        "ascorbic-acid-vitamin-c",
+        "amla-extract-40-50"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "plaster-of-paris",
-      "name": "Plaster of Paris"
+      "name": "Plaster of Paris",
+      "inci": "Calcium Sulfate",
+      "cas": "10034-76-1",
+      "form": "Powder",
+      "industries": [
+        "pharmaceuticals",
+        "home-care",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Orthopaedic casts",
+        "dental moulds",
+        "crafts",
+        "face packs"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "CaSO4·½H2O",
+          "value": "≥90%"
+        },
+        {
+          "label": "Setting time",
+          "value": "8–15 min"
+        },
+        {
+          "label": "Mesh size",
+          "value": "≥100"
+        }
+      ],
+      "formulatedWith": [
+        "kaolin-clay",
+        "extra-fine-talc-powder"
+      ],
+      "alsoUsedWith": [
+        "water"
+      ]
     },
     {
       "slug": "potassium-moringa-leaf-extract",
-      "name": "Potassium – Moringa Leaf Extract"
+      "name": "Potassium – Moringa Leaf Extract",
+      "inci": "Moringa Oleifera Leaf Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Mineral supplements",
+        "electrolyte blends"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Green powder"
+        },
+        {
+          "label": "Description",
+          "value": "Moringa leaf extract"
+        },
+        {
+          "label": "Potassium",
+          "value": "Per assay"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "magnesium",
+        "sodium",
+        "vitamin B6"
+      ]
     },
     {
       "slug": "potassium-chloride",
       "name": "Potassium Chloride",
-      "attributes": {
-        "inci": "Potassium Chloride"
-      }
+      "inci": "Potassium Chloride",
+      "cas": "7447-40-7",
+      "form": "Crystals",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Salt substitutes",
+        "supplements",
+        "fertiliser"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystals"
+        },
+        {
+          "label": "Assay",
+          "value": "99.0–100.5%"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "≤5 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-chloride"
+      ],
+      "alsoUsedWith": [
+        "magnesium",
+        "dextrose"
+      ]
     },
     {
       "slug": "potassium-iodide",
       "name": "Potassium Iodide",
-      "attributes": {
-        "inci": "Potassium Iodide"
-      }
+      "inci": "Potassium Iodide",
+      "cas": "7681-11-0",
+      "form": "Crystals",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "pharmaceuticals",
+        "food-and-beverage",
+        "animal-and-pet-nutrition"
+      ],
+      "uses": [
+        "Iodised salt",
+        "feed premix",
+        "expectorants"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystals"
+        },
+        {
+          "label": "Assay",
+          "value": "99.0–101.5%"
+        },
+        {
+          "label": "Iodate",
+          "value": "Absent"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-chloride"
+      ],
+      "alsoUsedWith": [
+        "sodium thiosulphate",
+        "selenium"
+      ]
     },
     {
       "slug": "pumice-stone-powder",
       "name": "Pumice Stone Powder",
-      "attributes": {
-        "inci": "Pumice"
-      }
+      "inci": "Pumice",
+      "cas": "1332-09-8",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Foot scrubs",
+        "exfoliating soaps",
+        "toothpaste abrasives",
+        "cleaners"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Grey-white powder"
+        },
+        {
+          "label": "SiO2",
+          "value": "~70%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "sodium-cocoyl-isethionate-powder"
+      ],
+      "alsoUsedWith": [
+        "essential oils"
+      ]
     },
     {
       "slug": "rhassoul-clay-light-dark",
       "name": "Rhassoul Clay – Light / Dark",
-      "attributes": {
-        "inci": "Moroccan Lava Clay"
-      }
+      "inci": "Moroccan Lava Clay",
+      "cas": "12174-11-7",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Clay masks",
+        "hair washes",
+        "soaps",
+        "body wraps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Description",
+          "value": "Magnesium silicate clay"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤10%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "≥200"
+        }
+      ],
+      "formulatedWith": [
+        "argan-oil",
+        "aloe-vera-gel"
+      ],
+      "alsoUsedWith": [
+        "rose water",
+        "black soap"
+      ]
     },
     {
       "slug": "rose-clay",
-      "name": "Rose Clay"
+      "name": "Rose Clay",
+      "inci": "Mineral clay composition",
+      "cas": "1332-58-7",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Face masks",
+        "soaps",
+        "gentle cleansers"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pink powder"
+        },
+        {
+          "label": "Description",
+          "value": "Kaolin + iron oxides"
+        },
+        {
+          "label": "Mesh size",
+          "value": "≥200"
+        }
+      ],
+      "formulatedWith": [
+        "kaolin-clay",
+        "aloe-vera-gel"
+      ],
+      "alsoUsedWith": [
+        "rose water"
+      ]
     },
     {
       "slug": "selenium-mustard-seed-extract",
-      "name": "Selenium – Mustard Seed Extract"
+      "name": "Selenium – Mustard Seed Extract",
+      "inci": "Brassica Juncea Seed Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Mineral supplements",
+        "antioxidant blends"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown powder"
+        },
+        {
+          "label": "Description",
+          "value": "Mustard seed extract"
+        },
+        {
+          "label": "Selenium",
+          "value": "Per assay"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "zinc",
+        "iodine"
+      ]
     },
     {
       "slug": "silicon-dioxide",
       "name": "Silicon Dioxide",
-      "attributes": {
-        "inci": "Silica"
-      }
+      "inci": "Silica",
+      "cas": "7631-86-9",
+      "form": "Powder",
+      "industries": [
+        "pharmaceuticals",
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Anti-caking agent",
+        "tablet glidant",
+        "toothpastes",
+        "powders"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "SiO2",
+          "value": "≥99%"
+        },
+        {
+          "label": "Loss on drying",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "magnesium-stearate",
+        "extra-fine-talc-powder"
+      ],
+      "alsoUsedWith": [
+        "microcrystalline cellulose"
+      ]
     },
     {
       "slug": "sodium-basil-extract",
-      "name": "Sodium – Basil Extract"
+      "name": "Sodium – Basil Extract",
+      "inci": "Ocimum Basilicum Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Mineral supplements",
+        "electrolyte blends"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Green powder"
+        },
+        {
+          "label": "Description",
+          "value": "Basil extract"
+        },
+        {
+          "label": "Sodium",
+          "value": "Per assay"
+        }
+      ],
+      "formulatedWith": [
+        "tulsi-extract-2-5"
+      ],
+      "alsoUsedWith": [
+        "potassium",
+        "magnesium"
+      ]
     },
     {
       "slug": "sodium-bicarbonate",
       "name": "Sodium Bicarbonate",
-      "attributes": {
-        "inci": "Sodium Bicarbonate"
-      }
+      "inci": "Sodium Bicarbonate",
+      "cas": "144-55-8",
+      "form": "Powder",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Bath bombs",
+        "antacids",
+        "baking",
+        "toothpastes",
+        "cleaners"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Assay",
+          "value": "99.0–100.5%"
+        },
+        {
+          "label": "pH (1%)",
+          "value": "≤8.6"
+        }
+      ],
+      "formulatedWith": [
+        "citric-acid-anhydrous-powder",
+        "epsom-salt",
+        "maize-corn-starch"
+      ],
+      "alsoUsedWith": [
+        "essential oils"
+      ]
     },
     {
       "slug": "sodium-carbonate",
       "name": "Sodium Carbonate",
-      "attributes": {
-        "inci": "Sodium Carbonate"
-      }
+      "inci": "Sodium Carbonate",
+      "cas": "497-19-8",
+      "form": "Powder",
+      "industries": [
+        "home-care",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Detergents",
+        "bath salts",
+        "glass",
+        "water softening"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Na2CO3",
+          "value": "≥99.2%"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-bicarbonate",
+        "citric-acid-anhydrous-powder"
+      ],
+      "alsoUsedWith": [
+        "surfactants"
+      ]
     },
     {
       "slug": "sodium-chloride",
       "name": "Sodium Chloride",
-      "attributes": {
-        "inci": "Sodium Chloride"
-      }
+      "inci": "Sodium Chloride",
+      "cas": "7647-14-5",
+      "form": "Crystals",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Shampoo thickener",
+        "bath salts",
+        "food"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystals"
+        },
+        {
+          "label": "NaCl",
+          "value": "≥99.5%"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤0.5%"
+        }
+      ],
+      "formulatedWith": [
+        "potassium-chloride",
+        "epsom-salt"
+      ],
+      "alsoUsedWith": [
+        "essential oils"
+      ]
     },
     {
       "slug": "titanium-dioxide-rutile",
-      "name": "Titanium Dioxide – Rutile"
+      "name": "Titanium Dioxide – Rutile",
+      "inci": "Titanium Dioxide / CI 77891",
+      "cas": "13463-67-7",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Sunscreens",
+        "toothpastes",
+        "tablet coatings",
+        "paints"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "TiO2",
+          "value": "≥93% (rutile)"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "≤20 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "zinc-oxide"
+      ],
+      "alsoUsedWith": [
+        "iron oxides",
+        "mica"
+      ]
     },
     {
       "slug": "volcanic-sand",
-      "name": "Volcanic Sand"
+      "name": "Volcanic Sand",
+      "inci": "Volcanic Sand",
+      "form": "Granules",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Foot scrubs",
+        "body polishes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Black granules"
+        },
+        {
+          "label": "Mesh size",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine"
+      ],
+      "alsoUsedWith": [
+        "essential oils"
+      ]
     },
     {
       "slug": "yellow-clay-indian-yellow-ochre",
-      "name": "Yellow Clay – Indian Yellow Ochre"
+      "name": "Yellow Clay – Indian Yellow Ochre",
+      "inci": "Mineral clay / Iron Oxides",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Face packs",
+        "ubtans",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow powder"
+        },
+        {
+          "label": "Description",
+          "value": "Iron oxides/clay"
+        },
+        {
+          "label": "Mesh size",
+          "value": "≥200"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "turmeric",
+        "sandalwood",
+        "rose water"
+      ]
     },
     {
       "slug": "zeolite-clay",
-      "name": "Zeolite Clay"
+      "name": "Zeolite Clay",
+      "inci": "Zeolite",
+      "cas": "1318-02-1",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "nutraceuticals-and-supplements",
+        "animal-and-pet-nutrition",
+        "home-care"
+      ],
+      "uses": [
+        "Supplements",
+        "feed binders",
+        "deodorisers"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Grey-white powder"
+        },
+        {
+          "label": "Clinoptilolite",
+          "value": "≥80%"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "Tested"
+        }
+      ],
+      "formulatedWith": [
+        "bentonite-clay-powder",
+        "activated-charcoal-powder-coconut-shell",
+        "kaolin-clay"
+      ],
+      "alsoUsedWith": []
     },
     {
       "slug": "zinc-guava-leaf-extract",
-      "name": "Zinc – Guava Leaf Extract"
+      "name": "Zinc – Guava Leaf Extract",
+      "inci": "Psidium Guajava Leaf Extract",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Mineral supplements"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Green powder"
+        },
+        {
+          "label": "Description",
+          "value": "Guava leaf extract"
+        },
+        {
+          "label": "Zinc",
+          "value": "Per assay"
+        }
+      ],
+      "formulatedWith": [
+        "ascorbic-acid-vitamin-c"
+      ],
+      "alsoUsedWith": [
+        "copper",
+        "selenium"
+      ]
     },
     {
       "slug": "zinc-oxide",
-      "name": "Zinc Oxide"
+      "name": "Zinc Oxide",
+      "inci": "Zinc Oxide / CI 77947",
+      "cas": "1314-13-2",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "animal-and-pet-nutrition"
+      ],
+      "uses": [
+        "Sunscreens",
+        "calamine lotion",
+        "feed premix"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "ZnO",
+          "value": "≥99%"
+        },
+        {
+          "label": "Lead",
+          "value": "≤20 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "titanium-dioxide-rutile",
+        "calamine-powder",
+        "white-petroleum-jelly",
+        "castor-oil-usp"
+      ],
+      "alsoUsedWith": []
     }
   ]
 }

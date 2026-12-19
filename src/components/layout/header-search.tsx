@@ -2,7 +2,7 @@ import { Search } from "lucide-react";
 import Form from "next/form";
 import { cn } from "@/lib/utils";
 
-/** GET form to /products?q=…; next/form makes it a client-side navigation. */
+/** GET form to /ingredients?q=…; next/form makes it a client-side navigation. */
 export function HeaderSearch({
   className,
   inputClassName,
@@ -11,7 +11,7 @@ export function HeaderSearch({
   inputClassName?: string;
 }) {
   return (
-    <Form action="/products" role="search" className={cn("relative", className)}>
+    <Form action="/ingredients" role="search" className={cn("relative", className)}>
       <Search
         className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-subtle"
         aria-hidden="true"

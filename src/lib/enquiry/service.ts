@@ -6,6 +6,7 @@ import {
 } from "@/config/enquiries";
 import { quantityConfig } from "@/config/quantities";
 import type { Catalog, Product } from "@/lib/catalog";
+import { productHref } from "@/lib/catalog/links";
 import { issuesToFieldErrors, type FieldErrors } from "@/lib/forms/fields";
 import type { Mailer } from "@/lib/mail";
 import { renderAcknowledgement, renderTeamEmail } from "./email";
@@ -31,7 +32,7 @@ export interface EnquiryServiceDeps {
   now?: () => Date;
 }
 
-const productUrl = (siteUrl: string, slug: string) => `${siteUrl}/products/${slug}`;
+const productUrl = (siteUrl: string, product: Product) => `${siteUrl}${productHref(product)}`;
 
 function resolveProductLine(
   line: LineInput,
@@ -42,8 +43,8 @@ function resolveProductLine(
     listed: true,
     productSlug: product.slug,
     name: product.name,
-    categoryName: deps.catalog.getSegmentOf(product)?.name,
-    productUrl: productUrl(deps.siteUrl, product.slug),
+    categoryName: deps.catalog.getSegmentOf(product).name,
+    productUrl: productUrl(deps.siteUrl, product),
     grade: line.grade || undefined,
     gradeLabel: product.options?.label,
     specification: line.specification || undefined,
@@ -92,8 +93,8 @@ export async function submitEnquiry(
       product = {
         slug: match.slug,
         name: match.name,
-        categoryName: deps.catalog.getSegmentOf(match)?.name,
-        url: productUrl(deps.siteUrl, match.slug),
+        categoryName: deps.catalog.getSegmentOf(match).name,
+        url: productUrl(deps.siteUrl, match),
         grade: data.product.grade || undefined,
         gradeLabel: match.options?.label,
       };

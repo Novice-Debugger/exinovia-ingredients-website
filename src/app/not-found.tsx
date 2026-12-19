@@ -13,7 +13,7 @@ export default function NotFound() {
         The ingredient or page may have moved. Search the portfolio, or explore all ingredients.
       </p>
       <HeaderSearch className="mt-8 w-full max-w-sm" inputClassName="h-12 w-full" />
-      <ButtonLink href="/products" className="mt-6">
+      <ButtonLink href="/ingredients" className="mt-6">
         Explore Our Ingredients <ArrowRight className="size-4" aria-hidden="true" />
       </ButtonLink>
     </Container>

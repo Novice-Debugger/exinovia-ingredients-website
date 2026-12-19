@@ -1,0 +1,8566 @@
+{
+  "category": "cosmetics",
+  "products": [
+    {
+      "slug": "acetone",
+      "name": "Acetone",
+      "inci": "Acetone",
+      "cas": "67-64-1",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Nail polish removers",
+        "nail varnish thinners",
+        "cuticle cleaners",
+        "lab cleaning solvents",
+        "adhesive removers"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear colourless volatile liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "≥99.5%"
+        },
+        {
+          "label": "Water content",
+          "value": "≤0.5%"
+        },
+        {
+          "label": "Density",
+          "value": "0.790–0.792 g/mL"
+        },
+        {
+          "label": "Residue on evaporation",
+          "value": "≤0.001%"
+        }
+      ],
+      "formulatedWith": [
+        "ethyl-acetate",
+        "glycerine",
+        "isopropyl-alcohol",
+        "castor-oil-usp",
+        "d-panthenol-liquid"
+      ],
+      "alsoUsedWith": [
+        "fragrance"
+      ]
+    },
+    {
+      "slug": "acrylate-copolymer-gel-aqua",
+      "name": "Acrylate Copolymer (Gel Aqua)",
+      "inci": "Acrylates Copolymer",
+      "cas": "25133-97-5",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Hair styling gels",
+        "face gels",
+        "body washes",
+        "transparent shampoos",
+        "hand sanitiser gels"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Milky aqueous dispersion"
+        },
+        {
+          "label": "Solids",
+          "value": "28–32%"
+        },
+        {
+          "label": "pH",
+          "value": "2.5–4.0 (as supplied)"
+        },
+        {
+          "label": "Viscosity",
+          "value": "Per grade (1% neutralised gel)"
+        }
+      ],
+      "formulatedWith": [
+        "triethanolamine",
+        "glycerine",
+        "propylene-glycol",
+        "phenoxyethanol",
+        "d-panthenol-liquid",
+        "tween-20"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "activated-charcoal-powder-coconut-shell",
+      "name": "Activated Charcoal Powder – Coconut Shell",
+      "inci": "Charcoal Powder",
+      "cas": "7440-44-0",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Face masks",
+        "face washes",
+        "charcoal soaps",
+        "scalp scrubs",
+        "toothpowders",
+        "peel-off masks"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Fine black powder"
+        },
+        {
+          "label": "Carbon",
+          "value": "≥90%"
+        },
+        {
+          "label": "Ash",
+          "value": "≤5%"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤10%"
+        },
+        {
+          "label": "Mesh size",
+          "value": "200–325"
+        },
+        {
+          "label": "Iodine value",
+          "value": "≥900 mg/g (activated grade)"
+        }
+      ],
+      "formulatedWith": [
+        "kaolin-clay",
+        "bentonite-clay-powder",
+        "tea-tree-oil",
+        "salicylic-acid",
+        "glycerine",
+        "aloe-vera-gel",
+        "xanthan-gum"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "agar-agar",
+      "name": "Agar Agar",
+      "inci": "Agar",
+      "cas": "9002-18-0",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "pharmaceuticals",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Gel masks",
+        "jelly cleansers",
+        "skincare gels",
+        "jelly sweets",
+        "capsules",
+        "microbiology media"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white to pale yellow powder"
+        },
+        {
+          "label": "Gel strength",
+          "value": "700–1000 g/cm² (1.5%)"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤20%"
+        },
+        {
+          "label": "Ash",
+          "value": "≤6.5%"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "aloe-vera-gel",
+        "xanthan-gum",
+        "sodium-alginate",
+        "niacinamide-vitamin-b3"
+      ],
+      "alsoUsedWith": [
+        "preservatives"
+      ]
+    },
+    {
+      "slug": "allantoin",
+      "name": "Allantoin",
+      "inci": "Allantoin",
+      "cas": "97-59-6",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Face creams",
+        "moisturisers",
+        "scalp serums",
+        "after-shave gels",
+        "baby creams",
+        "lip balms"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystalline powder"
+        },
+        {
+          "label": "Assay",
+          "value": "98.5–101.0%"
+        },
+        {
+          "label": "Melting point",
+          "value": "~225 °C (dec.)"
+        },
+        {
+          "label": "Loss on drying",
+          "value": "≤0.1%"
+        },
+        {
+          "label": "pH (0.5%)",
+          "value": "4.0–6.0"
+        }
+      ],
+      "formulatedWith": [
+        "d-panthenol-liquid",
+        "niacinamide-vitamin-b3",
+        "glycerine",
+        "aloe-vera-gel",
+        "hyaluronic-acid-non-animal",
+        "zinc-oxide"
+      ],
+      "alsoUsedWith": [
+        "bisabolol"
+      ]
+    },
+    {
+      "slug": "aloe-vera-gel",
+      "name": "Aloe Vera Gel",
+      "inci": "Aloe Barbadensis Leaf Juice",
+      "cas": "85507-69-3",
+      "form": "Gel",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "ayurvedic-and-herbal"
+      ],
+      "uses": [
+        "Aloe gels",
+        "after-sun gels",
+        "moisturisers",
+        "hair gels",
+        "face washes",
+        "shaving gels"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless to pale yellow gel"
+        },
+        {
+          "label": "pH",
+          "value": "3.5–5.0"
+        },
+        {
+          "label": "Microbial count",
+          "value": "≤100 cfu/g"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "carbopol-940",
+        "d-panthenol-liquid",
+        "allantoin",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "preservatives"
+      ]
+    },
+    {
+      "slug": "alpha-arbutin",
+      "name": "Alpha Arbutin",
+      "inci": "Alpha-Arbutin",
+      "cas": "84380-01-8",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Brightening serums",
+        "dark-spot correctors",
+        "face creams",
+        "under-eye creams",
+        "sunscreens"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystalline powder"
+        },
+        {
+          "label": "Assay",
+          "value": "≥99.5%"
+        },
+        {
+          "label": "Optical rotation",
+          "value": "+175° to +185°"
+        },
+        {
+          "label": "Hydroquinone",
+          "value": "≤10 ppm"
+        },
+        {
+          "label": "pH (1%)",
+          "value": "5.0–7.0"
+        }
+      ],
+      "formulatedWith": [
+        "niacinamide-vitamin-b3",
+        "kojic-acid",
+        "hyaluronic-acid-non-animal",
+        "licorice-extract"
+      ],
+      "alsoUsedWith": [
+        "vitamin C derivatives",
+        "tranexamic acid"
+      ]
+    },
+    {
+      "slug": "alpha-terpineol",
+      "name": "Alpha Terpineol",
+      "inci": "Terpineol",
+      "cas": "98-55-5",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "soaps",
+        "detergents",
+        "room fresheners",
+        "disinfectants",
+        "pine-type cleaners"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless viscous liquid"
+        },
+        {
+          "label": "Alpha-terpineol",
+          "value": "≥90%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.930–0.936"
+        },
+        {
+          "label": "Refractive index",
+          "value": "1.482–1.485"
+        }
+      ],
+      "formulatedWith": [
+        "pine-oil",
+        "linalool-ex-basil",
+        "limonene-d",
+        "eucalyptus-oil",
+        "lavender-oil",
+        "citronella-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "ammonium-bicarbonate",
+      "name": "Ammonium Bicarbonate",
+      "inci": "Ammonium Bicarbonate",
+      "cas": "1066-33-7",
+      "form": "Powder",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Baking powders",
+        "leavening agents",
+        "hair dyes",
+        "pH adjusters",
+        "lab buffers"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystalline powder"
+        },
+        {
+          "label": "Assay",
+          "value": "≥99.0%"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "≤5 ppm"
+        },
+        {
+          "label": "Chloride",
+          "value": "≤0.003%"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-bicarbonate",
+        "citric-acid-anhydrous-powder",
+        "tartaric-acid-powder",
+        "maize-corn-starch",
+        "ammonium-chloride"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "ammonium-chloride",
+      "name": "Ammonium Chloride",
+      "inci": "Ammonium Chloride",
+      "cas": "12125-02-9",
+      "form": "Powder",
+      "industries": [
+        "pharmaceuticals",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Cough syrups",
+        "shampoos (thickener)",
+        "hair dyes",
+        "batteries and flux",
+        "food (yeast nutrient)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystalline powder"
+        },
+        {
+          "label": "Assay",
+          "value": "≥99.5%"
+        },
+        {
+          "label": "pH (5%)",
+          "value": "4.6–6.0"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "≤10 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-lauryl-ether-sulphate-sles",
+        "capb-cocamidopropyl-betaine",
+        "sodium-chloride",
+        "menthol"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "anethole-ex-basil-ex-anise",
+      "name": "Anethole (Ex-Basil/Ex-Anise)",
+      "inci": "Anethole",
+      "cas": "4180-23-8",
+      "form": "Liquid or solid",
+      "industries": [
+        "food-and-beverage",
+        "aromatherapy-and-fragrance",
+        "pharmaceuticals",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Flavours (anise)",
+        "oral care",
+        "liqueurs",
+        "confectionery",
+        "fragrances",
+        "cough syrups"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless liquid/low-melting solid"
+        },
+        {
+          "label": "Trans-anethole",
+          "value": "≥99%"
+        },
+        {
+          "label": "Melting point",
+          "value": "20–21 °C"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.983–0.987"
+        }
+      ],
+      "formulatedWith": [
+        "menthol",
+        "peppermint-oil",
+        "eucalyptus-oil",
+        "fennel-oil-sweet"
+      ],
+      "alsoUsedWith": [
+        "vanillin"
+      ]
+    },
+    {
+      "slug": "anhydrous-lanolin",
+      "name": "Anhydrous Lanolin",
+      "inci": "Lanolin",
+      "cas": "8006-54-0",
+      "form": "Solid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Lip balms",
+        "nipple creams",
+        "ointments",
+        "hair pomades",
+        "soaps",
+        "baby creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow unctuous solid"
+        },
+        {
+          "label": "Melting point",
+          "value": "38–44 °C"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤1"
+        },
+        {
+          "label": "Iodine value",
+          "value": "18–36"
+        }
+      ],
+      "formulatedWith": [
+        "white-petroleum-jelly",
+        "yellow-beeswax",
+        "cetyl-alcohol",
+        "castor-oil-usp",
+        "natural-vitamin-e-oil",
+        "zinc-oxide"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "armocare-70",
+      "name": "Armocare 70",
+      "form": "Paste or flakes",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Hair conditioners",
+        "leave-in creams",
+        "hair masks",
+        "cream rinses"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white paste/flakes"
+        },
+        {
+          "label": "Active content",
+          "value": "68–72%"
+        },
+        {
+          "label": "pH (5%)",
+          "value": "3.0–5.0"
+        }
+      ],
+      "formulatedWith": [
+        "ceto-stearyl-alcohol",
+        "btms-25",
+        "d-panthenol-liquid",
+        "dimethicone",
+        "glycerine",
+        "hydrolysed-keratin"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "benzalkonium-chloride",
+      "name": "Benzalkonium Chloride",
+      "inci": "Benzalkonium Chloride",
+      "cas": "8001-54-5",
+      "form": "Liquid",
+      "industries": [
+        "pharmaceuticals",
+        "home-care",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Hand sanitisers",
+        "disinfectants",
+        "eye-drop preservative",
+        "surface cleaners"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear to pale yellow liquid 50% or 80%"
+        },
+        {
+          "label": "Assay",
+          "value": "Per grade"
+        },
+        {
+          "label": "pH (10%)",
+          "value": "5–8"
+        }
+      ],
+      "formulatedWith": [
+        "isopropyl-alcohol",
+        "glycerine",
+        "aloe-vera-gel",
+        "tween-20"
+      ],
+      "alsoUsedWith": [
+        "chlorhexidine"
+      ]
+    },
+    {
+      "slug": "benzoic-acid",
+      "name": "Benzoic Acid",
+      "inci": "Benzoic Acid",
+      "cas": "65-85-0",
+      "form": "Crystals",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Preservative in creams and shampoos",
+        "beverages",
+        "sauces"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystals"
+        },
+        {
+          "label": "Assay",
+          "value": "≥99.5%"
+        },
+        {
+          "label": "Melting point",
+          "value": "121–123 °C"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "≤10 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-benzoate",
+        "potassium-sorbate",
+        "sorbic-acid",
+        "citric-acid-anhydrous-powder",
+        "phenoxyethanol"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "benzophenone-3",
+      "name": "Benzophenone-3",
+      "inci": "Benzophenone-3",
+      "cas": "131-57-7",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Sunscreens (UVB/UVA)",
+        "lip balms",
+        "hair sprays",
+        "nail polish (light stabiliser)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow crystalline powder"
+        },
+        {
+          "label": "Assay",
+          "value": "≥98%"
+        },
+        {
+          "label": "Melting point",
+          "value": "62–64 °C"
+        }
+      ],
+      "formulatedWith": [
+        "octyl-methoxycinnamate-omc",
+        "zinc-oxide",
+        "titanium-dioxide-rutile"
+      ],
+      "alsoUsedWith": [
+        "avobenzone",
+        "octocrylene"
+      ]
+    },
+    {
+      "slug": "benzophenone-4",
+      "name": "Benzophenone-4",
+      "inci": "Benzophenone-4",
+      "cas": "4065-45-6",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Shampoos",
+        "hair colours",
+        "water-based sunscreens",
+        "body washes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white powder"
+        },
+        {
+          "label": "Assay",
+          "value": "≥98%"
+        },
+        {
+          "label": "Solubility",
+          "value": "Water-soluble"
+        },
+        {
+          "label": "pH (1%)",
+          "value": "1.5–2.5"
+        },
+        {
+          "label": "Melting point",
+          "value": "~145 °C"
+        }
+      ],
+      "formulatedWith": [
+        "benzophenone-3",
+        "octyl-methoxycinnamate-omc",
+        "sodium-benzoate"
+      ],
+      "alsoUsedWith": [
+        "polysorbates"
+      ]
+    },
+    {
+      "slug": "beta-arbutin",
+      "name": "Beta Arbutin",
+      "inci": "Arbutin",
+      "cas": "497-76-7",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Brightening creams",
+        "dark-spot serums",
+        "face washes",
+        "body lotions"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystalline powder"
+        },
+        {
+          "label": "Assay",
+          "value": "≥98%"
+        },
+        {
+          "label": "Hydroquinone",
+          "value": "≤20 ppm"
+        },
+        {
+          "label": "Melting point",
+          "value": "199–201 °C"
+        }
+      ],
+      "formulatedWith": [
+        "niacinamide-vitamin-b3",
+        "ascorbic-acid-vitamin-c",
+        "kojic-acid",
+        "licorice-extract",
+        "alpha-arbutin"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "bha-butylated-hydroxyanisole",
+      "name": "BHA – Butylated Hydroxyanisole",
+      "inci": "BHA",
+      "cas": "25013-16-5",
+      "form": "Flakes",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Edible oils",
+        "cosmetics (antioxidant)",
+        "chewing gum",
+        "butter",
+        "animal feed"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White waxy flakes"
+        },
+        {
+          "label": "Assay",
+          "value": "≥98.5%"
+        },
+        {
+          "label": "Melting point",
+          "value": "48–63 °C"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "≤10 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "bht-butylated-hydroxytoluene",
+        "tbhq",
+        "citric-acid-anhydrous-powder",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "propyl gallate"
+      ]
+    },
+    {
+      "slug": "bht-butylated-hydroxytoluene",
+      "name": "BHT – Butylated Hydroxytoluene",
+      "inci": "BHT",
+      "cas": "128-37-0",
+      "form": "Crystals",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Creams",
+        "lipsticks",
+        "edible oils",
+        "chewing gum",
+        "fuels and rubber (antioxidant)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystals"
+        },
+        {
+          "label": "Assay",
+          "value": "≥99%"
+        },
+        {
+          "label": "Melting point",
+          "value": "69–72 °C"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "≤10 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "bha-butylated-hydroxyanisole",
+        "natural-vitamin-e-oil",
+        "citric-acid-anhydrous-powder",
+        "tbhq",
+        "ascorbyl-palmitate"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "btms-25",
+      "name": "BTMS-25",
+      "inci": "Behentrimonium Methosulfate and Cetearyl Alcohol",
+      "cas": "81646-13-1",
+      "form": "Pellets",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Hair conditioners",
+        "conditioning shampoos",
+        "hair masks",
+        "creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White to cream pellets"
+        },
+        {
+          "label": "Behentrimonium methosulfate",
+          "value": "~25%"
+        },
+        {
+          "label": "pH (5%)",
+          "value": "4.0–6.0"
+        }
+      ],
+      "formulatedWith": [
+        "ceto-stearyl-alcohol",
+        "d-panthenol-liquid",
+        "dimethicone",
+        "glycerine",
+        "hydrolysed-keratin"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "btms-50",
+      "name": "BTMS-50",
+      "cas": "81646-13-1",
+      "form": "Pellets",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Hair conditioners",
+        "leave-ins",
+        "detangling creams",
+        "body lotions"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White to cream pellets"
+        },
+        {
+          "label": "Behentrimonium methosulfate",
+          "value": "~50%"
+        },
+        {
+          "label": "pH (5%)",
+          "value": "4.0–6.0"
+        }
+      ],
+      "formulatedWith": [
+        "cetyl-alcohol",
+        "d-panthenol-liquid",
+        "argan-oil",
+        "glycerine",
+        "polyquaternium-10"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "c-m-1000",
+      "name": "C.M-1000",
+      "cas": "69430-24-6",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Hair serums",
+        "hair shine sprays",
+        "conditioners",
+        "skin primers"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear viscous liquid"
+        },
+        {
+          "label": "Description",
+          "value": "Cyclopentasiloxane + dimethiconol (Belsil CM 1000-type)"
+        }
+      ],
+      "formulatedWith": [
+        "dimethicone",
+        "argan-oil",
+        "cyclomethicone",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "fragrance"
+      ]
+    },
+    {
+      "slug": "camphor",
+      "name": "Camphor",
+      "inci": "Camphor",
+      "cas": "76-22-2",
+      "form": "Crystals",
+      "industries": [
+        "pharmaceuticals",
+        "cosmetics-and-personal-care",
+        "ayurvedic-and-herbal",
+        "home-care"
+      ],
+      "uses": [
+        "Vapour rubs",
+        "pooja camphor",
+        "moth repellents"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystalline mass"
+        },
+        {
+          "label": "Assay",
+          "value": "≥96%"
+        },
+        {
+          "label": "Melting point",
+          "value": "174–179 °C"
+        },
+        {
+          "label": "Non-volatile residue",
+          "value": "≤0.05%"
+        }
+      ],
+      "formulatedWith": [
+        "menthol",
+        "eucalyptus-oil",
+        "methyl-salicylate",
+        "wintergreen-oil",
+        "white-petroleum-jelly"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "camphor-bp-usp",
+      "name": "Camphor (BP/USP)",
+      "inci": "Camphor",
+      "cas": "76-22-2",
+      "form": "Crystals",
+      "industries": [
+        "pharmaceuticals",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Vapour rubs",
+        "cough rubs",
+        "liniments"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystals (BP/USP)"
+        },
+        {
+          "label": "Assay",
+          "value": "96.0–101.0%"
+        },
+        {
+          "label": "Melting point",
+          "value": "174–179 °C"
+        },
+        {
+          "label": "Water content",
+          "value": "≤0.5%"
+        }
+      ],
+      "formulatedWith": [
+        "menthol",
+        "methyl-salicylate",
+        "eucalyptus-oil",
+        "turpentine-oil",
+        "white-petroleum-jelly"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "camphor-powder",
+      "name": "Camphor Powder",
+      "inci": "Camphor",
+      "cas": "76-22-2",
+      "form": "Powder",
+      "industries": [
+        "pharmaceuticals",
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Balms",
+        "rubs",
+        "moth repellents",
+        "sachets",
+        "pooja products"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Assay",
+          "value": "≥96%"
+        },
+        {
+          "label": "Melting point",
+          "value": "174–179 °C"
+        },
+        {
+          "label": "Mesh size",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "menthol",
+        "eucalyptus-oil",
+        "methyl-salicylate",
+        "white-petroleum-jelly"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "candelilla-wax",
+      "name": "Candelilla Wax",
+      "inci": "Euphorbia Cerifera (Candelilla) Wax",
+      "cas": "8006-44-8",
+      "form": "Wax",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Lipsticks",
+        "lip balms",
+        "mascaras",
+        "creams",
+        "chewing gum",
+        "coatings"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow-brown hard wax"
+        },
+        {
+          "label": "Melting point",
+          "value": "68.5–72.5 °C"
+        },
+        {
+          "label": "Acid value",
+          "value": "12–22"
+        },
+        {
+          "label": "Saponification value",
+          "value": "43–65"
+        }
+      ],
+      "formulatedWith": [
+        "yellow-beeswax",
+        "white-carnauba-wax",
+        "castor-oil-usp",
+        "shea-butter",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "capb-cocamidopropyl-betaine",
+      "name": "CAPB – Cocamidopropyl Betaine",
+      "inci": "Cocamidopropyl Betaine",
+      "cas": "61789-40-0",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Shampoos",
+        "body washes",
+        "face washes",
+        "baby shampoos",
+        "hand washes",
+        "dishwash liquids"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Active content",
+          "value": "28–32%"
+        },
+        {
+          "label": "pH (as is)",
+          "value": "4.5–5.5"
+        },
+        {
+          "label": "Free amine",
+          "value": "≤0.5%"
+        },
+        {
+          "label": "NaCl",
+          "value": "≤6%"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-lauryl-ether-sulphate-sles",
+        "coco-glucoside",
+        "sodium-chloride",
+        "glycerine",
+        "polyquaternium-7"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "caprylic-capric-triglyceride-cctg",
+      "name": "Caprylic Capric Triglyceride (CCTG)",
+      "inci": "Caprylic/Capric Triglyceride",
+      "cas": "65381-09-1",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "nutraceuticals-and-supplements",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Face oils",
+        "creams",
+        "lotions",
+        "makeup removers",
+        "sunscreens",
+        "MCT supplements"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless odourless liquid"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤0.1"
+        },
+        {
+          "label": "Saponification value",
+          "value": "325–345"
+        },
+        {
+          "label": "C8/C10 ratio",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "jojoba-oil",
+        "squalane",
+        "ceto-stearyl-alcohol",
+        "natural-vitamin-e-oil",
+        "dimethicone",
+        "isopropyl-myristate"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "caprylyl-capryl-glucoside",
+      "name": "Caprylyl/Capryl Glucoside",
+      "inci": "Caprylyl/Capryl Glucoside",
+      "cas": "68515-73-1",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Face cleansers",
+        "micellar water",
+        "baby washes",
+        "solubiliser in natural formulas"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear to pale yellow liquid"
+        },
+        {
+          "label": "Active content",
+          "value": "58–62%"
+        },
+        {
+          "label": "pH",
+          "value": "11–12 (as supplied)"
+        },
+        {
+          "label": "Viscosity",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "coco-glucoside",
+        "capb-cocamidopropyl-betaine",
+        "glycerine",
+        "sodium-cocoyl-isethionate-powder"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "capsaicin-usp",
+      "name": "Capsaicin USP",
+      "inci": "Capsaicin",
+      "cas": "404-86-4",
+      "form": "Powder",
+      "industries": [
+        "pharmaceuticals",
+        "cosmetics-and-personal-care",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Warming gels",
+        "patches"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystalline powder"
+        },
+        {
+          "label": "Capsaicinoids",
+          "value": "98–100% (USP)"
+        },
+        {
+          "label": "Melting point",
+          "value": "57–66 °C"
+        }
+      ],
+      "formulatedWith": [
+        "menthol",
+        "methyl-salicylate",
+        "camphor",
+        "black-pepper-extract-95-piperine",
+        "capsicum-oleoresin"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "carbopol-940",
+      "name": "Carbopol 940",
+      "inci": "Carbomer",
+      "cas": "9007-20-9",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Gels",
+        "hand sanitisers",
+        "creams",
+        "lotions",
+        "hair gels",
+        "eye gels"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White fluffy powder"
+        },
+        {
+          "label": "Carboxylic acid",
+          "value": "56–68%"
+        },
+        {
+          "label": "Viscosity (0.5%, pH 7.5)",
+          "value": "40,000–60,000 cP"
+        },
+        {
+          "label": "Residual benzene",
+          "value": "≤0.5%"
+        }
+      ],
+      "formulatedWith": [
+        "triethanolamine",
+        "sodium-hydroxide-flakes-98",
+        "glycerine",
+        "propylene-glycol"
+      ],
+      "alsoUsedWith": [
+        "alcohol",
+        "preservatives"
+      ]
+    },
+    {
+      "slug": "carboxymethyl-cellulose-sodium",
+      "name": "Carboxymethyl Cellulose Sodium",
+      "inci": "Cellulose Gum",
+      "cas": "9004-32-4",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Toothpastes",
+        "ice creams",
+        "tablets",
+        "shampoos",
+        "detergents",
+        "eye drops"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White to off-white powder"
+        },
+        {
+          "label": "Degree of substitution",
+          "value": "0.6–1.2"
+        },
+        {
+          "label": "Viscosity",
+          "value": "Per grade"
+        },
+        {
+          "label": "pH (1%)",
+          "value": "6.5–8.5"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤10%"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "liquid-sorbitol",
+        "xanthan-gum",
+        "gum-carrageenan",
+        "calcium-carbonate-light"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "castile-body-wash-base-transparent",
+      "name": "Castile Body Wash Base – Transparent",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Natural body washes",
+        "shower gels",
+        "liquid soaps",
+        "hand washes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid soap base"
+        },
+        {
+          "label": "pH",
+          "value": "9–10.5"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "aloe-vera-gel",
+        "coconut-oil",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "essential oils"
+      ]
+    },
+    {
+      "slug": "ceto-stearyl-alcohol",
+      "name": "Ceto Stearyl Alcohol",
+      "inci": "Cetearyl Alcohol",
+      "cas": "67762-27-0",
+      "form": "Flakes",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Creams",
+        "lotions",
+        "conditioners",
+        "ointment bases",
+        "hair colour creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White waxy flakes"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤1"
+        },
+        {
+          "label": "Iodine value",
+          "value": "≤2"
+        },
+        {
+          "label": "Hydroxyl value",
+          "value": "210–225"
+        },
+        {
+          "label": "Melting point",
+          "value": "48–55 °C"
+        }
+      ],
+      "formulatedWith": [
+        "cetrimonium-chloride",
+        "gms-se-glycerol-monostearate",
+        "btms-25",
+        "stearic-acid"
+      ],
+      "alsoUsedWith": [
+        "ceteareth-20"
+      ]
+    },
+    {
+      "slug": "cetrimide",
+      "name": "Cetrimide",
+      "inci": "Cetrimonium Bromide and related alkyltrimethylammonium bromides",
+      "cas": "8044-71-1",
+      "form": "Powder",
+      "industries": [
+        "pharmaceuticals",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Antiseptic creams",
+        "anti-dandruff shampoos",
+        "hair conditioners"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White to cream powder"
+        },
+        {
+          "label": "Assay",
+          "value": "≥96% (as C17H38BrN)"
+        },
+        {
+          "label": "pH (1%)",
+          "value": "5.0–7.5"
+        }
+      ],
+      "formulatedWith": [
+        "cetyl-alcohol",
+        "zpto-zinc-pyrithione",
+        "glycerine"
+      ],
+      "alsoUsedWith": [
+        "chlorhexidine"
+      ]
+    },
+    {
+      "slug": "cetrimonium-chloride",
+      "name": "Cetrimonium Chloride",
+      "inci": "Cetrimonium Chloride",
+      "cas": "112-02-7",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Hair conditioners",
+        "anti-frizz creams",
+        "detanglers",
+        "cream rinses"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear to pale yellow liquid"
+        },
+        {
+          "label": "Active content",
+          "value": "28–31%"
+        },
+        {
+          "label": "pH (5%)",
+          "value": "3.5–5.5"
+        }
+      ],
+      "formulatedWith": [
+        "ceto-stearyl-alcohol",
+        "btms-25",
+        "dimethicone",
+        "d-panthenol-liquid",
+        "glycerine"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "cetyl-alcohol",
+      "name": "Cetyl Alcohol",
+      "inci": "Cetyl Alcohol",
+      "cas": "36653-82-4",
+      "form": "Flakes",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Creams",
+        "lotions",
+        "conditioners",
+        "lipsticks",
+        "ointments"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White waxy flakes"
+        },
+        {
+          "label": "C16 alcohol",
+          "value": "≥95%"
+        },
+        {
+          "label": "Melting point",
+          "value": "45–52 °C"
+        },
+        {
+          "label": "Hydroxyl value",
+          "value": "218–238"
+        }
+      ],
+      "formulatedWith": [
+        "ceto-stearyl-alcohol",
+        "stearic-acid",
+        "gms-se-glycerol-monostearate",
+        "btms-25",
+        "shea-butter"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "chlorothymol-usp",
+      "name": "Chlorothymol USP",
+      "inci": "Chlorothymol",
+      "cas": "89-68-9",
+      "form": "Crystals",
+      "industries": [
+        "pharmaceuticals",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Antiseptic mouthwashes",
+        "deodorants"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystals"
+        },
+        {
+          "label": "Assay",
+          "value": "≥98%"
+        },
+        {
+          "label": "Melting point",
+          "value": "59–61 °C"
+        }
+      ],
+      "formulatedWith": [
+        "thymol-bp",
+        "menthol",
+        "eucalyptus-oil"
+      ],
+      "alsoUsedWith": [
+        "chlorhexidine"
+      ]
+    },
+    {
+      "slug": "cis-3-hexenol",
+      "name": "Cis-3-Hexenol",
+      "inci": "Cis-3-Hexenol",
+      "cas": "928-96-1",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Green-note perfumes",
+        "fruit flavours",
+        "room fresheners"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "≥98% (GC)"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.846–0.850"
+        },
+        {
+          "label": "Refractive index",
+          "value": "1.437–1.441"
+        }
+      ],
+      "formulatedWith": [
+        "cis-3-hexenyl-acetate",
+        "linalool-ex-basil",
+        "limonene-d"
+      ],
+      "alsoUsedWith": [
+        "hedione"
+      ]
+    },
+    {
+      "slug": "cis-3-hexenyl-acetate",
+      "name": "Cis-3-Hexenyl Acetate",
+      "inci": "Cis-3-Hexenyl Acetate",
+      "cas": "3681-71-8",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Fruity-green perfumes",
+        "flavours (apple, pear)",
+        "air fresheners"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "≥98% (GC)"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.897–0.904"
+        }
+      ],
+      "formulatedWith": [
+        "cis-3-hexenol"
+      ],
+      "alsoUsedWith": [
+        "linalyl acetate",
+        "hexyl acetate",
+        "hedione"
+      ]
+    },
+    {
+      "slug": "citric-acid-anhydrous-powder",
+      "name": "Citric Acid Anhydrous Powder",
+      "inci": "Citric Acid",
+      "cas": "77-92-9",
+      "form": "Powder",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "nutraceuticals-and-supplements",
+        "home-care"
+      ],
+      "uses": [
+        "PH adjuster in cosmetics",
+        "effervescent tablets",
+        "beverages",
+        "cleaners",
+        "bath bombs"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystalline powder"
+        },
+        {
+          "label": "Assay",
+          "value": "99.5–100.5%"
+        },
+        {
+          "label": "Water content",
+          "value": "≤0.5%"
+        },
+        {
+          "label": "Sulphated ash",
+          "value": "≤0.05%"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-bicarbonate",
+        "ascorbic-acid-vitamin-c",
+        "sodium-benzoate"
+      ],
+      "alsoUsedWith": [
+        "sodium citrate"
+      ]
+    },
+    {
+      "slug": "citric-acid-monohydrate-crystals",
+      "name": "Citric Acid Monohydrate Crystals",
+      "inci": "Citric Acid",
+      "cas": "5949-29-1",
+      "form": "Crystals",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Beverages",
+        "confectionery",
+        "bath bombs",
+        "descaling cleaners",
+        "syrups"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless crystals"
+        },
+        {
+          "label": "Assay",
+          "value": "99.5–100.5%"
+        },
+        {
+          "label": "Water content",
+          "value": "7.5–9.0%"
+        },
+        {
+          "label": "Sulphated ash",
+          "value": "≤0.05%"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-bicarbonate",
+        "sodium-benzoate"
+      ],
+      "alsoUsedWith": [
+        "sodium citrate",
+        "sugar"
+      ]
+    },
+    {
+      "slug": "coco-betaine",
+      "name": "Coco Betaine",
+      "inci": "Coco-Betaine",
+      "cas": "68424-94-2",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Sulphate-free shampoos",
+        "baby washes",
+        "face washes",
+        "body washes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear to pale yellow liquid"
+        },
+        {
+          "label": "Active content",
+          "value": "~30%"
+        },
+        {
+          "label": "pH",
+          "value": "4.5–5.5"
+        }
+      ],
+      "formulatedWith": [
+        "coco-glucoside",
+        "sodium-cocoyl-isethionate-powder",
+        "glycerine",
+        "decyl-glucoside"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "coco-diethanolamide",
+      "name": "Coco Diethanolamide",
+      "inci": "Cocamide DEA",
+      "cas": "68603-42-9",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Shampoos",
+        "liquid soaps",
+        "dishwash liquids",
+        "bubble baths"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Amber viscous liquid"
+        },
+        {
+          "label": "Amide",
+          "value": "≥85%"
+        },
+        {
+          "label": "Free DEA",
+          "value": "≤1%"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-lauryl-ether-sulphate-sles",
+        "capb-cocamidopropyl-betaine",
+        "sodium-chloride"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "coco-glucoside",
+      "name": "Coco Glucoside",
+      "inci": "Coco-Glucoside",
+      "cas": "141464-42-8",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Natural shampoos",
+        "baby washes",
+        "face cleansers",
+        "foaming washes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Cloudy pale yellow liquid"
+        },
+        {
+          "label": "Active content",
+          "value": "50–53%"
+        },
+        {
+          "label": "pH",
+          "value": "11–12.5 (as supplied)"
+        }
+      ],
+      "formulatedWith": [
+        "decyl-glucoside",
+        "coco-betaine",
+        "glycerine",
+        "xanthan-gum",
+        "sodium-cocoyl-glutamate"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "coco-monoethanolamide",
+      "name": "Coco Monoethanolamide",
+      "inci": "Cocamide MEA",
+      "cas": "68140-00-1",
+      "form": "Flakes",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Shampoos (foam booster/thickener)",
+        "pearly washes",
+        "bar soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White to cream flakes"
+        },
+        {
+          "label": "Amide",
+          "value": "≥90%"
+        },
+        {
+          "label": "Free amine",
+          "value": "≤1.5%"
+        },
+        {
+          "label": "Melting point",
+          "value": "60–70 °C"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-lauryl-ether-sulphate-sles",
+        "capb-cocamidopropyl-betaine",
+        "egds-ethylene-glycol-distearate",
+        "sodium-chloride"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "cocoa-butter-deodorised",
+      "name": "Cocoa Butter – Deodorised",
+      "inci": "Theobroma Cacao (Cocoa) Seed Butter",
+      "cas": "8002-31-1",
+      "form": "Solid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Lip balms",
+        "body butters",
+        "chocolates",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow solid, deodorised"
+        },
+        {
+          "label": "Melting point",
+          "value": "31–35 °C"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤3"
+        }
+      ],
+      "formulatedWith": [
+        "shea-butter",
+        "coconut-oil",
+        "yellow-beeswax",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "cocoa-butter-unrefined",
+      "name": "Cocoa Butter – Unrefined",
+      "inci": "Theobroma Cacao (Cocoa) Seed Butter",
+      "cas": "8002-31-1",
+      "form": "Solid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Natural lip balms",
+        "body butters",
+        "artisanal chocolates"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brownish yellow solid with chocolate aroma"
+        },
+        {
+          "label": "Melting point",
+          "value": "31–35 °C"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤4"
+        }
+      ],
+      "formulatedWith": [
+        "shea-butter",
+        "yellow-beeswax",
+        "coconut-oil"
+      ],
+      "alsoUsedWith": [
+        "vanilla"
+      ]
+    },
+    {
+      "slug": "cocoa-butter-deodorized",
+      "name": "Cocoa Butter (Deodorized)",
+      "inci": "Theobroma Cacao (Cocoa) Seed Butter",
+      "cas": "8002-31-1",
+      "form": "Solid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Lip balms",
+        "body butters",
+        "chocolates",
+        "suppositories",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow solid"
+        },
+        {
+          "label": "Melting point",
+          "value": "31–35 °C"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤3"
+        },
+        {
+          "label": "Iodine value",
+          "value": "33–42"
+        }
+      ],
+      "formulatedWith": [
+        "shea-butter",
+        "coconut-oil",
+        "yellow-beeswax",
+        "natural-vitamin-e-oil",
+        "sweet-almond-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "cocoa-butter-ultra-refined",
+      "name": "Cocoa Butter (Ultra Refined)",
+      "inci": "Theobroma Cacao (Cocoa) Seed Butter",
+      "cas": "8002-31-1",
+      "form": "Solid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Lip balms",
+        "creams",
+        "chocolates",
+        "suppositories"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white solid, odourless"
+        },
+        {
+          "label": "Melting point",
+          "value": "31–35 °C"
+        },
+        {
+          "label": "Free fatty acid",
+          "value": "≤0.2%"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤2"
+        }
+      ],
+      "formulatedWith": [
+        "shea-butter",
+        "yellow-beeswax",
+        "natural-vitamin-e-oil",
+        "sweet-almond-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "cream-base",
+      "name": "Cream Base",
+      "form": "Cream",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Face creams",
+        "moisturisers",
+        "body lotions",
+        "DIY skincare"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White cream"
+        },
+        {
+          "label": "pH",
+          "value": "5.0–6.5"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "aloe-vera-gel",
+        "niacinamide-vitamin-b3",
+        "hyaluronic-acid-non-animal"
+      ],
+      "alsoUsedWith": [
+        "essential oils"
+      ]
+    },
+    {
+      "slug": "cyclomethicone",
+      "name": "Cyclomethicone",
+      "inci": "Cyclomethicone",
+      "cas": "69430-24-6",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Hair serums",
+        "antiperspirants",
+        "primers",
+        "sunscreens",
+        "makeup"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear volatile liquid"
+        },
+        {
+          "label": "D5",
+          "value": "≥95%"
+        },
+        {
+          "label": "Viscosity",
+          "value": "~4 cSt"
+        }
+      ],
+      "formulatedWith": [
+        "dimethicone",
+        "natural-vitamin-e-oil",
+        "argan-oil"
+      ],
+      "alsoUsedWith": [
+        "dimethiconol"
+      ]
+    },
+    {
+      "slug": "dead-sea-mud-clay-powder",
+      "name": "Dead Sea Mud Clay Powder",
+      "inci": "Maris Limus",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Mud masks",
+        "body wraps",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Grey-black powder"
+        },
+        {
+          "label": "Description",
+          "value": "Dead Sea mud"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤15%"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "Within limits"
+        }
+      ],
+      "formulatedWith": [
+        "kaolin-clay",
+        "bentonite-clay-powder",
+        "aloe-vera-gel",
+        "glycerine"
+      ],
+      "alsoUsedWith": [
+        "dead Sea salt"
+      ]
+    },
+    {
+      "slug": "decyl-glucoside",
+      "name": "Decyl Glucoside",
+      "inci": "Decyl Glucoside",
+      "cas": "68515-73-1",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Face washes",
+        "baby shampoos",
+        "sulphate-free washes",
+        "micellar water"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear to pale yellow liquid"
+        },
+        {
+          "label": "Active content",
+          "value": "50–53%"
+        },
+        {
+          "label": "pH",
+          "value": "11–12.5"
+        }
+      ],
+      "formulatedWith": [
+        "coco-glucoside",
+        "capb-cocamidopropyl-betaine",
+        "glycerine",
+        "xanthan-gum"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "dehydroxanthan-gum",
+      "name": "Dehydroxanthan Gum",
+      "inci": "Dehydroxanthan Gum",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Gel cleansers",
+        "serums",
+        "sunscreens",
+        "wipes (film former/thickener)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White to off-white powder"
+        },
+        {
+          "label": "Viscosity",
+          "value": "Per grade"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤15%"
+        }
+      ],
+      "formulatedWith": [
+        "xanthan-gum",
+        "glycerine",
+        "hyaluronic-acid-non-animal",
+        "niacinamide-vitamin-b3"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "delta-3-carene",
+      "name": "Delta-3-Carene",
+      "inci": "3-Carene",
+      "cas": "13466-78-9",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "home-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "flavours",
+        "solvents",
+        "pine fragrances"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "≥90% (GC)"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.857–0.867"
+        }
+      ],
+      "formulatedWith": [
+        "limonene-d",
+        "turpentine-oil",
+        "citronella-oil"
+      ],
+      "alsoUsedWith": [
+        "alpha-pinene"
+      ]
+    },
+    {
+      "slug": "demineralised-water",
+      "name": "Demineralised Water",
+      "inci": "Aqua (Water)",
+      "cas": "7732-18-5",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Creams",
+        "lotions",
+        "shampoos",
+        "toners",
+        "gels (solvent base)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "Conductivity",
+          "value": "≤5 µS/cm"
+        },
+        {
+          "label": "pH",
+          "value": "5.0–7.0"
+        },
+        {
+          "label": "TDS",
+          "value": "≤10 ppm"
+        },
+        {
+          "label": "Microbial count",
+          "value": "Within limits"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "carbopol-940"
+      ],
+      "alsoUsedWith": [
+        "preservatives",
+        "surfactants"
+      ]
+    },
+    {
+      "slug": "dextrose-anhydrous",
+      "name": "Dextrose Anhydrous",
+      "inci": "Glucose",
+      "cas": "50-99-7",
+      "form": "Powder",
+      "industries": [
+        "food-and-beverage",
+        "pharmaceuticals",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Energy drinks",
+        "bakery",
+        "tablets"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystalline powder"
+        },
+        {
+          "label": "Assay",
+          "value": "≥99.5%"
+        },
+        {
+          "label": "Specific rotation",
+          "value": "+52.5° to +53.3°"
+        },
+        {
+          "label": "Water content",
+          "value": "≤1%"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-chloride",
+        "potassium-chloride",
+        "citric-acid-anhydrous-powder",
+        "ascorbic-acid-vitamin-c"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "dimethicone",
+      "name": "Dimethicone",
+      "inci": "Dimethicone",
+      "cas": "9006-65-9",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Hair serums",
+        "primers",
+        "creams",
+        "sunscreens",
+        "barrier creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "Viscosity",
+          "value": "Per grade (50–1000 cSt)"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.96–0.97"
+        },
+        {
+          "label": "Volatile content",
+          "value": "≤0.5%"
+        }
+      ],
+      "formulatedWith": [
+        "cyclomethicone",
+        "glycerine",
+        "ceto-stearyl-alcohol",
+        "zinc-oxide"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "disodium-edta",
+      "name": "Disodium EDTA",
+      "inci": "Disodium EDTA",
+      "cas": "139-33-3",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care",
+        "food-and-beverage",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Shampoos",
+        "creams",
+        "soaps",
+        "eye drops",
+        "cleaners (chelating agent)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystalline powder"
+        },
+        {
+          "label": "Assay",
+          "value": "99.0–101.0%"
+        },
+        {
+          "label": "pH (5%)",
+          "value": "4.0–6.0"
+        }
+      ],
+      "formulatedWith": [
+        "citric-acid-anhydrous-powder",
+        "phenoxyethanol",
+        "sodium-benzoate"
+      ],
+      "alsoUsedWith": [
+        "surfactants"
+      ]
+    },
+    {
+      "slug": "distilled-oleic-acid",
+      "name": "Distilled Oleic Acid",
+      "inci": "Oleic Acid",
+      "cas": "112-80-1",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Soaps",
+        "creams",
+        "emulsifiers",
+        "ointments",
+        "lubricants"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Acid value",
+          "value": "196–204"
+        },
+        {
+          "label": "Iodine value",
+          "value": "85–95"
+        },
+        {
+          "label": "C18:1",
+          "value": "≥75%"
+        }
+      ],
+      "formulatedWith": [
+        "triethanolamine",
+        "stearic-acid",
+        "potassium-hydroxide-pellets",
+        "glycerine"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "distilled-water",
+      "name": "Distilled Water",
+      "inci": "Aqua (Water)",
+      "cas": "7732-18-5",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Creams",
+        "lotions",
+        "toners",
+        "battery water",
+        "lab use"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "Conductivity",
+          "value": "≤5 µS/cm"
+        },
+        {
+          "label": "pH",
+          "value": "5.0–7.0"
+        },
+        {
+          "label": "TDS",
+          "value": "≤10 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine"
+      ],
+      "alsoUsedWith": [
+        "preservatives",
+        "surfactants"
+      ]
+    },
+    {
+      "slug": "dmdm-hydantoin",
+      "name": "DMDM Hydantoin",
+      "inci": "DMDM Hydantoin",
+      "cas": "6440-58-0",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Shampoos",
+        "conditioners",
+        "body washes (preservative)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "Active content",
+          "value": "~55%"
+        },
+        {
+          "label": "Free formaldehyde",
+          "value": "≤2%"
+        },
+        {
+          "label": "pH",
+          "value": "6.5–7.5"
+        }
+      ],
+      "formulatedWith": [
+        "phenoxyethanol",
+        "disodium-edta"
+      ],
+      "alsoUsedWith": [
+        "IPBC",
+        "surfactants"
+      ]
+    },
+    {
+      "slug": "egds-ethylene-glycol-distearate",
+      "name": "EGDS – Ethylene Glycol Distearate",
+      "inci": "Glycol Distearate",
+      "cas": "627-83-8",
+      "form": "Flakes",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Pearly shampoos",
+        "body washes",
+        "hand washes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White flakes"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤6"
+        },
+        {
+          "label": "Saponification value",
+          "value": "190–199"
+        },
+        {
+          "label": "Melting point",
+          "value": "60–65 °C"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-lauryl-ether-sulphate-sles",
+        "capb-cocamidopropyl-betaine",
+        "coco-monoethanolamide",
+        "sodium-chloride"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "egms-ethylene-glycol-monostearate",
+      "name": "EGMS – Ethylene Glycol Monostearate",
+      "inci": "Glycol Stearate",
+      "cas": "111-60-4",
+      "form": "Flakes",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Pearly shampoos",
+        "creams",
+        "body washes",
+        "opacifiers"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White flakes"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤6"
+        },
+        {
+          "label": "Saponification value",
+          "value": "175–190"
+        },
+        {
+          "label": "Melting point",
+          "value": "55–60 °C"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-lauryl-ether-sulphate-sles",
+        "capb-cocamidopropyl-betaine",
+        "egds-ethylene-glycol-distearate"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "emulsifying-wax",
+      "name": "Emulsifying Wax",
+      "form": "Pellets",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Creams",
+        "lotions",
+        "ointments",
+        "body butters"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White waxy pellets"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤1"
+        },
+        {
+          "label": "Saponification value",
+          "value": "Per grade"
+        },
+        {
+          "label": "Melting point",
+          "value": "50–56 °C (NF/BP grade)"
+        }
+      ],
+      "formulatedWith": [
+        "ceto-stearyl-alcohol",
+        "tween-60",
+        "glycerine",
+        "shea-butter",
+        "stearic-acid"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "ethoxylated-lanolin",
+      "name": "Ethoxylated Lanolin",
+      "inci": "PEG-n Lanolin",
+      "cas": "61790-81-6",
+      "form": "Wax",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Creams",
+        "lotions",
+        "hair conditioners",
+        "solubilisers"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow waxy solid"
+        },
+        {
+          "label": "Ethoxylation",
+          "value": "Per grade"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤2"
+        },
+        {
+          "label": "pH (10%)",
+          "value": "5.5–7.5"
+        }
+      ],
+      "formulatedWith": [
+        "anhydrous-lanolin",
+        "cetyl-alcohol",
+        "glycerine"
+      ],
+      "alsoUsedWith": [
+        "surfactants"
+      ]
+    },
+    {
+      "slug": "ethyl-acetate",
+      "name": "Ethyl Acetate",
+      "inci": "Ethyl Acetate",
+      "cas": "141-78-6",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "food-and-beverage",
+        "home-care"
+      ],
+      "uses": [
+        "Nail polish removers",
+        "nail paints",
+        "flavours",
+        "coatings",
+        "extraction solvent"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "≥99.5% (GC)"
+        },
+        {
+          "label": "Water content",
+          "value": "≤0.05%"
+        },
+        {
+          "label": "Density",
+          "value": "0.897–0.902 g/mL"
+        }
+      ],
+      "formulatedWith": [
+        "acetone",
+        "glycerine"
+      ],
+      "alsoUsedWith": [
+        "butyl acetate",
+        "nitrocellulose"
+      ]
+    },
+    {
+      "slug": "ethyl-ascorbic-acid",
+      "name": "Ethyl Ascorbic Acid",
+      "inci": "3-O-Ethyl Ascorbic Acid",
+      "cas": "86404-04-8",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Brightening serums",
+        "dark-spot creams",
+        "anti-ageing creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystalline powder"
+        },
+        {
+          "label": "Assay",
+          "value": "≥98%"
+        },
+        {
+          "label": "Melting point",
+          "value": "111–116 °C"
+        },
+        {
+          "label": "pH (3%)",
+          "value": "3.5–5.5"
+        }
+      ],
+      "formulatedWith": [
+        "niacinamide-vitamin-b3",
+        "alpha-arbutin",
+        "hyaluronic-acid-non-animal"
+      ],
+      "alsoUsedWith": [
+        "tranexamic acid"
+      ]
+    },
+    {
+      "slug": "euxyl-pe-9010",
+      "name": "Euxyl PE 9010",
+      "inci": "Phenoxyethanol and Ethylhexylglycerin",
+      "cas": "122-99-6",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Creams",
+        "lotions",
+        "shampoos",
+        "wipes",
+        "serums (preservative)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "Phenoxyethanol",
+          "value": "89–91%"
+        },
+        {
+          "label": "Ethylhexylglycerin",
+          "value": "9–11%"
+        },
+        {
+          "label": "Typical use level",
+          "value": "0.5–1.0%"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "disodium-edta",
+        "sodium-benzoate",
+        "carbopol-940"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "extra-clear-soap-base",
+      "name": "Extra Clear Soap Base",
+      "form": "Soap base",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Transparent melt-and-pour soaps",
+        "hand-made soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear solid soap base"
+        },
+        {
+          "label": "pH",
+          "value": "9–10.5"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "essential oils",
+        "colours"
+      ]
+    },
+    {
+      "slug": "foaming-whip-soap-base",
+      "name": "Foaming Whip Soap Base",
+      "form": "Soap base",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Whipped soaps",
+        "shaving soaps",
+        "body washes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Whipped soft soap base"
+        },
+        {
+          "label": "pH",
+          "value": "9–10.5"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "shea-butter"
+      ],
+      "alsoUsedWith": [
+        "essential oils",
+        "colours"
+      ]
+    },
+    {
+      "slug": "gel-aqua",
+      "name": "Gel Aqua",
+      "inci": "Acrylates Copolymer",
+      "cas": "25133-97-5",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Hair gels",
+        "face gels",
+        "transparent shampoos",
+        "sanitiser gels"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Milky dispersion"
+        },
+        {
+          "label": "Solids",
+          "value": "28–32%"
+        },
+        {
+          "label": "pH",
+          "value": "2.5–4.0 (as supplied)"
+        }
+      ],
+      "formulatedWith": [
+        "triethanolamine",
+        "glycerine",
+        "phenoxyethanol",
+        "d-panthenol-liquid"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "gelatine-powder",
+      "name": "Gelatine Powder",
+      "inci": "Gelatin",
+      "cas": "9000-70-8",
+      "form": "Granules",
+      "industries": [
+        "food-and-beverage",
+        "pharmaceuticals",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Capsules",
+        "jellies",
+        "gummies",
+        "face masks",
+        "hair care"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow granules"
+        },
+        {
+          "label": "Bloom",
+          "value": "150–260 g"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤15%"
+        },
+        {
+          "label": "Ash",
+          "value": "≤2%"
+        },
+        {
+          "label": "Microbial count",
+          "value": "Within limits"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "agar-agar",
+        "liquid-sorbitol"
+      ],
+      "alsoUsedWith": [
+        "collagen"
+      ]
+    },
+    {
+      "slug": "geogard-ect",
+      "name": "Geogard ECT",
+      "inci": "Benzyl Alcohol, Salicylic Acid, Glycerin and Sorbic Acid",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Natural creams",
+        "lotions",
+        "shampoos",
+        "wipes (Ecocert preservative)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "Description",
+          "value": "Benzyl alcohol + salicylic acid + glycerin + sorbic acid"
+        },
+        {
+          "label": "pH",
+          "value": "4.5–5.5 use"
+        },
+        {
+          "label": "Typical use level",
+          "value": "0.6–1.0%"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "xanthan-gum",
+        "citric-acid-anhydrous-powder"
+      ],
+      "alsoUsedWith": [
+        "essential oils"
+      ]
+    },
+    {
+      "slug": "glycerine",
+      "name": "Glycerine",
+      "inci": "Glycerin",
+      "cas": "56-81-5",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "food-and-beverage",
+        "home-care"
+      ],
+      "uses": [
+        "Moisturisers",
+        "toothpastes",
+        "soaps",
+        "syrups",
+        "e-liquids",
+        "foods"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear viscous liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "≥99.5%"
+        },
+        {
+          "label": "Water content",
+          "value": "≤0.5%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "≥1.2612"
+        }
+      ],
+      "formulatedWith": [
+        "hyaluronic-acid-non-animal",
+        "niacinamide-vitamin-b3",
+        "aloe-vera-gel",
+        "d-panthenol-liquid",
+        "propylene-glycol"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "glycolic-acid-70",
+      "name": "Glycolic Acid 70%",
+      "inci": "Glycolic Acid",
+      "cas": "79-14-1",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Peels",
+        "exfoliating toners",
+        "foot creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "69.0–71.0%"
+        },
+        {
+          "label": "Free formaldehyde",
+          "value": "≤10 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "lactic-acid",
+        "salicylic-acid",
+        "niacinamide-vitamin-b3",
+        "glycerine"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "gms-se-glycerol-monostearate",
+      "name": "GMS SE – Glycerol Monostearate",
+      "inci": "Glyceryl Stearate SE",
+      "cas": "31566-31-1",
+      "form": "Flakes",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Creams",
+        "lotions",
+        "ointments (self-emulsifying)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White flakes"
+        },
+        {
+          "label": "Monoester",
+          "value": "≥40%"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤6"
+        },
+        {
+          "label": "Saponification value",
+          "value": "150–165"
+        },
+        {
+          "label": "Melting point",
+          "value": "56–60 °C"
+        }
+      ],
+      "formulatedWith": [
+        "cetyl-alcohol",
+        "stearic-acid",
+        "glycerine",
+        "shea-butter"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "goat-milk-soap-base",
+      "name": "Goat Milk Soap Base",
+      "form": "Soap base",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Goat milk soaps",
+        "handmade bars",
+        "baby soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White to cream soap base"
+        },
+        {
+          "label": "pH",
+          "value": "9–10.5"
+        }
+      ],
+      "formulatedWith": [
+        "shea-butter"
+      ],
+      "alsoUsedWith": [
+        "honey",
+        "oatmeal",
+        "essential oils"
+      ]
+    },
+    {
+      "slug": "guar-gum",
+      "name": "Guar Gum",
+      "inci": "Cyamopsis Tetragonoloba (Guar) Gum",
+      "cas": "9000-30-0",
+      "form": "Powder",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Ice creams",
+        "sauces",
+        "shampoos",
+        "tablets (binder)",
+        "textile printing"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white powder"
+        },
+        {
+          "label": "Galactomannan",
+          "value": "≥80%"
+        },
+        {
+          "label": "Viscosity (1%)",
+          "value": "3000–6000 cP"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤12%"
+        }
+      ],
+      "formulatedWith": [
+        "xanthan-gum",
+        "gum-carrageenan",
+        "locust-bean-gum",
+        "carboxymethyl-cellulose-sodium"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "guar-hydroxypropyltrimonium-chloride",
+      "name": "Guar Hydroxypropyltrimonium Chloride",
+      "inci": "Guar Hydroxypropyltrimonium Chloride",
+      "cas": "65497-29-2",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Conditioning shampoos",
+        "2-in-1 shampoos",
+        "body washes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white powder"
+        },
+        {
+          "label": "Nitrogen",
+          "value": "1.0–1.8%"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤10%"
+        },
+        {
+          "label": "pH (1%)",
+          "value": "5.5–7.0"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-lauryl-ether-sulphate-sles",
+        "capb-cocamidopropyl-betaine",
+        "dimethicone",
+        "polyquaternium-10"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "gum-acacia",
+      "name": "Gum Acacia",
+      "inci": "Acacia Senegal Gum",
+      "cas": "9000-01-5",
+      "form": "Powder",
+      "industries": [
+        "food-and-beverage",
+        "pharmaceuticals",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Confectionery",
+        "beverage emulsions",
+        "tablets (binder)",
+        "face masks"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white to cream powder"
+        },
+        {
+          "label": "Loss on drying",
+          "value": "≤15%"
+        },
+        {
+          "label": "Ash",
+          "value": "≤4%"
+        },
+        {
+          "label": "Viscosity",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "citric-acid-anhydrous-powder"
+      ],
+      "alsoUsedWith": [
+        "sugar",
+        "gum tragacanth",
+        "maltodextrin"
+      ]
+    },
+    {
+      "slug": "gum-carrageenan",
+      "name": "Gum Carrageenan",
+      "inci": "Carrageenan",
+      "cas": "9000-07-1",
+      "form": "Powder",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Dairy desserts",
+        "toothpastes",
+        "gels",
+        "meat products",
+        "capsules"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white powder"
+        },
+        {
+          "label": "Sulphate",
+          "value": "15–40%"
+        },
+        {
+          "label": "Viscosity (1.5%, 75 °C)",
+          "value": "≥5 cP"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤12%"
+        }
+      ],
+      "formulatedWith": [
+        "xanthan-gum",
+        "locust-bean-gum",
+        "potassium-chloride",
+        "guar-gum"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "gum-ester",
+      "name": "Gum Ester",
+      "inci": "Glyceryl Rosinate (possible identity)",
+      "cas": "8050-31-5",
+      "form": "Resin",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Beverage weighting agent",
+        "chewing gum",
+        "adhesives",
+        "hair removal wax"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow resin"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤9"
+        },
+        {
+          "label": "Softening point",
+          "value": "82–90 °C"
+        },
+        {
+          "label": "Colour",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "yellow-beeswax",
+        "paraffin-wax",
+        "sweet-orange-oil"
+      ],
+      "alsoUsedWith": [
+        "rosin"
+      ]
+    },
+    {
+      "slug": "honey-aloe-activated-charcoal-castile-soap-base",
+      "name": "Honey / Aloe / Activated Charcoal / Castile Soap Base",
+      "form": "Soap base",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Speciality melt-and-pour soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Soap base per variant"
+        },
+        {
+          "label": "pH",
+          "value": "9–10.5"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "aloe-vera-gel",
+        "activated-charcoal-powder-coconut-shell"
+      ],
+      "alsoUsedWith": [
+        "honey",
+        "essential oils"
+      ]
+    },
+    {
+      "slug": "hpmc",
+      "name": "HPMC",
+      "inci": "Hydroxypropyl Methylcellulose",
+      "cas": "9004-65-3",
+      "form": "Powder",
+      "industries": [
+        "pharmaceuticals",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Capsule shells",
+        "tablet coatings",
+        "eye drops",
+        "shampoos",
+        "gluten-free bakery"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Viscosity",
+          "value": "Per grade (5–100,000 cP)"
+        },
+        {
+          "label": "Methoxy",
+          "value": "28–30%"
+        },
+        {
+          "label": "Hydroxypropoxy",
+          "value": "7–12%"
+        }
+      ],
+      "formulatedWith": [
+        "polyethylene-glycol-400",
+        "titanium-dioxide-rutile",
+        "extra-fine-talc-powder",
+        "glycerine"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "hyaluronic-acid-non-animal",
+      "name": "Hyaluronic Acid – Non-Animal",
+      "inci": "Hyaluronic Acid",
+      "cas": "9067-32-7",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "nutraceuticals-and-supplements",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Serums",
+        "moisturisers",
+        "eye creams",
+        "eye drops"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Sodium hyaluronate",
+          "value": "≥95%"
+        },
+        {
+          "label": "Molecular weight",
+          "value": "Per grade"
+        },
+        {
+          "label": "pH (0.1%)",
+          "value": "6.0–7.5"
+        }
+      ],
+      "formulatedWith": [
+        "niacinamide-vitamin-b3",
+        "glycerine",
+        "ascorbic-acid-vitamin-c",
+        "d-panthenol-liquid"
+      ],
+      "alsoUsedWith": [
+        "ceramides"
+      ]
+    },
+    {
+      "slug": "hydrolysed-keratin",
+      "name": "Hydrolysed Keratin",
+      "inci": "Hydrolyzed Keratin",
+      "cas": "69430-36-0",
+      "form": "Liquid or powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Shampoos",
+        "conditioners",
+        "hair masks",
+        "nail care"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid or powder"
+        },
+        {
+          "label": "Protein",
+          "value": "≥20% (liquid) / ≥90% (powder)"
+        },
+        {
+          "label": "pH",
+          "value": "5–7"
+        }
+      ],
+      "formulatedWith": [
+        "d-panthenol-liquid",
+        "argan-oil",
+        "btms-25"
+      ],
+      "alsoUsedWith": [
+        "biotin",
+        "collagen"
+      ]
+    },
+    {
+      "slug": "hydrolysed-pea-protein",
+      "name": "Hydrolysed Pea Protein",
+      "inci": "Hydrolyzed Pea Protein",
+      "form": "Liquid or powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Shampoos",
+        "conditioners",
+        "hair masks",
+        "vegan protein supplements"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid or powder"
+        },
+        {
+          "label": "Protein",
+          "value": "Per grade"
+        },
+        {
+          "label": "pH",
+          "value": "5–7"
+        }
+      ],
+      "formulatedWith": [
+        "d-panthenol-liquid",
+        "hydrolysed-keratin",
+        "glycerine"
+      ],
+      "alsoUsedWith": [
+        "biotin"
+      ]
+    },
+    {
+      "slug": "hydroquinone",
+      "name": "Hydroquinone",
+      "inci": "Hydroquinone",
+      "cas": "123-31-9",
+      "form": "Crystals",
+      "industries": [
+        "pharmaceuticals",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Photo developers"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystals"
+        },
+        {
+          "label": "Assay",
+          "value": "≥99%"
+        },
+        {
+          "label": "Melting point",
+          "value": "172–175 °C"
+        }
+      ],
+      "formulatedWith": [
+        "kojic-acid",
+        "glycolic-acid-70"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "hydrovance",
+      "name": "Hydrovance",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Moisturisers",
+        "hair conditioners",
+        "serums"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "Hydroxyethyl urea",
+          "value": "~60%"
+        },
+        {
+          "label": "pH",
+          "value": "7.5–9.5"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "hyaluronic-acid-non-animal",
+        "d-panthenol-liquid",
+        "niacinamide-vitamin-b3"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "hydroxyethyl-cellulose",
+      "name": "Hydroxyethyl Cellulose",
+      "inci": "Hydroxyethylcellulose",
+      "cas": "9004-62-0",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Shampoos",
+        "gels",
+        "sanitisers",
+        "eye drops",
+        "paints"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White to off-white powder"
+        },
+        {
+          "label": "Viscosity",
+          "value": "Per grade"
+        },
+        {
+          "label": "pH (1%)",
+          "value": "6.0–8.5"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "carbopol-940"
+      ],
+      "alsoUsedWith": [
+        "surfactants",
+        "preservatives"
+      ]
+    },
+    {
+      "slug": "imid-urea",
+      "name": "Imid Urea",
+      "inci": "Imidazolidinyl Urea",
+      "cas": "39236-46-9",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Creams",
+        "lotions",
+        "shampoos (preservative)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Nitrogen",
+          "value": "26–28%"
+        },
+        {
+          "label": "Loss on drying",
+          "value": "≤3%"
+        }
+      ],
+      "formulatedWith": [
+        "phenoxyethanol",
+        "disodium-edta"
+      ],
+      "alsoUsedWith": [
+        "parabens"
+      ]
+    },
+    {
+      "slug": "iscaguard-peg",
+      "name": "Iscaguard PEG",
+      "inci": "Phenoxyethanol and Triethylene Glycol",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Creams",
+        "lotions",
+        "shampoos (paraben-free preservative)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "Typical use level",
+          "value": "0.5–1.0%"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "disodium-edta",
+        "sodium-benzoate"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "iscaguard-pfa",
+      "name": "Iscaguard PFA",
+      "inci": "Phenethyl Alcohol and Caprylyl Glycol",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Creams",
+        "serums",
+        "wipes (formaldehyde/paraben-free preservative)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "Typical use level",
+          "value": "0.5–1.0%"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "xanthan-gum",
+        "sodium-benzoate"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "isopropyl-alcohol",
+      "name": "Isopropyl Alcohol",
+      "inci": "Isopropyl Alcohol",
+      "cas": "67-63-0",
+      "form": "Liquid",
+      "industries": [
+        "pharmaceuticals",
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Hand sanitisers",
+        "disinfectants",
+        "cleaners",
+        "colognes",
+        "extraction solvent"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "≥99.5% (GC)"
+        },
+        {
+          "label": "Water content",
+          "value": "≤0.2%"
+        },
+        {
+          "label": "Density",
+          "value": "0.785–0.787 g/mL"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "aloe-vera-gel",
+        "carbopol-940"
+      ],
+      "alsoUsedWith": [
+        "hydrogen peroxide"
+      ]
+    },
+    {
+      "slug": "isopropyl-myristate",
+      "name": "Isopropyl Myristate",
+      "inci": "Isopropyl Myristate",
+      "cas": "110-27-0",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Body oils",
+        "creams",
+        "hair serums",
+        "perfume solvents"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear colourless liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "≥98%"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤1"
+        },
+        {
+          "label": "Saponification value",
+          "value": "202–212"
+        }
+      ],
+      "formulatedWith": [
+        "dimethicone",
+        "light-liquid-paraffin",
+        "cetyl-alcohol",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "kojic-acid",
+      "name": "Kojic Acid",
+      "inci": "Kojic Acid",
+      "cas": "501-30-4",
+      "form": "Crystals",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Brightening creams",
+        "soaps",
+        "serums"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White to off-white crystals"
+        },
+        {
+          "label": "Assay",
+          "value": "≥99%"
+        },
+        {
+          "label": "Melting point",
+          "value": "152–156 °C"
+        },
+        {
+          "label": "Iron",
+          "value": "≤10 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "alpha-arbutin",
+        "niacinamide-vitamin-b3",
+        "ascorbic-acid-vitamin-c",
+        "glycolic-acid-70"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "kokum-butter",
+      "name": "Kokum Butter",
+      "inci": "Garcinia Indica Seed Butter",
+      "form": "Solid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Lip balms",
+        "body butters",
+        "foot creams",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Cream solid"
+        },
+        {
+          "label": "Melting point",
+          "value": "36–40 °C"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤3"
+        },
+        {
+          "label": "Iodine value",
+          "value": "32–40"
+        }
+      ],
+      "formulatedWith": [
+        "shea-butter",
+        "cocoa-butter-unrefined",
+        "yellow-beeswax",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "kokum-butter-refined",
+      "name": "Kokum Butter – Refined",
+      "inci": "Garcinia Indica Seed Butter",
+      "cas": "91770-46-6",
+      "form": "Solid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Lip balms",
+        "body butters",
+        "creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white solid"
+        },
+        {
+          "label": "Melting point",
+          "value": "36–40 °C"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤1"
+        }
+      ],
+      "formulatedWith": [
+        "shea-butter",
+        "cocoa-butter-unrefined",
+        "yellow-beeswax"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "kokum-butter-ultra-refined",
+      "name": "Kokum Butter (Ultra Refined)",
+      "inci": "Garcinia Indica Seed Butter",
+      "cas": "91770-46-6",
+      "form": "Solid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Creams",
+        "lip care",
+        "makeup"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White odourless solid"
+        },
+        {
+          "label": "Melting point",
+          "value": "36–40 °C"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤0.5"
+        }
+      ],
+      "formulatedWith": [
+        "shea-butter",
+        "yellow-beeswax",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "lactic-acid",
+      "name": "Lactic Acid",
+      "inci": "Lactic Acid",
+      "cas": "50-21-5",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Peels",
+        "moisturisers",
+        "intimate washes",
+        "beverages",
+        "dairy"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear to pale yellow liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "88–92%"
+        },
+        {
+          "label": "Iron",
+          "value": "≤10 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-lactate-60",
+        "glycolic-acid-70",
+        "glycerine"
+      ],
+      "alsoUsedWith": [
+        "urea"
+      ]
+    },
+    {
+      "slug": "lauric-acid",
+      "name": "Lauric Acid",
+      "inci": "Lauric Acid",
+      "cas": "143-07-7",
+      "form": "Flakes",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Soaps",
+        "shampoos",
+        "creams",
+        "surfactant manufacture"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White flakes"
+        },
+        {
+          "label": "C12",
+          "value": "≥98%"
+        },
+        {
+          "label": "Acid value",
+          "value": "276–282"
+        },
+        {
+          "label": "Melting point",
+          "value": "43–45 °C"
+        }
+      ],
+      "formulatedWith": [
+        "myristic-acid",
+        "stearic-acid",
+        "coconut-oil",
+        "sodium-hydroxide-flakes-98"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "lauryl-glucoside",
+      "name": "Lauryl Glucoside",
+      "inci": "Lauryl Glucoside",
+      "cas": "110615-47-9",
+      "form": "Paste",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Sulphate-free shampoos",
+        "face washes",
+        "baby washes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Cloudy pale yellow paste"
+        },
+        {
+          "label": "Active content",
+          "value": "50–53%"
+        },
+        {
+          "label": "pH",
+          "value": "11–12.5"
+        }
+      ],
+      "formulatedWith": [
+        "coco-glucoside",
+        "capb-cocamidopropyl-betaine",
+        "glycerine"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "limonene-d",
+      "name": "Limonene-D",
+      "inci": "Limonene",
+      "cas": "5989-27-5",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "home-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Cleaners",
+        "degreasers",
+        "fragrances",
+        "flavours"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "≥95% (GC)"
+        },
+        {
+          "label": "Specific rotation",
+          "value": "+95° to +105°"
+        }
+      ],
+      "formulatedWith": [
+        "sweet-orange-oil",
+        "lemon-oil-lemon-oil-bp",
+        "linalool-ex-basil"
+      ],
+      "alsoUsedWith": [
+        "citral"
+      ]
+    },
+    {
+      "slug": "limonene-l-natural",
+      "name": "Limonene-L (Natural)",
+      "inci": "Limonene",
+      "cas": "5989-54-8",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Pine/mint fragrances",
+        "flavours"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "≥90%"
+        },
+        {
+          "label": "Specific rotation",
+          "value": "−90° to −105°"
+        }
+      ],
+      "formulatedWith": [
+        "linalool-ex-basil",
+        "menthol"
+      ],
+      "alsoUsedWith": [
+        "pinene"
+      ]
+    },
+    {
+      "slug": "linalool-ex-basil",
+      "name": "Linalool Ex-Basil",
+      "inci": "Linalool",
+      "cas": "78-70-6",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Perfumes",
+        "soaps",
+        "creams",
+        "flavours"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "≥95% (GC)"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.858–0.868"
+        }
+      ],
+      "formulatedWith": [
+        "lavender-oil"
+      ],
+      "alsoUsedWith": [
+        "linalyl acetate",
+        "geraniol",
+        "citronellol"
+      ]
+    },
+    {
+      "slug": "liquid-sorbitol",
+      "name": "Liquid Sorbitol",
+      "inci": "Sorbitol",
+      "cas": "50-70-4",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Toothpastes",
+        "syrups",
+        "confectionery",
+        "creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear syrupy liquid"
+        },
+        {
+          "label": "Sorbitol",
+          "value": "70%"
+        },
+        {
+          "label": "Reducing sugars",
+          "value": "≤0.21%"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "carboxymethyl-cellulose-sodium"
+      ],
+      "alsoUsedWith": [
+        "sodium saccharin",
+        "xylitol"
+      ]
+    },
+    {
+      "slug": "locust-bean-gum",
+      "name": "Locust Bean Gum",
+      "inci": "Ceratonia Siliqua (Carob) Gum",
+      "cas": "9000-40-2",
+      "form": "Powder",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Ice creams",
+        "dairy",
+        "gels",
+        "sauces"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white powder"
+        },
+        {
+          "label": "Galactomannan",
+          "value": "≥75%"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤15%"
+        }
+      ],
+      "formulatedWith": [
+        "gum-carrageenan",
+        "xanthan-gum",
+        "guar-gum"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "lotion-base",
+      "name": "Lotion Base",
+      "form": "Lotion",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Body lotions",
+        "hand lotions",
+        "DIY skincare"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White lotion"
+        },
+        {
+          "label": "pH",
+          "value": "5.5–7.0"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "natural-vitamin-e-oil",
+        "aloe-vera-gel"
+      ],
+      "alsoUsedWith": [
+        "essential oils"
+      ]
+    },
+    {
+      "slug": "lye",
+      "name": "Lye",
+      "inci": "Sodium Hydroxide",
+      "cas": "1310-73-2",
+      "form": "Pellets or flakes",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Soap making",
+        "pH adjustment",
+        "cleaners",
+        "drain cleaners"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White pellets/flakes"
+        },
+        {
+          "label": "NaOH",
+          "value": "≥98%"
+        },
+        {
+          "label": "Na2CO3",
+          "value": "≤1%"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "≤5 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "coconut-oil",
+        "olive-oil-bp-usp",
+        "glycerine",
+        "stearic-acid"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "mag-monoammonium-glycyrrhizinate-95-powder",
+      "name": "MAG (Monoammonium Glycyrrhizinate) – 95% powder",
+      "inci": "Ammonium Glycyrrhizate",
+      "cas": "53956-04-0",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Soothing creams",
+        "toothpastes",
+        "sweeteners"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White to off-white powder"
+        },
+        {
+          "label": "Assay",
+          "value": "≥95% (HPLC)"
+        },
+        {
+          "label": "Loss on drying",
+          "value": "≤8%"
+        }
+      ],
+      "formulatedWith": [
+        "licorice-extract",
+        "allantoin",
+        "d-panthenol-liquid",
+        "aloe-vera-gel"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "maize-corn-starch",
+      "name": "Maize / Corn Starch",
+      "inci": "Zea Mays (Corn) Starch",
+      "cas": "9005-25-8",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Dry shampoos",
+        "body powders",
+        "tablets",
+        "food thickener"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤13%"
+        },
+        {
+          "label": "Ash",
+          "value": "≤0.5%"
+        },
+        {
+          "label": "pH",
+          "value": "4.5–7.0"
+        }
+      ],
+      "formulatedWith": [
+        "extra-fine-talc-powder",
+        "kaolin-clay",
+        "zinc-oxide"
+      ],
+      "alsoUsedWith": [
+        "arrowroot"
+      ]
+    },
+    {
+      "slug": "malic-acid",
+      "name": "Malic Acid",
+      "inci": "Malic Acid",
+      "cas": "6915-15-7",
+      "form": "Powder",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Beverages",
+        "sweets",
+        "peels",
+        "effervescent tablets"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystalline powder"
+        },
+        {
+          "label": "Assay",
+          "value": "99.0–100.5%"
+        },
+        {
+          "label": "Fumaric acid",
+          "value": "≤1%"
+        }
+      ],
+      "formulatedWith": [
+        "citric-acid-anhydrous-powder",
+        "lactic-acid",
+        "sodium-bicarbonate"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "mango-butter",
+      "name": "Mango Butter",
+      "inci": "Mangifera Indica (Mango) Seed Butter",
+      "cas": "90063-86-8",
+      "form": "Solid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Body butters",
+        "lip balms",
+        "creams",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow solid"
+        },
+        {
+          "label": "Melting point",
+          "value": "32–40 °C"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤3"
+        }
+      ],
+      "formulatedWith": [
+        "shea-butter",
+        "cocoa-butter-unrefined",
+        "coconut-oil",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "mango-butter-refined",
+      "name": "Mango Butter (Refined)",
+      "inci": "Mangifera Indica (Mango) Seed Butter",
+      "cas": "90063-86-8",
+      "form": "Solid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Body butters",
+        "creams",
+        "lip care"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white solid"
+        },
+        {
+          "label": "Melting point",
+          "value": "32–40 °C"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤1"
+        }
+      ],
+      "formulatedWith": [
+        "shea-butter",
+        "natural-vitamin-e-oil",
+        "sweet-almond-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "mango-butter-ultra-refined",
+      "name": "Mango Butter (Ultra Refined)",
+      "inci": "Mangifera Indica (Mango) Seed Butter",
+      "cas": "90063-86-8",
+      "form": "Solid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Creams",
+        "makeup",
+        "lip care"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White odourless solid"
+        },
+        {
+          "label": "Melting point",
+          "value": "32–40 °C"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤0.5"
+        }
+      ],
+      "formulatedWith": [
+        "shea-butter",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "menthol",
+      "name": "Menthol",
+      "inci": "Menthol",
+      "cas": "89-78-1",
+      "form": "Crystals",
+      "industries": [
+        "pharmaceuticals",
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Cough drops",
+        "oral care",
+        "cooling shampoos"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless crystals"
+        },
+        {
+          "label": "Assay",
+          "value": "≥98%"
+        },
+        {
+          "label": "Melting point",
+          "value": "41–44 °C"
+        },
+        {
+          "label": "Specific rotation",
+          "value": "−45° to −51°"
+        }
+      ],
+      "formulatedWith": [
+        "camphor",
+        "eucalyptus-oil",
+        "methyl-salicylate",
+        "peppermint-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "menthol-crystal-ip-bp-usp",
+      "name": "Menthol Crystal IP/BP/USP",
+      "inci": "Menthol",
+      "cas": "89-78-1",
+      "form": "Crystals",
+      "industries": [
+        "pharmaceuticals",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Cough lozenges",
+        "oral care",
+        "cooling creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless crystals (IP/BP/USP)"
+        },
+        {
+          "label": "Assay",
+          "value": "98.0–102.0%"
+        },
+        {
+          "label": "Melting point",
+          "value": "41–44 °C"
+        }
+      ],
+      "formulatedWith": [
+        "camphor",
+        "eucalyptus-oil",
+        "methyl-salicylate",
+        "thymol-bp"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "menthol-water-soluble",
+      "name": "Menthol Water Soluble",
+      "inci": "Menthol and solubilizing ingredients",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Cooling sprays",
+        "gels",
+        "aftershaves",
+        "beverages"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "Menthol content",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "peppermint-oil",
+        "tween-20",
+        "glycerine",
+        "aloe-vera-gel"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "methyl-cellulose",
+      "name": "Methyl Cellulose",
+      "inci": "Methylcellulose",
+      "cas": "9004-67-5",
+      "form": "Powder",
+      "industries": [
+        "pharmaceuticals",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Laxatives",
+        "tablet coatings",
+        "gluten-free foods",
+        "shampoos"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Methoxy",
+          "value": "27.5–31.5%"
+        },
+        {
+          "label": "Viscosity",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "hpmc",
+        "glycerine"
+      ],
+      "alsoUsedWith": [
+        "PEG"
+      ]
+    },
+    {
+      "slug": "methyl-chavicol-ex-basil",
+      "name": "Methyl Chavicol Ex-Basil",
+      "inci": "Estragole / Methyl Chavicol",
+      "cas": "140-67-0",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Flavours (anise, basil)",
+        "perfumes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "≥98% (GC)"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.960–0.968"
+        }
+      ],
+      "formulatedWith": [
+        "anethole-ex-basil-ex-anise",
+        "linalool-ex-basil",
+        "basil-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "methyl-salicylate",
+      "name": "Methyl Salicylate",
+      "inci": "Methyl Salicylate",
+      "cas": "119-36-8",
+      "form": "Liquid",
+      "industries": [
+        "pharmaceuticals",
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "aromatherapy-and-fragrance"
+      ],
+      "uses": [
+        "Liniments",
+        "oral care",
+        "flavours"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "98.0–100.5%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "1.180–1.185"
+        }
+      ],
+      "formulatedWith": [
+        "menthol",
+        "camphor",
+        "eucalyptus-oil",
+        "capsaicin-usp"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "mint-terpene",
+      "name": "Mint Terpene",
+      "form": "Oil",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Flavours",
+        "oral care fragrances"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Terpene fraction of mint oil"
+        }
+      ],
+      "formulatedWith": [
+        "menthol",
+        "peppermint-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "myristic-acid",
+      "name": "Myristic Acid",
+      "inci": "Myristic Acid",
+      "cas": "544-63-8",
+      "form": "Flakes",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Soaps",
+        "creams",
+        "shaving creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White flakes"
+        },
+        {
+          "label": "C14",
+          "value": "≥98%"
+        },
+        {
+          "label": "Acid value",
+          "value": "243–248"
+        },
+        {
+          "label": "Melting point",
+          "value": "52–55 °C"
+        }
+      ],
+      "formulatedWith": [
+        "lauric-acid",
+        "stearic-acid",
+        "potassium-hydroxide-pellets"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "natural-linalool-ex-basil",
+      "name": "Natural Linalool Ex-Basil",
+      "inci": "Linalool",
+      "cas": "78-70-6",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Perfumes",
+        "soaps",
+        "flavours"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "≥95% (GC)"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "linalyl acetate",
+        "geraniol",
+        "citronellol"
+      ]
+    },
+    {
+      "slug": "nonyl-phenol",
+      "name": "Nonyl Phenol",
+      "inci": "Nonylphenol",
+      "cas": "84852-15-3",
+      "form": "Liquid",
+      "industries": [
+        "home-care"
+      ],
+      "uses": [
+        "Industrial detergent intermediates"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow viscous liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "≥95%"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "ethylene oxide",
+        "surfactants"
+      ]
+    },
+    {
+      "slug": "octyl-methoxycinnamate-omc",
+      "name": "Octyl Methoxycinnamate – OMC",
+      "inci": "Ethylhexyl Methoxycinnamate",
+      "cas": "5466-77-3",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Sunscreens",
+        "day creams",
+        "lip balms",
+        "hair care"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "≥98%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "1.007–1.012"
+        }
+      ],
+      "formulatedWith": [
+        "zinc-oxide",
+        "benzophenone-3"
+      ],
+      "alsoUsedWith": [
+        "avobenzone",
+        "octocrylene"
+      ]
+    },
+    {
+      "slug": "olivem-1000",
+      "name": "Olivem 1000",
+      "inci": "Cetearyl Olivate and Sorbitan Olivate",
+      "form": "Flakes",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Natural creams",
+        "lotions",
+        "liquid-crystal emulsions"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White waxy flakes"
+        },
+        {
+          "label": "Typical use level",
+          "value": "2–8%"
+        },
+        {
+          "label": "HLB",
+          "value": "~8.5"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "olive-oil-bp-usp",
+        "shea-butter",
+        "xanthan-gum"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "palmitic-acid",
+      "name": "Palmitic Acid",
+      "inci": "Palmitic Acid",
+      "cas": "57-10-3",
+      "form": "Flakes",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Soaps",
+        "creams",
+        "candles"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White flakes"
+        },
+        {
+          "label": "C16",
+          "value": "≥98%"
+        },
+        {
+          "label": "Acid value",
+          "value": "216–222"
+        },
+        {
+          "label": "Melting point",
+          "value": "61–63 °C"
+        }
+      ],
+      "formulatedWith": [
+        "stearic-acid",
+        "myristic-acid",
+        "sodium-hydroxide-flakes-98"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "papain",
+      "name": "Papain",
+      "inci": "Papain",
+      "cas": "9001-73-4",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Enzyme peels",
+        "meat tenderisers"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white powder"
+        },
+        {
+          "label": "Activity",
+          "value": "Per grade (USP units)"
+        },
+        {
+          "label": "Loss on drying",
+          "value": "≤7%"
+        }
+      ],
+      "formulatedWith": [
+        "bromelain-2400-gdu-g",
+        "lactic-acid",
+        "glycerine",
+        "ascorbic-acid-vitamin-c"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "paraffin-wax",
+      "name": "Paraffin Wax",
+      "inci": "Paraffin",
+      "cas": "8002-74-2",
+      "form": "Solid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Candles",
+        "hand spas",
+        "wax depilatories",
+        "lipsticks"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White solid"
+        },
+        {
+          "label": "Melting point",
+          "value": "58–62 °C (per grade)"
+        },
+        {
+          "label": "Oil content",
+          "value": "≤0.5%"
+        }
+      ],
+      "formulatedWith": [
+        "yellow-beeswax",
+        "white-petroleum-jelly",
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "essential oils"
+      ]
+    },
+    {
+      "slug": "pectin",
+      "name": "Pectin",
+      "inci": "Pectin",
+      "cas": "9000-69-5",
+      "form": "Powder",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Jams",
+        "gummies",
+        "creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white powder"
+        },
+        {
+          "label": "Galacturonic acid",
+          "value": "≥65%"
+        },
+        {
+          "label": "Degree of esterification",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "citric-acid-anhydrous-powder"
+      ],
+      "alsoUsedWith": [
+        "sugar",
+        "calcium citrate"
+      ]
+    },
+    {
+      "slug": "peg-150-distearate",
+      "name": "PEG-150 Distearate",
+      "inci": "PEG-150 Distearate",
+      "cas": "9005-08-7",
+      "form": "Flakes",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Shampoos",
+        "body washes (thickener)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White flakes"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤10"
+        },
+        {
+          "label": "Saponification value",
+          "value": "16–24"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-lauryl-ether-sulphate-sles",
+        "capb-cocamidopropyl-betaine",
+        "coco-monoethanolamide"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "pgms-propylene-glycol-monostearate",
+      "name": "PGMS – Propylene Glycol Monostearate",
+      "inci": "Propylene Glycol Stearate",
+      "cas": "1323-39-3",
+      "form": "Flakes",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Creams",
+        "lotions",
+        "pearlescent washes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White flakes"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤6"
+        },
+        {
+          "label": "Saponification value",
+          "value": "155–165"
+        }
+      ],
+      "formulatedWith": [
+        "gms-se-glycerol-monostearate",
+        "cetyl-alcohol",
+        "stearic-acid"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "phenonip",
+      "name": "Phenonip",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Creams",
+        "lotions (paraben preservative blend)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "Phenoxyethanol + parabens",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "disodium-edta"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "phenoxyethanol",
+      "name": "Phenoxyethanol",
+      "inci": "Phenoxyethanol",
+      "cas": "122-99-6",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Creams",
+        "lotions",
+        "shampoos",
+        "wipes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "≥99%"
+        },
+        {
+          "label": "Phenol",
+          "value": "≤10 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-benzoate",
+        "disodium-edta"
+      ],
+      "alsoUsedWith": [
+        "ethylhexylglycerin",
+        "caprylyl glycol"
+      ]
+    },
+    {
+      "slug": "polyacrylate-crosspolymer-6",
+      "name": "Polyacrylate Crosspolymer-6",
+      "inci": "Polyacrylate Crosspolymer-6",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Gel creams",
+        "serums",
+        "sunscreens (cold-process thickener)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Typical use level",
+          "value": "0.5–2%"
+        },
+        {
+          "label": "pH range",
+          "value": "2–12"
+        },
+        {
+          "label": "Viscosity",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "niacinamide-vitamin-b3",
+        "hyaluronic-acid-non-animal"
+      ],
+      "alsoUsedWith": [
+        "plant oils"
+      ]
+    },
+    {
+      "slug": "polyethylene-glycol-400",
+      "name": "Polyethylene Glycol 400",
+      "cas": "25322-68-3",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Solvent in creams",
+        "gels",
+        "ointments",
+        "oral liquids"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "Molecular weight",
+          "value": "380–420"
+        },
+        {
+          "label": "Hydroxyl value",
+          "value": "264–300"
+        },
+        {
+          "label": "pH (5%)",
+          "value": "4.5–7.5"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "propylene-glycol",
+        "tween-80"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "polyethylene-glycol-4000",
+      "name": "Polyethylene Glycol 4000",
+      "cas": "25322-68-3",
+      "form": "Flakes",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Ointment bases",
+        "suppositories",
+        "tablet binders",
+        "laxatives"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White flakes"
+        },
+        {
+          "label": "Molecular weight",
+          "value": "3600–4400"
+        },
+        {
+          "label": "Melting point",
+          "value": "53–59 °C"
+        }
+      ],
+      "formulatedWith": [
+        "polyethylene-glycol-400",
+        "glycerine",
+        "cetyl-alcohol"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "polyethylene-glycol-6000",
+      "name": "Polyethylene Glycol 6000",
+      "cas": "25322-68-3",
+      "form": "Flakes",
+      "industries": [
+        "pharmaceuticals",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Tablet coatings",
+        "ointment bases",
+        "laxatives"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White flakes"
+        },
+        {
+          "label": "Molecular weight",
+          "value": "5400–6600"
+        },
+        {
+          "label": "Melting point",
+          "value": "55–61 °C"
+        }
+      ],
+      "formulatedWith": [
+        "polyethylene-glycol-400",
+        "extra-fine-talc-powder",
+        "titanium-dioxide-rutile"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "polyquaternium-10",
+      "name": "Polyquaternium-10",
+      "inci": "Polyquaternium-10",
+      "cas": "68610-92-4",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Conditioning shampoos",
+        "body washes",
+        "styling products"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white powder"
+        },
+        {
+          "label": "Nitrogen",
+          "value": "1.5–2.2%"
+        },
+        {
+          "label": "Viscosity",
+          "value": "(2%) per grade"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-lauryl-ether-sulphate-sles",
+        "capb-cocamidopropyl-betaine",
+        "guar-hydroxypropyltrimonium-chloride",
+        "dimethicone"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "polyquaternium-7",
+      "name": "Polyquaternium-7",
+      "inci": "Polyquaternium-7",
+      "cas": "26590-05-6",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Shampoos",
+        "shaving creams",
+        "body washes",
+        "styling gels"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear viscous liquid"
+        },
+        {
+          "label": "Active content",
+          "value": "~9%"
+        },
+        {
+          "label": "pH",
+          "value": "6–7.5"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-lauryl-ether-sulphate-sles",
+        "capb-cocamidopropyl-betaine",
+        "polyquaternium-10",
+        "glycerine"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "polysorbate-20-60-80",
+      "name": "Polysorbate 20 / 60 / 80",
+      "inci": "Polysorbate 20 / 60 / 80",
+      "cas": "9005-64-5",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Solubilisers",
+        "creams",
+        "oral liquids",
+        "ice cream"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow viscous liquid"
+        },
+        {
+          "label": "Saponification value",
+          "value": "Per grade (20: 40–50; 80: 45–55)"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤2"
+        }
+      ],
+      "formulatedWith": [
+        "peg-40-hydrogenated-castor-oil"
+      ],
+      "alsoUsedWith": [
+        "fragrance oils",
+        "essential oils",
+        "sorbitan esters"
+      ]
+    },
+    {
+      "slug": "polyvinyl-alcohol-cold-grade",
+      "name": "Polyvinyl Alcohol – Cold Grade",
+      "inci": "Polyvinyl Alcohol",
+      "cas": "9002-89-5",
+      "form": "Granules",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Peel-off masks",
+        "eye drops",
+        "adhesives",
+        "films"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White granules"
+        },
+        {
+          "label": "Hydrolysis",
+          "value": "Per grade"
+        },
+        {
+          "label": "Viscosity",
+          "value": "(4%) per grade"
+        },
+        {
+          "label": "Solubility",
+          "value": "Cold-water soluble"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "kaolin-clay",
+        "aloe-vera-gel"
+      ],
+      "alsoUsedWith": [
+        "alcohol"
+      ]
+    },
+    {
+      "slug": "polyvinyl-alcohol-hot-grade",
+      "name": "Polyvinyl Alcohol – Hot Grade",
+      "inci": "Polyvinyl Alcohol",
+      "cas": "9002-89-5",
+      "form": "Granules",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Peel-off masks",
+        "tablet binders",
+        "adhesives",
+        "textile sizing"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White granules"
+        },
+        {
+          "label": "Description",
+          "value": "Fully hydrolysed (98–99%)"
+        },
+        {
+          "label": "Solubility",
+          "value": "Hot-water soluble"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "kaolin-clay"
+      ],
+      "alsoUsedWith": [
+        "alcohol"
+      ]
+    },
+    {
+      "slug": "polyvinylpyrrolidone-k-30",
+      "name": "Polyvinylpyrrolidone K-30",
+      "inci": "PVP",
+      "cas": "9003-39-8",
+      "form": "Powder",
+      "industries": [
+        "pharmaceuticals",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Tablet binders",
+        "hair gels",
+        "eye drops",
+        "disinfectant (PVP-iodine)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "K-value",
+          "value": "27–32"
+        },
+        {
+          "label": "Water content",
+          "value": "≤5%"
+        },
+        {
+          "label": "Peroxides",
+          "value": "≤400 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "carbopol-940",
+        "glycerine"
+      ],
+      "alsoUsedWith": [
+        "microcrystalline cellulose"
+      ]
+    },
+    {
+      "slug": "polyvinylpyrrolidone-k-90",
+      "name": "Polyvinylpyrrolidone K-90",
+      "inci": "PVP",
+      "cas": "9003-39-8",
+      "form": "Powder",
+      "industries": [
+        "pharmaceuticals",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Hair styling gels",
+        "suspensions",
+        "coatings"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "K-value",
+          "value": "85–95"
+        },
+        {
+          "label": "Water content",
+          "value": "≤5%"
+        }
+      ],
+      "formulatedWith": [
+        "carbopol-940",
+        "glycerine",
+        "polyvinylpyrrolidone-k-30"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "potassium-carbonate",
+      "name": "Potassium Carbonate",
+      "inci": "Potassium Carbonate",
+      "cas": "584-08-7",
+      "form": "Powder",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Soft soaps",
+        "glass making",
+        "food processing",
+        "pH adjuster"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White granular powder"
+        },
+        {
+          "label": "K2CO3",
+          "value": "≥99%"
+        },
+        {
+          "label": "Heavy metals",
+          "value": "≤10 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "potassium-hydroxide-pellets",
+        "coconut-oil",
+        "glycerine"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "potassium-hydroxide-pellets",
+      "name": "Potassium Hydroxide Pellets",
+      "inci": "Potassium Hydroxide",
+      "cas": "1310-58-3",
+      "form": "Pellets",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Liquid soaps",
+        "pH adjuster",
+        "cuticle removers"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White pellets"
+        },
+        {
+          "label": "KOH",
+          "value": "≥85%"
+        },
+        {
+          "label": "K2CO3",
+          "value": "≤3.5%"
+        }
+      ],
+      "formulatedWith": [
+        "coconut-oil",
+        "olive-oil-bp-usp",
+        "glycerine"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "potassium-metabisulphite",
+      "name": "Potassium Metabisulphite",
+      "inci": "Potassium Metabisulfite",
+      "cas": "16731-55-8",
+      "form": "Crystals",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Wine/food preservative",
+        "hair dyes",
+        "antioxidants"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystals"
+        },
+        {
+          "label": "Assay",
+          "value": "≥97%"
+        },
+        {
+          "label": "SO2",
+          "value": "≥51.8%"
+        }
+      ],
+      "formulatedWith": [
+        "ascorbic-acid-vitamin-c",
+        "sodium-benzoate",
+        "citric-acid-anhydrous-powder"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "potassium-sorbate",
+      "name": "Potassium Sorbate",
+      "inci": "Potassium Sorbate",
+      "cas": "24634-61-5",
+      "form": "Granules",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Preservative in creams",
+        "beverages",
+        "cheese",
+        "syrups"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White granules"
+        },
+        {
+          "label": "Assay",
+          "value": "98.0–101.0%"
+        },
+        {
+          "label": "Loss on drying",
+          "value": "≤1%"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-benzoate",
+        "citric-acid-anhydrous-powder"
+      ],
+      "alsoUsedWith": [
+        "gluconolactone"
+      ]
+    },
+    {
+      "slug": "propylene-glycol",
+      "name": "Propylene Glycol",
+      "inci": "Propylene Glycol",
+      "cas": "57-55-6",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "food-and-beverage",
+        "home-care"
+      ],
+      "uses": [
+        "Humectant in creams",
+        "e-liquids",
+        "oral liquids",
+        "food solvent",
+        "antifreeze"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "≥99.5% (USP)"
+        },
+        {
+          "label": "Water content",
+          "value": "≤0.2%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "1.035–1.037"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "hyaluronic-acid-non-animal"
+      ],
+      "alsoUsedWith": [
+        "butylene glycol",
+        "preservatives"
+      ]
+    },
+    {
+      "slug": "refined-shea-butter",
+      "name": "Refined Shea Butter",
+      "inci": "Butyrospermum Parkii (Shea) Butter",
+      "cas": "91080-23-8",
+      "form": "Solid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Body butters",
+        "lip balms",
+        "creams",
+        "chocolate substitutes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white solid"
+        },
+        {
+          "label": "Melting point",
+          "value": "32–38 °C"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤1"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤5"
+        }
+      ],
+      "formulatedWith": [
+        "cocoa-butter-unrefined",
+        "coconut-oil",
+        "natural-vitamin-e-oil",
+        "yellow-beeswax"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "resorcinol",
+      "name": "Resorcinol",
+      "inci": "Resorcinol",
+      "cas": "108-46-3",
+      "form": "Crystals",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Hair dyes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystals"
+        },
+        {
+          "label": "Assay",
+          "value": "≥99%"
+        },
+        {
+          "label": "Melting point",
+          "value": "109–112 °C"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "para-phenylenediamine",
+        "hydrogen peroxide",
+        "ammonia"
+      ]
+    },
+    {
+      "slug": "rubbing-alcohol",
+      "name": "Rubbing Alcohol",
+      "inci": "Isopropyl Alcohol",
+      "cas": "67-63-0",
+      "form": "Liquid",
+      "industries": [
+        "pharmaceuticals",
+        "home-care",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Disinfection",
+        "cleaning electronics",
+        "sanitisers"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "IPA",
+          "value": "70% w/w (pharma) or per grade"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine"
+      ],
+      "alsoUsedWith": [
+        "water"
+      ]
+    },
+    {
+      "slug": "salicylic-acid",
+      "name": "Salicylic Acid",
+      "inci": "Salicylic Acid",
+      "cas": "69-72-7",
+      "form": "Crystals",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Anti-dandruff shampoos",
+        "peels"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystals"
+        },
+        {
+          "label": "Assay",
+          "value": "99.5–101.0%"
+        },
+        {
+          "label": "Melting point",
+          "value": "158–161 °C"
+        }
+      ],
+      "formulatedWith": [
+        "niacinamide-vitamin-b3",
+        "tea-tree-oil",
+        "glycolic-acid-70"
+      ],
+      "alsoUsedWith": [
+        "zinc PCA"
+      ]
+    },
+    {
+      "slug": "sepimax-zen",
+      "name": "Sepimax Zen",
+      "inci": "Polyacrylate Crosspolymer-6",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Gel creams",
+        "serums",
+        "cold-process emulsions"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Description",
+          "value": "Polyacrylate crosspolymer-6"
+        },
+        {
+          "label": "Typical use level",
+          "value": "0.5–2%"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "hyaluronic-acid-non-animal"
+      ],
+      "alsoUsedWith": [
+        "plant oils"
+      ]
+    },
+    {
+      "slug": "shea-butter",
+      "name": "Shea Butter",
+      "inci": "Butyrospermum Parkii (Shea) Butter",
+      "cas": "91080-23-8",
+      "form": "Solid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Body butters",
+        "lip balms",
+        "creams",
+        "soaps",
+        "hair masks"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Ivory solid"
+        },
+        {
+          "label": "Melting point",
+          "value": "32–38 °C"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤8 (unrefined) / ≤1 (refined)"
+        }
+      ],
+      "formulatedWith": [
+        "cocoa-butter-unrefined",
+        "coconut-oil",
+        "natural-vitamin-e-oil",
+        "yellow-beeswax",
+        "argan-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "sles-free-camel-milk-soap-base",
+      "name": "SLES-Free Camel Milk Soap Base",
+      "form": "Soap base",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Camel milk soaps (SLES-free)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Soap base"
+        },
+        {
+          "label": "pH",
+          "value": "9–10.5"
+        }
+      ],
+      "formulatedWith": [
+        "shea-butter"
+      ],
+      "alsoUsedWith": [
+        "honey",
+        "essential oils"
+      ]
+    },
+    {
+      "slug": "sles-free-shea-butter-soap-base",
+      "name": "SLES-Free Shea Butter Soap Base",
+      "form": "Soap base",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Shea butter soaps (SLES-free)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Soap base"
+        },
+        {
+          "label": "pH",
+          "value": "9–10.5"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil"
+      ],
+      "alsoUsedWith": [
+        "essential oils",
+        "colours"
+      ]
+    },
+    {
+      "slug": "sles-free-soap-base",
+      "name": "SLES-Free Soap Base",
+      "form": "Soap base",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Handmade soaps (SLES-free)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Soap base"
+        },
+        {
+          "label": "pH",
+          "value": "9–10.5"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine"
+      ],
+      "alsoUsedWith": [
+        "essential oils",
+        "colours"
+      ]
+    },
+    {
+      "slug": "sles-free-transparent-opaque-soap-base",
+      "name": "SLES-Free Transparent / Opaque Soap Base",
+      "form": "Soap base",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Transparent and opaque handmade soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Soap base"
+        },
+        {
+          "label": "pH",
+          "value": "9–10.5"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine"
+      ],
+      "alsoUsedWith": [
+        "essential oils",
+        "colours"
+      ]
+    },
+    {
+      "slug": "slow-set-soap-base",
+      "name": "Slow-Set Soap Base",
+      "form": "Soap base",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Layered and embedded soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Soap base"
+        },
+        {
+          "label": "Description",
+          "value": "Slow-setting"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "essential oils",
+        "colours"
+      ]
+    },
+    {
+      "slug": "sls-free-shampoo-base",
+      "name": "SLS-Free Shampoo Base",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Sulphate-free shampoos"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Liquid base"
+        },
+        {
+          "label": "pH",
+          "value": "5–6.5"
+        }
+      ],
+      "formulatedWith": [
+        "d-panthenol-liquid",
+        "hydrolysed-keratin"
+      ],
+      "alsoUsedWith": [
+        "essential oils"
+      ]
+    },
+    {
+      "slug": "soap-base-opaque-transparent",
+      "name": "Soap Base – Opaque / Transparent",
+      "form": "Soap base",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Melt-and-pour soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Soap base"
+        },
+        {
+          "label": "pH",
+          "value": "9–10.5"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine"
+      ],
+      "alsoUsedWith": [
+        "essential oils",
+        "colours"
+      ]
+    },
+    {
+      "slug": "soap-base-transparent-opaque",
+      "name": "Soap Base – Transparent / Opaque",
+      "form": "Soap base",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Melt-and-pour soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Soap base"
+        },
+        {
+          "label": "pH",
+          "value": "9–10.5"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine"
+      ],
+      "alsoUsedWith": [
+        "essential oils",
+        "colours"
+      ]
+    },
+    {
+      "slug": "sodium-alginate",
+      "name": "Sodium Alginate",
+      "inci": "Sodium Alginate",
+      "cas": "9005-38-3",
+      "form": "Powder",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Face masks",
+        "dental impressions",
+        "ice creams",
+        "antacids"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white powder"
+        },
+        {
+          "label": "Viscosity",
+          "value": "Per grade"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤15%"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "xanthan-gum"
+      ],
+      "alsoUsedWith": [
+        "calcium chloride"
+      ]
+    },
+    {
+      "slug": "sodium-benzoate",
+      "name": "Sodium Benzoate",
+      "inci": "Sodium Benzoate",
+      "cas": "532-32-1",
+      "form": "Granules",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Preservative in beverages",
+        "creams",
+        "syrups"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White granules"
+        },
+        {
+          "label": "Assay",
+          "value": "99.0–100.5%"
+        },
+        {
+          "label": "Loss on drying",
+          "value": "≤1.5%"
+        }
+      ],
+      "formulatedWith": [
+        "potassium-sorbate",
+        "citric-acid-anhydrous-powder"
+      ],
+      "alsoUsedWith": [
+        "gluconolactone"
+      ]
+    },
+    {
+      "slug": "sodium-cocoyl-glutamate",
+      "name": "Sodium Cocoyl Glutamate",
+      "inci": "Sodium Cocoyl Glutamate",
+      "cas": "68187-32-6",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Sulphate-free shampoos",
+        "face washes",
+        "baby washes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Active content",
+          "value": "≥95%"
+        },
+        {
+          "label": "pH (1%)",
+          "value": "5.5–7.0"
+        }
+      ],
+      "formulatedWith": [
+        "coco-glucoside",
+        "capb-cocamidopropyl-betaine",
+        "glycerine"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "sodium-cocoyl-glutamate-liquid",
+      "name": "Sodium Cocoyl Glutamate – Liquid",
+      "inci": "Sodium Cocoyl Glutamate",
+      "cas": "68187-32-6",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Sulphate-free shampoos",
+        "face washes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow liquid"
+        },
+        {
+          "label": "Active content",
+          "value": "25–30%"
+        },
+        {
+          "label": "pH",
+          "value": "6.5–7.5"
+        }
+      ],
+      "formulatedWith": [
+        "coco-glucoside",
+        "capb-cocamidopropyl-betaine",
+        "glycerine"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "sodium-cocoyl-isethionate-flakes",
+      "name": "Sodium Cocoyl Isethionate – Flakes",
+      "inci": "Sodium Cocoyl Isethionate",
+      "cas": "61789-32-0",
+      "form": "Flakes",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Syndet bars",
+        "shampoo bars",
+        "cleansers"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White flakes"
+        },
+        {
+          "label": "Active content",
+          "value": "≥84%"
+        },
+        {
+          "label": "Free fatty acid",
+          "value": "10–20%"
+        }
+      ],
+      "formulatedWith": [
+        "stearic-acid",
+        "coco-glucoside",
+        "capb-cocamidopropyl-betaine"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "sodium-cocoyl-isethionate-powder",
+      "name": "Sodium Cocoyl Isethionate – Powder",
+      "inci": "Sodium Cocoyl Isethionate",
+      "cas": "61789-32-0",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Bath bombs",
+        "cleansing powders",
+        "shampoo bars"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Active content",
+          "value": "≥85%"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-bicarbonate",
+        "citric-acid-anhydrous-powder",
+        "capb-cocamidopropyl-betaine"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "sodium-hydroxide-flakes-98",
+      "name": "Sodium Hydroxide – Flakes 98%",
+      "inci": "Sodium Hydroxide",
+      "cas": "1310-73-2",
+      "form": "Flakes",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Soap making",
+        "cleaners",
+        "pH adjuster"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White flakes"
+        },
+        {
+          "label": "NaOH",
+          "value": "≥98%"
+        }
+      ],
+      "formulatedWith": [
+        "coconut-oil",
+        "olive-oil-bp-usp",
+        "stearic-acid"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "sodium-hydroxide-pellets-98",
+      "name": "Sodium Hydroxide – Pellets 98%",
+      "inci": "Sodium Hydroxide",
+      "cas": "1310-73-2",
+      "form": "Pellets",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Soap making",
+        "cleaners",
+        "pH adjuster"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White pellets"
+        },
+        {
+          "label": "NaOH",
+          "value": "≥98%"
+        }
+      ],
+      "formulatedWith": [
+        "coconut-oil",
+        "olive-oil-bp-usp",
+        "stearic-acid"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "sodium-lactate-60",
+      "name": "Sodium Lactate 60%",
+      "inci": "Sodium Lactate",
+      "cas": "72-17-3",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Moisturisers",
+        "soaps (hardener)",
+        "meat preservation"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "59–61%"
+        },
+        {
+          "label": "pH",
+          "value": "6.5–7.5"
+        }
+      ],
+      "formulatedWith": [
+        "lactic-acid",
+        "glycerine",
+        "sodium-pca"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "sodium-lauroyl-sarcosinate-liquid",
+      "name": "Sodium Lauroyl Sarcosinate – Liquid",
+      "inci": "Sodium Lauroyl Sarcosinate",
+      "cas": "137-16-6",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Toothpastes",
+        "face washes",
+        "shampoos",
+        "shaving foams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "Active content",
+          "value": "~30%"
+        },
+        {
+          "label": "pH",
+          "value": "7.5–8.5"
+        }
+      ],
+      "formulatedWith": [
+        "capb-cocamidopropyl-betaine",
+        "coco-glucoside",
+        "glycerine"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "sodium-lauryl-ether-sulphate-sles",
+      "name": "Sodium Lauryl Ether Sulphate – SLES",
+      "inci": "Sodium Laureth Sulfate",
+      "cas": "9004-82-4",
+      "form": "Paste",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Shampoos",
+        "body washes",
+        "hand washes",
+        "dishwash liquids"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow paste"
+        },
+        {
+          "label": "Active content",
+          "value": "68–72%"
+        },
+        {
+          "label": "1,4-dioxane",
+          "value": "≤10 ppm"
+        }
+      ],
+      "formulatedWith": [
+        "capb-cocamidopropyl-betaine",
+        "coco-diethanolamide",
+        "sodium-chloride",
+        "egds-ethylene-glycol-distearate"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "sodium-lauryl-sulphate-liquid",
+      "name": "Sodium Lauryl Sulphate – Liquid",
+      "inci": "Sodium Lauryl Sulfate",
+      "cas": "151-21-3",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Shampoos",
+        "toothpastes",
+        "cleaners"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "Active content",
+          "value": "~30%"
+        },
+        {
+          "label": "pH",
+          "value": "7–9"
+        }
+      ],
+      "formulatedWith": [
+        "capb-cocamidopropyl-betaine",
+        "glycerine",
+        "sodium-chloride"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "sodium-lauryl-sulphate-powder",
+      "name": "Sodium Lauryl Sulphate – Powder",
+      "inci": "Sodium Lauryl Sulfate",
+      "cas": "151-21-3",
+      "form": "Crystals or powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Toothpastes",
+        "shampoos",
+        "bath bombs",
+        "tablets"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White needles/powder"
+        },
+        {
+          "label": "Active content",
+          "value": "≥90%"
+        },
+        {
+          "label": "Unsulphated alcohol",
+          "value": "≤4%"
+        }
+      ],
+      "formulatedWith": [
+        "calcium-carbonate-light",
+        "liquid-sorbitol",
+        "capb-cocamidopropyl-betaine"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "sodium-metabisulphite",
+      "name": "Sodium Metabisulphite",
+      "inci": "Sodium Metabisulfite",
+      "cas": "7681-57-4",
+      "form": "Powder",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Preservative/antioxidant",
+        "hair dyes",
+        "water treatment"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Assay",
+          "value": "≥97%"
+        },
+        {
+          "label": "SO2",
+          "value": "≥65%"
+        }
+      ],
+      "formulatedWith": [
+        "ascorbic-acid-vitamin-c",
+        "citric-acid-anhydrous-powder"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "sodium-methylparaben",
+      "name": "Sodium Methylparaben",
+      "inci": "Sodium Methylparaben",
+      "cas": "5026-62-0",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Preservative in creams",
+        "shampoos"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Assay",
+          "value": "≥98%"
+        },
+        {
+          "label": "pH (0.1%)",
+          "value": "9.5–10.5"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-propylparaben",
+        "phenoxyethanol"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "sodium-pca",
+      "name": "Sodium PCA",
+      "inci": "Sodium PCA",
+      "cas": "28874-51-3",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Moisturisers",
+        "toners",
+        "serums"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "48–52%"
+        },
+        {
+          "label": "pH",
+          "value": "6.8–7.4"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "hyaluronic-acid-non-animal",
+        "d-panthenol-liquid"
+      ],
+      "alsoUsedWith": [
+        "urea"
+      ]
+    },
+    {
+      "slug": "sodium-propylparaben",
+      "name": "Sodium Propylparaben",
+      "inci": "Sodium Propylparaben",
+      "cas": "35285-69-9",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Preservative in creams",
+        "shampoos"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Assay",
+          "value": "≥98%"
+        },
+        {
+          "label": "pH (0.1%)",
+          "value": "9.5–10.5"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-methylparaben",
+        "phenoxyethanol"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "sodium-stearoyl-glutamate",
+      "name": "Sodium Stearoyl Glutamate",
+      "inci": "Sodium Stearoyl Glutamate",
+      "cas": "38079-62-8",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Natural creams",
+        "lotions (O/W emulsifier)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Typical use level",
+          "value": "0.5–2%"
+        },
+        {
+          "label": "pH (1%)",
+          "value": "5.5–7.0"
+        }
+      ],
+      "formulatedWith": [
+        "gms-se-glycerol-monostearate",
+        "ceto-stearyl-alcohol"
+      ],
+      "alsoUsedWith": [
+        "plant oils"
+      ]
+    },
+    {
+      "slug": "solagum-ax",
+      "name": "Solagum AX",
+      "inci": "Acacia Senegal Gum and Xanthan Gum",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Natural creams",
+        "gels",
+        "lotions (thickener/stabiliser)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white powder"
+        },
+        {
+          "label": "Description",
+          "value": "Acacia gum + xanthan gum"
+        },
+        {
+          "label": "Typical use level",
+          "value": "0.5–2%"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine"
+      ],
+      "alsoUsedWith": [
+        "plant oils",
+        "preservatives"
+      ]
+    },
+    {
+      "slug": "sorbic-acid",
+      "name": "Sorbic Acid",
+      "inci": "Sorbic Acid",
+      "cas": "110-44-1",
+      "form": "Powder",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Preservative in creams",
+        "cheese",
+        "beverages"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Assay",
+          "value": "99.0–101.0%"
+        },
+        {
+          "label": "Melting point",
+          "value": "132–135 °C"
+        }
+      ],
+      "formulatedWith": [
+        "potassium-sorbate",
+        "sodium-benzoate",
+        "citric-acid-anhydrous-powder"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "soya-lecithin-liquid",
+      "name": "Soya Lecithin Liquid",
+      "inci": "Lecithin",
+      "cas": "8002-43-5",
+      "form": "Liquid",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "nutraceuticals-and-supplements"
+      ],
+      "uses": [
+        "Emulsifier in chocolate",
+        "creams",
+        "supplements",
+        "liposomes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Amber viscous liquid"
+        },
+        {
+          "label": "Acetone insolubles",
+          "value": "≥62%"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤30"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "sunflower-oil",
+        "cocoa-butter-unrefined"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "soya-wax",
+      "name": "Soya Wax",
+      "inci": "Hydrogenated Soybean Oil",
+      "cas": "8016-70-4",
+      "form": "Flakes",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Container candles",
+        "balms",
+        "creams"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White flakes"
+        },
+        {
+          "label": "Melting point",
+          "value": "46–54 °C"
+        },
+        {
+          "label": "Iodine value",
+          "value": "≤5"
+        }
+      ],
+      "formulatedWith": [
+        "coconut-oil",
+        "yellow-beeswax"
+      ],
+      "alsoUsedWith": [
+        "essential oils"
+      ]
+    },
+    {
+      "slug": "span-20",
+      "name": "Span 20",
+      "inci": "Sorbitan Laurate",
+      "cas": "1338-39-2",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "W/O emulsions",
+        "creams",
+        "solubiliser blends"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Amber liquid"
+        },
+        {
+          "label": "HLB",
+          "value": "8.6"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤8"
+        }
+      ],
+      "formulatedWith": [
+        "tween-20",
+        "ceto-stearyl-alcohol"
+      ],
+      "alsoUsedWith": [
+        "plant oils"
+      ]
+    },
+    {
+      "slug": "span-40",
+      "name": "Span 40",
+      "inci": "Sorbitan Palmitate",
+      "cas": "26266-57-9",
+      "form": "Solid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Creams",
+        "lotions",
+        "ointments"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Cream solid"
+        },
+        {
+          "label": "HLB",
+          "value": "6.7"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤8"
+        }
+      ],
+      "formulatedWith": [
+        "cetyl-alcohol"
+      ],
+      "alsoUsedWith": [
+        "polysorbate 40"
+      ]
+    },
+    {
+      "slug": "span-60",
+      "name": "Span 60",
+      "inci": "Sorbitan Stearate",
+      "cas": "1338-41-6",
+      "form": "Flakes",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Creams",
+        "lotions",
+        "food emulsions"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Cream flakes"
+        },
+        {
+          "label": "HLB",
+          "value": "4.7"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤10"
+        }
+      ],
+      "formulatedWith": [
+        "tween-60",
+        "ceto-stearyl-alcohol",
+        "stearic-acid"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "span-80",
+      "name": "Span 80",
+      "inci": "Sorbitan Oleate",
+      "cas": "1338-43-8",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "W/O creams",
+        "ointments",
+        "lubricants"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Amber viscous liquid"
+        },
+        {
+          "label": "HLB",
+          "value": "4.3"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤8"
+        }
+      ],
+      "formulatedWith": [
+        "tween-80",
+        "light-liquid-paraffin",
+        "yellow-beeswax"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "spermaceti",
+      "name": "Spermaceti",
+      "inci": "Cetaceum",
+      "cas": "8002-23-1",
+      "form": "Wax",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Traditional ointments and candles"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White waxy solid"
+        }
+      ],
+      "formulatedWith": [
+        "yellow-beeswax",
+        "cetyl-alcohol"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "squalane",
+      "name": "Squalane",
+      "inci": "Squalane",
+      "cas": "111-01-3",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Face oils",
+        "serums",
+        "moisturisers",
+        "hair care"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear colourless oil"
+        },
+        {
+          "label": "Assay",
+          "value": "≥92%"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤0.2"
+        },
+        {
+          "label": "Iodine value",
+          "value": "≤1"
+        }
+      ],
+      "formulatedWith": [
+        "hyaluronic-acid-non-animal",
+        "natural-vitamin-e-oil",
+        "jojoba-oil"
+      ],
+      "alsoUsedWith": [
+        "ceramides"
+      ]
+    },
+    {
+      "slug": "stearic-acid",
+      "name": "Stearic Acid",
+      "inci": "Stearic Acid",
+      "cas": "57-11-4",
+      "form": "Flakes",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Soaps",
+        "creams",
+        "candles",
+        "tablets (lubricant)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White flakes"
+        },
+        {
+          "label": "Acid value",
+          "value": "205–210"
+        },
+        {
+          "label": "Iodine value",
+          "value": "≤1"
+        },
+        {
+          "label": "C16/C18",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "triethanolamine",
+        "cetyl-alcohol",
+        "gms-se-glycerol-monostearate"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "stearyl-alcohol",
+      "name": "Stearyl Alcohol",
+      "inci": "Stearyl Alcohol",
+      "cas": "112-92-5",
+      "form": "Flakes",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Creams",
+        "ointments",
+        "deodorant sticks"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White flakes"
+        },
+        {
+          "label": "C18",
+          "value": "≥95%"
+        },
+        {
+          "label": "Melting point",
+          "value": "55–60 °C"
+        }
+      ],
+      "formulatedWith": [
+        "cetyl-alcohol",
+        "stearic-acid",
+        "emulsifying-wax"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "sunflower-lecithin-powder",
+      "name": "Sunflower Lecithin Powder",
+      "inci": "Lecithin",
+      "cas": "8002-43-5",
+      "form": "Powder",
+      "industries": [
+        "nutraceuticals-and-supplements",
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Supplements",
+        "chocolates",
+        "creams",
+        "liposomes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow powder"
+        },
+        {
+          "label": "Phospholipids",
+          "value": "≥95% (de-oiled)"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "sunflower-oil"
+      ],
+      "alsoUsedWith": [
+        "MCT oil"
+      ]
+    },
+    {
+      "slug": "sunflower-wax",
+      "name": "Sunflower Wax",
+      "inci": "Helianthus Annuus (Sunflower) Seed Wax",
+      "form": "Wax",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Lip balms",
+        "vegan wax creams",
+        "mascaras"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow wax"
+        },
+        {
+          "label": "Melting point",
+          "value": "74–77 °C"
+        }
+      ],
+      "formulatedWith": [
+        "candelilla-wax",
+        "shea-butter",
+        "castor-oil-usp"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "sunflower-derived-squalene",
+      "name": "Sunflower-derived Squalene",
+      "inci": "Squalene",
+      "cas": "111-02-4",
+      "form": "Oil",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Face oils",
+        "serums",
+        "moisturisers"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear oil"
+        },
+        {
+          "label": "Squalene",
+          "value": "≥90%"
+        },
+        {
+          "label": "Peroxide value",
+          "value": "≤5 (oxidation-sensitive)"
+        }
+      ],
+      "formulatedWith": [
+        "natural-vitamin-e-oil",
+        "jojoba-oil"
+      ],
+      "alsoUsedWith": [
+        "ceramides"
+      ]
+    },
+    {
+      "slug": "tapioca-starch",
+      "name": "Tapioca Starch",
+      "inci": "Tapioca Starch",
+      "cas": "9005-25-8",
+      "form": "Powder",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Dry shampoos",
+        "body powders",
+        "food thickener"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤13%"
+        },
+        {
+          "label": "pH",
+          "value": "4.5–7.0"
+        }
+      ],
+      "formulatedWith": [
+        "maize-corn-starch",
+        "kaolin-clay"
+      ],
+      "alsoUsedWith": [
+        "arrowroot"
+      ]
+    },
+    {
+      "slug": "tartaric-acid-powder",
+      "name": "Tartaric Acid Powder",
+      "inci": "Tartaric Acid",
+      "cas": "87-69-4",
+      "form": "Crystals",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Bath bombs",
+        "beverages",
+        "effervescent tablets"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystals"
+        },
+        {
+          "label": "Assay",
+          "value": "99.5–101.0%"
+        },
+        {
+          "label": "Specific rotation",
+          "value": "+12.0° to +12.8°"
+        }
+      ],
+      "formulatedWith": [
+        "sodium-bicarbonate",
+        "citric-acid-anhydrous-powder"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "tbhq",
+      "name": "TBHQ",
+      "inci": "TBHQ",
+      "cas": "1948-33-0",
+      "form": "Crystals",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Antioxidant in edible oils",
+        "cosmetics"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystals"
+        },
+        {
+          "label": "Assay",
+          "value": "≥99%"
+        },
+        {
+          "label": "Melting point",
+          "value": "126.5–128.5 °C"
+        }
+      ],
+      "formulatedWith": [
+        "bha-butylated-hydroxyanisole",
+        "bht-butylated-hydroxytoluene",
+        "citric-acid-anhydrous-powder"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "terpin-hydrate-usp",
+      "name": "Terpin Hydrate USP",
+      "inci": "Terpin Hydrate",
+      "cas": "2451-01-6",
+      "form": "Crystals",
+      "industries": [
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Cough syrups (expectorant)"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White crystals"
+        },
+        {
+          "label": "Assay",
+          "value": "98.0–100.5%"
+        }
+      ],
+      "formulatedWith": [],
+      "alsoUsedWith": [
+        "guaifenesin",
+        "honey"
+      ]
+    },
+    {
+      "slug": "terpineol-bp",
+      "name": "Terpineol BP",
+      "inci": "Terpineol",
+      "cas": "8000-41-7",
+      "form": "Liquid",
+      "industries": [
+        "aromatherapy-and-fragrance",
+        "home-care",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Perfumes",
+        "soaps",
+        "disinfectants"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless liquid (BP)"
+        },
+        {
+          "label": "Assay",
+          "value": "≥90%"
+        },
+        {
+          "label": "Specific gravity",
+          "value": "0.931–0.935"
+        }
+      ],
+      "formulatedWith": [
+        "pine-oil",
+        "linalool-ex-basil",
+        "lavender-oil"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "thymol-bp",
+      "name": "Thymol (BP)",
+      "inci": "Thymol",
+      "cas": "89-83-8",
+      "form": "Crystals",
+      "industries": [
+        "pharmaceuticals",
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Mouthwashes",
+        "antiseptics",
+        "preservatives",
+        "flavours"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Colourless crystals (BP)"
+        },
+        {
+          "label": "Assay",
+          "value": "99.0–101.0%"
+        },
+        {
+          "label": "Melting point",
+          "value": "48–52 °C"
+        }
+      ],
+      "formulatedWith": [
+        "menthol",
+        "eucalyptus-oil",
+        "methyl-salicylate"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "triethanolamine",
+      "name": "Triethanolamine",
+      "inci": "Triethanolamine",
+      "cas": "102-71-6",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "PH neutraliser in gels",
+        "creams",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear viscous liquid"
+        },
+        {
+          "label": "Assay",
+          "value": "≥99%"
+        },
+        {
+          "label": "DEA",
+          "value": "≤0.5%"
+        }
+      ],
+      "formulatedWith": [
+        "carbopol-940",
+        "stearic-acid",
+        "distilled-oleic-acid"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "triethanolamine-lauryl-sulphate",
+      "name": "Triethanolamine Lauryl Sulphate",
+      "inci": "TEA-Lauryl Sulfate",
+      "cas": "139-96-8",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Shampoos",
+        "bubble baths"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Clear liquid"
+        },
+        {
+          "label": "Active content",
+          "value": "~40%"
+        },
+        {
+          "label": "pH",
+          "value": "6.5–7.5"
+        }
+      ],
+      "formulatedWith": [
+        "capb-cocamidopropyl-betaine",
+        "coco-diethanolamide",
+        "sodium-chloride"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "tween-20",
+      "name": "Tween 20",
+      "inci": "Polysorbate 20",
+      "cas": "9005-64-5",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Solubiliser for fragrances",
+        "toners",
+        "sprays"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow liquid"
+        },
+        {
+          "label": "HLB",
+          "value": "16.7"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤2"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "peg-40-hydrogenated-castor-oil"
+      ],
+      "alsoUsedWith": [
+        "essential oils"
+      ]
+    },
+    {
+      "slug": "tween-60",
+      "name": "Tween 60",
+      "inci": "Polysorbate 60",
+      "cas": "9005-67-8",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Creams",
+        "lotions",
+        "emulsifier"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow gel-like liquid"
+        },
+        {
+          "label": "HLB",
+          "value": "14.9"
+        }
+      ],
+      "formulatedWith": [
+        "span-60",
+        "ceto-stearyl-alcohol"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "tween-80",
+      "name": "Tween 80",
+      "inci": "Polysorbate 80",
+      "cas": "9005-65-6",
+      "form": "Liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Creams",
+        "ice cream",
+        "solubiliser"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Amber viscous liquid"
+        },
+        {
+          "label": "HLB",
+          "value": "15"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤2"
+        }
+      ],
+      "formulatedWith": [
+        "span-80"
+      ],
+      "alsoUsedWith": [
+        "essential oils",
+        "vitamins"
+      ]
+    },
+    {
+      "slug": "unrefined-sal-butter",
+      "name": "Unrefined Sal Butter",
+      "inci": "Shorea Robusta Seed Butter",
+      "form": "Solid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Body butters",
+        "lip balms",
+        "chocolate substitutes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow solid"
+        },
+        {
+          "label": "Melting point",
+          "value": "32–38 °C"
+        },
+        {
+          "label": "Acid value",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "shea-butter",
+        "cocoa-butter-unrefined",
+        "kokum-butter"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "unrefined-shea-butter",
+      "name": "Unrefined Shea Butter",
+      "inci": "Butyrospermum Parkii (Shea) Butter",
+      "cas": "91080-23-8",
+      "form": "Solid",
+      "industries": [
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Natural body butters",
+        "lip balms",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Ivory to yellow solid, nutty odour"
+        },
+        {
+          "label": "Acid value",
+          "value": "≤8"
+        }
+      ],
+      "formulatedWith": [
+        "cocoa-butter-unrefined",
+        "coconut-oil",
+        "yellow-beeswax"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "walnut-shell-granules",
+      "name": "Walnut Shell Granules",
+      "inci": "Juglans Regia (Walnut) Shell Powder",
+      "form": "Granules",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "home-care"
+      ],
+      "uses": [
+        "Face scrubs",
+        "body scrubs",
+        "soaps"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Brown granules"
+        },
+        {
+          "label": "Mesh size",
+          "value": "40–200 per grade"
+        }
+      ],
+      "formulatedWith": [
+        "glycerine",
+        "coco-glucoside"
+      ],
+      "alsoUsedWith": [
+        "honey"
+      ]
+    },
+    {
+      "slug": "white-beeswax-refined",
+      "name": "White Beeswax – Refined",
+      "inci": "Cera Alba",
+      "cas": "8012-89-3",
+      "form": "Wax",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Lip balms",
+        "creams",
+        "ointments",
+        "candles",
+        "food glazing"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White wax"
+        },
+        {
+          "label": "Melting point",
+          "value": "61–65 °C"
+        },
+        {
+          "label": "Acid value",
+          "value": "17–24"
+        },
+        {
+          "label": "Saponification value",
+          "value": "87–104"
+        }
+      ],
+      "formulatedWith": [
+        "shea-butter",
+        "coconut-oil",
+        "castor-oil-usp",
+        "borax"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "white-carnauba-wax",
+      "name": "White Carnauba Wax",
+      "inci": "Copernicia Cerifera (Carnauba) Wax",
+      "cas": "8015-86-9",
+      "form": "Flakes",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "food-and-beverage",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Lipsticks",
+        "mascaras",
+        "tablet coatings",
+        "polishes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Pale yellow flakes"
+        },
+        {
+          "label": "Melting point",
+          "value": "80–86 °C"
+        },
+        {
+          "label": "Acid value",
+          "value": "2–7"
+        }
+      ],
+      "formulatedWith": [
+        "candelilla-wax",
+        "yellow-beeswax",
+        "castor-oil-usp"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "white-dextrin",
+      "name": "White Dextrin",
+      "inci": "Dextrin",
+      "cas": "9004-53-9",
+      "form": "Powder",
+      "industries": [
+        "food-and-beverage",
+        "pharmaceuticals",
+        "cosmetics-and-personal-care"
+      ],
+      "uses": [
+        "Tablet binders",
+        "adhesives",
+        "food thickener"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder"
+        },
+        {
+          "label": "Reducing sugars",
+          "value": "≤10%"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤10%"
+        }
+      ],
+      "formulatedWith": [
+        "maize-corn-starch",
+        "gum-acacia"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "white-petroleum-jelly",
+      "name": "White Petroleum Jelly",
+      "inci": "Petrolatum",
+      "cas": "8009-03-8",
+      "form": "Solid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Lip balms",
+        "ointments",
+        "baby care"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White semi-solid"
+        },
+        {
+          "label": "Melting point",
+          "value": "38–60 °C"
+        },
+        {
+          "label": "PAH test",
+          "value": "Passes (IP/BP/USP)"
+        }
+      ],
+      "formulatedWith": [
+        "anhydrous-lanolin",
+        "yellow-beeswax",
+        "natural-vitamin-e-oil",
+        "light-liquid-paraffin"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "xanthan-gum",
+      "name": "Xanthan Gum",
+      "inci": "Xanthan Gum",
+      "cas": "11138-66-2",
+      "form": "Powder",
+      "industries": [
+        "food-and-beverage",
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "home-care"
+      ],
+      "uses": [
+        "Gels",
+        "toothpastes",
+        "sauces",
+        "gluten-free bakery"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Off-white powder"
+        },
+        {
+          "label": "Viscosity (1% KCl)",
+          "value": "1200–1600 cP"
+        },
+        {
+          "label": "Moisture",
+          "value": "≤15%"
+        }
+      ],
+      "formulatedWith": [
+        "guar-gum",
+        "locust-bean-gum",
+        "glycerine"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "yellow-beeswax",
+      "name": "Yellow Beeswax",
+      "inci": "Cera Flava",
+      "cas": "8012-89-3",
+      "form": "Wax",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals",
+        "food-and-beverage"
+      ],
+      "uses": [
+        "Lip balms",
+        "ointments",
+        "candles",
+        "polishes"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "Yellow wax"
+        },
+        {
+          "label": "Melting point",
+          "value": "61–65 °C"
+        },
+        {
+          "label": "Acid value",
+          "value": "17–24"
+        }
+      ],
+      "formulatedWith": [
+        "shea-butter",
+        "coconut-oil",
+        "castor-oil-usp"
+      ],
+      "alsoUsedWith": []
+    },
+    {
+      "slug": "zpto-zinc-pyrithione",
+      "name": "ZPTO – Zinc Pyrithione",
+      "inci": "Zinc Pyrithione",
+      "cas": "13463-41-7",
+      "form": "Powder or liquid",
+      "industries": [
+        "cosmetics-and-personal-care",
+        "pharmaceuticals"
+      ],
+      "uses": [
+        "Anti-dandruff shampoos"
+      ],
+      "specifications": [
+        {
+          "label": "Appearance",
+          "value": "White powder or 48% suspension"
+        },
+        {
+          "label": "Assay",
+          "value": "Per grade"
+        }
+      ],
+      "formulatedWith": [
+        "salicylic-acid",
+        "tea-tree-oil"
+      ],
+      "alsoUsedWith": [
+        "ketoconazole",
+        "climbazole"
+      ]
+    }
+  ]
+}

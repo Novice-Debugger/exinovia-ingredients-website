@@ -108,7 +108,7 @@ function MobileNavView({
 
               <div className="flex flex-1 flex-col overflow-y-auto">
                 <Form
-                  action="/products"
+                  action="/ingredients"
                   role="search"
                   onSubmit={close}
                   className="mx-4 mt-3.5 flex h-12 shrink-0 items-center gap-2 rounded-[14px] bg-surface px-3 focus-within:ring-2 focus-within:ring-accent"

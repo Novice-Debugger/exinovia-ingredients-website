@@ -1,32 +1,64 @@
-import { ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { siteConfig } from "@/config/site";
 import { JsonLd } from "@/components/seo/json-ld";
+import { siteConfig } from "@/config/site";
+import { cn } from "@/lib/utils";
 
 export interface Crumb {
   label: string;
   href: string;
 }
 
-export function Breadcrumbs({ items }: { items: Crumb[] }) {
+/**
+ * Breadcrumb trail with BreadcrumbList structured data. `tone="dark"` is for navy panels; `compact`
+ * shows only a link back to the section's main page on phones.
+ */
+export function Breadcrumbs({
+  items,
+  tone = "light",
+  compact = false,
+}: {
+  items: Crumb[];
+  tone?: "light" | "dark";
+  compact?: boolean;
+}) {
   const trail = [{ label: "Home", href: "/" }, ...items];
+  const parent = trail[1]!;
   return (
-    <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-1 text-sm text-ink-subtle">
+    <nav
+      aria-label="Breadcrumb"
+      className={cn(
+        "text-[12.5px] font-medium lg:text-[13.5px]",
+        tone === "dark" ? "text-white/80" : "text-ink-subtle",
+      )}
+    >
+      {compact && (
+        <Link href={parent.href} className="inline-flex items-center gap-1.5 lg:hidden">
+          <span aria-hidden="true">←</span> {parent.label}
+        </Link>
+      )}
+      <ol className={cn("flex flex-wrap items-center gap-y-1", compact && "max-lg:hidden")}>
         {trail.map((crumb, index) => {
           const last = index === trail.length - 1;
           return (
-            <li key={crumb.href} className="flex items-center gap-1">
+            <li key={crumb.href}>
               {last ? (
-                <span aria-current="page" className="line-clamp-1 text-ink-muted">
+                <span
+                  aria-current="page"
+                  className={cn("font-semibold", tone === "dark" ? "text-white" : "text-ink")}
+                >
                   {crumb.label}
                 </span>
               ) : (
                 <>
-                  <Link href={crumb.href} className="hover:text-primary">
+                  <Link
+                    href={crumb.href}
+                    className={tone === "dark" ? "hover:text-white" : "hover:text-primary"}
+                  >
                     {crumb.label}
                   </Link>
-                  <ChevronRight className="size-3.5" aria-hidden="true" />
+                  <span aria-hidden="true" className="mx-1.5">
+                    /
+                  </span>
                 </>
               )}
             </li>

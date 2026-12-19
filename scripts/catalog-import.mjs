@@ -2,7 +2,7 @@
 // Rebuilds content/catalog/products/ from the founder's ingredient master workbook.
 // Usage: npm run catalog:import -- path/to/Exinovia_Ingredients_Master.xlsx
 // Then run `npm run check` and review the diff before committing. Do not commit the workbook:
-// its research tab and notes are internal.
+// its notes are internal.
 import { readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { convertIngredientMaster } from "./lib/ingredient-master.mjs";
@@ -27,16 +27,20 @@ for (const existing of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
   rmSync(join(dir, existing));
 }
 let total = 0;
-let withInci = 0;
-for (const [segment, data] of Object.entries(result.files)) {
-  writeFileSync(join(dir, `${segment}.json`), `${JSON.stringify(data, null, 2)}\n`);
+for (const [category, data] of Object.entries(result.files)) {
+  writeFileSync(join(dir, `${category}.json`), `${JSON.stringify(data, null, 2)}\n`);
   total += data.products.length;
-  withInci += data.products.filter((p) => p.attributes?.inci).length;
-  console.log(`${segment}: ${data.products.length}`);
+  console.log(`${category}: ${data.products.length}`);
 }
-console.log(`\n${total} ingredients written; ${withInci} show an INCI name.`);
-console.log(`${result.flaggedInci} INCI names still marked for verification are not shown.`);
-if (result.held.length) {
-  console.log(`${result.held.length} on hold, not listed: ${result.held.join("; ")}`);
-}
+
+const { report } = result;
+const list = (title, items) => {
+  if (items.length) console.log(`\n${title} (${items.length}):\n  ${items.join("\n  ")}`);
+};
+console.log(`\n${total} ingredients written.`);
+list("Not listed (on hold, disputed or duplicated in the workbook)", report.held);
+list("No INCI name shown (unconfirmed or a blend)", report.withoutInci);
+list("No CAS number shown: marked for verification", report.casUnverified);
+list("No CAS number shown: the check digit is wrong", report.casInvalid);
+list("Health-related uses left out", report.omittedUses);
 console.log("\nNext: npm run check, then review the diff.");

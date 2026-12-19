@@ -93,6 +93,8 @@ export interface SectionCopy {
 }
 
 export interface HomeContent {
+  /** Browser tab title and search-engine description. */
+  seo: { title: string; description: string };
   hero: {
     eyebrow: string;
     headline: { accent: string; rest: string }[];

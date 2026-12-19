@@ -13,8 +13,8 @@ import { pageMetadata } from "@/lib/seo";
 const copy = pageContent.about;
 
 export const metadata: Metadata = pageMetadata({
-  title: "About us",
-  description: copy.description,
+  absoluteTitle: copy.seoTitle,
+  description: copy.seoDescription,
   path: "/about",
 });
 
@@ -55,7 +55,7 @@ export default function AboutPage() {
       <CtaBand
         title="Discuss your ingredient requirements"
         body="Explore our ingredient portfolio, or connect with us to discuss your specific requirements."
-        primary={{ label: "Explore Our Ingredients", href: "/products" }}
+        primary={{ label: "Explore Our Ingredients", href: "/ingredients" }}
         secondary={{ label: "Connect with Exinovia", href: "/contact" }}
       />
     </>
