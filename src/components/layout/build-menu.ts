@@ -9,5 +9,6 @@ export function buildMenu(): MenuSegment[] {
     label: segment.label,
     href: segmentHref(segment),
     icon: segment.icon,
+    image: segment.image,
   }));
 }

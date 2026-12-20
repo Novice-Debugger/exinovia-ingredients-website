@@ -3,7 +3,7 @@ import { enquiriesToCsv, summariseRequirement } from "./present";
 import type { EnquiryRecord } from "./types";
 
 const record = (overrides: Partial<EnquiryRecord> = {}): EnquiryRecord => ({
-  reference: "EI-ENQ-2026-00001",
+  reference: "EI-ENQ-2026-10001",
   submissionId: "x",
   kind: "requirements",
   family: "RF02",

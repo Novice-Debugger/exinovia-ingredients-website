@@ -81,10 +81,10 @@ export function SiteFooter() {
 
   return (
     <div className="mt-[72px]">
-      <footer className="relative overflow-hidden rounded-t-[28px] bg-surface px-5 pt-10 sm:px-8 lg:rounded-t-[48px] lg:px-20 lg:pt-16">
+      <footer className="relative overflow-hidden rounded-t-[28px] bg-surface px-5 pt-10 sm:px-8 md:mx-6 md:rounded-t-[32px] md:px-[26px] md:pt-12 lg:mx-0 lg:rounded-t-[48px] lg:px-20 lg:pt-16">
         <Topo name="footer" mobile="footer-mobile" className="opacity-50 lg:opacity-55" />
 
-        <div className="relative lg:grid lg:grid-cols-[1.35fr_0.9fr_0.8fr_1fr] lg:gap-10">
+        <div className="relative md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-10 lg:grid-cols-[1.35fr_0.9fr_0.8fr_1fr] lg:gap-10">
           {/* Brand */}
           <div>
             <Logo imageClassName="h-[38px] lg:h-[46px]" />
@@ -98,7 +98,7 @@ export function SiteFooter() {
             </p>
 
             {/* Phones: quick contact cards come before the link lists. */}
-            <div className="mt-[22px] flex flex-col gap-2 lg:hidden">
+            <div className="mt-[22px] flex flex-col gap-2 md:hidden">
               <a
                 href={telLink(contact.phone)}
                 className="flex h-[50px] items-center gap-3 rounded-[14px] border border-line bg-canvas px-3.5 text-[14.5px] font-semibold text-primary"
@@ -115,12 +115,12 @@ export function SiteFooter() {
               </a>
             </div>
 
-            <div className="mt-5 hidden lg:block">{certifications}</div>
+            <div className="mt-5 hidden md:block">{certifications}</div>
           </div>
 
-          {/* Link columns: open lists from lg, collapsible on phones. */}
+          {/* Link columns: open lists from md, collapsible on phones. */}
           {columns.map((column) => (
-            <nav key={column.title} aria-label={column.title} className="hidden lg:block">
+            <nav key={column.title} aria-label={column.title} className="hidden md:block">
               <h2 className={cn(headingClass, "mb-4")}>{column.title}</h2>
               <ul className="flex flex-col gap-2.5 text-[14.5px] font-medium text-ink-soft">
                 {column.items.map((item) => (
@@ -131,7 +131,7 @@ export function SiteFooter() {
               </ul>
             </nav>
           ))}
-          <div className="mt-5 border-t border-divider lg:hidden">
+          <div className="mt-5 border-t border-divider md:hidden">
             {columns.map((column) => (
               <details key={column.title} className="group border-b border-divider">
                 <summary className="flex h-[54px] cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
@@ -156,7 +156,7 @@ export function SiteFooter() {
           </div>
 
           {/* Contact */}
-          <div className="hidden lg:block">
+          <div className="hidden md:block">
             <h2 className={cn(headingClass, "mb-4")}>Contact</h2>
             <ul className="flex flex-col gap-3 text-[14.5px] font-semibold text-primary">
               <li className="flex items-center gap-2.5">
@@ -191,7 +191,7 @@ export function SiteFooter() {
           </div>
 
           {/* Phones: certifications and social profiles close the footer. */}
-          <div className="lg:hidden">
+          <div className="md:hidden">
             <div className="mt-5">{certifications}</div>
             <div className="mt-[22px] flex items-center justify-between">
               <h2 className="text-xs font-bold tracking-[0.14em] text-ink-subtle uppercase">
@@ -202,17 +202,17 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="relative mt-6 border-t border-divider pt-[18px] pb-7 text-[12.5px] leading-[1.7] font-medium text-ink-subtle lg:mt-14 lg:flex lg:h-16 lg:items-center lg:justify-between lg:py-0 lg:text-[13px] lg:leading-normal">
+        <div className="relative mt-6 border-t border-divider pt-[18px] pb-7 text-[12.5px] leading-[1.7] font-medium text-ink-subtle md:mt-14 md:flex md:h-16 md:items-center md:justify-between md:py-0 md:text-[13px] md:leading-normal">
           <p>
             © <CopyrightYear /> {company.name}
-            <span className="lg:hidden"> · {company.location.country}</span>
-            <span className="max-lg:hidden">. All rights reserved.</span>
+            <span className="md:hidden"> · {company.location.country}</span>
+            <span className="max-md:hidden">. All rights reserved.</span>
           </p>
-          <ul className="mt-1.5 flex gap-[18px] lg:mt-0 lg:gap-6">
+          <ul className="mt-1.5 flex gap-[18px] md:mt-0 md:gap-6">
             {footerLegal.map((item) => (
               <li key={item.label}>
-                <FooterEntry item={item} className="lg:hidden" short />
-                <FooterEntry item={item} className="max-lg:hidden" />
+                <FooterEntry item={item} className="md:hidden" short />
+                <FooterEntry item={item} className="max-md:hidden" />
               </li>
             ))}
           </ul>

@@ -6,7 +6,7 @@
       "label": "Cosmetic ingredients",
       "shortLabel": "Cosmetics",
       "noun": "a cosmetic ingredient",
-      "image": "/categories/cosmetics-personal-care.svg",
+      "image": "/images/home/category-cosmetics.webp",
       "imageAlt": "Cosmetic ingredients and raw materials",
       "icon": "cosmetics",
       "description": "Actives, emulsifiers, surfactants, preservatives, texturising agents, oils, butters and supporting materials for skin care, hair care and personal care formulation."
@@ -18,7 +18,7 @@
       "listLabel": "Essential oils & others",
       "shortLabel": "Essential oils",
       "noun": "an ingredient",
-      "image": "/categories/essential-oils.svg",
+      "image": "/images/home/category-essential-oils.webp",
       "imageAlt": "Essential oils in amber bottles",
       "icon": "essential-oils",
       "description": "Essential oils, carrier oils, oleoresins and absolutes for fragrance, flavour, cosmetic and formulation applications."
@@ -29,7 +29,7 @@
       "label": "Herbal extracts",
       "shortLabel": "Herbal extracts",
       "noun": "a herbal ingredient",
-      "image": "/categories/herbal-extracts.svg",
+      "image": "/images/home/category-herbal-extracts.webp",
       "imageAlt": "Herbal extracts and plant powders",
       "icon": "herbal-extracts",
       "description": "Botanical extracts, powders, oleoresins, infusions and absolutes, with specifications confirmed at quotation."
@@ -40,7 +40,7 @@
       "label": "Nutraceutical ingredients",
       "shortLabel": "Nutraceuticals",
       "noun": "a nutraceutical ingredient",
-      "image": "/categories/nutraceuticals.svg",
+      "image": "/images/home/category-nutraceuticals.webp",
       "imageAlt": "Nutraceutical ingredients for supplements",
       "icon": "nutraceuticals",
       "description": "Nutrition-led actives, many standardised to defined levels of active compounds, supplied as powders, oils or oleoresins."
@@ -51,7 +51,7 @@
       "label": "Vitamins",
       "shortLabel": "Vitamins",
       "noun": "a vitamin ingredient",
-      "image": "/categories/vitamins.svg",
+      "image": "/images/home/category-vitamins.webp",
       "imageAlt": "Vitamin ingredients",
       "icon": "vitamins",
       "description": "Vitamins and vitamin derivatives for formulation and manufacturing applications, with grades and specifications confirmed at quotation."
@@ -62,7 +62,7 @@
       "label": "Minerals",
       "shortLabel": "Minerals",
       "noun": "a mineral ingredient",
-      "image": "/categories/minerals.svg",
+      "image": "/images/home/category-minerals.webp",
       "imageAlt": "Mineral ingredients and powders",
       "icon": "minerals",
       "description": "Mineral salts, mineral powders, cosmetic clays and earths, and plant-sourced mineral grades, with grades and specifications confirmed at quotation."

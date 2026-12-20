@@ -1,5 +1,6 @@
 import { company } from "@content/company";
 import { homeContent } from "@content/pages/home";
+import Image from "next/image";
 import Link from "next/link";
 import { CheckDot } from "@/components/ui/cert-badge";
 import { Container } from "@/components/ui/container";
@@ -41,7 +42,15 @@ export function WhyExinovia() {
           <p className="mt-3.5 text-[15px] leading-[1.55] text-ink-muted xl:mt-[22px] xl:text-[17px] xl:leading-[1.6]">
             {copy.body}
           </p>
-          <div className="mt-[30px] max-xl:hidden">{link}</div>
+          <div className="mt-[30px] max-md:hidden md:mt-7 xl:mt-[30px]">{link}</div>
+          <Image
+            src={copy.image.src}
+            alt={copy.image.alt}
+            width={1586}
+            height={992}
+            sizes="(min-width: 80rem) 490px, 100vw"
+            className="mt-[18px] h-[220px] w-full rounded-[18px] object-cover md:mt-7 md:h-[300px] md:rounded-[22px]"
+          />
         </div>
 
         <div className="relative max-xl:mt-[26px] max-md:-mx-5 max-md:px-5 max-md:pt-[22px] max-md:pb-8 sm:max-md:-mx-8 sm:max-md:px-8 md:max-xl:p-6">
@@ -79,7 +88,7 @@ export function WhyExinovia() {
               </li>
             ))}
           </ul>
-          <div className="mt-[18px] xl:hidden">{link}</div>
+          <div className="mt-[18px] md:hidden">{link}</div>
         </div>
       </Container>
     </section>

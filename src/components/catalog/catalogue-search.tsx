@@ -75,7 +75,7 @@ export function CatalogueSearch({
   }
 
   return (
-    <div className="on-white relative mx-auto mt-4 max-w-[720px] text-left lg:mt-[18px]">
+    <div className="on-white relative mx-auto mt-4 max-w-[720px] text-left md:mx-0 md:mt-5 lg:max-w-[640px]">
       <form
         role="search"
         action={action}

@@ -17,7 +17,6 @@ import {
 } from "@/lib/catalog/listing";
 import { toListingRow } from "@/lib/catalog/view-models";
 import { pageMetadata } from "@/lib/seo";
-import { cn } from "@/lib/utils";
 import { Breadcrumbs } from "./breadcrumbs";
 import { CatalogueBrowser } from "./catalogue-browser";
 
@@ -79,9 +78,7 @@ export function catalogueMetadata(searchParams: SearchParams, segment?: Segment)
   };
 }
 
-const HeadingRule = ({ className }: { className?: string }) => (
-  <span aria-hidden="true" className={cn("h-0.5 w-[22px] bg-cyan-light lg:w-7", className)} />
-);
+const HeadingRule = () => <span aria-hidden="true" className="h-0.5 w-[22px] bg-cyan-light" />;
 
 /** The catalogue: all ingredients, or one category's. */
 export function CataloguePage({ segment }: { segment?: Segment }) {
@@ -103,16 +100,15 @@ export function CataloguePage({ segment }: { segment?: Segment }) {
                   : []),
               ]}
             />
-            <div className="mt-3.5 lg:mt-1 lg:text-center">
+            <div className="mt-3.5 md:mt-[18px]">
               <h1
                 id="catalogue-title"
-                className="flex items-center gap-2.5 font-sans text-[11.5px] font-bold tracking-[0.18em] text-cyan-light uppercase lg:inline-flex lg:gap-3 lg:text-xs"
+                className="flex items-center gap-2.5 font-sans text-[11.5px] font-bold tracking-[0.18em] text-cyan-light uppercase md:sr-only"
               >
                 <HeadingRule />
                 {segment ? (segment.listLabel ?? segment.label) : copy.title}
-                <HeadingRule className="max-lg:hidden" />
               </h1>
-              <p className="mt-2 max-w-[760px] text-[14.5px] leading-[1.55] text-white/80 lg:mx-auto lg:mt-2.5 lg:text-[15.5px] lg:leading-[1.6]">
+              <p className="mt-2 max-w-[680px] text-[14.5px] leading-[1.55] text-white/80 md:mt-0 md:text-[15.5px] md:leading-[1.6]">
                 {segment?.description ?? copy.description} {copy.listHint}
               </p>
             </div>

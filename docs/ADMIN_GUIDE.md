@@ -16,7 +16,7 @@ For code structure, see the [README](../README.md).
 
 ## 1. Working the enquiry inbox
 
-Every form on the site creates an enquiry with a reference such as `EI-ENQ-2026-00001`.
+Every form on the site creates an enquiry with a reference such as `EI-ENQ-2026-10001`.
 It is **saved before any email is sent**, so the inbox is the complete record even if an email fails.
 
 ### Daily routine

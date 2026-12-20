@@ -3,7 +3,7 @@ import { pageNumbers } from "@/lib/catalog/listing";
 import { cn } from "@/lib/utils";
 
 const box =
-  "inline-flex h-11 items-center justify-center rounded-xl border text-sm font-semibold transition-colors lg:h-9 lg:rounded-[10px] lg:text-[13.5px]";
+  "inline-flex h-11 items-center justify-center rounded-xl border text-sm font-semibold transition-colors md:h-9 md:rounded-[10px] md:text-[13.5px]";
 const idle = "border-divider bg-canvas text-primary hover:border-accent hover:bg-ice";
 
 /** Previous, page numbers and Next; phones show "Page 2 of 12" in place of the numbers. */
@@ -22,7 +22,7 @@ export function Pagination({
   compact?: boolean;
 }) {
   const step = (to: number, rel: "prev" | "next", label: string, arrow: ReactNode) => {
-    const size = compact ? "min-w-11 lg:min-w-9" : "px-4 lg:px-3.5";
+    const size = compact ? "min-w-11 md:min-w-9" : "px-4 md:px-3.5";
     const content = compact ? (
       <>
         <span aria-hidden="true">{arrow}</span>
@@ -52,12 +52,12 @@ export function Pagination({
     <nav
       aria-label={compact ? "Catalogue pages, above the list" : "Catalogue pages"}
       className={cn(
-        "flex items-center gap-2 lg:gap-1.5",
-        !compact && "mt-[18px] justify-between lg:mt-5 lg:justify-center",
+        "flex items-center gap-2 md:gap-1.5",
+        !compact && "mt-[18px] justify-between md:mt-0 md:justify-center",
       )}
     >
       {step(page - 1, "prev", "Previous", "‹")}
-      <span className="text-[13.5px] font-semibold text-ink-muted lg:hidden">
+      <span className="text-[13.5px] font-semibold text-ink-muted md:hidden">
         Page {page} of {pageCount}
       </span>
       {pageNumbers(page, pageCount).map((n, index) =>
@@ -65,7 +65,7 @@ export function Pagination({
           <span
             key={`gap-${index}`}
             aria-hidden="true"
-            className="w-4 text-center text-[13.5px] text-ink-subtle max-lg:hidden"
+            className="w-4 text-center text-[13.5px] text-ink-subtle max-md:hidden"
           >
             …
           </span>
@@ -76,7 +76,7 @@ export function Pagination({
             onClick={onFollow}
             aria-current={n === page ? "page" : undefined}
             className={cn(
-              "inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] border px-1 text-[13.5px] font-bold transition-colors max-lg:hidden",
+              "inline-flex h-9 min-w-9 items-center justify-center rounded-[10px] border px-1 text-[13.5px] font-bold transition-colors max-md:hidden",
               n === page ? "border-primary bg-primary text-white" : idle,
             )}
           >

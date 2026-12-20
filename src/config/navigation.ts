@@ -41,5 +41,5 @@ export const footerCompany: FooterItem[] = [
 export const footerLegal: FooterItem[] = [
   { label: "Privacy policy", shortLabel: "Privacy", href: "/privacy" },
   { label: "Terms of use", shortLabel: "Terms", href: "/terms" },
-  { label: "Sitemap", href: null },
+  { label: "Sitemap", href: "/site-map" },
 ];

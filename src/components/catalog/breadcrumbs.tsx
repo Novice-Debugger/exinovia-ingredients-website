@@ -27,16 +27,16 @@ export function Breadcrumbs({
     <nav
       aria-label="Breadcrumb"
       className={cn(
-        "text-[12.5px] font-medium lg:text-[13.5px]",
+        "text-[12.5px] font-medium md:text-[13px] lg:text-[13.5px]",
         tone === "dark" ? "text-white/80" : "text-ink-subtle",
       )}
     >
       {compact && (
-        <Link href={parent.href} className="inline-flex items-center gap-1.5 lg:hidden">
+        <Link href={parent.href} className="inline-flex items-center gap-1.5 md:hidden">
           <span aria-hidden="true">←</span> {parent.label}
         </Link>
       )}
-      <ol className={cn("flex flex-wrap items-center gap-y-1", compact && "max-lg:hidden")}>
+      <ol className={cn("flex flex-wrap items-center gap-y-1", compact && "max-md:hidden")}>
         {trail.map((crumb, index) => {
           const last = index === trail.length - 1;
           return (

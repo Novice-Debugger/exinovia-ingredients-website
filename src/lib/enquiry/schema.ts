@@ -6,7 +6,7 @@ import {
   type EnquiryKindDefinition,
 } from "@/config/enquiries";
 import { quantityConfig } from "@/config/quantities";
-import { buildFieldsSchema } from "@/lib/forms/fields";
+import { buildFieldsSchema, type FieldDefinition } from "@/lib/forms/fields";
 import { validateQuantity } from "./units";
 
 /** One ingredient requirement line as sent by the browser. Only the ingredient is mandatory. */
@@ -38,6 +38,14 @@ export const productContextSchema = z.object({
   grade: z.string().trim().max(120).optional(),
 });
 
+/** The contact fields for a kind, with those it requires marked as required. */
+export function contactFieldsFor(kind: EnquiryKindDefinition): FieldDefinition[] {
+  const required = new Set<string>(kind.contactRequired ?? []);
+  return contactFields.map((field) =>
+    required.has(field.name) ? { ...field, required: true } : field,
+  );
+}
+
 /** Kind-specific fields, minus those replaced by a product context. */
 export function fieldsFor(kind: EnquiryKindDefinition, hasProduct: boolean) {
   return kind.fields.filter((field) => !(hasProduct && field.omitWithProduct));
@@ -50,7 +58,7 @@ export function fieldsFor(kind: EnquiryKindDefinition, hasProduct: boolean) {
 export function buildEnquirySchema(kind: EnquiryKindDefinition, options: { hasProduct: boolean }) {
   // Each rule sits on the part it checks, so customers see every problem in one pass (object-level
   // refinements only run once all fields are individually valid).
-  const contact = buildFieldsSchema(contactFields).superRefine((values, ctx) => {
+  const contact = buildFieldsSchema(contactFieldsFor(kind)).superRefine((values, ctx) => {
     if (!contactRule.oneOf.some((key) => values[key])) {
       ctx.addIssue({ code: "custom", path: [contactRule.oneOf[0]], message: contactRule.message });
     }
@@ -90,7 +98,7 @@ export function buildEnquirySchema(kind: EnquiryKindDefinition, options: { hasPr
         ctx.addIssue({
           code: "custom",
           path: ["lines"],
-          message: "Add at least one ingredient or paste your list",
+          message: "Add at least one ingredient to your enquiry",
         });
       }
     });

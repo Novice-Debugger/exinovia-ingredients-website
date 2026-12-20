@@ -5,4 +5,6 @@ export interface MenuSegment {
   label: string;
   href: string;
   icon: string;
+  /** Category photo, shown as a small thumbnail. */
+  image: string;
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
@@ -102,13 +103,13 @@ function CatalogueMenuView({ segments, active }: { segments: MenuSegment[]; acti
           id="catalogue-menu"
           inert={!open}
           className={cn(
-            "absolute top-[74px] left-1/2 w-[700px] -translate-x-1/2 rounded-3xl border border-line bg-canvas p-3.5 font-sans shadow-menu transition-[opacity,translate,visibility] duration-200",
+            "fixed inset-x-3 top-[74px] rounded-3xl border border-line bg-canvas p-3.5 font-sans shadow-menu transition-[opacity,translate,visibility] duration-200 lg:absolute lg:inset-x-auto lg:left-1/2 lg:w-[700px] lg:-translate-x-1/2",
             open ? "visible translate-y-0 opacity-100" : "invisible translate-y-2 opacity-0",
           )}
         >
           <span
             aria-hidden="true"
-            className="absolute -top-[7px] left-1/2 -ml-[7px] size-3.5 rotate-45 border-t border-l border-line bg-canvas"
+            className="absolute -top-[7px] left-1/2 -ml-[7px] hidden size-3.5 rotate-45 border-t border-l border-line bg-canvas lg:block"
           />
           <div className="grid grid-cols-[250px_1fr] gap-3.5">
             <Link
@@ -156,9 +157,14 @@ function CatalogueMenuView({ segments, active }: { segments: MenuSegment[]; acti
                       onClick={close}
                       className="group flex items-center gap-[11px] rounded-[10px] px-2.5 py-[7px] text-[14.5px] font-medium text-ink transition-colors hover:bg-frost"
                     >
-                      <span className="flex size-[30px] shrink-0 items-center justify-center rounded-[9px] bg-ice transition-colors group-hover:bg-accent-soft">
-                        <Icon name={segment.icon} className="size-[17px] text-primary" />
-                      </span>
+                      <Image
+                        src={segment.image}
+                        alt=""
+                        width={80}
+                        height={60}
+                        sizes="40px"
+                        className="h-[30px] w-10 shrink-0 rounded-md object-cover"
+                      />
                       {segment.label}
                     </Link>
                   </li>

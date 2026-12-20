@@ -1,6 +1,6 @@
 import { neon } from "@neondatabase/serverless";
 import type { EnquiryStatus } from "@/config/enquiries";
-import { referenceYear } from "../reference";
+import { referenceSequenceWidth, referenceSeriesDigit, referenceYear } from "../reference";
 import type { EnquiryDetail, EnquiryEvent, EnquiryRecord } from "../types";
 import { enquiryReferencePrefix, quantityTimeZone } from "./constants";
 import type { EnquiryStore } from "./types";
@@ -56,7 +56,7 @@ export function createPostgresStore(databaseUrl: string): EnquiryStore {
       const inserted = await sql`
         INSERT INTO enquiries (reference, submission_id, kind, family, contact, fields, product, lines, pasted, source_path, ip_hash, created_at, updated_at)
         VALUES (
-          ${enquiryReferencePrefix} || '-' || ${year} || '-' || lpad(nextval('enquiry_reference_seq')::text, 5, '0'),
+          ${enquiryReferencePrefix} || '-' || ${year} || '-' || ${referenceSeriesDigit} || lpad(nextval('enquiry_reference_seq')::text, ${referenceSequenceWidth}, '0'),
           ${enquiry.submissionId}, ${enquiry.kind}, ${enquiry.family},
           ${JSON.stringify(enquiry.contact)}::jsonb, ${JSON.stringify(enquiry.fields)}::jsonb,
           ${enquiry.product ? JSON.stringify(enquiry.product) : null}::jsonb, ${JSON.stringify(enquiry.lines)}::jsonb,

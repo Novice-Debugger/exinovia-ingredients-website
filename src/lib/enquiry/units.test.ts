@@ -20,6 +20,8 @@ describe("quantities", () => {
 describe("references", () => {
   it("uses the year in India and zero-padded sequences", () => {
     expect(referenceYear(new Date("2026-12-31T20:00:00Z"), "Asia/Kolkata")).toBe("2027");
-    expect(formatReference("EI-ENQ", "2026", 1)).toBe("EI-ENQ-2026-00001");
+    expect(formatReference("EI-ENQ", "2026", 1)).toBe("EI-ENQ-2026-10001");
+    expect(formatReference("EI-ENQ", "2026", 42)).toBe("EI-ENQ-2026-10042");
+    expect(formatReference("EI-ENQ", "2026", 9999)).toBe("EI-ENQ-2026-19999");
   });
 });

@@ -21,10 +21,10 @@ const styles = {
     active: "bg-canvas text-primary shadow-sm",
     idle: "text-ink-muted hover:text-ink",
   },
-  // The 2026 design: an equal-width track on phones, a pill bar with counts from lg.
+  // The 2026 design: an equal-width track on phones, a pill bar with counts from md.
   pills: {
-    list: "flex w-full gap-1 rounded-[14px] bg-haze p-1 lg:inline-flex lg:w-auto lg:gap-1.5 lg:rounded-full lg:border lg:border-line lg:bg-surface lg:p-[5px]",
-    tab: "flex h-[42px] flex-1 items-center justify-center gap-2 rounded-[11px] text-sm font-semibold whitespace-nowrap transition-colors lg:h-[46px] lg:flex-none lg:rounded-full lg:px-3.5 xl:px-5 xl:text-[15px]",
+    list: "flex w-full gap-1 rounded-[14px] bg-haze p-1 md:inline-flex md:w-auto md:gap-1.5 md:rounded-full md:border md:border-line md:bg-surface md:p-[5px]",
+    tab: "flex h-[42px] flex-1 items-center justify-center gap-2 rounded-[11px] text-sm font-semibold whitespace-nowrap transition-colors md:h-[46px] md:flex-none md:rounded-full md:px-3.5 xl:px-5 xl:text-[15px]",
     active: "bg-primary text-white shadow-pill",
     idle: "text-primary hover:text-teal",
   },
@@ -110,8 +110,8 @@ export function Tabs({
             >
               {tab.shortLabel ? (
                 <>
-                  <span className="lg:hidden">{tab.shortLabel}</span>
-                  <span className="max-lg:hidden">{tab.label}</span>
+                  <span className="md:hidden">{tab.shortLabel}</span>
+                  <span className="max-md:hidden">{tab.label}</span>
                 </>
               ) : (
                 tab.label
@@ -119,7 +119,7 @@ export function Tabs({
               {tab.count !== undefined && (
                 <span
                   className={cn(
-                    "h-[22px] min-w-[22px] rounded-full px-1.5 text-center text-xs leading-[22px] font-bold max-lg:hidden",
+                    "h-[22px] min-w-[22px] rounded-full px-1.5 text-center text-xs leading-[22px] font-bold max-md:hidden",
                     selected ? "bg-white/20 text-white" : "bg-haze text-primary",
                   )}
                 >

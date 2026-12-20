@@ -1,5 +1,6 @@
 import { company } from "@content/company";
 import { homeContent } from "@content/pages/home";
+import Image from "next/image";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { SectionEyebrow, SectionTitle } from "@/components/ui/section-heading";
@@ -20,8 +21,8 @@ export function HomeFaq() {
       >
         <div className="lg:sticky lg:top-[124px]">
           <SectionEyebrow>
-            <span className="lg:hidden">{copy.mobileEyebrow}</span>
-            <span className="max-lg:hidden">{copy.eyebrow}</span>
+            <span className="md:hidden">{copy.mobileEyebrow}</span>
+            <span className="max-md:hidden">{copy.eyebrow}</span>
           </SectionEyebrow>
           <SectionTitle
             id="faq-title"
@@ -30,15 +31,23 @@ export function HomeFaq() {
             accentBreak="lg"
             className="mt-4 lg:mt-5"
           />
-          <p className="mt-3 text-[15px] leading-[1.55] text-ink-muted lg:hidden">
+          <p className="mt-3 text-[15px] leading-[1.55] text-ink-muted md:hidden">
             {copy.mobileBody}
           </p>
-          <p className="mt-5 text-[16.5px] leading-[1.6] text-ink-muted max-lg:hidden">
+          <p className="mt-5 text-[16.5px] leading-[1.6] text-ink-muted max-md:hidden">
             {copy.body}
           </p>
 
-          <div className="relative mt-7 overflow-hidden rounded-[22px] bg-surface p-6 max-lg:hidden">
+          <div className="relative mt-7 overflow-hidden rounded-[22px] bg-surface p-6 max-md:hidden">
             <Topo name="faq-card" className="opacity-75" />
+            <Image
+              src="/images/home/faq-contact.webp"
+              alt=""
+              width={2124}
+              height={740}
+              sizes="(min-width: 80rem) 430px, (min-width: 64rem) 300px, 100vw"
+              className="relative -mx-6 -mt-6 mb-5 h-[150px] w-[calc(100%+48px)] max-w-none rounded-t-[20px] object-cover"
+            />
             <div className="relative">
               <p className="font-display text-[17px] font-bold text-primary">
                 {copy.contact.title}
@@ -69,7 +78,7 @@ export function HomeFaq() {
             label="FAQ topics"
             variant="pills"
             syncHash={false}
-            panelClassName="mt-5 min-h-[470px] lg:min-h-[384px]"
+            panelClassName="mt-5 min-h-[470px] md:min-h-[384px]"
             tabs={copy.tabs.map((tab) => ({
               id: tab.id,
               label: tab.label,

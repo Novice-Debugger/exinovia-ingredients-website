@@ -44,7 +44,7 @@ export function LetterMenu({
   hrefFor: (letter: string) => string;
 }) {
   return (
-    <div className="contents lg:hidden" onKeyDown={closeOnEscape(onClose)}>
+    <div className="contents md:hidden" onKeyDown={closeOnEscape(onClose)}>
       <button
         type="button"
         aria-expanded={open}

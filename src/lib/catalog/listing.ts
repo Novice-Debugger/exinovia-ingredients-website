@@ -4,7 +4,7 @@
  */
 
 /** How many ingredients a page can show; the first is the default. */
-export const PAGE_SIZES = [10, 50, 100, 500] as const;
+export const PAGE_SIZES = [12, 25, 50, 100, 500] as const;
 export type PageSize = (typeof PAGE_SIZES)[number];
 export const DEFAULT_PAGE_SIZE: PageSize = PAGE_SIZES[0];
 

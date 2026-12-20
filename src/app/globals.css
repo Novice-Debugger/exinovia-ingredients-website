@@ -94,6 +94,33 @@
   background-image: linear-gradient(160deg, #1b3d69 0%, #15335a 100%);
 }
 
+/* Home hero panel behind the category cards (2026 redesign). */
+@utility bg-hero-panel {
+  background-image: linear-gradient(155deg, #204b8a 0%, #1c5f98 50%, #21a8c1 100%);
+}
+
+/* Home hero panel photos: the second and third fade in over the first in turn (24 s loop). */
+@utility animate-panel-photo {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: panel-photo 24s ease-in-out infinite;
+  }
+}
+
+@keyframes panel-photo {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  36%,
+  63% {
+    opacity: 1;
+  }
+  69%,
+  100% {
+    opacity: 0;
+  }
+}
+
 @utility bg-cyan-glow {
   background-image: radial-gradient(circle, rgb(33 168 193 / 0.45), rgb(33 168 193 / 0) 70%);
 }

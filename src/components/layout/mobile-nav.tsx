@@ -3,6 +3,7 @@
 import { brand } from "@content/brand";
 import { company } from "@content/company";
 import Form from "next/form";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
@@ -63,7 +64,7 @@ function MobileNavView({
   }, [open]);
 
   return (
-    <div className="lg:hidden">
+    <div className="md:hidden">
       <button
         type="button"
         onClick={() => setOpen(true)}
@@ -78,7 +79,7 @@ function MobileNavView({
       {/* Rendered into <body> so the sticky header cannot clip or stack above the drawer. */}
       {open &&
         createPortal(
-          <div className="fixed inset-0 z-50 lg:hidden">
+          <div className="fixed inset-0 z-50 md:hidden">
             <div
               className="absolute inset-0 animate-fade-in bg-[rgb(16_34_64/0.3)] backdrop-blur-[5px]"
               onClick={close}
@@ -183,12 +184,14 @@ function MobileNavView({
                                     onClick={close}
                                     className="flex items-center gap-3 rounded-[10px] px-1.5 py-[9px] text-sm leading-[1.3] font-medium text-ink hover:bg-frost"
                                   >
-                                    <span className="flex size-[30px] shrink-0 items-center justify-center rounded-[9px] bg-ice">
-                                      <Icon
-                                        name={segment.icon}
-                                        className="size-[17px] text-primary"
-                                      />
-                                    </span>
+                                    <Image
+                                      src={segment.image}
+                                      alt=""
+                                      width={80}
+                                      height={60}
+                                      sizes="40px"
+                                      className="h-[30px] w-10 shrink-0 rounded-md object-cover"
+                                    />
                                     {segment.label}
                                   </Link>
                                 </li>

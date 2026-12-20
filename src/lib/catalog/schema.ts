@@ -25,7 +25,7 @@ export const segmentSchema = z.strictObject({
   shortLabel: text,
   /** Completes "Allantoin is …" on ingredient pages, e.g. "a cosmetic ingredient". */
   noun: text,
-  /** Category illustration in `public/`, e.g. "/categories/vitamins.svg". */
+  /** Category illustration in `public/`, e.g. "/images/home/category-vitamins.webp". */
   image: z.string().regex(/^\/[\w/.-]+\.(svg|png|jpe?g|webp)$/, "must be a path in public/"),
   /** Text alternative for `image`. */
   imageAlt: text,

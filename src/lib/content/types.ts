@@ -17,6 +17,8 @@ export interface CompanyProfile {
   shortName: string;
   /** Approved one-line business description (directories, metadata, footer). */
   description: string;
+  /** GST registration number. Shown on About (certificate card), not in the footer. */
+  gstin?: string;
   contact: {
     /** Public email shown on the site (not where form submissions are sent; see NOTIFY_EMAIL_TO). */
     email: string;
@@ -82,6 +84,8 @@ export interface TaggedCard {
   title: string;
   body: string;
   tags: string[];
+  /** Photo at the top of the card, under `public/`. */
+  image?: string;
 }
 
 /** Section heading as the 2026 design sets it: a title and a closing phrase in Fraunces italic. */
@@ -110,9 +114,16 @@ export interface HomeContent {
     /** Heading and link above the category cards (phones and tablets). */
     categoriesTitle: string;
     viewAll: string;
+    /** Photos behind the category cards, shown in turn (crossfade). */
+    panelImages: string[];
+    /** Phones: the photo between the intro and the search field. */
+    mobileImage: { src: string; alt: string };
+    /** Phones: the "Who we help" carousel (cards from `content/audiences.ts`). */
+    whoWeHelp: { eyebrow: string; title: string; accent: string; rest: string };
   };
   why: SectionCopy & {
     link: Link;
+    image: { src: string; alt: string };
     cards: {
       icon: string;
       title: string;
@@ -127,6 +138,8 @@ export interface HomeContent {
     audienceLabel: string;
     audiences: string[];
     mobileAudiences: string;
+    /** Phones: the last tile, for industries not in the list. */
+    notListed: { title: string; link: Link };
   };
   how: SectionCopy & {
     steps: TaggedCard[];
@@ -146,10 +159,4 @@ export interface HomeContent {
 export interface FaqItem {
   question: string;
   answer: string;
-}
-
-export interface LegalPageContent {
-  title: string;
-  lastUpdated: string;
-  sections: { heading: string; paragraphs: string[] }[];
 }

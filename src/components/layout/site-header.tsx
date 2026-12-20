@@ -15,12 +15,12 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-hairline bg-canvas">
       <Container
         size="wide"
-        className="flex h-[60px] items-center justify-between lg:grid lg:h-[84px] lg:grid-cols-[1fr_auto_1fr]"
+        className="flex h-[60px] items-center justify-between md:grid md:h-[84px] md:grid-cols-[auto_1fr_auto] md:gap-3.5 md:px-[22px] lg:grid-cols-[1fr_auto_1fr] lg:gap-0"
       >
-        <Logo eager imageClassName="h-[30px] lg:h-11" className="justify-self-start" />
+        <Logo eager imageClassName="h-[30px] md:h-[34px] lg:h-11" className="justify-self-start" />
         <nav
           aria-label="Main"
-          className="hidden items-center gap-8 font-display text-[15px] font-medium lg:flex"
+          className="hidden items-center justify-center gap-[13px] font-display text-[13.5px] font-medium md:flex lg:gap-8 lg:text-[15px]"
         >
           {mainNavigation.map((item) =>
             item === "catalogue" ? (
@@ -35,10 +35,10 @@ export function SiteHeader() {
         <div className="flex items-center justify-end gap-2">
           <Link
             href={enquiryLink.href}
-            className="inline-flex h-[38px] items-center rounded-full bg-primary px-4 text-[13px] font-semibold text-white transition-colors hover:bg-primary-hover lg:h-[46px] lg:px-6 lg:text-[15px]"
+            className="inline-flex h-[38px] items-center rounded-full bg-primary px-4 text-[13px] font-semibold text-white transition-colors hover:bg-primary-hover md:h-10 md:text-[13.5px] lg:h-[46px] lg:px-6 lg:text-[15px]"
           >
-            <span className="lg:hidden">Enquire</span>
-            <span className="hidden lg:inline">Enquire now</span>
+            <span className="md:hidden">Enquire</span>
+            <span className="hidden md:inline">Enquire now</span>
             <EnquiryCount />
           </Link>
           <MobileNav segments={segments} items={mainNavigation} />

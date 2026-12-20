@@ -9,6 +9,7 @@ export const company = {
   shortName: "Exinovia",
   description:
     "Exinovia Ingredients is an ingredient partner in India for natural, functional and specialty ingredients, from 1 kg for feasible ingredients.",
+  gstin: "24HIEPS0135R1ZS",
   contact: {
     email: "contact@exinovia.com",
     phone: "+91 99984 29495",

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
@@ -23,7 +24,7 @@ import {
 import { cn, pluralize } from "@/lib/utils";
 import { CARD_MARGIN, CatalogueBand, LIST_MARGIN } from "./catalogue-band";
 import { CatalogueSearch } from "./catalogue-search";
-import { CatalogueTable } from "./catalogue-table";
+import { CatalogueCards } from "./catalogue-cards";
 import { FilterMenu } from "./filter-menu";
 import { LetterLink, LetterMenu, SortMenu } from "./list-menus";
 import { Pagination } from "./pagination";
@@ -169,6 +170,7 @@ export function CatalogueBrowser({
     <>
       <CatalogueBand
         labelledBy={headingId}
+        photo
         // Suggestions open over the filter card.
         className={cn("pb-[66px] lg:pb-[70px]", suggesting ? "z-20" : "z-[5]")}
       >
@@ -251,15 +253,15 @@ export function CatalogueBrowser({
           />
         </div>
 
-        <div className="mt-2.5 flex items-center gap-3.5 border-t border-hairline pt-2.5 max-lg:hidden">
+        <div className="mt-2.5 flex items-center gap-3.5 border-t border-hairline pt-2.5 max-md:hidden">
           <span
             aria-hidden="true"
-            className="text-[11.5px] font-bold tracking-[0.14em] text-ink-subtle"
+            className="shrink-0 self-start pt-1.5 text-[11.5px] font-bold tracking-[0.14em] whitespace-nowrap text-ink-subtle"
           >
             A–Z
           </span>
           <nav aria-label="Browse ingredients A to Z">
-            <ul className="flex gap-0.5">
+            <ul className="flex flex-wrap gap-0.5">
               {["", ...LETTERS].map((letter) => (
                 <li key={letter}>
                   <LetterLink
@@ -277,6 +279,16 @@ export function CatalogueBrowser({
       </div>
 
       <div className={cn("w-full pt-5 lg:pt-[26px]", LIST_MARGIN)}>
+        {/* Phones: the catalogue photo between the filters and the list. */}
+        <div className="relative mb-4 h-[92px] overflow-hidden rounded-[14px] md:hidden">
+          <Image
+            src="/images/catalogue/band.webp"
+            alt=""
+            fill
+            sizes="(min-width: 48rem) 1px, 100vw"
+            className="origin-[85%_54%] scale-[1.6] object-cover object-[85%_54%]"
+          />
+        </div>
         <div
           ref={listTop}
           tabIndex={-1}
@@ -329,7 +341,7 @@ export function CatalogueBrowser({
             </p>
           )}
           {result.total > PAGE_SIZES[0] && (
-            <div className="flex items-center justify-between gap-x-5 gap-y-2.5 max-lg:order-last max-lg:w-full lg:ml-auto">
+            <div className="flex items-center justify-between gap-x-5 gap-y-2.5 max-md:order-last max-md:w-full md:ml-auto">
               {added > 0 && (
                 <p className="text-[13px] font-medium text-ink-subtle max-lg:hidden">
                   {added} in your enquiry list
@@ -355,16 +367,24 @@ export function CatalogueBrowser({
         {result.total === 0 ? (
           <NoMatch query={state.q} clearHref={clearHref} onClear={removeFilter} />
         ) : (
-          <CatalogueTable rows={result.rows} labels={labels} sort={sort} />
+          <CatalogueCards rows={result.rows} labels={labels} />
         )}
 
         {result.pageCount > 1 && (
-          <Pagination
-            page={result.page}
-            pageCount={result.pageCount}
-            hrefFor={(page) => href({ page })}
-            onFollow={followToTop}
-          />
+          <div className="md:mt-5 md:flex md:items-center md:justify-center md:gap-4">
+            <div className="max-md:hidden">
+              <PageSizeSelect
+                value={state.show}
+                onChange={(show) => window.history.pushState(null, "", href({ show }))}
+              />
+            </div>
+            <Pagination
+              page={result.page}
+              pageCount={result.pageCount}
+              hrefFor={(page) => href({ page })}
+              onFollow={followToTop}
+            />
+          </div>
         )}
         <p className="mt-5 text-[12.5px] font-medium text-ink-subtle">
           All ingredients available from 1 kg for feasible ingredients. Where a detail shows “–”, we
@@ -389,7 +409,7 @@ function PageSizeSelect({
         aria-label="Ingredients per page"
         value={value}
         onChange={(event) => onChange(Number(event.target.value) as PageSize)}
-        className="h-11 cursor-pointer appearance-none rounded-xl border border-divider bg-canvas pr-8 pl-3 text-base font-semibold text-primary transition-colors hover:border-accent lg:h-9 lg:rounded-[10px] lg:text-[13.5px]"
+        className="h-11 cursor-pointer appearance-none rounded-xl border border-divider bg-canvas pr-8 pl-3 text-base font-semibold text-primary transition-colors hover:border-accent md:h-9 md:rounded-[10px] md:text-[13.5px]"
       >
         {PAGE_SIZES.map((size) => (
           <option key={size}>{size}</option>

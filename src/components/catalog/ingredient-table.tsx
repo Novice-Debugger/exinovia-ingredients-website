@@ -4,11 +4,11 @@ import { productHref } from "@/lib/catalog/links";
 import type { ListingRow } from "@/lib/catalog/listing";
 import { cn } from "@/lib/utils";
 
-const COLUMNS = "lg:grid lg:grid-cols-[1.2fr_1.7fr_0.8fr_120px] lg:gap-4";
+const COLUMNS = "md:grid md:grid-cols-[1.2fr_1.7fr_0.8fr_120px] md:gap-4";
 
 /**
- * A short list of ingredients: a table from `lg`, stacked rows on phones and tablets. The catalogue
- * has its own, fuller table (catalogue-table.tsx).
+ * A short list of ingredients: a table from `md`, stacked rows on phones. The catalogue
+ * shows cards instead.
  */
 export function IngredientTable({
   rows,
@@ -21,9 +21,9 @@ export function IngredientTable({
     <div
       role="table"
       aria-label={label}
-      className="max-lg:border-t max-lg:border-line lg:overflow-hidden lg:rounded-[14px] lg:border lg:border-line"
+      className="max-md:border-t max-md:border-line md:overflow-hidden md:rounded-[14px] md:border md:border-line"
     >
-      <div role="rowgroup" className="max-lg:sr-only">
+      <div role="rowgroup" className="max-md:sr-only">
         <div
           role="row"
           className={cn(
@@ -46,10 +46,10 @@ export function IngredientTable({
             role="row"
             className={cn(
               COLUMNS,
-              "flex items-center gap-3 border-b border-hairline py-[11px] transition-colors last:border-b-0 lg:min-h-12 lg:px-4 lg:py-1.5 lg:hover:bg-frost/60",
+              "flex items-center gap-3 border-b border-hairline py-[11px] transition-colors last:border-b-0 md:min-h-12 md:px-4 md:py-1.5 md:hover:bg-frost/60",
             )}
           >
-            <div className="min-w-0 flex-1 lg:contents">
+            <div className="min-w-0 flex-1 md:contents">
               <span role="cell" className="block leading-[1.3]">
                 <Link
                   href={productHref(row)}
@@ -62,17 +62,17 @@ export function IngredientTable({
               <span
                 role="cell"
                 className={cn(
-                  "block text-[13px] leading-[1.4] break-words text-ink-muted italic lg:text-sm",
-                  !row.inci && "max-lg:hidden",
+                  "block text-[13px] leading-[1.4] break-words text-ink-muted italic md:text-sm",
+                  !row.inci && "max-md:hidden",
                 )}
               >
                 {row.inci ?? <Missing />}
               </span>
               <span
                 role="cell"
-                className="text-[11.5px] font-medium text-ink-subtle tabular-nums lg:text-[13.5px] lg:text-ink-soft"
+                className="text-[11.5px] font-medium text-ink-subtle tabular-nums md:text-[13.5px] md:text-ink-soft"
               >
-                <span aria-hidden="true" className="lg:hidden">
+                <span aria-hidden="true" className="md:hidden">
                   CAS{" "}
                 </span>
                 {row.cas ?? <Missing />}

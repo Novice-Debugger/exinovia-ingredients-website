@@ -18,15 +18,15 @@ describe("memory enquiry store", () => {
   it("allocates sequential references and is idempotent per submission", async () => {
     const store = createMemoryStore();
     expect(await store.register(enquiry("a"), now)).toEqual({
-      reference: "EI-ENQ-2026-00001",
+      reference: "EI-ENQ-2026-10001",
       created: true,
     });
     expect(await store.register(enquiry("b"), now)).toEqual({
-      reference: "EI-ENQ-2026-00002",
+      reference: "EI-ENQ-2026-10002",
       created: true,
     });
     expect(await store.register(enquiry("a"), now)).toEqual({
-      reference: "EI-ENQ-2026-00001",
+      reference: "EI-ENQ-2026-10001",
       created: false,
     });
   });
@@ -44,7 +44,7 @@ describe("memory enquiry store", () => {
     expect((await store.list({})).map((r) => r.contact.name)).toEqual(["Ravi", "Asha"]);
     expect((await store.list({ kind: "sourcing" })).map((r) => r.contact.name)).toEqual(["Ravi"]);
     expect((await store.list({ query: "asha@" })).map((r) => r.contact.name)).toEqual(["Asha"]);
-    expect((await store.list({ query: "00002" })).map((r) => r.contact.name)).toEqual(["Ravi"]);
+    expect((await store.list({ query: "10002" })).map((r) => r.contact.name)).toEqual(["Ravi"]);
   });
 
   it("filters enquiries whose team email or customer acknowledgement failed", async () => {

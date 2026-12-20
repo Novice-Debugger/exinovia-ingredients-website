@@ -88,9 +88,9 @@ describe("submitEnquiry", () => {
   it("registers first, then notifies the team and acknowledges the customer", async () => {
     const { sent, store, deps } = setup();
     const result = await submitEnquiry("rfq", rfq(), deps);
-    expect(result).toEqual({ ok: true, reference: "EI-ENQ-2026-00001" });
+    expect(result).toEqual({ ok: true, reference: "EI-ENQ-2026-10001" });
 
-    const record = await store.get("EI-ENQ-2026-00001");
+    const record = await store.get("EI-ENQ-2026-10001");
     // The category recorded (and emailed) is the customer-facing one, not the internal group.
     expect(record!.product).toMatchObject({ slug: "shea-butter", categoryName: "Butters & Waxes" });
     expect(record).toMatchObject({
@@ -111,13 +111,13 @@ describe("submitEnquiry", () => {
     expect(team!.to).toEqual(["team@example.com"]);
     expect(team!.replyTo).toBe("asha@example.com");
     expect(team!.subject).toBe(
-      "Request a Quotation: EI-ENQ-2026-00001 · Asha Patel · Glow <b>Co</b>",
+      "Request a Quotation: EI-ENQ-2026-10001 · Asha Patel · Glow <b>Co</b>",
     );
     expect(team!.html).toContain("Glow &lt;b&gt;Co&lt;/b&gt;");
     expect(team!.html).not.toContain("<b>Co</b>");
-    expect(team!.text).toContain("https://example.com/admin/enquiries/EI-ENQ-2026-00001");
+    expect(team!.text).toContain("https://example.com/admin/enquiries/EI-ENQ-2026-10001");
     expect(ack!.to).toEqual(["asha@example.com"]);
-    expect(ack!.subject).toBe("Your requirements have been received (EI-ENQ-2026-00001)");
+    expect(ack!.subject).toBe("Your requirements have been received (EI-ENQ-2026-10001)");
     expect(ack!.text).toContain("does not confirm availability, pricing or supply");
   });
 
@@ -126,7 +126,7 @@ describe("submitEnquiry", () => {
     deps.mailer!.send = vi.fn().mockRejectedValue(new Error("SMTP down"));
     const result = await submitEnquiry("rfq", rfq(), deps);
     expect(result.ok).toBe(true);
-    const record = await store.get("EI-ENQ-2026-00001");
+    const record = await store.get("EI-ENQ-2026-10001");
     expect(record).toMatchObject({ teamNotification: "failed", customerAcknowledgement: "failed" });
     expect(record!.events.some((e) => e.note?.includes("SMTP down"))).toBe(true);
   });
@@ -134,7 +134,7 @@ describe("submitEnquiry", () => {
   it("still registers when email is not configured", async () => {
     const { store, deps } = setup({ mailer: null });
     expect((await submitEnquiry("rfq", rfq(), deps)).ok).toBe(true);
-    expect(await store.get("EI-ENQ-2026-00001")).toMatchObject({ teamNotification: "failed" });
+    expect(await store.get("EI-ENQ-2026-10001")).toMatchObject({ teamNotification: "failed" });
   });
 
   it("is idempotent: a retried submission returns the same reference without re-sending", async () => {
@@ -150,7 +150,7 @@ describe("submitEnquiry", () => {
     const { sent, store, deps } = setup();
     await submitEnquiry("rfq", rfq({ contact: { name: "Ravi", phone: "+91 98765 43210" } }), deps);
     expect(sent).toHaveLength(1);
-    expect(await store.get("EI-ENQ-2026-00001")).toMatchObject({
+    expect(await store.get("EI-ENQ-2026-10001")).toMatchObject({
       customerAcknowledgement: "skipped",
     });
   });
@@ -161,8 +161,15 @@ describe("submitEnquiry", () => {
       "requirements",
       {
         submissionId: newId(),
-        contact,
-        fields: {},
+        contact: { ...contact, phone: "+91 98765 43210" },
+        fields: {
+          need: "Trial quantity",
+          industry: "Cosmetics & personal care",
+          timeline: "Within 1 month",
+          deliveryLocation: "Ahmedabad",
+          consent:
+            "I agree to be contacted by Exinovia Ingredients about this enquiry. We never share your details.",
+        },
         lines: [
           { productSlug: "shea-butter", specification: "deodorised" },
           { name: "Bakuchiol", quantity: 50, unit: "g" },
@@ -171,7 +178,7 @@ describe("submitEnquiry", () => {
       },
       deps,
     );
-    const record = await store.get("EI-ENQ-2026-00001");
+    const record = await store.get("EI-ENQ-2026-10001");
     expect(record!.lines.map((l) => [l.name, l.listed])).toEqual([
       ["Shea Butter", true],
       ["Bakuchiol", false],

@@ -28,7 +28,7 @@ const rows = [
   row("Tea Tree Oil", { inci: "Melaleuca Alternifolia Leaf Oil", uses: ["Face creams"] }),
   row("Vitamin C Powder", { category: "vitamins", inci: "Ascorbic Acid", cas: "50-81-7" }),
 ];
-const base: ListingState = { q: "", letter: "", industry: "", use: "", page: 1, show: 10 };
+const base: ListingState = { q: "", letter: "", industry: "", use: "", page: 1, show: 12 };
 const apply = (state: Partial<ListingState>, list = rows) =>
   applyListing(list, { ...base, ...state }, { industryIds, order });
 const names = (list: ListingRow[]) => list.map((r) => r.name);

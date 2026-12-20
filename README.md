@@ -1,6 +1,6 @@
 # Exinovia Ingredients website
 
-Corporate website and ingredient portfolio for **Exinovia Ingredients**, an India-based ingredient partner for natural, functional and specialty ingredients. Customers explore ingredients across six portfolio segments and send enquiries: a direct quotation request, multiple requirements or documentation (samples are arranged as an enquiry progresses). Every enquiry is registered with a reference (e.g. `EI-ENQ-2026-00001`), emailed to the team, acknowledged to the customer and managed in a password-protected inbox. There is no online checkout.
+Corporate website and ingredient portfolio for **Exinovia Ingredients**, an India-based ingredient partner for natural, functional and specialty ingredients. Customers explore ingredients across six portfolio segments and send enquiries: a direct quotation request, multiple requirements or documentation (samples are arranged as an enquiry progresses). Every enquiry is registered with a reference (e.g. `EI-ENQ-2026-10001`), emailed to the team, acknowledged to the customer and managed in a password-protected inbox. There is no online checkout.
 
 Two founder documents govern the site:
 
@@ -125,7 +125,7 @@ The schema (`src/lib/catalog/schema.ts`) also supports `aka` (synonyms), `option
 ## How an enquiry flows
 
 1. The customer submits one of the enquiry families from `src/config/enquiries.ts` (Submit Your Requirements, Contact; the sample and sourcing families are kept for existing records but no page links to it). The browser validates with the same schema as the server.
-2. `POST /api/enquiries/<kind>` → `submitEnquiry` (`src/lib/enquiry/service.ts`) validates, links ingredients to the catalogue, applies a per-visitor rate limit and **registers the enquiry first** (`EI-ENQ-YYYY-NNNNN`).
+2. `POST /api/enquiries/<kind>` → `submitEnquiry` (`src/lib/enquiry/service.ts`) validates, links ingredients to the catalogue, applies a per-visitor rate limit and **registers the enquiry first** (`EI-ENQ-YYYY-1NNNN`).
 3. Only then are the team notification and the customer acknowledgement sent. If an email fails, the enquiry stays registered and the failure is recorded (visible in the inbox).
 4. Each form attempt carries a submission id, so a retry after a network drop never creates a duplicate.
 5. The team works enquiries at `/admin/enquiries`: status lifecycle, internal notes, history and CSV export.
