@@ -23,7 +23,7 @@ import { Icon } from "@/components/ui/icon";
 import { Topo } from "@/components/ui/topo";
 import { enquiryKinds, HONEYPOT_FIELD } from "@/config/enquiries";
 import { CATALOGUE_PATH } from "@/lib/catalog/links";
-import { enquiryListStore } from "@/lib/enquiry/list-store";
+import { enquiryListStore, type EnquiryListItem } from "@/lib/enquiry/list-store";
 import { buildEnquirySchema, type LineInput } from "@/lib/enquiry/schema";
 import { issuesToFieldErrors, type FieldErrors } from "@/lib/forms/fields";
 import { cn, telLink } from "@/lib/utils";
@@ -157,15 +157,16 @@ function QuoteForm({
     spec: "",
   });
 
-  // Read once: later changes to the list must not overwrite what the customer is typing.
+  const fromSaved = (saved: EnquiryListItem): Line => {
+    const item = bySlug.get(saved.slug);
+    return item
+      ? fromCatalogue(item, saved.quantity)
+      : { key: lineKey(), name: saved.name, quantity: String(saved.quantity ?? 1), spec: "" };
+  };
+
   const [lines, setLines] = useState<Line[]>(() => {
     if (!fromList) return [];
-    const initial = enquiryListStore.getSnapshot().map((saved) => {
-      const item = bySlug.get(saved.slug);
-      return item
-        ? fromCatalogue(item, saved.quantity)
-        : { key: lineKey(), name: saved.name, quantity: String(saved.quantity ?? 1), spec: "" };
-    });
+    const initial = enquiryListStore.getSnapshot().map(fromSaved);
     const params = new URLSearchParams(window.location.search);
     const asked = bySlug.get(params.get("ingredient") ?? "");
     const query = params.get("q")?.trim();
@@ -179,6 +180,36 @@ function QuoteForm({
     }
     return initial;
   });
+
+  // Next.js keeps this page's state when the customer leaves it, so ingredients added, removed or
+  // re-quantified elsewhere (catalogue, ingredient pages, another tab) are merged in on return.
+  // Only what changed in the list is applied: typed specifications and other lines are kept.
+  const [seenList, setSeenList] = useState(list);
+  if (fromList && list !== seenList) {
+    setSeenList(list);
+    const before = new Map(seenList.map((item) => [item.slug, item]));
+    const now = new Map(list.map((item) => [item.slug, item]));
+    setLines((previous) => {
+      const kept = previous
+        .filter((line) => !line.slug || !before.has(line.slug) || now.has(line.slug))
+        .map((line) => {
+          const saved = line.slug ? now.get(line.slug) : undefined;
+          return saved?.quantity !== undefined &&
+            saved.quantity !== before.get(saved.slug)?.quantity &&
+            Number(line.quantity) !== saved.quantity
+            ? { ...line, quantity: String(saved.quantity) }
+            : line;
+        });
+      const present = new Set(kept.map((line) => line.slug));
+      const added = list.filter((item) => !present.has(item.slug)).map(fromSaved);
+      return added.length > 0 ||
+        kept.some((line, index) => line !== previous[index]) ||
+        kept.length !== previous.length
+        ? [...kept, ...added]
+        : previous;
+    });
+  }
+
   const [adding, setAdding] = useState("");
   const [contact, setContact] = useState({
     name: "",
