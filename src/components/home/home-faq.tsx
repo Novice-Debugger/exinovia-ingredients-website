@@ -1,76 +1,40 @@
 import { company } from "@content/company";
 import { homeContent } from "@content/pages/home";
-import Image from "next/image";
-import { Container } from "@/components/ui/container";
+import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
-import { SectionEyebrow, SectionTitle } from "@/components/ui/section-heading";
+import { SectionEyebrow } from "@/components/ui/section-heading";
 import { Tabs } from "@/components/ui/tabs";
-import { Topo } from "@/components/ui/topo";
 import type { FaqItem } from "@/lib/content/types";
 import { telLink } from "@/lib/utils";
+import { BandTitle, PhotoBand } from "./photo-band";
 
 const copy = homeContent.faq;
 
-/** Home FAQ: three topics as tabs, each a list of expandable answers (the first one open). */
+/**
+ * Home FAQ: three topics as tabs, each a ruled list of expandable answers (the first one open), and
+ * a link to the full FAQ page. The team's phone and email sit under the heading on desktops and in a
+ * pale box after the answers on phones and tablets.
+ */
 export function HomeFaq() {
   return (
-    <section aria-labelledby="faq-title" className="pt-12 lg:pt-24">
-      <Container
-        size="wide"
-        className="lg:grid lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start lg:gap-10 xl:grid-cols-[430px_minmax(0,1fr)] xl:gap-[72px]"
-      >
-        <div className="lg:sticky lg:top-[124px]">
-          <SectionEyebrow>
-            <span className="md:hidden">{copy.mobileEyebrow}</span>
-            <span className="max-md:hidden">{copy.eyebrow}</span>
-          </SectionEyebrow>
-          <SectionTitle
+    <PhotoBand
+      labelledBy="faq-title"
+      image={copy.image}
+      tone="surface"
+      className="py-16 md:py-[88px] lg:py-[110px]"
+      cardClassName="lg:pb-10"
+    >
+      <div className="lg:grid lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)] lg:items-start lg:gap-12 xl:grid-cols-[340px_minmax(0,1fr)] xl:gap-16">
+        <div>
+          <SectionEyebrow>{copy.eyebrow}</SectionEyebrow>
+          <BandTitle
             id="faq-title"
             title={copy.title}
             accent={copy.accent}
-            accentBreak="lg"
-            className="mt-4 lg:mt-5"
+            breakOnDesktop
+            className="mt-3.5 lg:mt-4"
           />
-          <p className="mt-3 text-[15px] leading-[1.55] text-ink-muted md:hidden">
-            {copy.mobileBody}
-          </p>
-          <p className="mt-5 text-[16.5px] leading-[1.6] text-ink-muted max-md:hidden">
-            {copy.body}
-          </p>
-
-          <div className="relative mt-7 overflow-hidden rounded-[22px] bg-surface p-6 max-md:hidden">
-            <Topo name="faq-card" className="opacity-75" />
-            <Image
-              src="/images/home/faq-contact.webp"
-              alt=""
-              width={2124}
-              height={740}
-              sizes="(min-width: 80rem) 430px, (min-width: 64rem) 300px, 100vw"
-              className="relative -mx-6 -mt-6 mb-5 h-[150px] w-[calc(100%+48px)] max-w-none rounded-t-[20px] object-cover"
-            />
-            <div className="relative">
-              <p className="font-display text-[17px] font-bold text-primary">
-                {copy.contact.title}
-              </p>
-              <p className="mt-1 text-[14.5px] text-ink-subtle">{copy.contact.body}</p>
-              <div className="mt-4 flex flex-col items-start gap-2.5 text-[15px] font-semibold text-primary">
-                <a
-                  href={telLink(company.contact.phone)}
-                  className="inline-flex items-center gap-2.5 hover:text-teal"
-                >
-                  <Icon name="phone" strokeWidth={1.75} className="size-[18px] text-teal" />
-                  {company.contact.phone}
-                </a>
-                <a
-                  href={`mailto:${company.contact.email}`}
-                  className="inline-flex items-center gap-2.5 hover:text-teal"
-                >
-                  <Icon name="mail" strokeWidth={1.75} className="size-[18px] text-teal" />
-                  {company.contact.email}
-                </a>
-              </div>
-            </div>
-          </div>
+          <Contact className="mt-[22px] max-lg:hidden" />
         </div>
 
         <div className="mt-5 lg:mt-0">
@@ -78,7 +42,7 @@ export function HomeFaq() {
             label="FAQ topics"
             variant="pills"
             syncHash={false}
-            panelClassName="mt-5 min-h-[470px] md:min-h-[384px]"
+            panelClassName="mt-4 lg:mt-5"
             tabs={copy.tabs.map((tab) => ({
               id: tab.id,
               label: tab.label,
@@ -87,31 +51,62 @@ export function HomeFaq() {
               content: <FaqList items={tab.items} />,
             }))}
           />
+          <p className="mt-4 lg:mt-[22px]">
+            <Link
+              href={copy.seeAll.href}
+              className="text-[15px] font-semibold text-teal-text hover:underline md:text-base lg:text-[15.5px]"
+            >
+              {copy.seeAll.label} <span aria-hidden="true">→</span>
+            </Link>
+          </p>
+          <Contact className="mt-[22px] rounded-2xl bg-frost px-[18px] py-4 lg:hidden" />
         </div>
-      </Container>
-    </section>
+      </div>
+    </PhotoBand>
+  );
+}
+
+function Contact({ className }: { className?: string }) {
+  return (
+    <div className={className}>
+      <p className="text-[14.5px] font-semibold text-ink md:text-[15.5px] lg:text-[15px]">
+        {copy.contact}
+      </p>
+      <p className="mt-2 flex flex-wrap gap-x-[22px] gap-y-1.5 text-[14.5px] font-semibold text-ink-muted md:text-[15.5px] lg:mt-2.5 lg:flex-col lg:text-[15px]">
+        <a
+          href={telLink(company.contact.phone)}
+          className="inline-flex items-center gap-2 hover:text-primary"
+        >
+          <Icon name="phone" strokeWidth={1.75} className="size-4 text-teal" />
+          {company.contact.phone}
+        </a>
+        <a
+          href={`mailto:${company.contact.email}`}
+          className="inline-flex items-center gap-2 hover:text-primary"
+        >
+          <Icon name="mail" strokeWidth={1.75} className="size-4 text-teal" />
+          {company.contact.email}
+        </a>
+      </p>
+    </div>
   );
 }
 
 function FaqList({ items }: { items: FaqItem[] }) {
   return (
-    <div className="flex flex-col gap-2.5">
+    <div className="border-t border-line">
       {items.map((item, index) => (
-        <details
-          key={item.question}
-          open={index === 0}
-          className="group rounded-[18px] border border-line bg-canvas shadow-[0_14px_30px_-28px_rgb(32_75_138/0.6)] open:border-cyan-edge"
-        >
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-[18px] py-[18px] lg:px-[22px] lg:py-5 [&::-webkit-details-marker]:hidden">
-            <h3 className="font-display text-base leading-[1.35] font-bold text-wrap text-primary transition-colors group-hover:text-teal lg:text-[16.5px]">
+        <details key={item.question} open={index === 0} className="group border-b border-line">
+          <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-4 md:py-5 lg:items-center lg:gap-6 lg:py-6 [&::-webkit-details-marker]:hidden">
+            <h3 className="font-display text-base leading-[1.4] font-semibold text-wrap text-ink transition-colors group-hover:text-primary md:text-[17px] lg:text-lg">
               {item.question}
             </h3>
-            <span aria-hidden="true" className="relative size-[30px] shrink-0 rounded-full bg-ice">
-              <span className="absolute inset-x-[9px] top-[14px] h-0.5 rounded-full bg-teal" />
-              <span className="absolute inset-y-[9px] left-[14px] w-0.5 rounded-full bg-teal transition-transform duration-200 group-open:scale-y-0" />
+            <span aria-hidden="true" className="relative mt-1 size-4 shrink-0 lg:mt-0">
+              <span className="absolute inset-x-0 top-[7px] h-[1.5px] rounded-full bg-teal" />
+              <span className="absolute inset-y-0 left-[7px] w-[1.5px] rounded-full bg-teal transition-transform duration-200 group-open:scale-y-0" />
             </span>
           </summary>
-          <p className="px-[18px] pb-[18px] text-sm leading-[1.6] text-ink-muted lg:px-[22px] lg:pb-5">
+          <p className="-mt-1 pb-[18px] text-[14.5px] leading-[1.6] text-ink-muted md:pb-[22px] md:text-[15.5px] lg:-mt-1.5 lg:pr-[60px] lg:pb-[26px] lg:text-base lg:leading-[1.65]">
             {item.answer}
           </p>
         </details>

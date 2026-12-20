@@ -21,10 +21,10 @@ const styles = {
     active: "bg-canvas text-primary shadow-sm",
     idle: "text-ink-muted hover:text-ink",
   },
-  // The 2026 design: an equal-width track on phones, a pill bar with counts from md.
+  // The 2026 design: an equal-width track that fills its column, as a pill bar with counts from md.
   pills: {
-    list: "flex w-full gap-1 rounded-[14px] bg-haze p-1 md:inline-flex md:w-auto md:gap-1.5 md:rounded-full md:border md:border-line md:bg-surface md:p-[5px]",
-    tab: "flex h-[42px] flex-1 items-center justify-center gap-2 rounded-[11px] text-sm font-semibold whitespace-nowrap transition-colors md:h-[46px] md:flex-none md:rounded-full md:px-3.5 xl:px-5 xl:text-[15px]",
+    list: "flex w-full gap-1 rounded-[14px] bg-haze p-1 md:gap-1.5 md:rounded-full md:border md:border-line md:bg-surface md:p-[5px]",
+    tab: "flex h-[42px] flex-1 items-center justify-center gap-2 rounded-[11px] text-sm font-semibold whitespace-nowrap transition-colors md:h-[46px] md:rounded-full md:px-3",
     active: "bg-primary text-white shadow-pill",
     idle: "text-primary hover:text-teal",
   },

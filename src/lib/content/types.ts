@@ -96,6 +96,16 @@ export interface SectionCopy {
   body: string;
 }
 
+/** Photo above a home section's card: file under `public/`, its pixel size and focal point. */
+export interface BandImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** CSS object-position, e.g. "50% 78%". */
+  position?: string;
+}
+
 export interface HomeContent {
   /** Browser tab title and search-engine description. */
   seo: { title: string; description: string };
@@ -121,39 +131,65 @@ export interface HomeContent {
     /** Phones: the "Who we help" carousel (cards from `content/audiences.ts`). */
     whoWeHelp: { eyebrow: string; title: string; accent: string; rest: string };
   };
+  /*
+   * Sections 2–5 follow the December 2026 homepage revision: a photo band with a white card over
+   * its lower edge. Copy the revision dropped is kept under `retired` (not shown) so it can return.
+   */
   why: SectionCopy & {
-    link: Link;
-    image: { src: string; alt: string };
-    cards: {
-      icon: string;
-      title: string;
+    image: BandImage;
+    points: { icon: string; title: string; body: string }[];
+    retired: {
       body: string;
-      /** What closes the card: the quantity scale, category icons, certifications or location. */
-      detail: "scale" | "categories" | "certifications" | "location";
-    }[];
-    scale: string[];
+      link: Link;
+      cards: { icon: string; title: string; body: string }[];
+      scale: string[];
+    };
   };
-  industries: SectionCopy & {
+  industries: {
+    eyebrow: string;
+    /** Heading in three parts: phones and tablets put `middle` with the accent on the second line. */
+    title: string;
+    middle: string;
+    accent: string;
+    body: string;
+    image: BandImage;
+    /** Display only: industries have no pages of their own. `body` and `tags` are not shown. */
     items: TaggedCard[];
-    audienceLabel: string;
-    audiences: string[];
-    mobileAudiences: string;
-    /** Phones: the last tile, for industries not in the list. */
-    notListed: { title: string; link: Link };
+    note: string;
+    retired: {
+      body: string;
+      audienceLabel: string;
+      audiences: string[];
+      notListed: { title: string; link: Link };
+    };
   };
   how: SectionCopy & {
-    steps: TaggedCard[];
-    ready: { title: string; body: string };
-    search: Link;
-    mobileSearchLabel: string;
+    image: BandImage;
+    steps: { title: string; body: string }[];
+    retired: {
+      steps: TaggedCard[];
+      ready: { title: string; body: string };
+      search: Link;
+    };
   };
-  faq: SectionCopy & {
-    mobileEyebrow: string;
-    mobileBody: string;
-    contact: { title: string; body: string };
+  faq: {
+    eyebrow: string;
+    title: string;
+    accent: string;
+    image: BandImage;
+    contact: string;
+    seeAll: Link;
     tabs: { id: string; label: string; shortLabel: string; items: FaqItem[] }[];
+    retired: { eyebrow: string; body: string };
   };
-  cta: { title: string; accent: string; body: string; mobileBody: string; search: Link };
+  cta: {
+    title: string;
+    accent: string;
+    body: string;
+    image: BandImage;
+    search: Link;
+    retired: { body: string };
+  };
 }
 
 export interface FaqItem {
