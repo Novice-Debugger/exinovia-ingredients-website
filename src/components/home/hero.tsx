@@ -7,11 +7,9 @@ import Link from "next/link";
 import { CertBadge } from "@/components/ui/cert-badge";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
-import { brandIconPaths } from "@/components/ui/brand-icons";
 import { getCatalog, type Segment } from "@/lib/catalog";
 import { segmentHref } from "@/lib/catalog/links";
 import { cn } from "@/lib/utils";
-import { WhoWeHelp } from "./who-we-help";
 
 const copy = homeContent.hero;
 
@@ -39,29 +37,20 @@ export function HomeHero() {
     // left and the blue panel of moving category cards (--panel wide, zoomed by --t) on the right.
     // Variables: `hero-scale` in globals.css.
     <div className="relative flex flex-col hero-scale lg:h-(--hero-h)">
-      {/* Phones and tablets: contour lines behind the text, fading out towards the panel. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[430px] mask-[linear-gradient(#000_80%,transparent_96%)] md:hidden"
-      >
-        <div className="absolute inset-0 bg-[url(/patterns/hero-mobile.svg)] bg-cover bg-top-right sm:bg-[url(/patterns/hero.svg)]" />
-        <MobileMarker />
-      </div>
-
       <Container size="wide" className="relative lg:flex lg:min-h-0 lg:flex-1">
         {/*
          * The column fills the hero's height and the width up to the panel (the reserve after it
          * keeps the panel and gap clear). The spacers hold the design's gaps and shrink towards
          * their minimum on shorter screens; the first and last also take any extra height.
          */}
-        <div className="pt-6 md:pt-11 lg:flex lg:min-w-0 lg:flex-1 lg:[zoom:var(--s)] lg:flex-col lg:pt-0">
+        <div className="pt-[26px] md:pt-11 lg:flex lg:min-w-0 lg:flex-1 lg:[zoom:var(--s)] lg:flex-col lg:pt-0">
           <Spacer className="min-h-7 flex-[1_1_38px]" />
-          <h1 className="border-l-2 border-accent pl-2.5 font-sans text-[13px] leading-[1.35] font-semibold text-teal-text md:flex md:items-center md:gap-2.5 md:border-0 md:pl-0 md:text-sm md:leading-[1.2] md:tracking-[0.02em]">
-            <span aria-hidden="true" className="hidden h-0.5 w-6 shrink-0 bg-accent md:block" />
+          <h1 className="flex items-center gap-2.5 font-sans text-[13px] leading-[1.3] font-semibold text-teal-text md:text-sm md:leading-[1.2] md:tracking-[0.02em]">
+            <span aria-hidden="true" className="h-0.5 w-[22px] shrink-0 bg-accent md:w-6" />
             {copy.eyebrow}
           </h1>
           <Spacer className="min-h-5 flex-[0_1_35px]" />
-          <p className="mt-3 font-display text-[clamp(26px,8.2vw,32px)] leading-[1.1] font-bold tracking-[-0.02em] whitespace-nowrap text-primary md:mt-6 md:text-[50px] md:leading-[1.06] lg:mt-0 lg:text-[64px] lg:leading-[1.05]">
+          <p className="mt-[18px] font-display text-[clamp(28px,8.7vw,34px)] leading-[1.08] font-bold tracking-[-0.02em] whitespace-nowrap text-primary md:mt-6 md:text-[50px] md:leading-[1.06] lg:mt-0 lg:text-[64px] lg:leading-[1.05]">
             {copy.headline.map((line, index) => (
               <span key={line.accent}>
                 {index > 0 && <br />}
@@ -70,29 +59,18 @@ export function HomeHero() {
             ))}
           </p>
           <Spacer className="min-h-6 flex-[0_1_39px]" />
-          <p className="mt-4 text-[15px] leading-normal text-ink-muted md:mt-[22px] md:max-w-[560px] md:text-[17px] md:leading-[1.55] lg:mt-0 lg:max-w-[600px]">
+          <p className="mt-4 text-[15.5px] leading-[1.55] text-ink-muted md:mt-[22px] md:max-w-[560px] md:text-[17px] md:leading-[1.55] lg:mt-0 lg:max-w-[600px]">
             {copy.intro}
           </p>
           <Spacer className="min-h-7 flex-[0_1_58px]" />
 
-          {/* Phones: a photo of the ingredient categories above the search field. */}
-          <Image
-            src={copy.mobileImage.src}
-            alt={copy.mobileImage.alt}
-            width={700}
-            height={420}
-            sizes="(min-width: 48rem) 1px, 100vw"
-            preload
-            className="mt-4 aspect-[5/3] w-full rounded-[18px] object-cover md:hidden"
-          />
-
-          {/* Two search fields: the desktop one has a button and a longer placeholder. */}
+          {/* Two search fields: the tablet and desktop one is larger, with a longer placeholder. */}
           <Form
             action="/ingredients"
             role="search"
-            className="mt-5 flex h-[54px] items-center gap-2.5 rounded-[14px] border border-divider bg-canvas px-4 shadow-[0_18px_36px_-22px_rgb(12_30_60/0.45)] focus-within:border-accent md:hidden"
+            className="mt-[22px] flex h-14 items-center gap-2.5 rounded-[14px] border border-divider bg-canvas pr-1.5 pl-4 shadow-[0_18px_36px_-22px_rgb(12_30_60/0.45)] focus-within:border-accent md:hidden"
           >
-            <Icon name="search" strokeWidth={1.75} className="size-5 shrink-0 text-primary" />
+            <Icon name="search" strokeWidth={2} className="size-[18px] shrink-0 text-ink-subtle" />
             <input
               type="search"
               name="q"
@@ -101,6 +79,12 @@ export function HomeHero() {
               placeholder={copy.mobileSearchPlaceholder}
               className="min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-ink-subtle"
             />
+            <button
+              type="submit"
+              className="h-11 shrink-0 rounded-[11px] bg-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+            >
+              {copy.searchButton}
+            </button>
           </Form>
           <Form
             action="/ingredients"
@@ -125,31 +109,28 @@ export function HomeHero() {
           </Form>
           <Spacer className="min-h-7 flex-[0_1_94px]" />
 
-          <div className="mt-5 border-t border-line pt-3.5 md:mt-8 md:flex md:flex-wrap md:items-center md:justify-between md:gap-6 md:pt-[18px] lg:mt-0 lg:block">
+          <div className="mt-6 border-t border-line pt-4 md:mt-8 md:flex md:flex-wrap md:items-center md:justify-between md:gap-6 md:pt-[18px] lg:mt-0 lg:block">
             <p className="text-sm leading-[1.55] text-ink-subtle md:text-[15px]">
-              <span className="md:hidden">{copy.mobileVolumeBefore}</span>
-              <span className="max-md:hidden">{copy.volume.before}</span>{" "}
-              <b className="text-teal-text">{copy.volume.highlight}</b> {copy.volume.after}
+              {copy.volume.before} <b className="text-teal-text">{copy.volume.highlight}</b>{" "}
+              {copy.volume.after}
             </p>
-            <ul className="mt-3 flex items-center gap-2.5 md:mt-0 md:gap-7 lg:mt-6">
+            <ul className="mt-3.5 flex items-center gap-2 md:mt-0 md:gap-7 lg:mt-6">
               {company.certifications.map((cert, index) => (
                 <li
                   key={cert.name}
                   className="flex flex-1 items-center gap-2.5 sm:flex-none md:gap-7"
                 >
                   {index > 0 && (
-                    <span aria-hidden="true" className="h-[30px] w-px bg-line md:h-11" />
+                    <span aria-hidden="true" className="h-[34px] w-px bg-line md:h-11" />
                   )}
-                  <span className="flex items-center gap-[9px] md:gap-3.5">
+                  <span className="flex items-center gap-2 md:gap-3.5">
                     <CertBadge lines={cert.seal} className="size-10 md:size-[60px]" />
                     <span className="flex flex-col md:gap-0.5">
-                      <span className="font-display text-[12.5px] leading-tight font-bold text-primary md:text-[15px] md:leading-[1.2]">
-                        {cert.name}
-                        <span className="max-md:hidden"> {cert.status}</span>
+                      <span className="font-display text-[13px] leading-[1.25] font-bold text-primary md:text-[15px] md:leading-[1.2]">
+                        {cert.name} {cert.status}
                       </span>
                       <span className="text-[11.5px] leading-[1.3] font-medium text-ink-muted md:text-[13px]">
-                        <span className="md:hidden">{cert.status}</span>
-                        <span className="max-md:hidden">{cert.description}</span>
+                        {cert.description}
                       </span>
                     </span>
                   </span>
@@ -165,19 +146,19 @@ export function HomeHero() {
         />
       </Container>
 
-      {/* Phones: who we help, one kind of customer at a time. */}
-      <WhoWeHelp />
-
-      {/* Tablets: the category cards in a still grid below the text. */}
+      {/* Phones and tablets: the category cards in a still grid below the text. */}
       <section
         aria-label={copy.categoriesTitle}
-        className="relative mx-8 mt-9 hidden overflow-hidden rounded-[32px] bg-hero-panel md:block lg:hidden"
+        className="relative mt-7 overflow-hidden rounded-t-[28px] bg-hero-panel md:mx-8 md:mt-9 md:rounded-[32px] lg:hidden"
       >
         <PanelPhotos sizes="(min-width: 64rem) 1px, 100vw" />
-        <ul role="list" className="relative grid grid-cols-3 gap-4 px-7 pt-7 pb-11">
+        <ul
+          role="list"
+          className="relative grid grid-cols-2 gap-3 px-5 pt-[22px] pb-11 md:grid-cols-3 md:gap-4 md:px-7 md:pt-7"
+        >
           {segments.map((segment) => (
             <li key={segment.id}>
-              <Tile segment={segment} className="w-full" />
+              <Tile segment={segment} compact className="w-full" />
             </li>
           ))}
         </ul>
@@ -241,15 +222,20 @@ function HeroTile({ segment, place }: { segment: Segment; place: number }) {
   );
 }
 
-/** A category card: photo, name and "Explore". */
+/**
+ * A category card: photo, name and "Explore". `compact` cards (the still grid) are smaller on
+ * phones and match the panel cards from `md`.
+ */
 function Tile({
   segment,
   eager = false,
+  compact = false,
   className,
   style,
 }: {
   segment: Segment;
   eager?: boolean;
+  compact?: boolean;
   className?: string;
   style?: CSSProperties;
 }) {
@@ -258,7 +244,10 @@ function Tile({
       href={segmentHref(segment)}
       style={style}
       className={cn(
-        "flex h-[204px] flex-col overflow-hidden rounded-[20px] border border-line bg-canvas shadow-[0_22px_40px_-28px_rgb(32_75_138/0.5)] transition-shadow hover:shadow-[0_26px_44px_-22px_rgb(32_75_138/0.6)] focus-visible:outline-white",
+        "flex flex-col overflow-hidden border border-line bg-canvas transition-shadow focus-visible:outline-white",
+        compact
+          ? "rounded-2xl shadow-[0_18px_32px_-24px_rgb(12_30_60/0.55)] md:h-[204px] md:rounded-[20px] md:shadow-[0_22px_40px_-28px_rgb(32_75_138/0.5)]"
+          : "h-[204px] rounded-[20px] shadow-[0_22px_40px_-28px_rgb(32_75_138/0.5)] hover:shadow-[0_26px_44px_-22px_rgb(32_75_138/0.6)]",
         className,
       )}
     >
@@ -267,47 +256,40 @@ function Tile({
         alt={segment.imageAlt}
         width={490}
         height={224}
-        sizes="245px"
+        sizes={compact ? "(min-width: 48rem) 30vw, 50vw" : "245px"}
         loading={eager ? "eager" : undefined}
-        className="h-28 w-full object-cover"
+        className={cn("w-full object-cover", compact ? "h-[74px] md:h-28" : "h-28")}
       />
-      <span className="flex flex-col gap-1.5 px-[18px] py-3.5">
+      <span
+        className={cn(
+          "flex flex-col",
+          compact
+            ? "gap-[3px] px-3 pt-2.5 pb-3 md:gap-1.5 md:px-[18px] md:py-3.5"
+            : "gap-1.5 px-[18px] py-3.5",
+        )}
+      >
         {/* The card text stays readable when a short screen shrinks the cards. */}
-        <span className="font-display text-[max(17px,13px/var(--t,1))] leading-[1.4] font-bold text-primary">
+        <span
+          className={cn(
+            "font-display font-bold text-primary",
+            compact
+              ? "text-[14.5px] leading-[1.2] md:text-[17px] md:leading-[1.4]"
+              : "text-[max(17px,13px/var(--t,1))] leading-[1.4]",
+          )}
+        >
           {segment.shortLabel}
         </span>
-        <span className="inline-flex items-center gap-1.5 text-[max(13px,11px/var(--t,1))] leading-[1.4] font-semibold text-teal-text">
+        <span
+          className={cn(
+            "inline-flex items-center gap-1.5 font-semibold text-teal-text",
+            compact
+              ? "text-xs md:text-[13px] md:leading-[1.4]"
+              : "text-[max(13px,11px/var(--t,1))] leading-[1.4]",
+          )}
+        >
           {copy.tileAction} <Icon name="arrow-right" strokeWidth={1.75} className="size-[13px]" />
         </span>
       </span>
     </Link>
-  );
-}
-
-/** Phones and tablets: a single marker beside the headline's last line. */
-function MobileMarker() {
-  return (
-    <svg
-      viewBox="330 60 60 160"
-      fill="none"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="absolute top-[60px] right-0 h-40 w-[60px]"
-    >
-      <path
-        d="M354 118C354 90 374 80 394 70M354 162C354 190 378 196 394 204"
-        stroke="#9fc3e2"
-        strokeDasharray="3 5"
-        strokeWidth="1.1"
-      />
-      <circle cx="354" cy="140" r="22" fill="#fff" fillOpacity=".9" stroke="#bfe3ec" />
-      <circle cx="354" cy="140" r="16" className="fill-ice" />
-      <path
-        d={brandIconPaths["cosmetic-items"]}
-        transform="translate(345.5 131.5) scale(.7083)"
-        strokeWidth="2.03"
-        className="stroke-teal"
-      />
-    </svg>
   );
 }

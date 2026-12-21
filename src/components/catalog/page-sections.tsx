@@ -12,12 +12,11 @@ interface PageSection {
 }
 
 /**
- * The text sections of an ingredient page: tabs from `md` (one section at a time) and an accordion
- * on phones (first section open). Every section is in the HTML either way; `#<id>` opens one.
+ * The text sections of an ingredient page as tabs, one section at a time. Every section is in the
+ * HTML; `#<id>` opens one.
  */
 export function PageSections({ sections, aside }: { sections: PageSection[]; aside: ReactNode }) {
   const first = sections[0]?.id ?? "";
-  const [open, setOpen] = useState<Record<string, boolean>>({ [first]: true });
   const [active, setActive] = useState(first);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const ids = sections.map((section) => section.id).join(" ");
@@ -29,7 +28,6 @@ export function PageSections({ sections, aside }: { sections: PageSection[]; asi
       const id = decodeURIComponent(window.location.hash.slice(1));
       if (!known.includes(id)) return;
       setActive(id);
-      setOpen((value) => ({ ...value, [id]: true }));
     };
     sync();
     window.addEventListener("hashchange", sync);
@@ -70,7 +68,7 @@ export function PageSections({ sections, aside }: { sections: PageSection[]; asi
       <div
         role="tablist"
         aria-label="About this ingredient"
-        className="mt-6 flex gap-[30px] border-b border-line max-md:hidden lg:mt-11"
+        className="mt-3.5 flex gap-6 border-b border-line md:mt-6 md:gap-[30px] lg:mt-11"
       >
         {sections.map(({ id, tab }, index) => {
           const selected = id === active;
@@ -89,7 +87,7 @@ export function PageSections({ sections, aside }: { sections: PageSection[]; asi
               onClick={() => setActive(id)}
               onKeyDown={(event) => onKeyDown(event, index)}
               className={cn(
-                "-mb-px cursor-pointer border-b-2 pb-3.5 text-[15px] transition-colors hover:text-teal-text",
+                "-mb-px cursor-pointer border-b-2 pt-3.5 pb-3 text-[15px] transition-colors hover:text-teal-text md:pt-0 md:pb-3.5",
                 selected
                   ? "border-accent font-bold text-primary"
                   : "border-transparent font-medium text-ink-soft",
@@ -101,55 +99,26 @@ export function PageSections({ sections, aside }: { sections: PageSection[]; asi
         })}
       </div>
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_400px] xl:gap-14">
-        <div className="max-md:pt-2 md:pt-8 lg:pt-10">
-          {sections.map(({ id, title, content }) => {
-            const expanded = !!open[id];
-            return (
-              <section
-                key={id}
-                id={`${id}-panel`}
-                role="tabpanel"
-                aria-labelledby={id}
-                className={cn("max-md:border-b max-md:border-line", id !== active && "md:hidden")}
+        <div className="pt-[22px] md:pt-8 lg:pt-10">
+          {sections.map(({ id, title, content }) => (
+            <section
+              key={id}
+              id={`${id}-panel`}
+              role="tabpanel"
+              aria-labelledby={id}
+              hidden={id !== active}
+            >
+              <h2
+                id={id}
+                className="scroll-mt-24 text-[21px] leading-[1.2] font-bold tracking-[-0.01em] text-primary md:text-[26px]"
               >
-                <h2
-                  id={id}
-                  className="scroll-mt-24 text-lg font-bold tracking-[-0.01em] text-primary md:text-[26px] md:leading-[1.2]"
-                >
-                  <span className="max-md:hidden">{title}</span>
-                  <button
-                    type="button"
-                    aria-expanded={expanded}
-                    aria-controls={`${id}-content`}
-                    onClick={() => setOpen((value) => ({ ...value, [id]: !expanded }))}
-                    className="flex w-full items-center justify-between py-[18px] text-left md:hidden"
-                  >
-                    {title}
-                    <span
-                      aria-hidden="true"
-                      className="relative size-7 shrink-0 rounded-full bg-ice"
-                    >
-                      <span className="absolute inset-x-2 top-[13px] h-0.5 rounded-full bg-teal" />
-                      <span
-                        className={cn(
-                          "absolute inset-y-2 left-[13px] w-0.5 rounded-full bg-teal transition-transform duration-200",
-                          expanded && "scale-y-0",
-                        )}
-                      />
-                    </span>
-                  </button>
-                </h2>
-                <div
-                  id={`${id}-content`}
-                  className={cn("max-md:pb-5 md:mt-[18px]", !expanded && "max-md:hidden")}
-                >
-                  {content}
-                </div>
-              </section>
-            );
-          })}
+                {title}
+              </h2>
+              <div className="mt-3 md:mt-[18px]">{content}</div>
+            </section>
+          ))}
         </div>
-        <div className="max-md:hidden md:pt-10">{aside}</div>
+        <div className="mt-[22px] md:mt-0 md:pt-10">{aside}</div>
       </div>
     </Container>
   );

@@ -27,10 +27,8 @@ export default function ContactPage() {
       <div className="relative">
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 bottom-0 mx-0 overflow-hidden rounded-b-[28px] bg-navy-panel sm:mx-8 md:bottom-20 md:bg-[linear-gradient(180deg,#204b8a_0%,#1c5f98_52%,#21a8c1_100%)] lg:bottom-14 lg:rounded-b-[40px]"
-        >
-          <Topo name="catalogue-band" mobile="catalogue-band-mobile" className="md:hidden" />
-        </div>
+          className="absolute inset-x-0 top-0 bottom-0 mx-0 overflow-hidden rounded-b-[28px] bg-[linear-gradient(180deg,#204b8a_0%,#1c5f98_52%,#21a8c1_100%)] sm:mx-8 md:bottom-20 lg:bottom-14 lg:rounded-b-[40px]"
+        />
         <Container
           size="wide"
           className="on-navy relative pt-5 pb-7 text-white md:pb-0 lg:pt-[26px]"

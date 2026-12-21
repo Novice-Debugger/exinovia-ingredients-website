@@ -1,7 +1,6 @@
 import { company } from "@content/company";
 import { articles, type Article } from "@content/blog";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleCard } from "@/components/blog/article-card";
@@ -22,7 +21,6 @@ import { AddToEnquiry } from "@/components/enquiry/add-to-enquiry";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
-import { Topo } from "@/components/ui/topo";
 import { siteConfig } from "@/config/site";
 import { getCatalog, type Product } from "@/lib/catalog";
 import { productHref } from "@/lib/catalog/links";
@@ -78,18 +76,6 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       <ArticleBand article={article} />
-
-      {/* Phones: the article's photo under the band. */}
-      <div className="relative mx-4 mt-4 h-[200px] overflow-hidden rounded-[18px] bg-haze md:hidden">
-        <Image
-          src={article.image}
-          alt={article.imageAlt}
-          fill
-          preload
-          sizes="(min-width: 48rem) 1px, 100vw"
-          className="object-cover"
-        />
-      </div>
 
       <Container
         size="wide"
@@ -161,11 +147,8 @@ function ArticleBand({ article }: { article: Article }) {
   return (
     <section
       aria-labelledby="article-title"
-      className="on-navy relative rounded-b-[28px] bg-navy-panel px-5 pt-4 pb-6 text-white md:mx-8 md:rounded-b-[40px] md:bg-[linear-gradient(90deg,#204b8a_0%,#1c5f98_50%,#1c80a0_80%,#1f93ad_100%)] md:px-6 md:pt-6 md:pb-8 lg:px-12 lg:pt-[26px] lg:pb-10"
+      className="on-navy relative rounded-b-[28px] bg-[linear-gradient(90deg,#204b8a_0%,#1c5f98_50%,#21a8c1_100%)] px-5 pt-4 pb-6 text-white md:mx-8 md:rounded-b-[40px] md:bg-[linear-gradient(90deg,#204b8a_0%,#1c5f98_50%,#1c80a0_80%,#1f93ad_100%)] md:px-6 md:pt-6 md:pb-8 lg:px-12 lg:pt-[26px] lg:pb-10"
     >
-      <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-[inherit]">
-        <Topo name="hero-panel-mobile" className="opacity-10 md:hidden" />
-      </div>
       <div className="relative mx-auto max-w-[900px]">
         <nav
           aria-label="Breadcrumb"
@@ -301,7 +284,7 @@ function Mentioned({ products }: { products: Product[] }) {
   return (
     <section aria-labelledby="mentioned-title" className="mt-8 md:mt-11">
       <h2 id="mentioned-title" className="text-[19px] font-bold text-primary md:text-[22px]">
-        Ingredients mentioned<span className="max-md:hidden"> in this article</span>
+        Ingredients mentioned in this article
       </h2>
       <ul className="mt-1.5 md:mt-3.5 md:overflow-hidden md:rounded-2xl md:border md:border-line">
         {products.map((product) => (

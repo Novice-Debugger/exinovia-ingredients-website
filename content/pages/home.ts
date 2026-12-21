@@ -27,7 +27,7 @@ export const homeContent = {
     },
     mobileVolumeBefore: "Customised volumes from",
     searchPlaceholder: "Search by ingredient name or INCI name",
-    mobileSearchPlaceholder: "Search ingredient or INCI name",
+    mobileSearchPlaceholder: "Ingredient or INCI name",
     searchButton: "Search",
     // Category cards on the blue panel; the title and link above them show on phones and tablets.
     tileAction: "Explore",

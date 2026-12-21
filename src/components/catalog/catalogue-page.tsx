@@ -78,8 +78,6 @@ export function catalogueMetadata(searchParams: SearchParams, segment?: Segment)
   };
 }
 
-const HeadingRule = () => <span aria-hidden="true" className="h-0.5 w-[22px] bg-cyan-light" />;
-
 /** The catalogue: all ingredients, or one category's. */
 export function CataloguePage({ segment }: { segment?: Segment }) {
   const catalog = getCatalog();
@@ -100,15 +98,11 @@ export function CataloguePage({ segment }: { segment?: Segment }) {
                   : []),
               ]}
             />
-            <div className="mt-3.5 md:mt-[18px]">
-              <h1
-                id="catalogue-title"
-                className="flex items-center gap-2.5 font-sans text-[11.5px] font-bold tracking-[0.18em] text-cyan-light uppercase md:sr-only"
-              >
-                <HeadingRule />
+            <div className="mt-4 md:mt-[18px]">
+              <h1 id="catalogue-title" className="sr-only">
                 {segment ? (segment.listLabel ?? segment.label) : copy.title}
               </h1>
-              <p className="mt-2 max-w-[680px] text-[14.5px] leading-[1.55] text-white/80 md:mt-0 md:text-[15.5px] md:leading-[1.6]">
+              <p className="max-w-[680px] text-[14.5px] leading-[1.55] text-white/85 md:text-[15.5px] md:leading-[1.6] md:text-white/80">
                 {segment?.description ?? copy.description} {copy.listHint}
               </p>
             </div>

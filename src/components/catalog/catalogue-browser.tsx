@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
@@ -279,16 +278,6 @@ export function CatalogueBrowser({
       </div>
 
       <div className={cn("w-full pt-5 lg:pt-[26px]", LIST_MARGIN)}>
-        {/* Phones: the catalogue photo between the filters and the list. */}
-        <div className="relative mb-4 h-[92px] overflow-hidden rounded-[14px] md:hidden">
-          <Image
-            src="/images/catalogue/band.webp"
-            alt=""
-            fill
-            sizes="(min-width: 48rem) 1px, 100vw"
-            className="origin-[85%_54%] scale-[1.6] object-cover object-[85%_54%]"
-          />
-        </div>
         <div
           ref={listTop}
           tabIndex={-1}

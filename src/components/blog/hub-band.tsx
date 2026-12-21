@@ -2,7 +2,6 @@ import { articleCategories } from "@content/blog";
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Icon } from "@/components/ui/icon";
-import { Topo } from "@/components/ui/topo";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { BLOG_PATH, categoryIds, hubHref, type HubState } from "./articles";
@@ -15,11 +14,8 @@ export function HubBand({ state }: { state: HubState }) {
   return (
     <section
       aria-labelledby="blogs-title"
-      className="on-navy relative rounded-b-[28px] bg-navy-panel px-5 pt-4 pb-6 text-white md:mx-8 md:rounded-b-[40px] md:bg-[radial-gradient(75%_95%_at_50%_118%,rgb(33_168_193/0.95)_0%,rgb(33_168_193/0.6)_32%,rgb(33_168_193/0.2)_55%,rgb(33_168_193/0)_72%),linear-gradient(180deg,#204b8a_0%,#1f5190_55%,#1c5f98_100%)] md:px-6 md:pt-6 md:pb-9 lg:px-12 lg:pt-[26px]"
+      className="on-navy relative rounded-b-[28px] bg-[radial-gradient(120%_70%_at_50%_118%,rgb(33_168_193/0.95)_0%,rgb(33_168_193/0.6)_32%,rgb(33_168_193/0.2)_55%,rgb(33_168_193/0)_72%),linear-gradient(180deg,#204b8a_0%,#1f5190_55%,#1c5f98_100%)] px-5 pt-4 pb-6 text-white md:mx-8 md:rounded-b-[40px] md:bg-[radial-gradient(75%_95%_at_50%_118%,rgb(33_168_193/0.95)_0%,rgb(33_168_193/0.6)_32%,rgb(33_168_193/0.2)_55%,rgb(33_168_193/0)_72%),linear-gradient(180deg,#204b8a_0%,#1f5190_55%,#1c5f98_100%)] md:px-6 md:pt-6 md:pb-9 lg:px-12 lg:pt-[26px]"
     >
-      <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-[inherit]">
-        <Topo name="hero-panel-mobile" className="opacity-10 md:hidden" />
-      </div>
       <div className="relative">
         <nav
           aria-label="Breadcrumb"

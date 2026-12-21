@@ -113,12 +113,12 @@ export default async function IngredientPage({ params }: Props) {
               { label: product.name, href: productHref(product) },
             ]}
           />
-          <div className="mt-3 md:mt-5 md:flex md:items-start md:gap-7 lg:mt-[18px] lg:pr-[352px] xl:pr-[416px]">
+          <div className="mt-3.5 flex items-start gap-3.5 md:mt-5 md:gap-7 lg:mt-[18px] lg:pr-[352px] xl:pr-[416px]">
             <PouchImage
               name={product.name}
-              sizes="170px"
+              sizes="(min-width: 48rem) 170px, 104px"
               eager
-              className="h-[220px] w-[170px] shrink-0 rounded-[18px] max-md:hidden"
+              className="h-[140px] w-[104px] shrink-0 rounded-[14px] md:h-[220px] md:w-[170px] md:rounded-[18px]"
             />
             <div className="min-w-0">
               <Link
@@ -130,30 +130,28 @@ export default async function IngredientPage({ params }: Props) {
               <h1
                 id="ingredient-title"
                 className={cn(
-                  "mt-2.5 leading-[1.1] font-bold tracking-[-0.02em] text-white lg:mt-3",
+                  "mt-2 leading-[1.12] font-bold tracking-[-0.02em] text-white md:mt-2.5 md:leading-[1.1] lg:mt-3",
                   product.name.length > 32
-                    ? "text-[26px] lg:text-[34px]"
-                    : "text-[30px] lg:text-[40px]",
+                    ? "text-[23px] md:text-[26px] lg:text-[34px]"
+                    : "text-[27px] md:text-[30px] lg:text-[40px]",
                 )}
               >
                 {product.name}
               </h1>
               {identifiers.length > 0 && (
-                <p className="mt-1 font-accent text-base leading-[1.35] font-light text-cyan-light italic md:mt-1.5 md:text-[19px]">
+                <p className="mt-1.5 font-accent text-[15px] leading-[1.35] font-light text-cyan-light italic md:text-[19px]">
                   {identifiers.join(" · ")}
                 </p>
               )}
-              {/* Phones: the photo between the names and the introduction. */}
-              <PouchImage
-                name={product.name}
-                sizes="(min-width: 48rem) 1px, 100vw"
-                className="mt-4 aspect-[35/18] w-full rounded-[16px] md:hidden"
-              />
-              <p className="mt-3.5 max-w-[660px] text-sm leading-[1.55] text-white/85 md:mt-3 md:text-[15px] md:leading-[1.6]">
+              <p className="mt-3 max-w-[660px] text-[15px] leading-[1.6] text-white/85 max-md:hidden">
                 {introText(catalog, product)}
               </p>
             </div>
           </div>
+          {/* Phones: the introduction runs under the photo and the names. */}
+          <p className="mt-3 text-[14.5px] leading-[1.6] text-white/[0.88] md:hidden">
+            {introText(catalog, product)}
+          </p>
           {/* Tablets: the facts and the quotation card inside the band. */}
           <div className="mt-6 space-y-6 max-md:hidden lg:hidden">
             <FactList facts={facts} />
@@ -351,7 +349,7 @@ function Specifications({ product }: { product: Product }) {
 
 function MoreThanOne() {
   return (
-    <div className="relative overflow-hidden rounded-[22px] bg-surface p-6">
+    <div className="relative overflow-hidden rounded-[18px] bg-surface p-5 md:rounded-[22px] md:p-6">
       <Topo name="faq-card" className="opacity-70" />
       <div className="relative">
         <h2 className="text-[17px] font-bold text-primary">{copy.more.title}</h2>
@@ -377,7 +375,7 @@ function FormulatedWith({ product, related }: { product: Product; related: Produ
           id="formulated-with"
           className="text-lg font-bold tracking-[-0.01em] text-primary md:text-[26px] md:leading-[1.2]"
         >
-          Commonly formulated with<span className="max-md:sr-only"> {product.name}</span>
+          Commonly formulated with {product.name}
         </h2>
         {related.length > 0 && (
           <>

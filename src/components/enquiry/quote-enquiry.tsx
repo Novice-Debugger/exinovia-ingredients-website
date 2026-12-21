@@ -3,7 +3,6 @@
 import { company } from "@content/company";
 import { enquiryPage, nextSteps } from "@content/pages/enquiry-contact";
 import { LoaderCircle } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   useEffect,
@@ -78,11 +77,6 @@ const detailOf = (item: CatalogueEntry) =>
 
 const kgFormat = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 });
 
-/** Which part of the form (mobile step) an error belongs to. */
-const requirementKeys = ["need", "industry", "timeline", "application"].map((k) => `fields.${k}`);
-const stepOf = (key: string) =>
-  key.startsWith("lines") ? 0 : requirementKeys.includes(key) ? 1 : 2;
-
 const phoneQuery = "(width < 48rem)";
 const isPhone = () => window.matchMedia(phoneQuery).matches;
 const isWide = () => !isPhone();
@@ -95,8 +89,8 @@ function subscribeWide(onChange: () => void) {
 const subscribe = () => () => {};
 
 /**
- * The enquiry page below its header: three numbered parts beside a summary from `md`, three steps
- * on phones, and the thank-you screen once the enquiry is registered. The ingredients start from
+ * The enquiry page: its header, three numbered parts (beside the summary from `lg`, above it on
+ * phones and tablets), and the thank-you screen once the enquiry is registered. The ingredients start from
  * the customer's enquiry list (kept in the browser), plus ?ingredient=slug or ?q= from the address.
  */
 export function QuoteEnquiry({
@@ -228,8 +222,6 @@ function QuoteForm({
   });
   const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState("");
-  const [step, setStep] = useState(0);
-  const headings = useRef<(HTMLHeadingElement | null)[]>([]);
   const { status, message, fieldErrors, setFieldErrors, reference, submit } = useSubmission(
     `/api/enquiries/${kind.id}`,
   );
@@ -301,7 +293,7 @@ function QuoteForm({
 
   const total = lines.reduce((sum, line) => sum + (Number(line.quantity) || 0), 0);
 
-  // ---- Validation and steps ------------------------------------------------------------------
+  // ---- Validation ------------------------------------------------------------------------
 
   function buildPayload() {
     if (!submissionId.current) submissionId.current = newSubmissionId();
@@ -330,30 +322,9 @@ function QuoteForm({
     return check.success ? {} : issuesToFieldErrors(check.error.issues);
   }
 
-  function goTo(next: number) {
-    setStep(next);
-    window.scrollTo({ top: 0 });
-    requestAnimationFrame(() => headings.current[next]?.focus());
-  }
-
-  /** Phones: checks this step before moving on. */
-  function continueFrom(current: number) {
-    const errors = Object.fromEntries(
-      Object.entries(validate()).filter(([key]) => stepOf(key) === current),
-    );
-    setFieldErrors(errors);
-    if (Object.keys(errors).length) {
-      focusFirstInvalid(formRef.current);
-      return;
-    }
-    goTo(current + 1);
-  }
-
-  /** Shows every problem, on the step of the first one on phones, and focuses it. */
+  /** Shows every problem and focuses the first. */
   function showErrors(errors: FieldErrors) {
     setFieldErrors(errors);
-    const first = Math.min(...Object.keys(errors).map(stepOf));
-    if (isPhone() && Number.isFinite(first)) setStep(first);
     focusFirstInvalid(formRef.current);
   }
 
@@ -375,11 +346,8 @@ function QuoteForm({
   if (status === "success") return <QuoteDone reference={reference} headingRef={doneRef} />;
 
   const lineError = (index: number, name: string) => fieldErrors[`lines.${index}.${name}`];
-  const sectionClass = (index: number) =>
-    cn(
-      "md:rounded-[22px] md:border md:border-line md:bg-canvas md:p-6 md:shadow-[0_18px_36px_-32px_rgb(32_75_138/0.5)] lg:p-7",
-      step !== index && "max-md:hidden",
-    );
+  const sectionClass =
+    "rounded-[20px] border border-line bg-canvas px-4 py-5 shadow-[0_18px_36px_-30px_rgb(12_30_60/0.5)] md:rounded-[22px] md:p-6 md:shadow-[0_18px_36px_-32px_rgb(32_75_138/0.5)] lg:p-7";
   const sendButton = (
     <>
       {status === "submitting" ? (
@@ -392,7 +360,7 @@ function QuoteForm({
 
   return (
     <>
-      <div className="max-md:sr-only">{hero}</div>
+      {hero}
       <Container size="wide" className="pt-4 pb-4 md:pt-9 md:pb-6">
         <form
           ref={formRef}
@@ -408,47 +376,13 @@ function QuoteForm({
           </p>
 
           <div className="flex flex-col gap-5">
-            {/* Phones: progress through the three steps. */}
-            <div className="md:hidden">
-              <div className="flex h-6 items-center justify-between text-[13px] font-semibold text-ink-subtle">
-                {step > 0 ? (
-                  <button
-                    type="button"
-                    onClick={() => goTo(step - 1)}
-                    className="-ml-1 inline-flex min-h-6 items-center gap-1 px-1 hover:text-primary"
-                  >
-                    <span aria-hidden="true">←</span> Back
-                  </button>
-                ) : (
-                  <span />
-                )}
-                <span>Step {step + 1} of 3</span>
-              </div>
-              <div className="mt-2.5 flex gap-1.5" aria-hidden="true">
-                {[0, 1, 2].map((index) => (
-                  <span
-                    key={index}
-                    className={cn("h-1 flex-1 rounded", index <= step ? "bg-accent" : "bg-line")}
-                  />
-                ))}
-              </div>
-            </div>
-
             {/* 1 · Ingredients */}
-            <section aria-labelledby={`${id}-s1`} className={sectionClass(0)}>
+            <section aria-labelledby={`${id}-s1`} className={sectionClass}>
               <SectionHeading
                 number={1}
                 id={`${id}-s1`}
-                ref={(el) => {
-                  headings.current[0] = el;
-                }}
                 title={copy.steps.ingredients.title}
-                intro={
-                  <>
-                    <span className="max-md:hidden">{copy.steps.ingredients.intro}</span>
-                    <span className="md:hidden">{copy.steps.ingredients.introMobile}</span>
-                  </>
-                }
+                intro={copy.steps.ingredients.intro}
               />
               <datalist id={`${id}-catalogue`}>
                 {catalogue.map((item) => (
@@ -618,7 +552,7 @@ function QuoteForm({
                 <FieldError id={`${id}-add-error`} message={fieldErrors.lines} />
                 <p
                   id={`${id}-add-hint`}
-                  className="mt-2 text-[13px] font-medium text-ink-subtle max-md:sr-only"
+                  className="mt-2 text-[12.5px] font-medium text-ink-subtle md:text-[13px]"
                 >
                   {copy.steps.ingredients.addHint}
                 </p>
@@ -626,15 +560,8 @@ function QuoteForm({
             </section>
 
             {/* 2 · Requirement */}
-            <section aria-labelledby={`${id}-s2`} className={sectionClass(1)}>
-              <SectionHeading
-                number={2}
-                id={`${id}-s2`}
-                ref={(el) => {
-                  headings.current[1] = el;
-                }}
-                title={copy.steps.requirement.title}
-              />
+            <section aria-labelledby={`${id}-s2`} className={sectionClass}>
+              <SectionHeading number={2} id={`${id}-s2`} title={copy.steps.requirement.title} />
               <fieldset
                 className="mt-4 md:mt-5"
                 aria-invalid={fieldErrors["fields.need"] ? true : undefined}
@@ -707,15 +634,8 @@ function QuoteForm({
             </section>
 
             {/* 3 · Details */}
-            <section aria-labelledby={`${id}-s3`} className={sectionClass(2)}>
-              <SectionHeading
-                number={3}
-                id={`${id}-s3`}
-                ref={(el) => {
-                  headings.current[2] = el;
-                }}
-                title={copy.steps.details.title}
-              />
+            <section aria-labelledby={`${id}-s3`} className={sectionClass}>
+              <SectionHeading number={3} id={`${id}-s3`} title={copy.steps.details.title} />
               <div className="mt-4 grid gap-3.5 md:mt-5 md:grid-cols-2 md:gap-4">
                 <TextField
                   id={`${id}-name`}
@@ -775,10 +695,8 @@ function QuoteForm({
                   onChange={(event) => setField("deliveryLocation", event.target.value)}
                   error={fieldErrors["fields.deliveryLocation"]}
                 />
-                {/* Optional extras, left out of the shorter phone form. */}
                 <TextField
                   id={`${id}-gstin`}
-                  className="max-md:hidden"
                   label={field("gstin").label}
                   optional
                   placeholder={field("gstin").placeholder}
@@ -789,7 +707,7 @@ function QuoteForm({
                 />
                 <TextAreaField
                   id={`${id}-message`}
-                  className="max-md:hidden md:col-span-2"
+                  className="md:col-span-2"
                   label={field("message").label}
                   optional
                   rows={3}
@@ -812,38 +730,17 @@ function QuoteForm({
               <div className="mt-4 space-y-4 empty:hidden">
                 <SubmissionAlert status={status} message={message} fieldErrors={fieldErrors} />
               </div>
-              <div className="mt-5 flex items-center justify-between gap-4 max-md:hidden">
-                <PrivacyNote>{copy.privacyNote}</PrivacyNote>
+              <div className="mt-5 flex flex-col-reverse items-center gap-3 md:flex-row md:justify-between md:gap-4">
+                <PrivacyNote className="max-md:text-xs">{copy.privacyNote}</PrivacyNote>
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="inline-flex h-[54px] shrink-0 items-center gap-2 rounded-full bg-primary px-[30px] text-base font-bold text-white transition-colors hover:bg-primary-hover disabled:opacity-70"
+                  className="inline-flex h-[52px] w-full shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-[30px] text-[15.5px] font-bold text-white transition-colors hover:bg-primary-hover disabled:opacity-70 md:h-[54px] md:w-auto md:text-base"
                 >
                   {sendButton}
                 </button>
               </div>
             </section>
-
-            {/* Phones: one button at the end of each step. */}
-            <div className="-mx-5 mt-1 border-t border-[#e8edf4] px-5 pt-3.5 md:hidden">
-              {step < 2 ? (
-                <button
-                  type="button"
-                  onClick={() => continueFrom(step)}
-                  className="flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] bg-primary text-[15.5px] font-bold text-white hover:bg-primary-hover"
-                >
-                  Continue <Icon name="arrow-right" strokeWidth={2} className="size-4" />
-                </button>
-              ) : (
-                <button
-                  type="submit"
-                  disabled={status === "submitting"}
-                  className="flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] bg-primary text-[15.5px] font-bold text-white hover:bg-primary-hover disabled:opacity-70"
-                >
-                  {sendButton}
-                </button>
-              )}
-            </div>
           </div>
 
           <QuoteAside count={lines.length} total={total} />
@@ -856,34 +753,32 @@ function QuoteForm({
 function SectionHeading({
   number,
   id,
-  ref,
   title,
   intro,
 }: {
   number: number;
   id: string;
-  ref: (element: HTMLHeadingElement | null) => void;
   title: string;
   intro?: ReactNode;
 }) {
   return (
-    <div className="md:flex md:items-center md:gap-3">
+    <div className="flex items-start gap-3 md:items-center">
       <span
         aria-hidden="true"
-        className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary font-display text-sm font-bold text-white max-md:hidden"
+        className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-primary font-display text-[13px] font-bold text-white md:size-8 md:text-sm"
       >
         {number}
       </span>
       <div>
         <h2
           id={id}
-          ref={ref}
-          tabIndex={-1}
-          className="text-2xl leading-tight font-bold text-primary outline-none md:text-[21px]"
+          className="mt-0.5 text-[19px] leading-[1.25] font-bold text-primary md:mt-0 md:text-[21px] md:leading-tight"
         >
           {title}
         </h2>
-        {intro && <p className="mt-1.5 text-sm text-ink-subtle md:mt-0">{intro}</p>}
+        {intro && (
+          <p className="mt-[3px] text-[13.5px] text-ink-subtle md:mt-0 md:text-sm">{intro}</p>
+        )}
       </div>
     </div>
   );
@@ -912,15 +807,12 @@ function NextSteps({ className }: { className?: string }) {
   );
 }
 
-/** The summary (the enquiry list as it stands) and a phone number; not on phones. */
+/** The summary (the enquiry list as it stands) and a phone number. */
 function QuoteAside({ count, total }: { count: number; total: number }) {
   const { contact } = company;
   return (
-    <aside
-      aria-label={copy.summary.title}
-      className="flex flex-col gap-4 max-md:hidden lg:sticky lg:top-24"
-    >
-      <div className="rounded-[22px] border border-line bg-canvas p-6 shadow-[0_30px_60px_-36px_rgb(12_30_60/0.45)]">
+    <aside aria-label={copy.summary.title} className="flex flex-col gap-4 lg:sticky lg:top-24">
+      <div className="rounded-[20px] border border-line bg-canvas px-4 py-5 shadow-[0_30px_60px_-36px_rgb(12_30_60/0.45)] md:rounded-[22px] md:p-6">
         <h2 className="text-lg font-bold text-primary">{copy.summary.title}</h2>
         <dl className="mt-3.5 grid grid-cols-2 gap-2.5">
           <div className="flex flex-col-reverse rounded-[14px] bg-surface p-3.5">
@@ -978,21 +870,9 @@ function QuoteDone({
     <Container size="wide" className="pt-5 pb-4 md:pt-10 md:pb-8">
       <section
         aria-labelledby="enquiry-done"
-        className="on-navy relative mx-auto max-w-[760px] overflow-hidden rounded-[28px] bg-navy-panel px-[22px] py-8 text-center text-white md:rounded-[40px] md:bg-[linear-gradient(180deg,#204b8a_0%,#1c5f98_52%,#21a8c1_100%)] md:px-16 md:py-14"
+        className="on-navy relative mx-auto max-w-[760px] overflow-hidden rounded-[28px] bg-[linear-gradient(180deg,#204b8a_0%,#1c5f98_52%,#21a8c1_100%)] px-[22px] py-8 text-center text-white md:rounded-[40px] md:px-16 md:py-14"
       >
-        <div aria-hidden="true" className="absolute inset-0 md:hidden">
-          <Topo name="hero-panel" mobile="hero-panel-mobile" className="opacity-10" />
-          <div className="absolute -top-[140px] -right-[140px] size-[360px] rounded-full bg-cyan-glow" />
-        </div>
         <div className="relative">
-          <Image
-            src="/images/home/faq-contact.webp"
-            alt={done.imageAlt}
-            width={140}
-            height={140}
-            sizes="140px"
-            className="mx-auto mb-[22px] size-[140px] rounded-[20px] object-cover object-[57%_50%] md:hidden"
-          />
           <span
             aria-hidden="true"
             className="mx-auto flex size-[72px] items-center justify-center rounded-full bg-cyan-light shadow-[0_0_0_10px_rgb(33_168_193/0.15)] md:border md:border-white md:bg-primary"
