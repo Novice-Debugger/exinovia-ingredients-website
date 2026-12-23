@@ -27,8 +27,8 @@ export function Breadcrumbs({
     <nav
       aria-label="Breadcrumb"
       className={cn(
-        "text-[12.5px] font-medium md:text-[13px] lg:text-[13.5px]",
-        tone === "dark" ? "text-white/80" : "text-ink-subtle",
+        "text-[12.5px] font-medium md:text-[13px]",
+        tone === "dark" ? "text-white/80 lg:text-[13.5px]" : "text-[#4b5565]",
       )}
     >
       {compact && (
@@ -44,7 +44,7 @@ export function Breadcrumbs({
               {last ? (
                 <span
                   aria-current="page"
-                  className={cn("font-semibold", tone === "dark" ? "text-white" : "text-ink")}
+                  className={cn("font-semibold", tone === "dark" ? "text-white" : "text-primary")}
                 >
                   {crumb.label}
                 </span>
@@ -56,7 +56,7 @@ export function Breadcrumbs({
                   >
                     {crumb.label}
                   </Link>
-                  <span aria-hidden="true" className="mx-1.5">
+                  <span aria-hidden="true" className="mx-1">
                     /
                   </span>
                 </>

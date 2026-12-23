@@ -22,7 +22,7 @@ export function Pagination({
   compact?: boolean;
 }) {
   const step = (to: number, rel: "prev" | "next", label: string, arrow: ReactNode) => {
-    const size = compact ? "min-w-11 md:min-w-9" : "px-4 md:px-3.5";
+    const size = compact ? "min-w-11 md:min-w-8 lg:min-w-9" : "px-4 md:px-3.5";
     const content = compact ? (
       <>
         <span aria-hidden="true">{arrow}</span>
@@ -52,7 +52,7 @@ export function Pagination({
     <nav
       aria-label={compact ? "Catalogue pages, above the list" : "Catalogue pages"}
       className={cn(
-        "flex items-center gap-2 md:gap-1.5",
+        "flex items-center gap-2 md:gap-1 lg:gap-1.5",
         !compact && "mt-[18px] justify-between md:mt-0 md:justify-center",
       )}
     >

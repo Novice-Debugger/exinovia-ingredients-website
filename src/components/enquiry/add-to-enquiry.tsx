@@ -41,14 +41,21 @@ export function AddToEnquiry({
             : "border-line-strong bg-canvas text-primary hover:border-accent hover:bg-frost",
       )}
     >
-      <Icon
-        name={added ? "check" : "plus"}
-        strokeWidth={2.2}
-        className={pill || block ? "size-3" : "size-3.5"}
-      />
-      <span className={pill || block ? undefined : "max-md:hidden"}>
-        {added ? "Added" : "Enquire"}
-      </span>
+      {block && !added ? (
+        // The catalogue cards' wording, as in the design.
+        "+ Enquire"
+      ) : (
+        <>
+          <Icon
+            name={added ? "check" : "plus"}
+            strokeWidth={2.2}
+            className={pill || block ? "size-3" : "size-3.5"}
+          />
+          <span className={pill || block ? undefined : "max-md:hidden"}>
+            {added ? "Added" : "Enquire"}
+          </span>
+        </>
+      )}
     </button>
   );
 }

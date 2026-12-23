@@ -56,7 +56,7 @@ export const homeContent = {
     body: "From trial batches to regular production, with consistent quality at every step.",
     image: {
       src: "/images/home/why-exinovia.webp",
-      alt: "Ingredient pouches beside a blue fibre drum, from trial packs to bulk volumes",
+      alt: "Ingredient pouches and fibre drum in different sizes",
       width: 1586,
       height: 992,
       position: "50% 78%",
@@ -120,21 +120,21 @@ export const homeContent = {
     },
     items: [
       {
-        icon: "personal-care",
+        icon: "industry-cosmetics",
         title: "Cosmetics & personal care",
         body: "Cosmetic raw materials, actives and botanical extracts for skin care, hair care, oral care, baby care and toiletries.",
         tags: ["Skin care", "Hair care", "Toiletries"],
         image: "/images/home/industry-cosmetics.webp",
       },
       {
-        icon: "supplements",
+        icon: "industry-nutraceuticals",
         title: "Nutraceuticals & supplements",
         body: "Nutraceutical raw materials for dietary supplements, sports nutrition and wellness: capsules, tablets, powders and gummies.",
         tags: ["Vitamins", "Minerals", "Plant extracts"],
         image: "/images/home/industry-nutraceuticals.webp",
       },
       {
-        icon: "nutraceuticals",
+        icon: "industry-pharmaceuticals",
         title: "Pharmaceuticals",
         body: "Vitamins, minerals and herbal extracts for pharmaceutical, OTC and healthcare formulations.",
         tags: ["Vitamins", "Minerals", "Herbal extracts"],
@@ -162,14 +162,14 @@ export const homeContent = {
         image: "/images/home/industry-animal.webp",
       },
       {
-        icon: "home-care",
+        icon: "industry-home-care",
         title: "Home care",
         body: "Essential oils and natural ingredients for cleaners, detergents, air fresheners and home fragrance.",
         tags: ["Essential oils", "Natural actives"],
         image: "/images/home/industry-home-care.webp",
       },
       {
-        icon: "fragrance",
+        icon: "industry-aromatherapy",
         title: "Aromatherapy & fragrance",
         body: "Essential oils and aromatic ingredients for aromatherapy, perfumery, spa and wellness products.",
         tags: ["Essential oils", "Aromatics"],

@@ -34,11 +34,11 @@ export function QuoteActions({ slug, name }: { slug: string; name: string }) {
     <div>
       <label
         htmlFor={id}
-        className="mt-3.5 block text-[11.5px] font-bold tracking-[0.12em] text-ink-subtle uppercase"
+        className="mt-[18px] block text-[11.5px] font-bold tracking-[0.12em] text-ink-subtle uppercase"
       >
         Quantity
       </label>
-      <div className="mt-2 flex h-12 items-center justify-between rounded-[14px] border border-divider px-1.5 focus-within:border-accent lg:h-11">
+      <div className="mt-2 flex h-[50px] items-center justify-between rounded-[14px] border border-divider px-1.5 focus-within:border-accent">
         <button
           type="button"
           aria-label="Decrease quantity"
@@ -81,7 +81,7 @@ export function QuoteActions({ slug, name }: { slug: string; name: string }) {
         aria-pressed={!!saved}
         onClick={() => (saved ? enquiryListStore.remove(slug) : add())}
         className={cn(
-          "mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-[14px] text-[15.5px] font-bold transition-colors lg:h-[46px]",
+          "mt-4 flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] text-[15.5px] font-bold transition-colors",
           saved
             ? "border-[1.5px] border-accent bg-accent-soft text-accent-strong"
             : "bg-primary text-white hover:bg-primary-hover",
@@ -96,7 +96,7 @@ export function QuoteActions({ slug, name }: { slug: string; name: string }) {
           add();
           router.push(enquiryLink.href);
         }}
-        className="mt-2 flex h-[46px] w-full items-center justify-center rounded-[14px] border-[1.5px] border-line-strong text-[15px] font-semibold text-primary transition-colors hover:border-primary hover:bg-frost lg:h-[42px]"
+        className="mt-2.5 flex h-12 w-full items-center justify-center rounded-[14px] border-[1.5px] border-line-strong text-[15px] font-semibold text-primary transition-colors hover:border-primary hover:bg-frost"
       >
         Enquire now
       </button>

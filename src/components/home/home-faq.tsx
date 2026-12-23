@@ -101,10 +101,22 @@ function FaqList({ items }: { items: FaqItem[] }) {
             <h3 className="font-display text-base leading-[1.4] font-semibold text-wrap text-ink transition-colors group-hover:text-primary md:text-[17px] lg:text-lg">
               {item.question}
             </h3>
-            <span aria-hidden="true" className="relative mt-1 size-4 shrink-0 lg:mt-0">
-              <span className="absolute inset-x-0 top-[7px] h-[1.5px] rounded-full bg-teal" />
-              <span className="absolute inset-y-0 left-[7px] w-[1.5px] rounded-full bg-teal transition-transform duration-200 group-open:scale-y-0" />
-            </span>
+            {/* Plus, turning into a minus while the answer is open. */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              className="mt-px size-[18px] shrink-0 text-teal lg:mt-0 lg:size-5"
+            >
+              <path d="M5 12h14" />
+              <path
+                d="M12 5v14"
+                className="origin-center transition-transform duration-200 [transform-box:fill-box] group-open:scale-y-0"
+              />
+            </svg>
           </summary>
           <p className="-mt-1 pb-[18px] text-[14.5px] leading-[1.6] text-ink-muted md:pb-[22px] md:text-[15.5px] lg:-mt-1.5 lg:pr-[60px] lg:pb-[26px] lg:text-base lg:leading-[1.65]">
             {item.answer}

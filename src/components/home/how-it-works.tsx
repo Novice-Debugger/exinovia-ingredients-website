@@ -36,7 +36,7 @@ export function HowItWorks() {
           >
             <span
               aria-hidden="true"
-              className="font-accent text-2xl leading-none text-teal italic md:text-[28px] lg:text-[30px]"
+              className="font-accent text-2xl leading-none font-normal text-accent italic md:text-[28px] lg:text-[30px]"
             >
               {String(index + 1).padStart(2, "0")}
             </span>

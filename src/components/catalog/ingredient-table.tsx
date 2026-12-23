@@ -4,7 +4,7 @@ import { productHref } from "@/lib/catalog/links";
 import type { ListingRow } from "@/lib/catalog/listing";
 import { cn } from "@/lib/utils";
 
-const COLUMNS = "md:grid md:grid-cols-[1.2fr_1.7fr_0.8fr_120px] md:gap-4";
+const COLUMNS = "md:grid md:grid-cols-[1fr_1.45fr_0.9fr_120px] md:gap-3";
 
 /**
  * A short list of ingredients: a table from `md`, stacked rows on phones. The catalogue
@@ -21,7 +21,7 @@ export function IngredientTable({
     <div
       role="table"
       aria-label={label}
-      className="max-md:border-t max-md:border-line md:overflow-hidden md:rounded-[14px] md:border md:border-line"
+      className="max-md:border-t max-md:border-line md:overflow-hidden md:rounded-2xl md:border md:border-line"
     >
       <div role="rowgroup" className="max-md:sr-only">
         <div
@@ -46,7 +46,7 @@ export function IngredientTable({
             role="row"
             className={cn(
               COLUMNS,
-              "flex items-center gap-3 border-b border-hairline py-[11px] transition-colors last:border-b-0 md:min-h-12 md:px-4 md:py-1.5 md:hover:bg-frost/60",
+              "flex items-center gap-3 border-b border-hairline py-[11px] transition-colors last:border-b-0 md:min-h-[58px] md:px-4 md:py-3 md:hover:bg-frost/60",
             )}
           >
             <div className="min-w-0 flex-1 md:contents">

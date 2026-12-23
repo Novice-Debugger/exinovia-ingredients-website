@@ -9,6 +9,7 @@ import {
   articleHref,
   BLOG_PATH,
   categoryLabel,
+  categoryLabelSingular,
   formatDate,
   getArticle,
   hubHref,
@@ -147,7 +148,7 @@ function ArticleBand({ article }: { article: Article }) {
   return (
     <section
       aria-labelledby="article-title"
-      className="on-navy relative rounded-b-[28px] bg-[linear-gradient(90deg,#204b8a_0%,#1c5f98_50%,#21a8c1_100%)] px-5 pt-4 pb-6 text-white md:mx-8 md:rounded-b-[40px] md:bg-[linear-gradient(90deg,#204b8a_0%,#1c5f98_50%,#1c80a0_80%,#1f93ad_100%)] md:px-6 md:pt-6 md:pb-8 lg:px-12 lg:pt-[26px] lg:pb-10"
+      className="on-navy relative rounded-b-[28px] bg-[linear-gradient(90deg,#204b8a_0%,#1c5f98_50%,#21a8c1_100%)] px-5 pt-4 pb-6 text-white md:mx-8 md:rounded-b-[40px] md:bg-[linear-gradient(90deg,#204b8a_0%,#1c5f98_50%,#1c80a0_80%,#1f93ad_100%)] md:px-8 md:pt-[26px] md:pb-10 lg:px-12"
     >
       <div className="relative mx-auto max-w-[900px]">
         <nav
@@ -190,11 +191,11 @@ function ArticleBand({ article }: { article: Article }) {
           href={hubHref({ category: article.category })}
           className="mt-3.5 inline-block rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-bold text-accent-strong hover:bg-canvas md:mt-[22px] md:px-3 md:py-[5px] md:text-xs"
         >
-          {category}
+          {categoryLabelSingular(article.category)}
         </Link>
         <h1
           id="article-title"
-          className="mt-2.5 font-display text-[27px] leading-[1.2] font-bold tracking-[-0.02em] text-white md:mt-3.5 md:text-[34px] md:leading-[1.15] lg:text-[44px]"
+          className="mt-2.5 font-display text-[27px] leading-[1.2] font-bold tracking-[-0.02em] text-wrap text-white md:mt-3.5 md:text-[35px] md:leading-[1.15] lg:text-[44px]"
         >
           {article.title}
         </h1>
@@ -232,7 +233,7 @@ function QuickReference({ rows }: { rows: { label: string; value: string }[] }) 
         {rows.map((row) => (
           <div
             key={row.label}
-            className="grid gap-0.5 border-t border-[#ddebf2] px-[18px] py-[11px] text-[15px] font-semibold first:border-t-0 lg:grid-cols-[200px_1fr] lg:gap-4"
+            className="grid gap-0.5 border-t border-[#ddebf2] px-[18px] py-[11px] text-[15px] font-semibold first:border-t-0 md:gap-4 lg:grid-cols-[200px_1fr]"
           >
             <dt className="text-ink-subtle">{row.label}</dt>
             <dd className="text-primary">{row.value}</dd>
@@ -320,7 +321,7 @@ function Mentioned({ products }: { products: Product[] }) {
 
 function Related({ related }: { related: Article[] }) {
   return (
-    <Container size="wide" className="pt-10 md:pt-14">
+    <Container size="wide" className="pt-10 md:pt-16">
       <section aria-labelledby="related-title">
         <div className="flex items-baseline justify-between gap-4">
           <h2 id="related-title" className="text-[19px] font-bold text-primary md:text-[26px]">

@@ -51,6 +51,9 @@ export interface CatalogueEntry {
 const kind = enquiryKinds.requirements;
 const copy = enquiryPage;
 const MAX_KG = 100_000;
+/** Shorter hints for the narrow phone fields. */
+const APPLICATION_HINT_PHONE = "e.g. face serum";
+const SPEC_HINT = { wide: "Grade / specification (optional)", phone: "Grade / spec (optional)" };
 
 function optionsOf(name: string): string[] {
   const field = kind.fields.find((f) => f.name === name);
@@ -347,7 +350,7 @@ function QuoteForm({
 
   const lineError = (index: number, name: string) => fieldErrors[`lines.${index}.${name}`];
   const sectionClass =
-    "rounded-[20px] border border-line bg-canvas px-4 py-5 shadow-[0_18px_36px_-30px_rgb(12_30_60/0.5)] md:rounded-[22px] md:p-6 md:shadow-[0_18px_36px_-32px_rgb(32_75_138/0.5)] lg:p-7";
+    "rounded-[20px] border border-line bg-canvas px-4 py-5 shadow-[0_18px_36px_-30px_rgb(12_30_60/0.5)] md:rounded-[22px] md:p-7 md:shadow-[0_18px_36px_-32px_rgb(32_75_138/0.5)]";
   const sendButton = (
     <>
       {status === "submitting" ? (
@@ -361,7 +364,7 @@ function QuoteForm({
   return (
     <>
       {hero}
-      <Container size="wide" className="pt-4 pb-4 md:pt-9 md:pb-6">
+      <Container size="wide" className="pt-4 pb-4 max-sm:px-4 md:pt-9 md:pb-6">
         <form
           ref={formRef}
           id={id}
@@ -480,7 +483,7 @@ function QuoteForm({
                               onChange={(event) =>
                                 updateLine(line.key, { spec: event.target.value })
                               }
-                              placeholder="Grade / spec (optional)"
+                              placeholder={wide ? SPEC_HINT.wide : SPEC_HINT.phone}
                               aria-label={`Grade or specification of ${line.name} (optional)`}
                               className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-ink-subtle"
                             />
@@ -582,13 +585,13 @@ function QuoteForm({
                         required
                         className="peer absolute size-px opacity-0"
                       />
-                      <span className="flex h-full gap-2.5 rounded-[14px] border-[1.5px] border-divider bg-canvas p-3.5 transition-colors group-hover:border-cyan-edge peer-checked:border-accent peer-checked:bg-[#f2fafc] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-strong max-md:py-4">
+                      <span className="flex h-full gap-2.5 rounded-[14px] border-[1.5px] border-divider bg-canvas p-3.5 transition-colors group-hover:border-cyan-edge peer-checked:border-accent peer-checked:bg-[#f2fafc] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-strong">
                         <span className="mt-px size-[18px] shrink-0 rounded-full border-[1.5px] border-rail bg-canvas group-has-[:checked]:border-accent group-has-[:checked]:bg-accent group-has-[:checked]:shadow-[inset_0_0_0_3px_#fff]" />
                         <span>
-                          <span className="block font-display text-[14.5px] font-bold text-primary max-md:text-base">
+                          <span className="block font-display text-[14.5px] font-bold text-primary">
                             {option}
                           </span>
-                          <span className="text-[13px] text-ink-subtle max-md:text-sm">
+                          <span className="text-[13px] text-ink-subtle">
                             {copy.needDescriptions[option]}
                           </span>
                         </span>
@@ -624,7 +627,7 @@ function QuoteForm({
                   className="md:col-span-2"
                   label={field("application").label}
                   optional
-                  placeholder={field("application").placeholder}
+                  placeholder={wide ? field("application").placeholder : APPLICATION_HINT_PHONE}
                   maxLength={200}
                   value={fields.application}
                   onChange={(event) => setField("application", event.target.value)}
@@ -813,15 +816,17 @@ function QuoteAside({ count, total }: { count: number; total: number }) {
   return (
     <aside aria-label={copy.summary.title} className="flex flex-col gap-4 lg:sticky lg:top-24">
       <div className="rounded-[20px] border border-line bg-canvas px-4 py-5 shadow-[0_30px_60px_-36px_rgb(12_30_60/0.45)] md:rounded-[22px] md:p-6">
-        <h2 className="text-lg font-bold text-primary">{copy.summary.title}</h2>
-        <dl className="mt-3.5 grid grid-cols-2 gap-2.5">
-          <div className="flex flex-col-reverse rounded-[14px] bg-surface p-3.5">
-            <dt className="text-[13px] text-ink-subtle">{copy.summary.ingredients}</dt>
-            <dd className="font-display text-2xl font-bold text-primary tabular-nums">{count}</dd>
+        <h2 className="text-[17px] font-bold text-primary md:text-lg">{copy.summary.title}</h2>
+        <dl className="mt-3 grid grid-cols-2 gap-2 md:mt-3.5 md:gap-2.5">
+          <div className="flex flex-col-reverse rounded-xl bg-surface p-3 md:rounded-[14px] md:p-3.5">
+            <dt className="text-xs text-ink-subtle md:text-[13px]">{copy.summary.ingredients}</dt>
+            <dd className="font-display text-xl font-bold text-primary tabular-nums md:text-2xl">
+              {count}
+            </dd>
           </div>
-          <div className="flex flex-col-reverse rounded-[14px] bg-surface p-3.5">
-            <dt className="text-[13px] text-ink-subtle">{copy.summary.total}</dt>
-            <dd className="font-display text-2xl font-bold text-primary tabular-nums">
+          <div className="flex flex-col-reverse rounded-xl bg-surface p-3 md:rounded-[14px] md:p-3.5">
+            <dt className="text-xs text-ink-subtle md:text-[13px]">{copy.summary.total}</dt>
+            <dd className="font-display text-xl font-bold text-primary tabular-nums md:text-2xl">
               {kgFormat.format(total)} kg
             </dd>
           </div>
@@ -831,23 +836,24 @@ function QuoteAside({ count, total }: { count: number; total: number }) {
         </h3>
         <NextSteps className="mt-1.5" />
       </div>
-      <div className="relative overflow-hidden rounded-[22px] bg-surface p-[22px]">
-        <Topo name="faq-card" className="opacity-70" />
+      {/* Phones: a plain card, without the contour or icons. */}
+      <div className="relative overflow-hidden rounded-[20px] bg-surface px-4 py-[18px] md:rounded-[22px] md:p-[22px]">
+        <Topo name="faq-card" className="opacity-70 max-md:hidden" />
         <div className="relative">
-          <h2 className="text-base font-bold text-primary">{copy.talk.title}</h2>
-          <div className="mt-3 flex flex-col items-start gap-2.5 text-[15px] font-semibold text-primary">
+          <h2 className="text-[15px] font-bold text-primary md:text-base">{copy.talk.title}</h2>
+          <div className="mt-2 flex flex-col items-start gap-1.5 text-[14.5px] font-semibold text-primary md:mt-3 md:gap-2.5 md:text-[15px]">
             <a
               href={telLink(contact.phone)}
-              className="inline-flex items-center gap-2.5 hover:text-teal-text"
+              className="inline-flex min-h-6 items-center gap-2.5 hover:text-teal-text"
             >
-              <Icon name="phone" className="size-4 text-teal" />
+              <Icon name="phone" className="size-4 text-teal max-md:hidden" />
               {contact.phone}
             </a>
             <a
               href={`mailto:${contact.email}`}
-              className="inline-flex items-center gap-2.5 hover:text-teal-text"
+              className="inline-flex min-h-6 items-center gap-2.5 hover:text-teal-text"
             >
-              <Icon name="mail" className="size-4 text-teal" />
+              <Icon name="mail" className="size-4 text-teal max-md:hidden" />
               {contact.email}
             </a>
           </div>
@@ -870,7 +876,7 @@ function QuoteDone({
     <Container size="wide" className="pt-5 pb-4 md:pt-10 md:pb-8">
       <section
         aria-labelledby="enquiry-done"
-        className="on-navy relative mx-auto max-w-[760px] overflow-hidden rounded-[28px] bg-[linear-gradient(180deg,#204b8a_0%,#1c5f98_52%,#21a8c1_100%)] px-[22px] py-8 text-center text-white md:rounded-[40px] md:px-16 md:py-14"
+        className="on-navy relative mx-auto max-w-[888px] overflow-hidden rounded-[28px] bg-[linear-gradient(180deg,#204b8a_0%,#1c5f98_52%,#21a8c1_100%)] px-[22px] py-8 text-center text-white md:rounded-[40px] md:px-10 md:py-14 lg:px-16"
       >
         <div className="relative">
           <span
@@ -883,7 +889,7 @@ function QuoteDone({
             id="enquiry-done"
             ref={headingRef}
             tabIndex={-1}
-            className="mt-[22px] text-[28px] leading-[1.2] font-bold text-white outline-none md:text-[38px]"
+            className="mt-[22px] text-[28px] leading-[1.2] font-bold text-white outline-none md:text-[30px] lg:text-[38px]"
           >
             {done.title}
           </h1>
@@ -895,7 +901,7 @@ function QuoteDone({
             )}
             {done.copySent} {done.reply}
           </p>
-          <div className="on-white mx-auto mt-6 max-w-[460px] rounded-[18px] border border-line bg-canvas px-[18px] py-1.5 text-left">
+          <div className="on-white mx-auto mt-6 max-w-[498px] rounded-[18px] border border-line bg-canvas px-[18px] py-1.5 text-left">
             <NextSteps />
           </div>
           <div className="on-white mt-6 flex flex-col gap-2.5 md:flex-row md:justify-center">

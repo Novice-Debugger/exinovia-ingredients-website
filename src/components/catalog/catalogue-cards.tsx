@@ -4,7 +4,7 @@ import { productHref } from "@/lib/catalog/links";
 import type { ListingRow } from "@/lib/catalog/listing";
 import { PouchImage } from "./pouch-image";
 
-/** The catalogue list: photo cards, two across on phones, three on tablets and four from `lg`. */
+/** The catalogue list: photo cards, two across on phones and tablets, three from `lg`. */
 export function CatalogueCards({
   rows,
   labels,
@@ -16,15 +16,15 @@ export function CatalogueCards({
   return (
     <ul
       aria-label="Ingredients"
-      className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4 xl:gap-6"
+      className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3 lg:gap-6"
     >
       {rows.map((row) => (
         <li key={row.slug}>
           <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-[14px] border border-line bg-canvas shadow-[0_14px_28px_-24px_rgb(23_64_111/0.45)] md:rounded-[18px] md:shadow-[0_18px_36px_-30px_rgb(23_64_111/0.45)]">
             <PouchImage
               name={row.name}
-              sizes="(min-width: 64rem) 25vw, (min-width: 48rem) 33vw, 50vw"
-              className="h-[130px] md:h-[170px] lg:h-[230px]"
+              sizes="(min-width: 64rem) 30vw, (min-width: 48rem) 35vw, 50vw"
+              className="h-[130px] md:h-[168px] lg:h-[230px]"
             />
             <div className="flex flex-1 flex-col gap-1.5 px-2.5 pt-2.5 pb-3 md:gap-2 md:px-[18px] md:pt-4 md:pb-[18px]">
               <span className="line-clamp-1 max-w-full self-start rounded-full bg-[#e6f4f7] px-2 py-[3px] text-[10px] leading-[1.3] font-bold text-[#147a8d] md:px-2.5 md:py-1 md:text-[11.5px]">

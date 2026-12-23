@@ -62,14 +62,14 @@ export function SiteFooter() {
   ];
 
   const certifications = (
-    <div className="flex items-center gap-2.5 lg:gap-3.5">
+    <div className="flex items-center gap-2.5 md:gap-3.5">
       {company.certifications.map((cert, index) => (
         <div key={cert.name} className="contents">
           {index > 0 && (
-            <span aria-hidden="true" className="mx-1 h-[26px] w-px bg-divider lg:mx-0 lg:h-7" />
+            <span aria-hidden="true" className="mx-1 h-[26px] w-px bg-divider md:mx-0 md:h-7" />
           )}
-          <CertBadge lines={cert.seal} tone="white" className="size-9 lg:size-10" />
-          <span className="text-xs leading-[1.35] font-semibold text-primary lg:text-[12.5px]">
+          <CertBadge lines={cert.seal} tone="white" className="size-9 md:size-10" />
+          <span className="text-xs leading-[1.35] font-semibold text-primary md:text-[12.5px]">
             {cert.name}
             <br />
             {cert.status}
@@ -80,20 +80,27 @@ export function SiteFooter() {
   );
 
   return (
-    <div className="mt-[72px]">
-      <footer className="relative overflow-hidden rounded-t-[28px] bg-surface px-5 pt-10 sm:px-8 md:mx-6 md:rounded-t-[32px] md:px-[26px] md:pt-12 lg:mx-0 lg:rounded-t-[48px] lg:px-20 lg:pt-16">
-        <Topo name="footer" mobile="footer-mobile" className="opacity-50 lg:opacity-55" />
+    // 72 px above the footer, unless the page ends with a section that has its own bottom padding
+    // and marks it with `data-footer-flush` (the home page). Tablets use the desktop footer layout.
+    <div className="mt-[72px] [main:has([data-footer-flush])+&]:mt-0">
+      <footer className="relative overflow-hidden rounded-t-[28px] bg-surface px-5 pt-10 sm:px-8 md:mx-8 md:rounded-t-[48px] md:px-8 md:pt-16 lg:px-12">
+        <Topo
+          name="footer"
+          mobile="footer-mobile"
+          breakpoint="md"
+          className="opacity-50 md:opacity-55"
+        />
 
-        <div className="relative md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-10 lg:grid-cols-[1.35fr_0.9fr_0.8fr_1fr] lg:gap-10">
+        <div className="relative md:grid md:grid-cols-2 md:gap-7 lg:grid-cols-[1.5fr_1fr_1fr_1.15fr] lg:gap-10">
           {/* Brand */}
           <div>
-            <Logo imageClassName="h-[38px] lg:h-[46px]" />
-            <p className="mt-3.5 text-sm leading-[1.6] text-ink-muted lg:mt-[18px] lg:text-[14.5px]">
+            <Logo imageClassName="h-[38px] md:h-[46px]" />
+            <p className="mt-3.5 text-sm leading-[1.6] text-ink-muted md:mt-[18px] md:text-[14.5px]">
               Exinovia Ingredients is an ingredient partner for cosmetic raw materials, herbal
               extracts, essential oils, vitamins, minerals and nutraceutical ingredients, from 1 kg
               for feasible ingredients.
             </p>
-            <p className="mt-2.5 font-accent text-[19px] font-light text-teal-text italic lg:mt-3.5">
+            <p className="mt-2.5 font-accent text-[19px] font-light text-teal-text italic md:mt-3.5">
               {brand.tagline.text}
             </p>
 
@@ -122,7 +129,7 @@ export function SiteFooter() {
           {columns.map((column) => (
             <nav key={column.title} aria-label={column.title} className="hidden md:block">
               <h2 className={cn(headingClass, "mb-4")}>{column.title}</h2>
-              <ul className="flex flex-col gap-2.5 text-[14.5px] font-medium text-ink-soft">
+              <ul className="flex flex-col gap-2.5 text-[14.5px] leading-6 font-medium text-ink-soft">
                 {column.items.map((item) => (
                   <li key={item.label}>
                     <FooterEntry item={item} />
@@ -144,10 +151,10 @@ export function SiteFooter() {
                     className="size-[18px] text-primary transition-transform group-open:rotate-180"
                   />
                 </summary>
-                <ul className="flex flex-col gap-2.5 pb-3.5 text-sm font-medium text-ink-soft">
+                <ul className="flex flex-col pb-3.5 text-[14.5px] font-medium text-ink-soft">
                   {column.items.map((item) => (
                     <li key={item.label}>
-                      <FooterEntry item={item} />
+                      <FooterEntry item={item} className="block py-[9px]" />
                     </li>
                   ))}
                 </ul>
@@ -158,7 +165,7 @@ export function SiteFooter() {
           {/* Contact */}
           <div className="hidden md:block">
             <h2 className={cn(headingClass, "mb-4")}>Contact</h2>
-            <ul className="flex flex-col gap-3 text-[14.5px] font-semibold text-primary">
+            <ul className="flex flex-col gap-3 text-[14.5px] leading-[1.3] font-semibold text-primary">
               <li className="flex items-center gap-2.5">
                 <Icon name="phone" strokeWidth={1.75} className="size-[17px] text-teal" />
                 <a href={telLink(contact.phone)} className="hover:text-teal">

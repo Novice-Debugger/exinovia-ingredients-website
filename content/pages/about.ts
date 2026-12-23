@@ -68,19 +68,20 @@ export const aboutContent = {
     title: "What partnering with us",
     accent: "looks like.",
     body: "Four commitments that shape every enquiry, quotation and delivery.",
+    /** `icon` names a brand icon (src/components/ui/brand-icons.ts). */
     items: [
       {
-        icon: "quality",
+        icon: "quality-check",
         title: "Quality first",
         body: "Every ingredient is supplied against an agreed specification, shared with your quotation.",
       },
       {
-        icon: "volumes",
+        icon: "custom-quantity",
         title: "Volumes that fit",
         body: "Start from 1 kg for feasible ingredients and scale to regular or bulk supply.",
       },
       {
-        icon: "communication",
+        icon: "chat",
         title: "Clear communication",
         body: "A real person on every enquiry, with straight answers on availability and lead time.",
       },

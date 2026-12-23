@@ -9,7 +9,6 @@ import { enquiryLink } from "@/config/navigation";
 import { CATALOGUE_PATH } from "@/lib/catalog/links";
 import {
   applyListing,
-  LETTERS,
   listingHref,
   PAGE_SIZES,
   parseListingState,
@@ -24,9 +23,9 @@ import { cn, pluralize } from "@/lib/utils";
 import { CARD_MARGIN, CatalogueBand, LIST_MARGIN } from "./catalogue-band";
 import { CatalogueSearch } from "./catalogue-search";
 import { CatalogueCards } from "./catalogue-cards";
-import { FilterMenu } from "./filter-menu";
-import { LetterLink, LetterMenu, SortMenu } from "./list-menus";
+import { FilterSidebar } from "./filter-sidebar";
 import { Pagination } from "./pagination";
+import { PhoneMenu } from "./phone-menu";
 
 export interface CatalogueBrowserProps {
   /** Breadcrumb, title and introduction. */
@@ -40,11 +39,13 @@ export interface CatalogueBrowserProps {
   segmentId?: string;
 }
 
-type MenuName = "category" | "industry" | "use" | "letter" | "sort";
+type MenuName = "category" | "industry" | "use" | "sort";
 
 /**
- * Catalogue search, filters, A–Z and table. Every list has its own address (real links, rendered by
+ * Catalogue search, filters, A–Z and cards. Every list has its own address (real links, rendered by
  * the server); in the browser the same links update the list in place and the address with it.
+ * Tablets and larger show the filters in a column beside the list and the search in the band; phones
+ * get a filter card over the band's edge with four menus and the search.
  */
 export function CatalogueBrowser({
   heading,
@@ -80,7 +81,6 @@ export function CatalogueBrowser({
   const added = useEnquiryList().length;
 
   const [menu, setMenu] = useState<MenuName | null>(null);
-  const [suggesting, setSuggesting] = useState(false);
   const card = useRef<HTMLDivElement>(null);
   const listTop = useRef<HTMLDivElement>(null);
 
@@ -103,8 +103,8 @@ export function CatalogueBrowser({
   function onSearch(value: string) {
     const q = value.trim().slice(0, 100);
     if (q !== state.q) window.history.pushState(null, "", href({ q, letter: "" }));
-    // On phones the list starts below the filters.
-    if (q && !window.matchMedia("(min-width: 64rem)").matches) {
+    // On phones the list starts below the filter card.
+    if (q && !window.matchMedia("(min-width: 48rem)").matches) {
       (document.activeElement as HTMLElement | null)?.blur();
       listTop.current?.scrollIntoView({ block: "start" });
     }
@@ -165,54 +165,52 @@ export function CatalogueBrowser({
   const clearHref = listingHref(basePath, { show: state.show });
   const firstShown = (result.page - 1) * state.show + 1;
 
+  const sharedSearch = {
+    action: basePath,
+    rows,
+    labels,
+    applied: state.q,
+    onSearch,
+  };
+  const pageSize = (
+    <PageSizeSelect
+      value={state.show}
+      onChange={(show) => window.history.pushState(null, "", href({ show }))}
+    />
+  );
+
   return (
     <>
-      <CatalogueBand
-        labelledBy={headingId}
-        photo
-        // Suggestions open over the filter card.
-        className={cn("pb-[66px] lg:pb-[70px]", suggesting ? "z-20" : "z-[5]")}
-      >
+      <CatalogueBand labelledBy={headingId} photo shape="catalogue" className="z-[5] pb-[66px]">
         {heading}
-        <CatalogueSearch
-          action={basePath}
-          rows={rows}
-          labels={labels}
-          applied={state.q}
-          onSearch={onSearch}
-          onOpenChange={(open) => {
-            setSuggesting(open);
-            if (open) setMenu(null);
-          }}
-        />
+        <div className="max-md:hidden">
+          <CatalogueSearch {...sharedSearch} />
+        </div>
       </CatalogueBand>
 
+      {/* Phones: the filter card over the band's lower edge. */}
       <div
         ref={card}
         role="group"
         aria-label="Filter ingredients"
         className={cn(
-          "relative z-10 -mt-[46px] rounded-2xl border border-line bg-canvas p-3 shadow-float lg:-mt-10 lg:pr-3.5 lg:pl-5",
+          "relative z-10 -mt-[46px] rounded-2xl border border-line bg-canvas p-3 shadow-[0_20px_40px_-26px_rgb(23_64_111/0.45)] md:hidden",
           CARD_MARGIN,
         )}
       >
-        <div className="grid grid-cols-2 items-center gap-2 md:grid-cols-4 lg:flex lg:flex-wrap lg:gap-2.5">
-          <span className="order-1 inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] text-ink-subtle uppercase md:col-span-2 lg:mr-1 lg:text-xs">
-            <Icon name="filter" strokeWidth={2} className="size-3.5" />
-            <span className="lg:max-xl:sr-only">Filter by</span>
-          </span>
-          <FilterMenu
+        <div className="grid grid-cols-2 gap-2">
+          <PhoneMenu
             {...menuProps("category")}
-            label="Category"
+            caption="Category"
             plural="categories"
             allLabel="All ingredients"
             options={segments}
             selected={segmentId ?? ""}
             hrefFor={categoryHref}
           />
-          <FilterMenu
+          <PhoneMenu
             {...menuProps("industry")}
-            label="Industry"
+            caption="Industry"
             plural="industries"
             allLabel="All industries"
             options={industryOptions}
@@ -220,13 +218,11 @@ export function CatalogueBrowser({
             hrefFor={(industry) => href({ industry, letter: "" })}
             onFollow={follow}
           />
-          <FilterMenu
+          <PhoneMenu
             {...menuProps("use")}
-            label="Used for"
-            labelOnPhones
+            caption="Used for"
             plural="products"
             allLabel="All products"
-            allLabelOnPhones="All"
             placeholder="Search products, e.g. shampoo"
             popular={8}
             options={productTypes}
@@ -235,150 +231,153 @@ export function CatalogueBrowser({
             hrefFor={(use) => href({ use, letter: "" })}
             onFollow={follow}
           />
-          <LetterMenu
-            {...menuProps("letter")}
-            current={state.letter}
-            available={result.letters}
-            hrefFor={(letter) => href({ letter })}
-            onFollow={follow}
-          />
-          <SortMenu
+          <PhoneMenu
             {...menuProps("sort")}
-            value={sortLabel}
+            caption="Sort by"
+            plural="sort orders"
+            searchable={false}
+            active={state.sort !== undefined}
             options={sortOptions}
-            current={sort}
-            hrefFor={(id) => href({ sort: id })}
+            selected={sort}
+            selectedLabel={sortLabel}
+            hrefFor={(id) => href({ sort: id as ListingSort })}
             onFollow={follow}
           />
         </div>
-
-        <div className="mt-2.5 flex items-center gap-3.5 border-t border-hairline pt-2.5 max-md:hidden">
-          <span
-            aria-hidden="true"
-            className="shrink-0 self-start pt-1.5 text-[11.5px] font-bold tracking-[0.14em] whitespace-nowrap text-ink-subtle"
-          >
-            A–Z
-          </span>
-          <nav aria-label="Browse ingredients A to Z">
-            <ul className="flex flex-wrap gap-0.5">
-              {["", ...LETTERS].map((letter) => (
-                <li key={letter}>
-                  <LetterLink
-                    letter={letter}
-                    current={letter === state.letter}
-                    available={!letter || result.letters.has(letter)}
-                    href={href({ letter })}
-                    onFollow={follow}
-                  />
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
+        <CatalogueSearch
+          {...sharedSearch}
+          variant="card"
+          onOpenChange={(open) => {
+            if (open) setMenu(null);
+          }}
+        />
       </div>
 
-      <div className={cn("w-full pt-5 lg:pt-[26px]", LIST_MARGIN)}>
-        <div
-          ref={listTop}
-          tabIndex={-1}
-          className="mb-3.5 flex scroll-mt-20 flex-wrap items-center justify-between gap-x-4 gap-y-2.5 outline-none lg:min-h-8 lg:scroll-mt-28"
-        >
-          <div className="contents lg:flex lg:flex-wrap lg:items-center lg:gap-2.5">
-            <p aria-live="polite" className="text-sm font-medium text-ink-muted lg:text-[14.5px]">
+      <div
+        className={cn(
+          "w-full pt-5 md:grid md:grid-cols-[232px_minmax(0,1fr)] md:items-start md:gap-5 md:pt-8 lg:grid-cols-[288px_minmax(0,1fr)] lg:gap-8 lg:pt-10",
+          LIST_MARGIN,
+        )}
+      >
+        <FilterSidebar
+          className="max-md:hidden"
+          categories={segments}
+          categoryId={segmentId ?? ""}
+          categoryHref={categoryHref}
+          industries={industryOptions}
+          industryId={state.industry}
+          industryHref={(industry) => href({ industry, letter: "" })}
+          uses={productTypes}
+          useId={state.use}
+          useLabel={state.use ? productType : undefined}
+          useHref={(use) => href({ use, letter: "" })}
+          letter={state.letter}
+          letters={result.letters}
+          letterHref={(letter) => href({ letter })}
+          sortOptions={sortOptions}
+          sort={sort}
+          sortLabel={sortLabel}
+          sortHref={(id) => href({ sort: id as ListingSort })}
+          onFollow={follow}
+        />
+
+        <div className="min-w-0">
+          <div
+            ref={listTop}
+            tabIndex={-1}
+            className="mb-3.5 flex scroll-mt-20 flex-wrap items-center justify-between gap-x-4 gap-y-3 outline-none md:scroll-mt-28 md:max-lg:justify-end lg:min-h-9"
+          >
+            <p
+              aria-live="polite"
+              className="text-sm font-medium text-ink-muted md:text-[14.5px] md:max-lg:w-full"
+            >
               {result.total === 0
                 ? "No ingredients found"
                 : result.pageCount > 1
                   ? `Showing ${firstShown}–${firstShown + result.rows.length - 1} of ${pluralize(result.total, "ingredient")}`
                   : `Showing ${pluralize(result.total, "ingredient")}`}
             </p>
-            {(chips.length > 0 || segmentId) && (
-              <ul
-                aria-label="Filters in use"
-                className="flex flex-wrap items-center gap-2 max-lg:order-last max-lg:w-full lg:gap-2.5"
-              >
-                {segmentId && (
-                  <li>
-                    <Link href={categoryHref("")} className={chipClass}>
-                      <ChipText label={labels.get(segmentId)!} />
-                    </Link>
-                  </li>
+            {added > 0 && (
+              <p className="text-[12.5px] font-semibold text-teal-text md:hidden">
+                {added} in your enquiry list
+              </p>
+            )}
+            {result.total > PAGE_SIZES[0] && (
+              <div className="flex items-center justify-between gap-3 max-md:w-full lg:gap-5">
+                {added > 0 && (
+                  <p className="text-[13px] font-semibold text-teal-text max-md:hidden">
+                    {added} in your enquiry list
+                  </p>
                 )}
-                {chips.map((chip) => (
-                  <li key={chip.label}>
-                    <a href={chip.href} onClick={removeFilter} className={chipClass}>
-                      <ChipText label={chip.label} />
-                    </a>
-                  </li>
-                ))}
-                {chips.length > 0 && (
-                  <li>
-                    <a
-                      href={clearHref}
-                      onClick={removeFilter}
-                      className="py-1 text-[13px] font-semibold text-teal-text underline hover:text-primary"
-                    >
-                      Clear all
-                    </a>
-                  </li>
+                {pageSize}
+                {result.pageCount > 1 && (
+                  <Pagination
+                    compact
+                    page={result.page}
+                    pageCount={result.pageCount}
+                    hrefFor={(page) => href({ page })}
+                    onFollow={follow}
+                  />
                 )}
-              </ul>
+              </div>
             )}
           </div>
-          {added > 0 && (
-            <p className="text-[12.5px] font-semibold text-teal-text lg:hidden">
-              {added} in your enquiry list
-            </p>
+
+          {(chips.length > 0 || segmentId) && (
+            <ul
+              aria-label="Filters in use"
+              className="mb-4 flex flex-wrap items-center gap-2 lg:gap-2.5"
+            >
+              {segmentId && (
+                <li>
+                  <Link href={categoryHref("")} className={chipClass}>
+                    <ChipText label={labels.get(segmentId)!} />
+                  </Link>
+                </li>
+              )}
+              {chips.map((chip) => (
+                <li key={chip.label}>
+                  <a href={chip.href} onClick={removeFilter} className={chipClass}>
+                    <ChipText label={chip.label} />
+                  </a>
+                </li>
+              ))}
+              {chips.length > 0 && (
+                <li>
+                  <a
+                    href={clearHref}
+                    onClick={removeFilter}
+                    className="py-1 text-[13px] font-semibold text-teal-text underline hover:text-primary"
+                  >
+                    Clear all
+                  </a>
+                </li>
+              )}
+            </ul>
           )}
-          {result.total > PAGE_SIZES[0] && (
-            <div className="flex items-center justify-between gap-x-5 gap-y-2.5 max-md:order-last max-md:w-full md:ml-auto">
-              {added > 0 && (
-                <p className="text-[13px] font-medium text-ink-subtle max-lg:hidden">
-                  {added} in your enquiry list
-                </p>
-              )}
-              <PageSizeSelect
-                value={state.show}
-                onChange={(show) => window.history.pushState(null, "", href({ show }))}
+
+          {result.total === 0 ? (
+            <NoMatch query={state.q} clearHref={clearHref} onClear={removeFilter} />
+          ) : (
+            <CatalogueCards rows={result.rows} labels={labels} />
+          )}
+
+          {result.pageCount > 1 && (
+            <div className="md:mt-6 md:flex md:flex-wrap md:items-center md:justify-center md:gap-x-4 md:gap-y-3">
+              <div className="max-md:hidden">{pageSize}</div>
+              <Pagination
+                page={result.page}
+                pageCount={result.pageCount}
+                hrefFor={(page) => href({ page })}
+                onFollow={followToTop}
               />
-              {result.pageCount > 1 && (
-                <Pagination
-                  compact
-                  page={result.page}
-                  pageCount={result.pageCount}
-                  hrefFor={(page) => href({ page })}
-                  onFollow={follow}
-                />
-              )}
             </div>
           )}
+          <p className="mt-5 text-[12.5px] font-medium text-ink-subtle">
+            All ingredients available from 1 kg for feasible ingredients. Where a detail shows “–”,
+            we confirm it with your quotation.
+          </p>
         </div>
-
-        {result.total === 0 ? (
-          <NoMatch query={state.q} clearHref={clearHref} onClear={removeFilter} />
-        ) : (
-          <CatalogueCards rows={result.rows} labels={labels} />
-        )}
-
-        {result.pageCount > 1 && (
-          <div className="md:mt-5 md:flex md:items-center md:justify-center md:gap-4">
-            <div className="max-md:hidden">
-              <PageSizeSelect
-                value={state.show}
-                onChange={(show) => window.history.pushState(null, "", href({ show }))}
-              />
-            </div>
-            <Pagination
-              page={result.page}
-              pageCount={result.pageCount}
-              hrefFor={(page) => href({ page })}
-              onFollow={followToTop}
-            />
-          </div>
-        )}
-        <p className="mt-5 text-[12.5px] font-medium text-ink-subtle">
-          All ingredients available from 1 kg for feasible ingredients. Where a detail shows “–”, we
-          confirm it with your quotation.
-        </p>
       </div>
     </>
   );

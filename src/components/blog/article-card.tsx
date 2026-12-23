@@ -6,7 +6,8 @@ import { articleHref, categoryLabel } from "./articles";
 
 const cardBase =
   "group rounded-[18px] border border-line bg-canvas transition-colors hover:border-cyan-edge md:rounded-[20px]";
-const titleHover = "transition-colors group-hover:text-teal-text";
+// Titles wrap naturally (not balanced like other headings), as in the design.
+const titleStyle = "text-wrap transition-colors group-hover:text-teal-text";
 
 function Meta({ article, className }: { article: Article; className?: string }) {
   return (
@@ -61,7 +62,7 @@ export function FeaturedCard({ article }: { article: Article }) {
         <h2
           className={cn(
             "text-[19px] leading-[1.3] font-bold text-primary md:text-[26px]",
-            titleHover,
+            titleStyle,
           )}
         >
           {article.title}
@@ -108,7 +109,7 @@ export function ArticleRow({
         <Heading
           className={cn(
             "mt-1 text-[15.5px] leading-[1.35] font-bold text-primary md:text-base",
-            titleHover,
+            titleStyle,
           )}
         >
           {article.title}
@@ -151,7 +152,7 @@ export function ArticleCard({
           <Badge article={article} />
         </div>
         <div className="flex flex-1 flex-col px-5 pt-[18px] pb-5">
-          <h3 className={cn("text-[17px] leading-[1.3] font-bold text-primary", titleHover)}>
+          <h3 className={cn("text-[17px] leading-[1.3] font-bold text-primary", titleStyle)}>
             {article.title}
           </h3>
           <p className="mt-2 text-sm leading-[1.55] text-ink-muted">{article.excerpt}</p>

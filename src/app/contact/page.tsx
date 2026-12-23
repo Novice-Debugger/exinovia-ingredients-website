@@ -23,33 +23,42 @@ export default function ContactPage() {
   const { contact } = company;
   return (
     <>
-      {/* The navy band ends part-way down the three cards from `md`, behind them on phones. */}
-      <div className="relative">
+      {/*
+        The navy band holds the three cards on phones. From `md` the cards sit below the heading and
+        the band ends 110 px down them: the middle grid row is that overlap.
+      */}
+      <div className="grid grid-rows-[auto_auto] md:grid-rows-[auto_110px_auto]">
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 bottom-0 mx-0 overflow-hidden rounded-b-[28px] bg-[linear-gradient(180deg,#204b8a_0%,#1c5f98_52%,#21a8c1_100%)] sm:mx-8 md:bottom-20 lg:bottom-14 lg:rounded-b-[40px]"
+          className="col-start-1 row-start-1 row-end-3 rounded-b-[28px] bg-[linear-gradient(180deg,#204b8a_0%,#1c5f98_52%,#21a8c1_100%)] sm:mx-8 md:rounded-b-[40px]"
         />
         <Container
           size="wide"
-          className="on-navy relative pt-5 pb-7 text-white md:pb-0 lg:pt-[26px]"
+          className="on-navy relative col-start-1 row-start-1 pt-4 text-white md:-mb-[5px] md:pt-[26px] lg:mb-0 lg:pb-10"
         >
-          <div className="sm:px-6 lg:px-2">
+          <div className="md:px-8 lg:px-2">
             <Breadcrumbs tone="dark" items={[{ label: copy.breadcrumb, href: "/contact" }]} />
-            <p className="mt-5 flex items-center gap-2.5 text-xs font-bold tracking-[0.16em] text-cyan-light uppercase lg:mt-[30px]">
+            <p className="mt-5 flex items-center gap-2.5 text-xs font-bold tracking-[0.16em] text-cyan-light uppercase md:mt-[30px]">
               <span aria-hidden="true" className="h-0.5 w-6 bg-cyan-light" />
               {copy.eyebrow}
             </p>
-            <h1 className="mt-2.5 text-[34px] leading-[1.08] font-bold tracking-[-0.02em] text-white md:mt-4 md:text-[44px] lg:text-[54px]">
+            <h1 className="mt-3 text-[34px] leading-[1.1] font-bold tracking-[-0.02em] text-white md:mt-4 md:text-[43px] md:leading-[1.08] lg:text-[54px]">
               {copy.title}{" "}
-              <span className="font-accent font-light tracking-normal text-cyan-light italic">
+              <span className="font-accent font-light text-cyan-light italic">
                 {copy.titleAccent}
               </span>
             </h1>
-            <p className="mt-3 max-w-[640px] text-base leading-[1.6] text-white/85 md:mt-4 lg:text-lg">
+            {/* White 80% as designed; 90% on tablets, where the lower, lighter part of the band sits behind the text (AA). */}
+            <p className="mt-3 max-w-[640px] text-[15px] leading-[1.6] text-white/80 md:mt-4 md:text-lg md:text-white/90 lg:text-white/80">
               {copy.intro}
             </p>
           </div>
-          <ul className="on-white mt-6 grid gap-2.5 md:mt-8 md:grid-cols-3 md:gap-3 lg:mt-10 lg:gap-4">
+        </Container>
+        <Container
+          size="wide"
+          className="relative col-start-1 row-start-2 pt-5 pb-7 md:row-end-4 md:pt-0 md:pb-0"
+        >
+          <ul className="on-white grid gap-2.5 md:grid-cols-3 md:gap-3.5 lg:gap-4">
             <ContactCard
               href={telLink(contact.phone)}
               icon="phone"
@@ -78,18 +87,18 @@ export default function ContactPage() {
 
       <Container
         size="wide"
-        className="grid items-start gap-6 pt-7 md:gap-7 md:pt-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-8 lg:pt-14"
+        className="grid items-start gap-5 pt-7 md:gap-8 md:pt-14 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]"
       >
         <ContactForm />
         <BusinessDetails />
       </Container>
 
-      <Container size="wide" className="pt-9 pb-4 md:pt-12 lg:pt-14">
+      <Container size="wide" className="pt-7 pb-4 md:pt-14">
         <section aria-labelledby="quick-answers">
-          <h2 id="quick-answers" className="text-[22px] font-bold text-primary">
+          <h2 id="quick-answers" className="text-xl font-bold text-primary md:text-[22px]">
             {copy.quickAnswers.title}
           </h2>
-          <ul className="mt-4 grid gap-3 md:grid-cols-3">
+          <ul className="mt-3 grid gap-3 md:mt-4 md:grid-cols-3">
             {copy.quickAnswers.items.map((item) => (
               <li key={item.question}>
                 <Link
@@ -136,7 +145,7 @@ function ContactCard({
       <a
         href={href}
         className={cn(
-          "group flex h-full items-center gap-4 rounded-[18px] border p-4 shadow-[0_24px_44px_-34px_rgb(12_30_60/0.6)] transition-transform hover:-translate-y-0.5 md:flex-col md:items-stretch md:gap-0 md:rounded-[22px] md:p-5 lg:p-[26px]",
+          "group flex h-full items-center gap-3.5 rounded-[18px] border p-4 shadow-[0_24px_44px_-34px_rgb(12_30_60/0.6)] transition-transform hover:-translate-y-0.5 md:flex-col md:items-stretch md:gap-0 md:rounded-[22px] md:p-[22px] lg:p-[26px]",
           highlight
             ? "border-line bg-canvas md:border-primary md:bg-primary"
             : "border-line bg-canvas",
@@ -144,7 +153,7 @@ function ContactCard({
       >
         <span
           className={cn(
-            "flex size-12 shrink-0 items-center justify-center rounded-[14px] md:size-[52px] md:rounded-2xl",
+            "flex size-[46px] shrink-0 items-center justify-center rounded-[14px] md:size-[52px] md:rounded-2xl",
             highlight ? "bg-ice md:bg-white/15" : "bg-ice",
           )}
         >
@@ -156,7 +165,7 @@ function ContactCard({
         <span className="min-w-0 flex-1 md:mt-[18px]">
           <span
             className={cn(
-              "block text-sm font-semibold",
+              "block text-[12.5px] font-semibold md:text-sm",
               highlight ? "text-teal-text md:text-cyan-light" : "text-ink-subtle",
             )}
           >
@@ -164,7 +173,7 @@ function ContactCard({
           </span>
           <span
             className={cn(
-              "block font-display text-lg leading-snug font-bold break-words md:text-[17px] lg:text-xl xl:text-[22px]",
+              "block font-display text-[16.5px] leading-snug font-bold break-words md:text-base md:whitespace-nowrap lg:text-xl lg:whitespace-normal xl:text-[22px]",
               highlight ? "text-primary md:text-white" : "text-primary",
             )}
           >
@@ -202,7 +211,7 @@ function DetailRow({
   children: ReactNode;
 }) {
   return (
-    <li className="flex items-center gap-3 border-t border-line py-3">
+    <li className="flex items-start gap-3 border-t border-line py-3">
       <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-canvas">
         <Icon name={icon} className="size-[18px] text-teal" />
       </span>
@@ -222,9 +231,9 @@ function BusinessDetails() {
   return (
     <aside
       aria-labelledby="business-details"
-      className="relative overflow-hidden rounded-[24px] bg-surface p-5 sm:p-7"
+      className="relative overflow-hidden rounded-[24px] bg-surface p-[22px] md:p-7"
     >
-      <Topo name="faq-card" className="opacity-70" />
+      <Topo name="contact-details" className="opacity-70" />
       <div className="relative">
         <h2 id="business-details" className="text-xl font-bold text-primary">
           {details.title}

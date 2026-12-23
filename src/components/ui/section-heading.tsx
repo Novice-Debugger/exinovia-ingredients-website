@@ -11,11 +11,11 @@ export function SectionEyebrow({
   return (
     <p
       className={cn(
-        "flex items-center gap-2.5 text-xs font-bold tracking-[0.16em] text-teal-text uppercase",
+        "flex items-center gap-2.5 text-[12.5px] font-bold tracking-[0.14em] text-teal-text uppercase",
         className,
       )}
     >
-      <span aria-hidden="true" className="h-0.5 w-6 shrink-0 bg-accent" />
+      <span aria-hidden="true" className="h-0.5 w-[22px] shrink-0 bg-accent" />
       {children}
     </p>
   );

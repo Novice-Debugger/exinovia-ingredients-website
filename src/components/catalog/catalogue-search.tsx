@@ -8,7 +8,8 @@ import { Highlight } from "./highlight";
 
 /**
  * Catalogue search box. Typing suggests the five best matches; Search (or Enter) and choosing a
- * suggestion update the list. Without scripts it is an ordinary search form.
+ * suggestion update the list. Without scripts it is an ordinary search form. `band` is the white
+ * box on the navy band (tablets and larger); `card` the grey field in the phones' filter card.
  */
 export function CatalogueSearch({
   action,
@@ -17,7 +18,9 @@ export function CatalogueSearch({
   applied,
   onSearch,
   onOpenChange,
+  variant = "band",
 }: {
+  variant?: "band" | "card";
   action: string;
   rows: ListingRow[];
   /** Category names by id. */
@@ -26,8 +29,9 @@ export function CatalogueSearch({
   applied: string;
   onSearch: (query: string) => void;
   /** Reports whether suggestions may show, so the band can rise above the filter card. */
-  onOpenChange: (open: boolean) => void;
+  onOpenChange?: (open: boolean) => void;
 }) {
+  const card = variant === "card";
   const id = useId();
   const [text, setText] = useState(applied);
   const [shownApplied, setShownApplied] = useState(applied);
@@ -46,7 +50,7 @@ export function CatalogueSearch({
   function setOpen(next: boolean) {
     setOpenState(next);
     setActive(-1);
-    onOpenChange(next);
+    onOpenChange?.(next);
   }
 
   function search(value: string) {
@@ -75,7 +79,7 @@ export function CatalogueSearch({
   }
 
   return (
-    <div className="on-white relative mx-auto mt-4 max-w-[720px] text-left md:mx-0 md:mt-5 lg:max-w-[640px]">
+    <div className={cn("on-white relative text-left", card ? "mt-2.5" : "mt-5 max-w-[640px]")}>
       <form
         role="search"
         action={action}
@@ -83,12 +87,17 @@ export function CatalogueSearch({
           event.preventDefault();
           search(text);
         }}
-        className="flex items-center gap-2 rounded-[14px] bg-canvas p-[5px] pl-3.5 shadow-float focus-within:ring-2 focus-within:ring-cyan-light lg:gap-3 lg:p-1.5 lg:pl-[18px]"
+        className={cn(
+          "flex items-center",
+          card
+            ? "gap-2 rounded-xl border border-divider bg-surface p-1 pl-3 focus-within:border-accent"
+            : "gap-3 rounded-[14px] bg-canvas p-1.5 pl-[18px] shadow-float focus-within:ring-2 focus-within:ring-cyan-light",
+        )}
       >
         <Icon
           name="search"
           strokeWidth={2}
-          className="size-[18px] shrink-0 text-primary lg:size-5"
+          className={cn("shrink-0 text-primary", card ? "size-[18px]" : "size-5")}
         />
         <span className="relative min-w-0 flex-1">
           <input
@@ -111,18 +120,16 @@ export function CatalogueSearch({
             onFocus={() => setOpen(true)}
             onBlur={() => setOpen(false)}
             onKeyDown={onKeyDown}
-            placeholder="Name, INCI or CAS number"
-            className="h-11 w-full bg-transparent text-base text-ink outline-none placeholder:text-ink-subtle lg:text-[15.5px] lg:placeholder:text-transparent"
+            placeholder={
+              card
+                ? "Name, INCI or CAS number"
+                : "Search by ingredient name, INCI name or CAS number"
+            }
+            className={cn(
+              "h-11 w-full bg-transparent text-ink outline-none placeholder:text-ink-subtle",
+              card ? "text-base" : "text-[15.5px]",
+            )}
           />
-          {/* Wide screens have room for the full hint. */}
-          {!text && (
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 flex items-center text-[15.5px] text-ink-subtle max-lg:hidden"
-            >
-              Search by ingredient name, INCI name or CAS number
-            </span>
-          )}
         </span>
         {text && (
           <button
@@ -137,14 +144,23 @@ export function CatalogueSearch({
         <button
           type="submit"
           aria-label="Search"
-          className="flex h-11 shrink-0 items-center justify-center rounded-[11px] bg-primary text-[15px] font-semibold text-white transition-colors hover:bg-primary-hover max-lg:w-11 lg:rounded-xl lg:px-[26px]"
+          className={cn(
+            "flex h-11 shrink-0 items-center justify-center bg-primary text-white transition-colors hover:bg-primary-hover",
+            card ? "w-11 rounded-[11px]" : "rounded-xl px-[26px] text-[15px] font-semibold",
+          )}
         >
-          <Icon name="search" strokeWidth={2.2} className="size-[18px] lg:hidden" />
-          <span className="max-lg:hidden">Search</span>
+          {card ? <Icon name="search" strokeWidth={2.2} className="size-[18px]" /> : "Search"}
         </button>
       </form>
       {listed && (
-        <div className="absolute -inset-x-1.5 top-[60px] z-40 rounded-[14px] border border-line bg-canvas p-1.5 text-ink shadow-menu lg:inset-x-0 lg:top-16 lg:rounded-2xl lg:p-2">
+        <div
+          className={cn(
+            "absolute z-40 border border-line bg-canvas text-ink shadow-menu",
+            card
+              ? "-inset-x-1.5 top-[58px] rounded-[14px] p-1.5"
+              : "inset-x-0 top-16 rounded-2xl p-2",
+          )}
+        >
           <p
             id={`${id}-title`}
             className="mx-2.5 my-1 text-[11px] font-bold tracking-[0.12em] text-ink-subtle uppercase"

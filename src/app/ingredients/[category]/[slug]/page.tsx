@@ -57,7 +57,7 @@ export default async function IngredientPage({ params }: Props) {
   const identifiers = [
     product.inci && `INCI: ${product.inci}`,
     product.cas && `CAS ${product.cas}`,
-  ].filter(Boolean);
+  ].filter((identifier): identifier is string => Boolean(identifier));
   const facts = [
     { label: "INCI name", value: product.inci },
     { label: "CAS number", value: product.cas },
@@ -98,79 +98,92 @@ export default async function IngredientPage({ params }: Props) {
 
   return (
     <>
-      <div className="relative">
-        <CatalogueBand
-          labelledBy="ingredient-title"
-          gradient
-          className="pb-[58px] md:pt-5 md:pb-8 lg:min-h-[330px] lg:pt-[22px] lg:pb-[84px]"
-        >
-          <Breadcrumbs
-            tone="dark"
-            compact
-            items={[
-              { label: "Product Catalogue", href: CATALOGUE_PATH },
-              { label: category, href: segmentHref(segment) },
-              { label: product.name, href: productHref(product) },
-            ]}
-          />
-          <div className="mt-3.5 flex items-start gap-3.5 md:mt-5 md:gap-7 lg:mt-[18px] lg:pr-[352px] xl:pr-[416px]">
-            <PouchImage
-              name={product.name}
-              sizes="(min-width: 48rem) 170px, 104px"
-              eager
-              className="h-[140px] w-[104px] shrink-0 rounded-[14px] md:h-[220px] md:w-[170px] md:rounded-[18px]"
-            />
-            <div className="min-w-0">
-              <Link
-                href={segmentHref(segment)}
-                className="inline-block rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-bold tracking-[0.04em] text-accent-strong hover:bg-canvas lg:px-3 lg:text-xs"
-              >
-                {category}
-              </Link>
-              <h1
-                id="ingredient-title"
-                className={cn(
-                  "mt-2 leading-[1.12] font-bold tracking-[-0.02em] text-white md:mt-2.5 md:leading-[1.1] lg:mt-3",
-                  product.name.length > 32
-                    ? "text-[23px] md:text-[26px] lg:text-[34px]"
-                    : "text-[27px] md:text-[30px] lg:text-[40px]",
-                )}
-              >
-                {product.name}
-              </h1>
-              {identifiers.length > 0 && (
-                <p className="mt-1.5 font-accent text-[15px] leading-[1.35] font-light text-cyan-light italic md:text-[19px]">
-                  {identifiers.join(" · ")}
-                </p>
-              )}
-              <p className="mt-3 max-w-[660px] text-[15px] leading-[1.6] text-white/85 max-md:hidden">
-                {introText(catalog, product)}
-              </p>
-            </div>
-          </div>
-          {/* Phones: the introduction runs under the photo and the names. */}
-          <p className="mt-3 text-[14.5px] leading-[1.6] text-white/[0.88] md:hidden">
-            {introText(catalog, product)}
-          </p>
-          {/* Tablets: the facts and the quotation card inside the band. */}
-          <div className="mt-6 space-y-6 max-md:hidden lg:hidden">
-            <FactList facts={facts} />
-            <QuoteCard product={product} />
-          </div>
-        </CatalogueBand>
-        <FactCard facts={facts} className="md:max-lg:hidden" />
-        <p className="mx-6 mt-3 text-[11.5px] font-medium text-ink-subtle max-md:hidden sm:mx-10 lg:hidden">
-          * For feasible ingredients.
-        </p>
-        {/* From `lg` the quotation card stands beside the text, over the band's lower edge. */}
-        <QuoteCard
-          product={product}
-          className="max-lg:hidden lg:absolute lg:top-[57px] lg:right-12 lg:z-10 lg:w-80 xl:right-[calc(max(72px,min(5vw,96px),(100vw-1728px)/2)+8px)] xl:w-[360px]"
+      <CatalogueBand
+        labelledBy="ingredient-title"
+        gradient
+        shape="ingredient"
+        className="z-[6] pb-6 md:pb-11"
+      >
+        <Breadcrumbs
+          tone="dark"
+          compact
+          items={[
+            { label: "Product Catalogue", href: CATALOGUE_PATH },
+            { label: category, href: segmentHref(segment) },
+            { label: product.name, href: productHref(product) },
+          ]}
         />
-      </div>
+        <div className="mt-3.5 md:mt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-8 xl:grid-cols-[minmax(0,1fr)_400px] xl:gap-14">
+          <div>
+            <div className="flex items-start gap-3.5 md:gap-7">
+              <PouchImage
+                name={product.name}
+                sizes="(min-width: 48rem) 170px, 104px"
+                eager
+                className="h-[140px] w-[104px] shrink-0 rounded-[14px] md:h-[229px] md:w-[170px] md:rounded-[22px]"
+              />
+              <div className="min-w-0 flex-1">
+                <Link
+                  href={segmentHref(segment)}
+                  className="inline-block rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-bold tracking-[0.04em] text-accent-strong hover:bg-canvas md:px-3 md:py-[5px] md:text-xs"
+                >
+                  {category}
+                </Link>
+                <h1
+                  id="ingredient-title"
+                  className={cn(
+                    "mt-2 leading-[1.12] font-bold tracking-[-0.02em] text-white md:mt-3.5 md:leading-[1.1] xl:leading-[1.08]",
+                    product.name.length > 32
+                      ? "text-[23px] md:text-[30px] lg:text-[32px] xl:text-[40px]"
+                      : "text-[27px] md:text-[38px] lg:text-[40px] xl:text-[52px]",
+                  )}
+                >
+                  {/* A dash ends the line rather than starting the next. */}
+                  {product.name.replaceAll(" – ", "\u00a0– ")}
+                </h1>
+                {identifiers.length > 0 && (
+                  <p className="mt-1.5 font-accent text-[15px] leading-[1.35] font-light text-cyan-light italic md:mt-2 md:text-[22px]">
+                    {/* A CAS number is not split over two lines. */}
+                    {identifiers.map((identifier, index) => (
+                      <span key={identifier}>
+                        {index > 0 && " · "}
+                        <span
+                          className={identifier.startsWith("CAS") ? "whitespace-nowrap" : undefined}
+                        >
+                          {identifier}
+                        </span>
+                      </span>
+                    ))}
+                  </p>
+                )}
+                <p className="mt-[18px] max-w-[600px] text-[16.5px] leading-[1.65] text-white/80 max-md:hidden">
+                  {introText(catalog, product)}
+                </p>
+              </div>
+            </div>
+            {/* Phones: the introduction runs under the photo and the names. */}
+            <p className="mt-3 text-[14.5px] leading-[1.6] text-white/[0.88] md:hidden">
+              {introText(catalog, product)}
+            </p>
+            {/* Over the band's lower edge on phones and wide screens; inside it on tablets. */}
+            <FactList
+              facts={facts}
+              className="relative z-[2] mt-5 -mb-16 max-md:-mx-3 md:mt-[30px] md:mb-0 lg:mt-[34px] lg:-mb-[78px]"
+            />
+          </div>
+          {/* Tablets: under the facts; wide screens: beside the text, over the band's lower edge. */}
+          <QuoteCard
+            product={product}
+            className="relative z-[3] max-md:hidden md:mt-7 lg:mt-0 lg:-mb-[150px]"
+          />
+        </div>
+      </CatalogueBand>
+      <p className="mt-[72px] ml-8 text-xs font-medium text-[#4b5565] md:mt-[52px] md:text-[12.5px] lg:ml-16 xl:ml-[calc(max(72px,min(5vw,96px),(100vw-1728px)/2)+24px)]">
+        * For feasible ingredients.
+      </p>
 
       <PageSections sections={sections} aside={<MoreThanOne />} />
-      <QuoteCard product={product} className="mx-4 mt-6 sm:mx-8 md:hidden" />
+      <QuoteCard product={product} className="mx-4 mt-6 md:hidden" />
 
       {(related.length > 0 || product.alsoUsedWith.length > 0) && (
         <FormulatedWith product={product} related={related} />
@@ -187,53 +200,28 @@ interface Fact {
   value?: string;
 }
 
-/** INCI name, CAS number and so on, in a white card over the band's lower edge (phones, desktop). */
-function FactCard({ facts, className }: { facts: Fact[]; className?: string }) {
+/** INCI name, CAS number and so on: two columns on phones, one row on tablets and wide screens. */
+function FactList({ facts, className }: { facts: Fact[]; className?: string }) {
   return (
     <div
+      style={{ "--facts": `repeat(${facts.length}, minmax(0, 1fr))` } as CSSProperties}
       className={cn(
-        "relative z-[6] mx-6 -mt-10 sm:mx-10 lg:mr-[400px] lg:ml-12 xl:-mt-[52px] xl:mr-[calc(max(72px,min(5vw,96px),(100vw-1728px)/2)+416px)] xl:ml-[calc(max(72px,min(5vw,96px),(100vw-1728px)/2)+8px)]",
+        "overflow-hidden rounded-[18px] border border-line bg-canvas py-1 text-ink shadow-[0_24px_44px_-28px_rgb(23_64_111/0.55)] md:px-0.5 md:py-[18px] lg:px-1.5 lg:max-xl:py-2",
         className,
       )}
     >
-      <FactList facts={facts} />
-      <p className="mt-1.5 ml-2 text-[11.5px] font-medium text-ink-subtle lg:mt-2 lg:ml-4 lg:text-xs">
-        * For feasible ingredients.
-      </p>
-    </div>
-  );
-}
-
-/** The facts themselves: two columns on phones, one row on tablets and wide screens. */
-function FactList({ facts }: { facts: Fact[] }) {
-  // A long INCI name gets more room when there is room to give.
-  const columns =
-    facts.length < 6 && (facts[0]?.value?.length ?? 0) > 18
-      ? `1.4fr repeat(${facts.length - 1}, minmax(0, 1fr))`
-      : `repeat(${facts.length}, minmax(0, 1fr))`;
-  return (
-    <div className="rounded-2xl border border-line bg-canvas p-1 text-ink shadow-float md:px-1.5 md:py-2.5">
       <div className="overflow-hidden">
         {/* The outer lines of the cells are pulled out of sight, leaving only those between. */}
-        <dl
-          style={{ "--facts": columns } as CSSProperties}
-          className={cn(
-            "-mt-px -ml-px grid grid-cols-2",
-            // One row as soon as "Minimum order" fits on a line.
-            facts.length < 6
-              ? "md:grid-cols-(--facts) lg:grid-cols-3 xl:grid-cols-(--facts)"
-              : "md:grid-cols-3 min-[87.5rem]:grid-cols-(--facts)",
-          )}
-        >
+        <dl className="-mt-px -ml-px grid grid-cols-2 md:grid-cols-(--facts) lg:grid-cols-3 xl:grid-cols-(--facts)">
           {facts.map((fact) => (
             <div
               key={fact.label}
-              className="min-w-0 border-t border-l border-hairline px-3 py-2.5 md:border-line md:py-1.5 min-[87.5rem]:px-4"
+              className="min-w-0 border-t border-l border-line px-4 py-3 md:py-0.5 lg:max-xl:py-2"
             >
-              <dt className="text-[10px] font-bold tracking-[0.1em] text-ink-subtle uppercase md:text-[10.5px]">
+              <dt className="text-[10.5px] font-bold tracking-[0.12em] text-[#4b5565] uppercase">
                 {fact.label}
               </dt>
-              <dd className="mt-0.5 text-sm leading-[1.35] font-semibold break-words text-primary md:text-[14.5px]">
+              <dd className="mt-[3px] text-[15px] leading-[1.35] font-semibold break-words text-primary md:mt-[5px]">
                 {fact.value}
               </dd>
             </div>
@@ -249,14 +237,16 @@ function QuoteCard({ product, className }: { product: Product; className?: strin
     <aside
       aria-label={`Enquire about ${product.name}`}
       className={cn(
-        "rounded-[20px] border border-line bg-canvas p-[18px] text-ink shadow-float lg:p-[22px]",
+        "rounded-[22px] border border-line bg-canvas p-5 text-ink shadow-[0_30px_60px_-36px_rgb(12_30_60/0.45)] md:p-[26px]",
         className,
       )}
     >
-      <h2 className="text-lg leading-tight font-bold text-primary">{copy.quote.title}</h2>
-      <p className="mt-1 text-[13.5px] leading-[1.45] text-ink-subtle">{copy.quote.body}</p>
+      <h2 className="font-display text-xl leading-tight font-bold text-primary">
+        {copy.quote.title}
+      </h2>
+      <p className="mt-1 text-sm leading-[1.45] text-ink-subtle">{copy.quote.body}</p>
       <QuoteActions slug={product.slug} name={product.name} />
-      <p className="mt-3 flex items-center gap-2.5 border-t border-hairline pt-3 text-[13.5px] leading-[1.35] font-medium text-ink-muted">
+      <p className="mt-4 flex items-center gap-2.5 border-t border-hairline pt-3.5 text-[13.5px] leading-[1.35] font-medium text-ink-muted">
         <Icon name="specification" className="size-[18px] shrink-0 text-teal" />
         {copy.quote.note}
       </p>
@@ -395,7 +385,7 @@ function FormulatedWith({ product, related }: { product: Product; related: Produ
           </>
         )}
         {others && (
-          <p className="mt-3.5 text-sm leading-[1.6] text-ink-muted">
+          <p className="mt-3.5 text-[13.5px] leading-[1.6] font-medium text-ink-soft">
             {related.length > 0 ? `Also used with: ${others}.` : `Often used with: ${others}.`}
           </p>
         )}

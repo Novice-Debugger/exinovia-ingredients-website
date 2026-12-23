@@ -64,9 +64,11 @@ export default async function BlogsPage({ searchParams }: Props) {
   const filtered = isFiltered(state);
   const [featured, ...rest] = articles;
   const popular = rest.slice(0, 3);
-  // Without filters the newest article is featured above the list.
+  // Without filters the newest article is featured above the list, and from tablet up the
+  // "Popular this month" articles sit beside it, so the list skips them there. Phones have
+  // no Popular column, so they keep them at the top of the list.
   const list = filtered ? filterArticles(state) : rest;
-  const shown = list.slice(0, state.show);
+  const skip = filtered ? 0 : popular.length;
 
   return (
     <>
@@ -76,7 +78,7 @@ export default async function BlogsPage({ searchParams }: Props) {
         {!filtered && featured && (
           <section
             aria-label="Featured"
-            className="pt-5 md:pt-8 lg:grid lg:grid-cols-[1.35fr_1fr] lg:gap-5 lg:pt-10"
+            className="pt-5 md:pt-10 lg:grid lg:grid-cols-[1.35fr_1fr] lg:gap-5 lg:pt-10"
           >
             <FeaturedCard article={featured} />
             <div className="max-md:hidden md:mt-6 lg:mt-0">
@@ -94,7 +96,7 @@ export default async function BlogsPage({ searchParams }: Props) {
           </section>
         )}
 
-        <ArticleList state={state} list={list} shown={shown} />
+        <ArticleList state={state} list={list} skip={skip} />
       </Container>
 
       <ByIngredient active={state.ingredient} />
@@ -106,12 +108,19 @@ export default async function BlogsPage({ searchParams }: Props) {
 function ArticleList({
   state,
   list,
-  shown,
+  skip,
 }: {
   state: HubState;
   list: Article[];
-  shown: Article[];
+  /** Leading articles hidden from tablet up (they are in "Popular this month"). */
+  skip: number;
 }) {
+  // Phones show list[0, show); tablet and desktop show list[skip, skip + show).
+  const shown = list.slice(0, skip + state.show);
+  const wideTotal = Math.max(list.length - skip, 0);
+  const wideShown = Math.min(state.show, wideTotal);
+  const moreOnPhones = state.show < list.length;
+  const moreOnWide = state.show < wideTotal;
   const title = state.q ? `Results for “${state.q}”` : (listTitle(state) ?? "Latest articles");
   const source = state.ingredient && getCatalog().getProduct(state.ingredient);
   return (
@@ -123,9 +132,9 @@ function ArticleList({
         >
           {title}
         </h2>
-        {list.length > 0 && (
+        {wideTotal > 0 && (
           <p className="text-sm font-medium text-ink-subtle max-md:hidden">
-            Showing {shown.length} of {list.length}
+            Showing {wideShown} of {wideTotal}
           </p>
         )}
       </div>
@@ -166,16 +175,29 @@ function ArticleList({
         </div>
       ) : (
         <ul className="mt-3.5 grid gap-3 md:mt-5 md:grid-cols-3 md:gap-3 lg:gap-4">
-          {shown.map((article) => (
-            <li key={article.slug} className="flex flex-col *:flex-1">
+          {shown.map((article, index) => (
+            <li
+              key={article.slug}
+              className={cn(
+                "flex flex-col *:flex-1",
+                index < skip && "md:hidden",
+                index >= state.show && "max-md:hidden",
+              )}
+            >
               <ArticleCard article={article} responsive />
             </li>
           ))}
         </ul>
       )}
 
-      {shown.length < list.length && (
-        <div className="mt-4 flex justify-center md:mt-[26px]">
+      {(moreOnPhones || moreOnWide) && (
+        <div
+          className={cn(
+            "mt-4 flex justify-center md:mt-[26px]",
+            !moreOnPhones && "max-md:hidden",
+            !moreOnWide && "md:hidden",
+          )}
+        >
           <Link
             href={`${hubHref({ ...state, show: state.show + PAGE_SIZE })}#articles`}
             scroll={false}

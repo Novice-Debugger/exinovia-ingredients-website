@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 /** Round social profile links (footer and mobile menu). */
 export function SocialLinks({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   return (
-    <ul className="flex gap-2.5">
+    <ul className={cn("flex", size === "sm" ? "gap-2" : "gap-2.5")}>
       {company.social.map((profile) => (
         <li key={profile.href}>
           <a

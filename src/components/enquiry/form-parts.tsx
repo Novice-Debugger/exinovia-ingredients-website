@@ -158,6 +158,11 @@ export function SelectField({
   );
 }
 
+/**
+ * Multi-line field with a fixed height and no resize handle, as on the design. `fieldHeight` is the
+ * whole box in px, border and padding included: 104 on the enquiry form (the default), 130 on the
+ * contact form. Longer text scrolls inside the box.
+ */
 export function TextAreaField({
   id,
   label,
@@ -165,20 +170,24 @@ export function TextAreaField({
   optional,
   error,
   className,
+  fieldHeight = 104,
   ...textarea
-}: FieldProps & Omit<ComponentProps<"textarea">, "id" | "required">) {
+}: FieldProps & { fieldHeight?: number } & Omit<ComponentProps<"textarea">, "id" | "required">) {
   return (
     <div className={className}>
       <Label htmlFor={id} required={required} optional={optional}>
         {label}
       </Label>
-      <div className={cn(box, boxBorder(!!error), "px-3.5 py-3")}>
+      <div
+        className={cn(box, boxBorder(!!error), "items-stretch px-3.5 py-3")}
+        style={{ height: fieldHeight }}
+      >
         <textarea
           id={id}
           required={required}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
-          className={cn(bare, "h-full resize-y text-[15px] leading-[1.5]")}
+          className={cn(bare, "h-full resize-none text-[15px] leading-[1.5]")}
           {...textarea}
         />
       </div>

@@ -89,7 +89,7 @@ export function HomeHero() {
           <Form
             action="/ingredients"
             role="search"
-            className="flex items-center gap-3 rounded-2xl bg-canvas py-2 pr-2 pl-[22px] shadow-float focus-within:ring-2 focus-within:ring-accent max-md:hidden md:mt-[26px] lg:mt-0 lg:max-w-[600px]"
+            className="flex items-center gap-3 rounded-2xl bg-canvas py-2 pr-2 pl-[22px] shadow-float focus-within:ring-2 focus-within:ring-accent max-md:hidden md:mt-[26px] lg:mt-0 lg:-ml-3 lg:max-w-[612px]"
           >
             <Icon name="search" strokeWidth={1.75} className="size-[22px] shrink-0 text-primary" />
             <input
@@ -102,14 +102,14 @@ export function HomeHero() {
             />
             <button
               type="submit"
-              className="h-[52px] shrink-0 rounded-[10px] bg-primary px-8 text-[15px] font-bold text-white transition-colors hover:bg-primary-hover"
+              className="h-[52px] shrink-0 rounded-[10px] bg-primary px-[26px] text-[15px] font-bold text-white transition-colors hover:bg-primary-hover lg:px-8"
             >
               {copy.searchButton}
             </button>
           </Form>
           <Spacer className="min-h-7 flex-[0_1_94px]" />
 
-          <div className="mt-6 border-t border-line pt-4 md:mt-8 md:flex md:flex-wrap md:items-center md:justify-between md:gap-6 md:pt-[18px] lg:mt-0 lg:block">
+          <div className="mt-6 border-t border-line pt-4 md:mt-8 md:flex md:flex-wrap md:items-center md:justify-between md:gap-6 md:pt-[18px] lg:mt-0 lg:block lg:max-w-[700px]">
             <p className="text-sm leading-[1.55] text-ink-subtle md:text-[15px]">
               {copy.volume.before} <b className="text-teal-text">{copy.volume.highlight}</b>{" "}
               {copy.volume.after}
@@ -124,7 +124,16 @@ export function HomeHero() {
                     <span aria-hidden="true" className="h-[34px] w-px bg-line md:h-11" />
                   )}
                   <span className="flex items-center gap-2 md:gap-3.5">
-                    <CertBadge lines={cert.seal} className="size-10 md:size-[60px]" />
+                    {/* Phones: a plain dashed seal; tablets and desktops: the full seal. */}
+                    <span
+                      aria-hidden="true"
+                      className="flex size-10 shrink-0 items-center justify-center rounded-full border-[1.5px] border-dashed border-primary text-center font-display text-[9.5px] leading-[1.05] font-bold text-primary md:hidden"
+                    >
+                      {cert.seal[0]}
+                      <br />
+                      {cert.seal[1]}
+                    </span>
+                    <CertBadge lines={cert.seal} className="size-[60px] max-md:hidden" />
                     <span className="flex flex-col md:gap-0.5">
                       <span className="font-display text-[13px] leading-[1.25] font-bold text-primary md:text-[15px] md:leading-[1.2]">
                         {cert.name} {cert.status}

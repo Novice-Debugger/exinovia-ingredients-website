@@ -13,8 +13,10 @@ export function PhotoBand({
   image,
   tone = "white",
   short = false,
+  footerFlush = false,
   className,
   cardClassName,
+  cardPaddingX = "lg:px-12 xl:px-14",
   children,
 }: {
   labelledBy: string;
@@ -23,14 +25,19 @@ export function PhotoBand({
   tone?: "white" | "surface";
   /** The closing call to action uses a lower photo. */
   short?: boolean;
+  /** The page's last section: the footer follows without its usual top margin. */
+  footerFlush?: boolean;
   /** Vertical padding of the section. */
   className?: string;
   cardClassName?: string;
+  /** Side padding of the card from `lg` (cn() does not merge conflicting classes). */
+  cardPaddingX?: string;
   children: ReactNode;
 }) {
   return (
     <section
       aria-labelledby={labelledBy}
+      data-footer-flush={footerFlush || undefined}
       className={cn(
         "px-5 sm:px-8 lg:px-10 xl:px-[max(72px,(100vw-1200px)/2)]",
         tone === "surface" ? "bg-[#f4f7fa]" : "bg-canvas",
@@ -55,7 +62,8 @@ export function PhotoBand({
       </div>
       <div
         className={cn(
-          "relative mx-2.5 -mt-[60px] rounded-[20px] bg-canvas px-[22px] pt-7 pb-[26px] shadow-[0_18px_44px_rgb(20_45_85/0.12)] md:mx-8 md:-mt-[110px] md:rounded-[24px] md:px-10 md:pt-10 md:pb-9 lg:mx-10 lg:-mt-[150px] lg:rounded-[28px] lg:px-12 lg:py-12 lg:shadow-[0_24px_60px_rgb(20_45_85/0.12)] xl:mx-20 xl:px-14",
+          "relative mx-2.5 -mt-[60px] rounded-[20px] bg-canvas px-[22px] pt-7 pb-[26px] shadow-[0_18px_44px_rgb(20_45_85/0.12)] md:mx-8 md:-mt-[110px] md:rounded-[24px] md:px-10 md:pt-10 md:pb-9 lg:mx-10 lg:-mt-[150px] lg:rounded-[28px] lg:py-12 lg:shadow-[0_24px_60px_rgb(20_45_85/0.12)] xl:mx-20",
+          cardPaddingX,
           cardClassName,
         )}
       >

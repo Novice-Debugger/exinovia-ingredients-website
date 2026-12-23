@@ -16,6 +16,7 @@ export function ClosingCta() {
       labelledBy="cta-title"
       image={copy.image}
       short
+      footerFlush
       className="py-16 md:py-[88px] lg:py-[110px]"
       cardClassName="lg:flex lg:items-center lg:justify-between lg:gap-10"
     >
@@ -37,14 +38,14 @@ export function ClosingCta() {
           className="inline-flex h-[50px] items-center justify-center gap-2.5 rounded-full bg-primary px-6 text-[15px] font-semibold text-white transition-colors hover:bg-primary-hover lg:h-[52px] lg:px-[26px] lg:text-[15.5px]"
         >
           {enquiryLink.label}
-          <Icon name="arrow-right" strokeWidth={2} className="size-4" />
+          <Icon name="arrow-right" strokeWidth={2} className="size-[18px]" />
         </Link>
         <Link
           href={copy.search.href}
           className="inline-flex h-[50px] items-center justify-center gap-2.5 rounded-full border-[1.5px] border-line-strong bg-canvas px-6 text-[15px] font-semibold text-primary transition-colors hover:border-primary lg:h-[52px] lg:px-[26px] lg:text-[15.5px]"
         >
           {copy.search.label}
-          <Icon name="search" strokeWidth={2} className="size-4" />
+          <Icon name="search" strokeWidth={2} className="size-[18px]" />
         </Link>
       </div>
     </PhotoBand>

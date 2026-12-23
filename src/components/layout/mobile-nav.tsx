@@ -10,7 +10,6 @@ import { Suspense, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Logo } from "@/components/brand/logo";
 import { Icon } from "@/components/ui/icon";
-import { Topo } from "@/components/ui/topo";
 import { catalogueLink, enquiryLink } from "@/config/navigation";
 import type { Link as NavLink } from "@/lib/content/types";
 import { cn, telLink } from "@/lib/utils";
@@ -19,7 +18,7 @@ import type { MenuSegment } from "./menu-types";
 import { SocialLinks } from "./social-links";
 
 const itemClass =
-  "flex items-center justify-between border-b border-hairline px-1 py-[15px] font-display text-lg";
+  "flex items-center justify-between border-b border-hairline px-1 py-[15px] font-display text-lg leading-[1.3]";
 
 interface MobileNavProps {
   segments: MenuSegment[];
@@ -147,26 +146,6 @@ function MobileNavView({
                           />
                         </summary>
                         <div className="pb-3">
-                          <Link
-                            href={catalogueLink.href}
-                            onClick={close}
-                            className="relative flex items-center justify-between overflow-hidden rounded-2xl bg-surface p-3.5"
-                          >
-                            <Topo name="menu-card-mobile" className="opacity-80" />
-                            <span className="relative">
-                              <span className="block font-display text-base font-bold text-primary">
-                                All ingredients
-                              </span>
-                              <span className="text-[12.5px] leading-[1.35] font-medium text-ink-muted">
-                                From 1 kg for feasible ingredients
-                              </span>
-                            </span>
-                            <Icon
-                              name="arrow-right"
-                              strokeWidth={2}
-                              className="relative size-4 text-primary"
-                            />
-                          </Link>
                           <details open className="group/cat mt-1.5 border-t border-hairline">
                             <summary className="flex cursor-pointer list-none items-center justify-between px-1.5 py-3.5 text-[12.5px] font-bold tracking-[0.12em] text-ink-subtle uppercase [&::-webkit-details-marker]:hidden">
                               Categories
@@ -177,6 +156,28 @@ function MobileNavView({
                               />
                             </summary>
                             <ul className="pb-2.5">
+                              <li>
+                                <Link
+                                  href={catalogueLink.href}
+                                  onClick={close}
+                                  className="flex items-center gap-3 rounded-[10px] bg-[#f2f7fb] px-2 py-2.5 text-[14.5px] leading-[1.3] font-bold text-primary hover:bg-haze"
+                                >
+                                  <span className="flex h-[30px] w-10 shrink-0 items-center justify-center rounded-md bg-primary">
+                                    <Icon
+                                      name="grid"
+                                      strokeWidth={2}
+                                      className="size-4 text-white"
+                                    />
+                                  </span>
+                                  <span className="flex-1">All ingredients</span>
+                                  <Icon
+                                    name="arrow-right"
+                                    strokeWidth={2}
+                                    className="size-3.5 text-teal"
+                                  />
+                                </Link>
+                              </li>
+                              <li aria-hidden="true" className="mx-2 my-1.5 h-px bg-hairline" />
                               {segments.map((segment) => (
                                 <li key={segment.id}>
                                   <Link

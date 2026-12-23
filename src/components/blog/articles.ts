@@ -9,6 +9,16 @@ export const articleHref = (article: { slug: string }) => `${BLOG_PATH}/${articl
 
 export const categoryLabel = (category: ArticleCategory) => articleCategories[category];
 
+/** One article's category, as on the pill above its title: "Ingredient profile". */
+const categorySingular: Record<ArticleCategory, string> = {
+  "ingredient-profiles": "Ingredient profile",
+  "buying-guides": "Buying guide",
+  "ingredient-basics": "Ingredient basics",
+  "industry-insights": "Industry insights",
+};
+
+export const categoryLabelSingular = (category: ArticleCategory) => categorySingular[category];
+
 export const categoryIds = Object.keys(articleCategories) as ArticleCategory[];
 
 const isCategory = (value: string): value is ArticleCategory => value in articleCategories;
@@ -131,11 +141,31 @@ export function filterArticles(state: HubState): Article[] {
   );
 }
 
-/** Up to three other articles: shared ingredients count most, then the same category. */
+/**
+ * Hand-picked "Related articles", in order, by article slug. Articles not listed here (or
+ * with fewer picks than needed) are filled in automatically by `relatedArticles`.
+ */
+const RELATED: Partial<Record<string, string[]>> = {
+  "niacinamide-in-skin-care": [
+    "niacinamide-and-vitamin-c",
+    "reading-a-specification-sheet",
+    "hyaluronic-acid-molecular-weight",
+  ],
+};
+
+/**
+ * Up to three other articles: the hand-picked ones first (see `RELATED`), then the rest
+ * scored automatically (shared ingredients count most, then the same category).
+ */
 export function relatedArticles(article: Article, limit = 3): Article[] {
+  const picked = (RELATED[article.slug] ?? []).flatMap((slug) => {
+    const other = slug === article.slug ? undefined : getArticle(slug);
+    return other ? [other] : [];
+  });
+  const pickedSlugs = new Set(picked.map((other) => other.slug));
   const own = new Set(articleIngredients(article));
-  return articles
-    .filter((other) => other.slug !== article.slug)
+  const scored = articles
+    .filter((other) => other.slug !== article.slug && !pickedSlugs.has(other.slug))
     .map((other, index) => ({
       other,
       index,
@@ -144,6 +174,6 @@ export function relatedArticles(article: Article, limit = 3): Article[] {
         (other.category === article.category ? 1 : 0),
     }))
     .sort((a, b) => b.score - a.score || a.index - b.index)
-    .slice(0, limit)
     .map(({ other }) => other);
+  return [...picked, ...scored].slice(0, limit);
 }

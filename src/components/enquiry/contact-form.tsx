@@ -89,7 +89,7 @@ export function ContactForm({ className }: { className?: string }) {
   }
 
   const card = cn(
-    "rounded-[24px] border border-line bg-canvas p-5 shadow-[0_24px_50px_-36px_rgb(12_30_60/0.5)] sm:p-8",
+    "rounded-[24px] border border-line bg-canvas p-5 shadow-[0_24px_50px_-36px_rgb(12_30_60/0.5)] md:p-8",
     className,
   );
 
@@ -137,7 +137,7 @@ export function ContactForm({ className }: { className?: string }) {
       aria-labelledby={`${id}-title`}
       className={cn(card, "relative")}
     >
-      <h2 id={`${id}-title`} className="text-2xl font-bold text-primary sm:text-[26px]">
+      <h2 id={`${id}-title`} className="text-[22px] font-bold text-primary md:text-[26px]">
         {copy.title}
       </h2>
       <p className="mt-1.5 text-[14.5px] leading-normal text-ink-subtle">
@@ -219,6 +219,7 @@ export function ContactForm({ className }: { className?: string }) {
           label={messageField.label}
           required
           rows={4}
+          fieldHeight={130}
           maxLength={2000}
           placeholder={messageField.placeholder}
           value={message}
@@ -238,7 +239,7 @@ export function ContactForm({ className }: { className?: string }) {
       <div className="mt-4 empty:hidden">
         <SubmissionAlert status={status} message={submission.message} fieldErrors={fieldErrors} />
       </div>
-      <div className="mt-5 flex flex-col-reverse gap-4 md:flex-row md:items-center md:justify-between">
+      <div className="mt-5 flex flex-col-reverse gap-3 md:flex-row md:items-center md:justify-between md:gap-4">
         <PrivacyNote>{copy.privacyNote}</PrivacyNote>
         <button
           type="submit"

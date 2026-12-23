@@ -128,10 +128,10 @@ function AskBand() {
   return (
     <section
       aria-labelledby="ask-title"
-      className="on-navy relative mx-5 mt-10 overflow-hidden rounded-[28px] bg-navy-panel px-6 py-8 sm:mx-8 lg:mt-16 lg:rounded-[40px] lg:bg-navy-panel-wide lg:px-[72px] lg:py-12"
+      className="on-navy relative mx-5 mt-10 overflow-hidden rounded-[28px] bg-navy-panel px-6 py-8 sm:mx-8 md:mt-16 md:rounded-[40px] md:px-8 md:py-12 lg:bg-navy-panel-wide lg:px-[72px]"
     >
       <Topo name="hero-panel" mobile="hero-panel-mobile" className="opacity-12" />
-      <div className="relative lg:flex lg:items-center lg:justify-between lg:gap-10">
+      <div className="relative md:flex md:items-center md:justify-between md:gap-8 lg:gap-10">
         <div>
           <SectionTitle
             id="ask-title"
@@ -139,13 +139,15 @@ function AskBand() {
             accent={ask.accent}
             accentBreak="never"
             tone="dark"
-            size="text-2xl leading-[1.2] lg:text-[2rem]"
+            size="text-2xl leading-[1.2] md:text-[28px] lg:text-[2rem]"
+            // "Ask us." starts its own line on phones.
+            className="max-md:[&>span:last-child]:block"
           />
-          <p className="mt-2.5 text-[15px] leading-[1.55] text-white/82 lg:text-base">{ask.body}</p>
+          <p className="mt-2.5 text-[15px] leading-[1.55] text-white/82 md:text-base">{ask.body}</p>
         </div>
         <Link
           href={enquiryLink.href}
-          className="mt-5 inline-flex h-[52px] shrink-0 items-center justify-center gap-2 rounded-full bg-canvas px-[26px] text-[15.5px] font-bold text-primary transition-colors hover:bg-ice max-sm:w-full lg:mt-0"
+          className="mt-5 inline-flex h-[52px] shrink-0 items-center justify-center gap-2 rounded-full bg-canvas px-[26px] text-[15.5px] font-bold text-primary transition-colors hover:bg-ice max-md:w-full md:mt-0"
         >
           {ask.action}
           <Icon name="arrow-right" strokeWidth={2} className="size-[15px]" />

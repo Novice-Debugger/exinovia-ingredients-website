@@ -16,7 +16,8 @@ export function IndustriesServed() {
       image={copy.image}
       tone="surface"
       className="py-16 md:py-[88px] lg:py-[110px]"
-      cardClassName="lg:pt-11 lg:pb-9 xl:px-12"
+      cardClassName="lg:pt-11 lg:pb-9"
+      cardPaddingX="lg:px-12"
     >
       <div className="lg:grid lg:grid-cols-2 lg:items-end lg:gap-12 xl:gap-16">
         <div>
@@ -42,14 +43,18 @@ export function IndustriesServed() {
             key={item.title}
             className="flex items-center gap-2.5 border-b border-l border-line py-4 pr-2.5 pl-3 max-lg:odd:border-l-0 max-lg:odd:pl-0 md:py-5 lg:gap-3.5 lg:py-6 lg:pr-[18px] lg:pl-[18px] lg:[&:nth-child(4n+1)]:border-l-0 lg:[&:nth-child(4n+1)]:pl-0"
           >
-            <Icon name={item.icon} strokeWidth={1.75} className="size-5 shrink-0 text-teal" />
+            <Icon
+              name={item.icon}
+              strokeWidth={1.7}
+              className="size-5 shrink-0 text-teal md:size-[22px] lg:size-6"
+            />
             <span className="font-display text-sm leading-[1.3] font-semibold text-ink md:text-base lg:text-[15.5px] lg:leading-[1.35]">
               {item.title}
             </span>
           </li>
         ))}
       </ul>
-      <p className="mt-5 text-sm leading-[1.6] text-ink-subtle md:text-[15px] lg:mt-6 lg:text-sm">
+      <p className="mt-4 text-[13.5px] leading-[1.6] text-ink-subtle md:text-[14.5px] lg:mt-6">
         {copy.note}
       </p>
     </PhotoBand>

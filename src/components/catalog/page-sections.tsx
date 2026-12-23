@@ -68,7 +68,7 @@ export function PageSections({ sections, aside }: { sections: PageSection[]; asi
       <div
         role="tablist"
         aria-label="About this ingredient"
-        className="mt-3.5 flex gap-6 border-b border-line md:mt-6 md:gap-[30px] lg:mt-11"
+        className="mt-3.5 flex gap-6 border-b border-line md:mt-[30px] md:gap-[30px]"
       >
         {sections.map(({ id, tab }, index) => {
           const selected = id === active;
@@ -99,7 +99,7 @@ export function PageSections({ sections, aside }: { sections: PageSection[]; asi
         })}
       </div>
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_400px] xl:gap-14">
-        <div className="pt-[22px] md:pt-8 lg:pt-10">
+        <div className="pt-[22px] md:pt-9">
           {sections.map(({ id, title, content }) => (
             <section
               key={id}

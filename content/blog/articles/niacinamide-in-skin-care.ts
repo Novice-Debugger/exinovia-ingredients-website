@@ -91,7 +91,7 @@ export const article = {
       url: "https://www.dsm-firmenich.com/",
     },
     {
-      title: "Niacinamide: the formulator's guide to vitamin B3",
+      title: "Niacinamide: the formulator’s guide to vitamin B3",
       publisher: "Formula Botanica",
       url: "https://formulabotanica.com/",
     },
