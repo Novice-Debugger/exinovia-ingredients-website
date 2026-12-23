@@ -24,6 +24,7 @@ import {
   deleteSupplier,
   getSupplier,
   listSuppliers,
+  supplierFacets,
   listSuppliersWithIngredients,
   parseSupplierForm,
   parseTermsForm,
@@ -194,6 +195,14 @@ describe("suppliers", () => {
       "Acme Botanicals",
     ]);
     expect(await listSuppliers(db, { query: "100%" })).toEqual([]);
+
+    // Counts for the filter menus.
+    const facets = await supplierFacets(db);
+    expect(facets.ingredients.find((i) => i.slug === "ashwagandha-extract")?.count).toBe(2);
+    expect(facets.locations.find((l) => l.label === "Madhya Pradesh")?.count).toBe(1);
+    expect(facets.certifications.Kosher).toBe(1);
+    expect(facets.ratings["3"]).toBe(1);
+    expect(facets.statuses.active).toBe(2);
 
     // Same ingredient and grade again updates the terms instead of adding a second offer.
     await addSupplierIngredient(

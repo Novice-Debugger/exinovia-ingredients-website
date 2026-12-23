@@ -50,3 +50,6 @@ export function supplierFilterFromParams(params: Params) {
 }
 
 export const paramsFromUrl = (url: URL): Params => Object.fromEntries(url.searchParams.entries());
+
+/** Catalogue name of a linked ingredient. */
+export const ingredientName = (slug: string) => getCatalog().getProduct(slug)?.name;

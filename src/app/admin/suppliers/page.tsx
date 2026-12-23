@@ -1,14 +1,14 @@
-import { Download, Plus, Upload } from "lucide-react";
+import { Plus, Upload } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { SupplierFilters, type SupplierFilterOptions } from "@/components/admin/supplier-filters";
 import { SupplierTable, type SupplierRow } from "@/components/admin/supplier-table";
 import { Skeleton } from "@/components/ui/skeleton";
-import { controlStyles } from "@/components/ui/form-controls";
 import { getDb } from "@/lib/admin/db";
 import { requireUser } from "@/lib/admin/session";
-import { catalogueIngredientNames, supplierFilterFromParams } from "@/lib/admin/supplier-query";
+import { ingredientName, supplierFilterFromParams } from "@/lib/admin/supplier-query";
 import {
   certificationOptions,
   formatKg,
@@ -18,11 +18,11 @@ import {
   supplierTypes,
 } from "@/lib/admin/supplier-values";
 import {
-  certificationsInUse,
   countSuppliers,
-  freeTextIngredientNames,
   listSuppliers,
   supplierEmails,
+  supplierFacets,
+  type SupplierFacets,
 } from "@/lib/admin/suppliers";
 
 export const metadata: Metadata = { title: "Suppliers" };
@@ -67,16 +67,14 @@ async function SupplierList({
   await connection();
   await requireUser();
   const params = await searchParams;
-  const { filter, values, queryString, active } = supplierFilterFromParams(params);
+  const { filter, values, queryString } = supplierFilterFromParams(params);
   const db = await getDb();
-  const [suppliers, total, freeText, certsInUse] = await Promise.all([
+  const [suppliers, total, facets] = await Promise.all([
     listSuppliers(db, filter),
     countSuppliers(db),
-    freeTextIngredientNames(db),
-    certificationsInUse(db),
+    supplierFacets(db),
   ]);
-  const certifications = [...new Set([...certificationOptions, ...certsInUse])];
-  const ingredientNames = [...new Set([...catalogueIngredientNames(), ...freeText])];
+  const options = filterOptions(facets);
   const showOffers = Boolean(filter.ingredient);
 
   const rows: SupplierRow[] = suppliers.map((s) => ({
@@ -119,98 +117,11 @@ async function SupplierList({
         </p>
       )}
 
-      <form
-        action="/admin/suppliers"
-        className="mt-6 rounded-card border border-line bg-canvas p-4"
-      >
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <label className="block lg:col-span-2">
-            <span className="text-sm font-medium text-ink">Ingredient</span>
-            <input
-              name="ingredient"
-              list="ingredient-names"
-              defaultValue={values.ingredient}
-              placeholder="e.g. Ashwagandha Extract"
-              autoComplete="off"
-              className={controlStyles(false, "mt-1 h-10 w-full")}
-            />
-          </label>
-          <label className="block">
-            <span className="text-sm font-medium text-ink">Search</span>
-            <input
-              name="q"
-              defaultValue={values.q}
-              placeholder="Name, contact, email, GSTIN"
-              className={controlStyles(false, "mt-1 h-10 w-full")}
-            />
-          </label>
-          <label className="block">
-            <span className="text-sm font-medium text-ink">City, state or country</span>
-            <input
-              name="location"
-              defaultValue={values.location}
-              className={controlStyles(false, "mt-1 h-10 w-full")}
-            />
-          </label>
-          <FilterSelect
-            label="Type"
-            name="type"
-            value={values.type}
-            options={[{ id: "", label: "All types" }, ...supplierTypes]}
-          />
-          <FilterSelect
-            label="Certification"
-            name="certification"
-            value={values.certification}
-            options={[
-              { id: "", label: "Any" },
-              ...certifications.map((c) => ({ id: c, label: c })),
-            ]}
-          />
-          <FilterSelect
-            label="Rating"
-            name="rating"
-            value={values.rating}
-            options={[
-              { id: "", label: "Any" },
-              ...[5, 4, 3, 2].map((n) => ({
-                id: String(n),
-                label: n === 5 ? "5 only" : `${n} or more`,
-              })),
-            ]}
-          />
-          <FilterSelect
-            label="Status"
-            name="status"
-            value={values.status}
-            options={[{ id: "", label: "All" }, ...supplierStatuses]}
-          />
-        </div>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <button className="h-10 rounded-control bg-primary px-5 text-sm font-semibold text-white hover:bg-primary-hover">
-            Show suppliers
-          </button>
-          {active && (
-            <Link
-              href="/admin/suppliers"
-              className="text-sm font-semibold text-primary hover:underline"
-            >
-              Clear filters
-            </Link>
-          )}
-          <a
-            href={`/api/admin/suppliers/export${queryString ? `?${queryString}` : ""}`}
-            className="ml-auto inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-          >
-            <Download className="size-4" aria-hidden="true" /> Export CSV
-          </a>
-        </div>
-        <datalist id="ingredient-names">
-          {ingredientNames.map((n) => (
-            <option key={n} value={n} />
-          ))}
-        </datalist>
-      </form>
+      <SupplierFilters
+        values={values}
+        options={options}
+        exportHref={`/api/admin/suppliers/export${queryString ? `?${queryString}` : ""}`}
+      />
 
       {filter.ingredient && (
         <p className="mt-4 text-sm text-ink-muted">
@@ -267,27 +178,41 @@ async function SupplierList({
   );
 }
 
-function FilterSelect({
-  label,
-  name,
-  value,
-  options,
-}: {
-  label: string;
-  name: string;
-  value: string;
-  options: readonly { id: string; label: string }[];
-}) {
-  return (
-    <label className="block">
-      <span className="text-sm font-medium text-ink">{label}</span>
-      <select name={name} defaultValue={value} className={controlStyles(false, "mt-1 h-10 w-full")}>
-        {options.map((o) => (
-          <option key={o.id} value={o.id}>
-            {o.label}
-          </option>
-        ))}
-      </select>
-    </label>
-  );
+/** Menu options with how many suppliers have each; values nobody has yet are left out. */
+function filterOptions(facets: SupplierFacets): SupplierFilterOptions {
+  const inUse = (list: readonly { id: string; label: string }[], counts: Record<string, number>) =>
+    list.filter((o) => counts[o.id]).map((o) => ({ ...o, count: counts[o.id]! }));
+  const ingredients = new Map<string, { id: string; label: string; count: number }>();
+  for (const i of facets.ingredients) {
+    const label = (i.slug && ingredientName(i.slug)) || i.name;
+    const known = ingredients.get(label.toLowerCase());
+    if (known) known.count += i.count;
+    else ingredients.set(label.toLowerCase(), { id: label, label, count: i.count });
+  }
+  const certifications: string[] = [
+    ...certificationOptions,
+    ...Object.keys(facets.certifications).filter(
+      (c) => !(certificationOptions as readonly string[]).includes(c),
+    ),
+  ];
+  const rated = (n: number) =>
+    Object.entries(facets.ratings).reduce(
+      (sum, [r, count]) => sum + (Number(r) >= n ? count : 0),
+      0,
+    );
+  return {
+    ingredients: [...ingredients.values()].sort(
+      (a, b) => b.count - a.count || a.label.localeCompare(b.label),
+    ),
+    locations: facets.locations.map((l) => ({ id: l.label, label: l.label, count: l.count })),
+    types: inUse(supplierTypes, facets.types),
+    certifications: inUse(
+      certifications.map((c) => ({ id: c, label: c })),
+      facets.certifications,
+    ).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)),
+    ratings: [5, 4, 3, 2, 1]
+      .map((n) => ({ id: String(n), label: n === 5 ? "5 only" : `${n} or more`, count: rated(n) }))
+      .filter((o) => o.count > 0),
+    statuses: inUse(supplierStatuses, facets.statuses),
+  };
 }

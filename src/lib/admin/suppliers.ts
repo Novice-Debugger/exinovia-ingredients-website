@@ -206,6 +206,61 @@ export async function freeTextIngredientNames(db: Db): Promise<string[]> {
   return rows.map((r) => str(r.name));
 }
 
+export interface SupplierFacets {
+  /** Offered ingredients: key, a name for it, and how many suppliers offer it. */
+  ingredients: { key: string; slug?: string; name: string; count: number }[];
+  locations: { label: string; count: number }[];
+  types: Record<string, number>;
+  statuses: Record<string, number>;
+  certifications: Record<string, number>;
+  /** Suppliers rated exactly 1–5. */
+  ratings: Record<string, number>;
+}
+
+/** Values in use and how many suppliers have each, for the filter menus. */
+export async function supplierFacets(db: Db): Promise<SupplierFacets> {
+  const [ingredients, locations, groups] = await Promise.all([
+    db.query(sql`
+      SELECT ingredient_key AS key, min(product_slug) AS slug, min(ingredient_name) AS name,
+        count(DISTINCT supplier_id)::int AS n
+      FROM supplier_ingredients GROUP BY ingredient_key ORDER BY n DESC, name LIMIT 3000`),
+    db.query(sql`
+      SELECT min(v) AS label, count(DISTINCT id)::int AS n FROM (
+        SELECT id, trim(city) AS v FROM suppliers UNION ALL
+        SELECT id, trim(state) FROM suppliers UNION ALL
+        SELECT id, trim(country) FROM suppliers
+      ) t WHERE v <> '' GROUP BY lower(v) ORDER BY n DESC, label LIMIT 2000`),
+    db.query(sql`
+      SELECT 'type' AS k, type AS v, count(*)::int AS n FROM suppliers GROUP BY type
+      UNION ALL SELECT 'status', status, count(*)::int FROM suppliers GROUP BY status
+      UNION ALL SELECT 'rating', rating::text, count(*)::int FROM suppliers
+        WHERE rating IS NOT NULL GROUP BY rating
+      UNION ALL SELECT 'cert', c, count(*)::int FROM suppliers, unnest(certifications) AS c
+        GROUP BY c`),
+  ]);
+  const facets: SupplierFacets = {
+    ingredients: ingredients.map((r) => ({
+      key: str(r.key),
+      slug: r.slug ? str(r.slug) : undefined,
+      name: str(r.name),
+      count: Number(r.n),
+    })),
+    locations: locations.map((r) => ({ label: str(r.label), count: Number(r.n) })),
+    types: {},
+    statuses: {},
+    certifications: {},
+    ratings: {},
+  };
+  const bucket: Record<string, Record<string, number>> = {
+    type: facets.types,
+    status: facets.statuses,
+    rating: facets.ratings,
+    cert: facets.certifications,
+  };
+  for (const r of groups) bucket[str(r.k)]![str(r.v)] = Number(r.n);
+  return facets;
+}
+
 /** Certifications in use beyond the standard list, for the filter. */
 export async function certificationsInUse(db: Db): Promise<string[]> {
   const rows = await db.query(
