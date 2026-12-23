@@ -12,6 +12,7 @@ import {
   statusLabel,
   summariseRequirement,
 } from "@/lib/enquiry/present";
+import { requireUser } from "@/lib/admin/session";
 import { getEnquiryStore } from "@/lib/enquiry/store";
 import { cn } from "@/lib/utils";
 
@@ -39,6 +40,7 @@ export default function EnquiriesPage({ searchParams }: PageProps<"/admin/enquir
 
 async function EnquiryList({ searchParams }: { searchParams: SearchParams }) {
   await connection();
+  await requireUser();
   const params = await searchParams;
   const filter = {
     status: one(params.status),

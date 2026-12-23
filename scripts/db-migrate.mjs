@@ -1,11 +1,17 @@
 #!/usr/bin/env node
 // Applies db/migrations/*.sql in order, once each. Usage: DATABASE_URL=... npm run db:migrate
+// With --if-configured (used by `npm run build`, so every Vercel deploy brings the database up to
+// date first) it skips quietly when DATABASE_URL is not set, e.g. local builds.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { neon } from "@neondatabase/serverless";
 
 const url = process.env.DATABASE_URL;
 if (!url) {
+  if (process.argv.includes("--if-configured")) {
+    console.log("db:migrate skipped (DATABASE_URL is not set)");
+    process.exit(0);
+  }
   console.error("DATABASE_URL is not set.");
   process.exit(1);
 }

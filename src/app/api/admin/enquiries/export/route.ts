@@ -1,8 +1,10 @@
+import { apiUser } from "@/lib/admin/session";
 import { getEnquiryStore } from "@/lib/enquiry/store";
 import { enquiriesToCsv } from "@/lib/enquiry/present";
 
-/** CSV export of enquiries (same filters as the inbox). Protected by src/proxy.ts. */
+/** CSV export of enquiries (same filters as the inbox), for signed-in users. */
 export async function GET(request: Request) {
+  if (!(await apiUser())) return new Response("Sign in again.", { status: 401 });
   const url = new URL(request.url);
   const records = await getEnquiryStore().list({
     status: url.searchParams.get("status") || undefined,

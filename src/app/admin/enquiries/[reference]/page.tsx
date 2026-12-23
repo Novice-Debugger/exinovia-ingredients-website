@@ -8,6 +8,7 @@ import { StatusForm } from "@/components/admin/status-form";
 import { Skeleton } from "@/components/ui/skeleton";
 import { fieldRows } from "@/lib/enquiry/email";
 import { formatReceived, kindLabel, statusLabel } from "@/lib/enquiry/present";
+import { requireUser } from "@/lib/admin/session";
 import { getEnquiryStore } from "@/lib/enquiry/store";
 import { formatQuantity } from "@/lib/enquiry/units";
 
@@ -46,6 +47,7 @@ const card = "border-line bg-canvas rounded-card border p-5";
 
 async function EnquiryDetail({ params }: { params: Params }) {
   await connection();
+  await requireUser();
   const { reference } = await params;
   const record = await getEnquiryStore().get(reference);
   if (!record) notFound();

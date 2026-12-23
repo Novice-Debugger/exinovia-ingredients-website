@@ -1,13 +1,9 @@
-import { createHash, timingSafeEqual } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { getCatalog } from "@/lib/catalog";
 import { CATALOGUE_PATH, productHref } from "@/lib/catalog/links";
 
-/** Constant-time comparison of two strings (hashing first equalises lengths). */
-function safeEqual(a: string, b: string): boolean {
-  const hash = (value: string) => createHash("sha256").update(value).digest();
-  return timingSafeEqual(hash(a), hash(b));
-}
+/** Kept in step with SESSION_COOKIE in src/lib/admin/session.ts (the proxy avoids its imports). */
+const SESSION_COOKIE = "exi_admin_session";
 
 export function proxy(request: NextRequest) {
   return request.nextUrl.pathname.startsWith(`${CATALOGUE_PATH}/`)
@@ -34,34 +30,27 @@ function checkCatalogueAddress(request: NextRequest) {
 }
 
 /**
- * Protects the enquiry inbox (/admin, /api/admin) with HTTP Basic authentication over HTTPS.
- * Credentials: ADMIN_USER (default "admin") and ADMIN_PASSWORD. Without ADMIN_PASSWORD the inbox
- * is disabled entirely (404), so it can never be exposed by accident.
+ * First filter for the admin (/admin, /api/admin). Without ADMIN_PASSWORD the admin is disabled
+ * entirely (404), so it can never be exposed by accident; the password is also the one-time setup
+ * code for the owner account. Visitors without a session cookie are sent to sign in. The session
+ * itself is checked by every admin page, action and API route (src/lib/admin/session.ts).
  */
 function protectInbox(request: NextRequest) {
-  const password = process.env.ADMIN_PASSWORD;
-  if (!password) return new NextResponse("Not found", { status: 404 });
-  const user = process.env.ADMIN_USER?.trim() || "admin";
-
-  const header = request.headers.get("authorization") ?? "";
-  if (header.startsWith("Basic ")) {
-    const decoded = Buffer.from(header.slice(6), "base64").toString("utf8");
-    const separator = decoded.indexOf(":");
-    const suppliedUser = separator >= 0 ? decoded.slice(0, separator) : "";
-    const suppliedPassword = separator >= 0 ? decoded.slice(separator + 1) : "";
-    if (safeEqual(suppliedUser, user) && safeEqual(suppliedPassword, password)) {
-      const headers = new Headers(request.headers);
-      headers.set("x-admin-user", suppliedUser);
-      const response = NextResponse.next({ request: { headers } });
-      response.headers.set("X-Robots-Tag", "noindex, nofollow");
-      response.headers.set("Cache-Control", "no-store");
-      return response;
+  if (!process.env.ADMIN_PASSWORD) return new NextResponse("Not found", { status: 404 });
+  const { pathname, search } = request.nextUrl;
+  const open = ["/admin/login", "/admin/setup", "/admin/forgot", "/admin/reset"].includes(pathname);
+  if (!open && !request.cookies.has(SESSION_COOKIE)) {
+    if (pathname.startsWith("/api/")) {
+      return NextResponse.json({ ok: false, message: "Sign in again." }, { status: 401 });
     }
+    const login = new URL("/admin/login", request.url);
+    if (pathname !== "/admin") login.searchParams.set("next", pathname + search);
+    return NextResponse.redirect(login);
   }
-  return new NextResponse("Authentication required", {
-    status: 401,
-    headers: { "WWW-Authenticate": 'Basic realm="Exinovia enquiry inbox", charset="UTF-8"' },
-  });
+  const response = NextResponse.next();
+  response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  response.headers.set("Cache-Control", "no-store");
+  return response;
 }
 
 export const config = {

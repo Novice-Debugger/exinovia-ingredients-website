@@ -16,6 +16,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // PGlite is the admin's development database only (src/lib/admin/db.ts); never bundle or deploy it.
+  serverExternalPackages: ["@electric-sql/pglite"],
+  outputFileTracingExcludes: { "*": ["node_modules/@electric-sql/pglite/**"] },
   turbopack: {
     rules: {
       "*.css": {

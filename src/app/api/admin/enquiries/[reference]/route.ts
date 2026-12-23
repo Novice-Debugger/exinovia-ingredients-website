@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { enquiryStatuses } from "@/config/enquiries";
+import { apiUser } from "@/lib/admin/session";
 import { getEnquiryStore } from "@/lib/enquiry/store";
 
 const updateSchema = z
@@ -14,11 +15,13 @@ const updateSchema = z
     "Record a reason when closing an enquiry",
   );
 
-/** Inbox updates: change status and/or add an internal note. Protected by src/proxy.ts. */
+/** Inbox updates: change status and/or add an internal note, recorded under the signed-in user. */
 export async function PATCH(
   request: Request,
   context: RouteContext<"/api/admin/enquiries/[reference]">,
 ) {
+  const user = await apiUser();
+  if (!user) return NextResponse.json({ ok: false, message: "Sign in again." }, { status: 401 });
   const { reference } = await context.params;
   const parsed = updateSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
@@ -27,7 +30,7 @@ export async function PATCH(
       { status: 400 },
     );
   }
-  const actor = request.headers.get("x-admin-user") ?? undefined;
+  const actor = user.name;
   const store = getEnquiryStore();
   const { status, note } = parsed.data;
   const found = status
