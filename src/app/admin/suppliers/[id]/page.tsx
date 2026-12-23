@@ -23,10 +23,13 @@ import {
   supplierStatuses,
   supplierTypes,
 } from "@/lib/admin/supplier-values";
+import { listRfqs } from "@/lib/admin/rfqs";
 import { freeTextIngredientNames, getSupplier } from "@/lib/admin/suppliers";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Supplier" };
+
+const day = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "Asia/Kolkata" });
 
 const dateTime = new Intl.DateTimeFormat("en-GB", {
   dateStyle: "medium",
@@ -51,9 +54,10 @@ async function SupplierDetail({
   const { id } = await params;
   const query = await searchParams;
   const db = await getDb();
-  const [supplier, freeText] = await Promise.all([
+  const [supplier, freeText, rfqs] = await Promise.all([
     getSupplier(db, id),
     freeTextIngredientNames(db),
+    /^\d{1,18}$/.test(id) ? listRfqs(db, { supplierId: id, limit: 20 }) : [],
   ]);
   if (!supplier) notFound();
   const ingredientNames = [...new Set([...catalogueIngredientNames(), ...freeText])];
@@ -96,6 +100,33 @@ async function SupplierDetail({
           Supplier added. Now add the ingredients they offer.
         </p>
       )}
+
+      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+        <Link
+          href={`/admin/rfqs/new?supplier=${supplier.id}`}
+          className="inline-flex h-9 items-center rounded-control bg-primary px-3 font-semibold text-white hover:bg-primary-hover"
+        >
+          Request quotation
+        </Link>
+        {rfqs.length > 0 && (
+          <span className="text-ink-muted">
+            Asked before:{" "}
+            {rfqs.slice(0, 5).map((r, index) => (
+              <span key={r.id}>
+                {index > 0 && ", "}
+                <Link
+                  href={`/admin/rfqs/${r.id}`}
+                  className="font-semibold text-primary hover:underline"
+                >
+                  {r.ingredient.name}
+                </Link>{" "}
+                ({day.format(r.createdAt)})
+              </span>
+            ))}
+            {rfqs.length > 5 && ` and ${rfqs.length - 5} more`}
+          </span>
+        )}
+      </div>
 
       <section aria-labelledby="ingredients-title" className="mt-8">
         <h2 id="ingredients-title" className="text-lg font-bold text-ink">

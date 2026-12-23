@@ -171,7 +171,7 @@ async function SupplierList({
               ? `${total} supplier${total === 1 ? "" : "s"}`
               : `${rows.length} of ${total} suppliers`}
           </p>
-          <SupplierTable rows={rows} showOffers={showOffers} />
+          <SupplierTable rows={rows} showOffers={showOffers} ingredient={values.ingredient} />
         </>
       )}
     </>

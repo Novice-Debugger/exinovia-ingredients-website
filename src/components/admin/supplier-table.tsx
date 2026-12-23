@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy, Star } from "lucide-react";
+import { Check, Copy, Send, Star } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -28,7 +28,16 @@ export interface SupplierRow {
  * The supplier list. Rows can be ticked (all are ticked to start with) and the email addresses of
  * the ticked suppliers copied, to paste into Bcc.
  */
-export function SupplierTable({ rows, showOffers }: { rows: SupplierRow[]; showOffers: boolean }) {
+export function SupplierTable({
+  rows,
+  showOffers,
+  ingredient = "",
+}: {
+  rows: SupplierRow[];
+  showOffers: boolean;
+  /** The ingredient filter, carried into a request for quotation. */
+  ingredient?: string;
+}) {
   const [unticked, setUnticked] = useState<Set<string>>(new Set());
   const [copied, setCopied] = useState(false);
   const selected = rows.filter((r) => !unticked.has(r.id));
@@ -38,6 +47,11 @@ export function SupplierTable({ rows, showOffers }: { rows: SupplierRow[]; showO
   );
   const allTicked = unticked.size === 0;
   const skipped = selected.filter((r) => r.status !== "active" || r.emails.length === 0).length;
+
+  const rfqHref = `/admin/rfqs/new?${new URLSearchParams([
+    ...(ingredient ? [["ingredient", ingredient]] : []),
+    ...selected.map((r) => ["supplier", r.id]),
+  ]).toString()}`;
 
   const toggle = (id: string) => {
     setCopied(false);
@@ -55,6 +69,20 @@ export function SupplierTable({ rows, showOffers }: { rows: SupplierRow[]; showO
         <span className="text-ink-muted">
           {selected.length} of {rows.length} ticked
         </span>
+        {selected.length > 0 ? (
+          <Link
+            href={rfqHref}
+            className="inline-flex h-9 items-center gap-1.5 rounded-control bg-primary px-3 font-semibold text-white hover:bg-primary-hover"
+          >
+            <Send className="size-4" aria-hidden="true" />
+            Request quotation from {selected.length}
+          </Link>
+        ) : (
+          <span className="inline-flex h-9 items-center gap-1.5 rounded-control bg-primary px-3 font-semibold text-white opacity-50">
+            <Send className="size-4" aria-hidden="true" />
+            Request quotation
+          </span>
+        )}
         <button
           type="button"
           disabled={emails.length === 0}

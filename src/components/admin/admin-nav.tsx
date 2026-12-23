@@ -14,6 +14,7 @@ export async function AdminNav() {
   const links = [
     { href: "/admin/enquiries", label: "Enquiries" },
     { href: "/admin/suppliers", label: "Suppliers" },
+    { href: "/admin/rfqs", label: "Quotations" },
     ...(user.role === "owner" ? [{ href: "/admin/users", label: "Team" }] : []),
     { href: "/admin/account", label: "My account" },
   ];
