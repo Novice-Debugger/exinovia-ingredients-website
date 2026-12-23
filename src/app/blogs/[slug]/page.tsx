@@ -248,7 +248,7 @@ function Sources({ article }: { article: Article }) {
   return (
     <section
       aria-labelledby="sources-title"
-      className="mt-8 rounded-2xl border border-line bg-[#f7f9fc] p-[18px] md:px-6 md:py-[22px]"
+      className="mt-8 motion-rise rounded-2xl border border-line bg-[#f7f9fc] p-[18px] md:px-6 md:py-[22px]"
     >
       <h2
         id="sources-title"
@@ -283,7 +283,7 @@ function Sources({ article }: { article: Article }) {
 
 function Mentioned({ products }: { products: Product[] }) {
   return (
-    <section aria-labelledby="mentioned-title" className="mt-8 md:mt-11">
+    <section aria-labelledby="mentioned-title" className="mt-8 motion-rise md:mt-11">
       <h2 id="mentioned-title" className="text-[19px] font-bold text-primary md:text-[22px]">
         Ingredients mentioned in this article
       </h2>
@@ -322,7 +322,7 @@ function Mentioned({ products }: { products: Product[] }) {
 function Related({ related }: { related: Article[] }) {
   return (
     <Container size="wide" className="pt-10 md:pt-16">
-      <section aria-labelledby="related-title">
+      <section aria-labelledby="related-title" className="motion-rise">
         <div className="flex items-baseline justify-between gap-4">
           <h2 id="related-title" className="text-[19px] font-bold text-primary md:text-[26px]">
             Related articles

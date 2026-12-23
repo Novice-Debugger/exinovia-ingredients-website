@@ -94,7 +94,7 @@ export default function ContactPage() {
       </Container>
 
       <Container size="wide" className="pt-7 pb-4 md:pt-14">
-        <section aria-labelledby="quick-answers">
+        <section aria-labelledby="quick-answers" className="motion-rise">
           <h2 id="quick-answers" className="text-xl font-bold text-primary md:text-[22px]">
             {copy.quickAnswers.title}
           </h2>

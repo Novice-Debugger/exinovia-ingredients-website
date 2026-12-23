@@ -360,7 +360,7 @@ function FormulatedWith({ product, related }: { product: Product; related: Produ
   const others = product.alsoUsedWith.join(", ");
   return (
     <Container size="wide" className="pt-9 md:pt-14">
-      <section aria-labelledby="formulated-with">
+      <section aria-labelledby="formulated-with" className="motion-rise">
         <h2
           id="formulated-with"
           className="text-lg font-bold tracking-[-0.01em] text-primary md:text-[26px] md:leading-[1.2]"

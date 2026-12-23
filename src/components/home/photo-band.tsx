@@ -46,7 +46,7 @@ export function PhotoBand({
     >
       <div
         className={cn(
-          "overflow-hidden rounded-[20px] bg-[#eef3f8] md:rounded-[24px] lg:rounded-[28px]",
+          "overflow-clip rounded-[20px] bg-[#eef3f8] md:rounded-[24px] lg:rounded-[28px]",
           short ? "h-[200px] md:h-[280px] lg:h-[360px]" : "h-[220px] md:h-[300px] lg:h-[420px]",
         )}
       >
@@ -57,12 +57,12 @@ export function PhotoBand({
           height={image.height}
           sizes="(min-width: 1440px) 1200px, 100vw"
           style={image.position ? { objectPosition: image.position } : undefined}
-          className="size-full object-cover"
+          className="size-full motion-photo object-cover"
         />
       </div>
       <div
         className={cn(
-          "relative mx-2.5 -mt-[60px] rounded-[20px] bg-canvas px-[22px] pt-7 pb-[26px] shadow-[0_18px_44px_rgb(20_45_85/0.12)] md:mx-8 md:-mt-[110px] md:rounded-[24px] md:px-10 md:pt-10 md:pb-9 lg:mx-10 lg:-mt-[150px] lg:rounded-[28px] lg:py-12 lg:shadow-[0_24px_60px_rgb(20_45_85/0.12)] xl:mx-20",
+          "relative mx-2.5 -mt-[60px] motion-card rounded-[20px] bg-canvas px-[22px] pt-7 pb-[26px] shadow-[0_18px_44px_rgb(20_45_85/0.12)] md:mx-8 md:-mt-[110px] md:rounded-[24px] md:px-10 md:pt-10 md:pb-9 lg:mx-10 lg:-mt-[150px] lg:rounded-[28px] lg:py-12 lg:shadow-[0_24px_60px_rgb(20_45_85/0.12)] xl:mx-20",
           cardPaddingX,
           cardClassName,
         )}

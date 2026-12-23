@@ -124,7 +124,7 @@ function ArticleList({
   const title = state.q ? `Results for “${state.q}”` : (listTitle(state) ?? "Latest articles");
   const source = state.ingredient && getCatalog().getProduct(state.ingredient);
   return (
-    <section aria-labelledby="latest-title" className="pt-9 md:pt-14" id="articles">
+    <section aria-labelledby="latest-title" className="motion-rise pt-9 md:pt-14" id="articles">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2
           id="latest-title"
@@ -219,7 +219,7 @@ function ByIngredient({ active }: { active?: string }) {
   return (
     <section
       aria-labelledby="by-ingredient-title"
-      className="relative mt-12 overflow-hidden px-5 md:mx-8 md:mt-14 md:rounded-[32px] md:bg-surface md:px-8 md:py-9 lg:px-10"
+      className="relative mt-12 motion-rise overflow-hidden px-5 md:mx-8 md:mt-14 md:rounded-[32px] md:bg-surface md:px-8 md:py-9 lg:px-10"
     >
       <Topo name="faq-card" className="opacity-60 max-md:hidden" />
       <div className="relative">

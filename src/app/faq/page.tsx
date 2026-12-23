@@ -65,7 +65,7 @@ export default function FaqPage() {
               key={group.id}
               id={group.id}
               aria-labelledby={`${group.id}-title`}
-              className="scroll-mt-28"
+              className="motion-rise scroll-mt-28"
             >
               <h2
                 id={`${group.id}-title`}

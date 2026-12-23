@@ -254,24 +254,79 @@
 }
 
 /*
- * Motion (Blueprint WS06 "Reveal"): content eases in as it scrolls into view. Progressive
- * enhancement only: without scroll-driven animation support, or with reduced motion requested,
- * content is simply shown. Never used on search, listings or enquiry forms.
+ * Scroll motion: subtle, and tied to the scroll position rather than played once, so it moves
+ * forwards when scrolling down and backwards when scrolling up, at the speed of the scroll.
+ * CSS only (scroll-driven animations): runs on the compositor, no layout shift. Browsers without
+ * support, and visitors who ask for reduced motion, simply see the content. Never used on the
+ * catalogue list, filters, search or the enquiry and contact forms.
+ *
+ *   motion-rise   a section's content fades and rises 24 px as it comes into view
+ *   motion-card   the white card over a photo band rises a little further
+ *   motion-photo  a photo settles from a 6% zoom while its band crosses the screen. Its frame must
+ *                 clip with overflow: clip, not hidden: hidden makes the frame the scroll container
+ *                 the animation follows, and the photo never moves.
  */
-@utility reveal {
+@utility motion-rise {
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      animation: reveal-rise linear both;
+      animation: motion-rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 75%;
+      animation-range: entry 0% entry 45%;
     }
   }
 }
 
-@keyframes reveal-rise {
+@utility motion-card {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: motion-card linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+
+@utility motion-photo {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: motion-photo linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}
+
+@keyframes motion-rise {
   from {
     opacity: 0;
-    translate: 0 1.25rem;
+    translate: 0 24px;
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes motion-card {
+  from {
+    opacity: 0.35;
+    translate: 0 48px;
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes motion-photo {
+  from {
+    scale: 1.06;
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  to {
+    scale: 1;
   }
 }
 

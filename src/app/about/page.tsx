@@ -81,7 +81,7 @@ function Hero() {
 
 function Intro() {
   return (
-    <section aria-label={copy.intro.eyebrow} className="pt-9 md:pt-16">
+    <section aria-label={copy.intro.eyebrow} className="motion-rise pt-9 md:pt-16">
       <SectionEyebrow>{copy.intro.eyebrow}</SectionEyebrow>
       <p className="mt-3.5 max-w-[980px] text-base leading-[1.65] text-ink-soft md:mt-4 md:text-[19px]">
         {copy.intro.body}
@@ -92,7 +92,7 @@ function Intro() {
 
 function StandFor() {
   return (
-    <section aria-labelledby="stand-for" className="pt-11 md:pt-14 lg:pt-20">
+    <section aria-labelledby="stand-for" className="motion-rise pt-11 md:pt-14 lg:pt-20">
       <SectionEyebrow>{copy.standFor.eyebrow}</SectionEyebrow>
       <SectionTitle
         id="stand-for"
@@ -143,7 +143,7 @@ function Story() {
   return (
     <section
       aria-labelledby="who-we-are"
-      className="pt-12 md:pt-[67px] lg:grid lg:grid-cols-[1.1fr_1fr] lg:items-start lg:gap-12 lg:pt-24 xl:gap-[72px]"
+      className="motion-rise pt-12 md:pt-[67px] lg:grid lg:grid-cols-[1.1fr_1fr] lg:items-start lg:gap-12 lg:pt-24 xl:gap-[72px]"
     >
       <div>
         <SectionEyebrow>{copy.story.eyebrow}</SectionEyebrow>
@@ -206,7 +206,7 @@ function Approach() {
   return (
     <section
       aria-labelledby="approach"
-      className="relative mt-12 overflow-hidden rounded-[28px] bg-surface px-5 py-10 md:mx-8 md:mt-[67px] md:rounded-[40px] md:px-10 md:py-16 lg:mt-24"
+      className="relative mt-12 motion-rise overflow-hidden rounded-[28px] bg-surface px-5 py-10 md:mx-8 md:mt-[67px] md:rounded-[40px] md:px-10 md:py-16 lg:mt-24"
     >
       <Topo
         name="about-approach"
@@ -254,7 +254,7 @@ function Approach() {
 
 function Quality() {
   return (
-    <section aria-labelledby="quality" className="pt-11 md:pt-[67px] lg:pt-24">
+    <section aria-labelledby="quality" className="motion-rise pt-11 md:pt-[67px] lg:pt-24">
       <div className="md:grid md:grid-cols-2 md:items-end md:gap-7 lg:gap-[72px]">
         <div>
           <SectionEyebrow>{copy.quality.eyebrow}</SectionEyebrow>
@@ -313,7 +313,7 @@ function Foundation() {
     { icon: Target, label: "Mission", text: brand.mission.statement },
   ];
   return (
-    <section aria-labelledby="foundation" className="pt-14 lg:pt-24">
+    <section aria-labelledby="foundation" className="motion-rise pt-14 lg:pt-24">
       <SectionEyebrow>{pageContent.about.foundationEyebrow}</SectionEyebrow>
       <h2 id="foundation" className="sr-only">
         {pageContent.about.foundationEyebrow}
@@ -333,7 +333,7 @@ function Foundation() {
 
 function Audiences() {
   return (
-    <section aria-labelledby="audiences" className="pt-11 md:pt-[67px] lg:pt-24">
+    <section aria-labelledby="audiences" className="motion-rise pt-11 md:pt-[67px] lg:pt-24">
       <SectionEyebrow>{copy.audiences.eyebrow}</SectionEyebrow>
       <SectionTitle
         id="audiences"
@@ -412,7 +412,7 @@ function AboutCta() {
     <div data-footer-flush className="mt-9 max-md:-mb-7 md:mt-[72px] md:mb-[72px] md:px-8">
       <section
         aria-labelledby="about-cta"
-        className="relative overflow-hidden rounded-t-[28px] bg-[linear-gradient(120deg,#204b8a,#17406f)] px-5 pt-8 pb-16 md:rounded-[40px] md:px-8 md:py-[52px] lg:px-[72px]"
+        className="relative motion-rise overflow-hidden rounded-t-[28px] bg-[linear-gradient(120deg,#204b8a,#17406f)] px-5 pt-8 pb-16 md:rounded-[40px] md:px-8 md:py-[52px] lg:px-[72px]"
       >
         {/* Navy gradient and line pattern. EXN-ABOUT-14 (a photo under 80% navy) has not been supplied; the hero
             photo looked washed out under the navy with the pattern, so the band stays photo-free for now. */}
