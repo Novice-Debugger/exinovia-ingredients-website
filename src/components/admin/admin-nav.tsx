@@ -13,6 +13,7 @@ export async function AdminNav() {
   if (!user || user.mustChangePassword) return null;
   const links = [
     { href: "/admin/enquiries", label: "Enquiries" },
+    { href: "/admin/suppliers", label: "Suppliers" },
     ...(user.role === "owner" ? [{ href: "/admin/users", label: "Team" }] : []),
     { href: "/admin/account", label: "My account" },
   ];

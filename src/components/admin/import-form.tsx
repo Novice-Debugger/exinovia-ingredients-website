@@ -1,0 +1,197 @@
+"use client";
+
+import Link from "next/link";
+import { useActionState, useState } from "react";
+import {
+  applyImportAction,
+  checkImportAction,
+  type ImportCheck,
+} from "@/app/admin/suppliers/actions";
+import { ActionForm } from "@/components/admin/action-form";
+import { cn } from "@/lib/utils";
+
+const FIELD_LABELS: Record<string, string> = {
+  name: "Supplier name",
+  type: "Type",
+  status: "Status",
+  contactName: "Contact person",
+  email: "Email",
+  extraEmails: "Other emails",
+  phone: "Phone",
+  website: "Website",
+  gstin: "GSTIN",
+  address: "Address",
+  city: "City",
+  state: "State",
+  country: "Country",
+  certifications: "Certifications",
+  rating: "Rating",
+  paymentTerms: "Payment terms",
+  notes: "Notes",
+  ingredient: "Ingredient",
+  ingredients: "Ingredients (list)",
+  grade: "Grade",
+  price: "Price",
+  currency: "Currency",
+  priceUnit: "Price unit",
+  moq: "Minimum order",
+  leadTime: "Lead time",
+  ingredientNotes: "Ingredient notes",
+};
+
+/** Upload → check (a summary of what would change) → import. */
+export function ImportForm() {
+  const [check, checkAction, checking] = useActionState(checkImportAction, {} as ImportCheck);
+  const [imported, setImported] = useState<string | undefined>();
+
+  return (
+    <div className="mt-6 space-y-6">
+      <form
+        action={(data) => {
+          setImported(undefined);
+          return checkAction(data);
+        }}
+        className="rounded-card border border-line bg-canvas p-6"
+      >
+        <label className="block">
+          <span className="text-sm font-medium text-ink">
+            Spreadsheet (.xlsx or .csv, up to 3.5 MB)
+          </span>
+          <input
+            type="file"
+            name="file"
+            required
+            accept=".xlsx,.csv,.tsv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"
+            className="mt-2 block w-full text-sm text-ink file:mr-3 file:h-10 file:rounded-control file:border-0 file:bg-primary-soft file:px-4 file:font-semibold file:text-primary"
+          />
+        </label>
+        <button
+          type="submit"
+          disabled={checking}
+          className="mt-4 inline-flex h-10 items-center rounded-control bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-60"
+        >
+          {checking ? "Checking…" : "Check file"}
+        </button>
+        {check.ok === false && check.message && (
+          <div
+            role="alert"
+            className="mt-4 rounded-control border border-danger/30 bg-danger-soft px-3 py-2 text-sm text-ink"
+          >
+            {check.message}
+            {check.problems && check.problems.length > 0 && <Problems problems={check.problems} />}
+          </div>
+        )}
+      </form>
+
+      {check.ok && check.id && (
+        <section
+          aria-labelledby="check-title"
+          className="rounded-card border border-line bg-canvas p-6"
+        >
+          <h2 id="check-title" className="text-lg font-bold text-ink">
+            {imported ? "Imported" : "Ready to import"}
+          </h2>
+          <p className="mt-1 text-sm text-ink-muted">
+            {check.fileName}
+            {check.sheet && check.sheet !== check.fileName && <> · sheet “{check.sheet}”</>} ·{" "}
+            {check.dataRows} row
+            {check.dataRows === 1 ? "" : "s"} read
+          </p>
+          <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+            <Stat label="New suppliers" value={check.newSuppliers} />
+            <Stat label="Suppliers updated" value={check.updatedSuppliers} />
+            <Stat label="Ingredient offers" value={check.ingredientOffers} />
+          </dl>
+
+          <h3 className="mt-5 text-sm font-bold text-ink">Columns used</h3>
+          <ul className="mt-2 flex flex-wrap gap-1.5 text-xs">
+            {check.columns?.map((c) => (
+              <li key={c.header} className="rounded bg-surface px-2 py-1 text-ink-muted">
+                {c.header} →{" "}
+                <span className="font-semibold text-ink">{FIELD_LABELS[c.field] ?? c.field}</span>
+              </li>
+            ))}
+          </ul>
+          {check.ignoredColumns && check.ignoredColumns.length > 0 && (
+            <p className="mt-2 text-xs text-ink-subtle">
+              Not used: {check.ignoredColumns.join(", ")}. Rename a column to one of the names in
+              the template to use it.
+            </p>
+          )}
+
+          {check.sample && check.sample.length > 0 && (
+            <>
+              <h3 className="mt-5 text-sm font-bold text-ink">First suppliers in the file</h3>
+              <ul className="mt-2 space-y-1 text-sm">
+                {check.sample.map((s, i) => (
+                  <li key={i} className="text-ink-muted">
+                    <span className="font-medium text-ink">{s.name}</span> · {s.ingredients}{" "}
+                    ingredient
+                    {s.ingredients === 1 ? "" : "s"} ·{" "}
+                    <span className={cn(s.existing ? "text-ink-muted" : "text-success")}>
+                      {s.existing ? "already here, will be updated" : "new"}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
+          {check.problems && check.problems.length > 0 && (
+            <div className="mt-5 rounded-control border border-line bg-surface p-3 text-sm text-ink">
+              <p className="font-semibold">
+                {check.problems.length} value{check.problems.length === 1 ? " was" : "s were"} left
+                out. The rest of each row is still imported.
+              </p>
+              <Problems problems={check.problems} />
+            </div>
+          )}
+
+          {imported ? (
+            <div
+              role="status"
+              className="mt-5 rounded-control border border-accent/40 bg-accent-soft px-3 py-2 text-sm text-ink"
+            >
+              {imported}{" "}
+              <Link href="/admin/suppliers" className="font-semibold text-primary underline">
+                See the suppliers
+              </Link>
+            </div>
+          ) : (
+            <ActionForm
+              action={async (state, data) => {
+                const result = await applyImportAction(state, data);
+                if (result.ok) setImported(result.message);
+                return result;
+              }}
+              submitLabel="Import now"
+              pendingLabel="Importing…"
+              className="mt-5"
+            >
+              <input type="hidden" name="id" value={check.id} />
+            </ActionForm>
+          )}
+        </section>
+      )}
+    </div>
+  );
+}
+
+function Stat({ label, value }: { label: string; value?: number }) {
+  return (
+    <div className="rounded-control bg-surface p-3">
+      <dt className="text-xs font-semibold tracking-wide text-ink-muted uppercase">{label}</dt>
+      <dd className="mt-1 text-2xl font-bold text-ink">{value ?? 0}</dd>
+    </div>
+  );
+}
+
+function Problems({ problems }: { problems: string[] }) {
+  return (
+    <ul className="mt-2 max-h-56 list-disc space-y-0.5 overflow-y-auto pl-5 text-xs text-ink-muted">
+      {problems.map((p, i) => (
+        <li key={i}>{p}</li>
+      ))}
+    </ul>
+  );
+}

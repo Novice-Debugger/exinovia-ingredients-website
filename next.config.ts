@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
   // PGlite is the admin's development database only (src/lib/admin/db.ts); never bundle or deploy it.
   serverExternalPackages: ["@electric-sql/pglite"],
   outputFileTracingExcludes: { "*": ["node_modules/@electric-sql/pglite/**"] },
+  // Supplier spreadsheet imports are uploaded through a server action (admin only).
+  experimental: { serverActions: { bodySizeLimit: "4mb" } },
   turbopack: {
     rules: {
       "*.css": {

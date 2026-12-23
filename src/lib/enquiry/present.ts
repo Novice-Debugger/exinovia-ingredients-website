@@ -52,7 +52,7 @@ export function summariseRequirement(record: EnquiryRecord): string {
   );
 }
 
-function csvCell(value: unknown): string {
+export function csvCell(value: unknown): string {
   const text = value === undefined || value === null ? "" : String(value);
   // Neutralise spreadsheet formula injection, then quote.
   const safe = /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;

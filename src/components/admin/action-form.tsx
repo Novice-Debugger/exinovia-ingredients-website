@@ -1,7 +1,15 @@
 "use client";
 
 import { Check, Copy } from "lucide-react";
-import { useActionState, useState, type ReactNode } from "react";
+import {
+  startTransition,
+  useActionState,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import { cn } from "@/lib/utils";
 
 /** What an admin server action returns: a message, and optionally a one-time secret to show. */
@@ -23,6 +31,8 @@ export function ActionForm({
   className,
   buttonClassName,
   tone = "primary",
+  reset = "always",
+  id,
 }: {
   action: (state: FormState, data: FormData) => Promise<FormState>;
   submitLabel: string;
@@ -31,10 +41,37 @@ export function ActionForm({
   className?: string;
   buttonClassName?: string;
   tone?: "primary" | "quiet" | "danger";
+  /**
+   * When the fields are cleared: "always" (React's default for form actions), "on-success" (kept
+   * when the action reports a problem, so nothing typed is lost) or "never" (edit forms).
+   */
+  reset?: "always" | "on-success" | "never";
+  id?: string;
 }) {
   const [state, formAction, pending] = useActionState(action, {});
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (reset === "on-success" && state.ok) formRef.current?.reset();
+  }, [state, reset]);
+  // Submitting through onSubmit (instead of the action prop) stops React clearing the fields.
+  const keep =
+    reset === "always"
+      ? undefined
+      : (event: FormEvent<HTMLFormElement>) => {
+          event.preventDefault();
+          const data = new FormData(event.currentTarget);
+          startTransition(() => formAction(data));
+        };
   return (
-    <form action={formAction} className={className}>
+    <form
+      ref={formRef}
+      id={id}
+      action={reset === "always" ? formAction : undefined}
+      onSubmit={keep}
+      // Before the page has loaded its scripts, never send the fields in the address.
+      method={keep ? "post" : undefined}
+      className={className}
+    >
       {children}
       {state.message && (
         <div
