@@ -2,6 +2,7 @@ import { brand } from "@content/brand";
 import { company } from "@content/company";
 import type { Metadata, Viewport } from "next";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { ScrollMotion } from "@/components/layout/scroll-motion";
 import { SiteHeader } from "@/components/layout/site-header";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -24,9 +25,22 @@ export const viewport: Viewport = {
   themeColor: "#224587",
 };
 
+// Switches the scroll motion on before the first paint, so blocks start hidden rather than
+// flashing in and then hiding. Skipped for visitors who ask for reduced motion.
+const MOTION_SCRIPT =
+  "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.setAttribute('data-motion','')";
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={fontVariables}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={fontVariables}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }} />
+      </head>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
@@ -40,6 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
         <WhatsAppButton />
+        <ScrollMotion />
         <JsonLd data={organizationJsonLd()} />
       </body>
     </html>

@@ -248,7 +248,7 @@ function Sources({ article }: { article: Article }) {
   return (
     <section
       aria-labelledby="sources-title"
-      className="mt-8 motion-rise rounded-2xl border border-line bg-[#f7f9fc] p-[18px] md:px-6 md:py-[22px]"
+      className="motion-rise mt-8 rounded-2xl border border-line bg-[#f7f9fc] p-[18px] md:px-6 md:py-[22px]"
     >
       <h2
         id="sources-title"
@@ -283,7 +283,7 @@ function Sources({ article }: { article: Article }) {
 
 function Mentioned({ products }: { products: Product[] }) {
   return (
-    <section aria-labelledby="mentioned-title" className="mt-8 motion-rise md:mt-11">
+    <section aria-labelledby="mentioned-title" className="motion-rise mt-8 md:mt-11">
       <h2 id="mentioned-title" className="text-[19px] font-bold text-primary md:text-[22px]">
         Ingredients mentioned in this article
       </h2>
@@ -335,7 +335,7 @@ function Related({ related }: { related: Article[] }) {
             <Icon name="arrow-right" strokeWidth={2} className="size-3.5" />
           </Link>
         </div>
-        <ul className="mt-3.5 grid gap-3 md:mt-5 md:grid-cols-3 lg:gap-4">
+        <ul className="motion-stagger mt-3.5 grid gap-3 md:mt-5 md:grid-cols-3 lg:gap-4">
           {related.map((article) => (
             <li key={article.slug} className="flex flex-col *:flex-1">
               <ArticleCard article={article} responsive />

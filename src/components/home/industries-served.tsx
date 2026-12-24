@@ -37,7 +37,7 @@ export function IndustriesServed() {
         </p>
       </div>
 
-      <ul className="mt-[22px] grid grid-cols-2 border-t border-line lg:mt-[30px] lg:grid-cols-4">
+      <ul className="motion-stagger mt-[22px] grid grid-cols-2 border-t border-line lg:mt-[30px] lg:grid-cols-4">
         {copy.items.map((item) => (
           <li
             key={item.title}

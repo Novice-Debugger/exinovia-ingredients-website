@@ -62,7 +62,7 @@ export function PhotoBand({
       </div>
       <div
         className={cn(
-          "relative mx-2.5 -mt-[60px] motion-rise rounded-[20px] bg-canvas px-[22px] pt-7 pb-[26px] shadow-[0_18px_44px_rgb(20_45_85/0.12)] md:mx-8 md:-mt-[110px] md:rounded-[24px] md:px-10 md:pt-10 md:pb-9 lg:mx-10 lg:-mt-[150px] lg:rounded-[28px] lg:py-12 lg:shadow-[0_24px_60px_rgb(20_45_85/0.12)] xl:mx-20",
+          "motion-rise relative mx-2.5 -mt-[60px] rounded-[20px] bg-canvas px-[22px] pt-7 pb-[26px] shadow-[0_18px_44px_rgb(20_45_85/0.12)] md:mx-8 md:-mt-[110px] md:rounded-[24px] md:px-10 md:pt-10 md:pb-9 lg:mx-10 lg:-mt-[150px] lg:rounded-[28px] lg:py-12 lg:shadow-[0_24px_60px_rgb(20_45_85/0.12)] xl:mx-20",
           cardPaddingX,
           cardClassName,
         )}

@@ -25,7 +25,7 @@ export function HowItWorks() {
           className="mt-3.5 lg:mt-4"
         />
       </div>
-      <ol className="mt-6 grid gap-5 md:grid-cols-2 md:gap-7 lg:mt-[34px] lg:grid-cols-4 lg:gap-8">
+      <ol className="motion-stagger mt-6 grid gap-5 md:grid-cols-2 md:gap-7 lg:mt-[34px] lg:grid-cols-4 lg:gap-8">
         {copy.steps.map((step, index) => (
           <li
             key={step.title}

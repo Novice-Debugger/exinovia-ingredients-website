@@ -183,7 +183,7 @@ export default async function IngredientPage({ params }: Props) {
       </p>
 
       <PageSections sections={sections} aside={<MoreThanOne />} />
-      <QuoteCard product={product} className="mx-4 mt-6 motion-rise md:hidden" />
+      <QuoteCard product={product} className="motion-rise mx-4 mt-6 md:hidden" />
 
       {(related.length > 0 || product.alsoUsedWith.length > 0) && (
         <FormulatedWith product={product} related={related} />

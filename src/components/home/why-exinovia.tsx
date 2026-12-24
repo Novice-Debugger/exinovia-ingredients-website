@@ -26,7 +26,7 @@ export function WhyExinovia() {
             {copy.body}
           </p>
         </div>
-        <ul className="mt-[22px] flex flex-col gap-[18px] lg:mt-0 lg:gap-[22px]">
+        <ul className="motion-stagger mt-[22px] flex flex-col gap-[18px] lg:mt-0 lg:gap-[22px]">
           {copy.points.map((point) => (
             <li key={point.title} className="flex gap-3.5 lg:gap-[18px]">
               <span className="flex size-[42px] shrink-0 items-center justify-center rounded-full bg-ice lg:size-12">

@@ -174,7 +174,7 @@ function ArticleList({
           </div>
         </div>
       ) : (
-        <ul className="mt-3.5 grid gap-3 md:mt-5 md:grid-cols-3 md:gap-3 lg:gap-4">
+        <ul className="motion-stagger mt-3.5 grid gap-3 md:mt-5 md:grid-cols-3 md:gap-3 lg:gap-4">
           {shown.map((article, index) => (
             <li
               key={article.slug}
@@ -219,7 +219,7 @@ function ByIngredient({ active }: { active?: string }) {
   return (
     <section
       aria-labelledby="by-ingredient-title"
-      className="relative mt-12 motion-rise overflow-hidden px-5 md:mx-8 md:mt-14 md:rounded-[32px] md:bg-surface md:px-8 md:py-9 lg:px-10"
+      className="motion-rise relative mt-12 overflow-hidden px-5 md:mx-8 md:mt-14 md:rounded-[32px] md:bg-surface md:px-8 md:py-9 lg:px-10"
     >
       <Topo name="faq-card" className="opacity-60 max-md:hidden" />
       <div className="relative">

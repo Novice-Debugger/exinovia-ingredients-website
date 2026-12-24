@@ -105,7 +105,7 @@ function StandFor() {
       <p className="mt-3.5 max-w-[700px] text-[16.5px] leading-[1.6] text-ink-muted max-md:hidden">
         {copy.standFor.body}
       </p>
-      <ul className="mt-5 grid gap-3 md:mt-8 md:grid-cols-3 md:gap-4">
+      <ul className="motion-stagger mt-5 grid gap-3 md:mt-8 md:grid-cols-3 md:gap-4">
         {copy.standFor.cards.map((item) => (
           <li
             key={item.title}
@@ -206,7 +206,7 @@ function Approach() {
   return (
     <section
       aria-labelledby="approach"
-      className="relative mt-12 motion-rise overflow-hidden rounded-[28px] bg-surface px-5 py-10 md:mx-8 md:mt-[67px] md:rounded-[40px] md:px-10 md:py-16 lg:mt-24"
+      className="motion-rise relative mt-12 overflow-hidden rounded-[28px] bg-surface px-5 py-10 md:mx-8 md:mt-[67px] md:rounded-[40px] md:px-10 md:py-16 lg:mt-24"
     >
       <Topo
         name="about-approach"
@@ -228,7 +228,7 @@ function Approach() {
             {copy.approach.body}
           </p>
         </div>
-        <ol className="mt-5 grid gap-2.5 md:mt-10 md:grid-cols-2 md:gap-4 lg:grid-cols-4">
+        <ol className="motion-stagger mt-5 grid gap-2.5 md:mt-10 md:grid-cols-2 md:gap-4 lg:grid-cols-4">
           {copy.approach.items.map((item, index) => (
             <li key={item.title} className={cn(card, "p-5 md:p-[26px]")}>
               <span className="flex size-12 items-center justify-center rounded-[14px] bg-ice">
@@ -272,7 +272,7 @@ function Quality() {
           <span className="max-md:hidden">{copy.quality.body}</span>
         </p>
       </div>
-      <ul className="mt-[18px] grid gap-3 md:mt-8 md:grid-cols-3 md:gap-5">
+      <ul className="motion-stagger mt-[18px] grid gap-3 md:mt-8 md:grid-cols-3 md:gap-5">
         {copy.quality.certificates.map((certificate) => (
           <li key={certificate.title} className={cn(card, "p-3.5 md:p-[18px]")}>
             <Image
@@ -318,7 +318,7 @@ function Foundation() {
       <h2 id="foundation" className="sr-only">
         {pageContent.about.foundationEyebrow}
       </h2>
-      <ul className="mt-6 grid gap-4 md:grid-cols-3">
+      <ul className="motion-stagger mt-6 grid gap-4 md:grid-cols-3">
         {items.map(({ icon: ItemIcon, label, text }) => (
           <li key={label} className={cn(card, "p-6")}>
             <ItemIcon aria-hidden="true" className="size-6 text-teal" />
@@ -343,7 +343,7 @@ function Audiences() {
         size={TITLE_SIZE}
         className="mt-4"
       />
-      <ul className="mt-5 grid gap-3 md:mt-8 md:grid-cols-2 md:gap-4">
+      <ul className="motion-stagger mt-5 grid gap-3 md:mt-8 md:grid-cols-2 md:gap-4">
         {audiences.map((audience) => (
           <li key={audience.id} className={cn(card, "flex flex-col rounded-[24px] p-5 md:p-7")}>
             {/* Phones get a taller crop of the same photo. */}
@@ -412,7 +412,7 @@ function AboutCta() {
     <div data-footer-flush className="mt-9 max-md:-mb-7 md:mt-[72px] md:mb-[72px] md:px-8">
       <section
         aria-labelledby="about-cta"
-        className="relative motion-rise overflow-hidden rounded-t-[28px] bg-[linear-gradient(120deg,#204b8a,#17406f)] px-5 pt-8 pb-16 md:rounded-[40px] md:px-8 md:py-[52px] lg:px-[72px]"
+        className="motion-rise relative overflow-hidden rounded-t-[28px] bg-[linear-gradient(120deg,#204b8a,#17406f)] px-5 pt-8 pb-16 md:rounded-[40px] md:px-8 md:py-[52px] lg:px-[72px]"
       >
         {/* Navy gradient and line pattern. EXN-ABOUT-14 (a photo under 80% navy) has not been supplied; the hero
             photo looked washed out under the navy with the pattern, so the band stays photo-free for now. */}

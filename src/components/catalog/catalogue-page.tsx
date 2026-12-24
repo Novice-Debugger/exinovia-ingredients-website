@@ -128,7 +128,7 @@ function AskBand() {
   return (
     <section
       aria-labelledby="ask-title"
-      className="on-navy relative mx-5 mt-10 motion-rise overflow-hidden rounded-[28px] bg-navy-panel px-6 py-8 sm:mx-8 md:mt-16 md:rounded-[40px] md:px-8 md:py-12 lg:bg-navy-panel-wide lg:px-[72px]"
+      className="on-navy motion-rise relative mx-5 mt-10 overflow-hidden rounded-[28px] bg-navy-panel px-6 py-8 sm:mx-8 md:mt-16 md:rounded-[40px] md:px-8 md:py-12 lg:bg-navy-panel-wide lg:px-[72px]"
     >
       <Topo name="hero-panel" mobile="hero-panel-mobile" className="opacity-12" />
       <div className="relative md:flex md:items-center md:justify-between md:gap-8 lg:gap-10">

@@ -98,7 +98,7 @@ export default function ContactPage() {
           <h2 id="quick-answers" className="text-xl font-bold text-primary md:text-[22px]">
             {copy.quickAnswers.title}
           </h2>
-          <ul className="mt-3 grid gap-3 md:mt-4 md:grid-cols-3">
+          <ul className="motion-stagger mt-3 grid gap-3 md:mt-4 md:grid-cols-3">
             {copy.quickAnswers.items.map((item) => (
               <li key={item.question}>
                 <Link
@@ -231,7 +231,7 @@ function BusinessDetails() {
   return (
     <aside
       aria-labelledby="business-details"
-      className="relative motion-rise overflow-hidden rounded-[24px] bg-surface p-[22px] md:p-7"
+      className="motion-rise relative overflow-hidden rounded-[24px] bg-surface p-[22px] md:p-7"
     >
       <Topo name="contact-details" className="opacity-70" />
       <div className="relative">

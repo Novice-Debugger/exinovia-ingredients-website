@@ -254,26 +254,74 @@
 }
 
 /*
- * Scroll motion: subtle, and tied to the scroll position rather than played once, so it moves
- * forwards when scrolling down and backwards when scrolling up, at the speed of the scroll.
- * CSS only (scroll-driven animations): runs on the compositor, no layout shift. Browsers without
- * support, and visitors who ask for reduced motion, simply see the content. Never used on the
- * catalogue list, filters, search or the enquiry and contact forms.
+ * Scroll motion, played as each block comes into view and reset when it leaves, so it plays
+ * again in both directions: scrolling down, blocks rise up into place; scrolling back up, blocks
+ * above come down into place. ScrollMotion (src/components/layout/scroll-motion.tsx) sets
+ * data-inview / data-from; the inline script in the root layout sets html[data-motion] before
+ * the first paint, and only when the visitor has not asked for reduced motion. Without it (no
+ * JavaScript, reduced motion) nothing is hidden. If the script never starts, a fail-safe shows
+ * everything after 2.5 s. Never used on the catalogue list, filters, search or forms.
  *
- *   motion-rise   every section fades in and rises 40 px as it comes into view. One strength
- *                 everywhere: it always finishes over the same 30vh of scroll, however tall the
- *                 section is, so a long section never sits faded while it is being read.
- *   motion-photo  a photo settles from a 6% zoom while its band crosses the screen. Its frame must
- *                 clip with overflow: clip, not hidden: hidden makes the frame the scroll container
- *                 the animation follows, and the photo never moves.
+ *   motion-rise     a block fades in and slides 64 px into place
+ *   motion-stagger  its children (cards, steps, list items) follow one after another
+ *   motion-photo    a photo settles from a 12% zoom while its band crosses the screen (tied to
+ *                   the scroll position). Its frame must clip with overflow: clip, not hidden:
+ *                   hidden makes the frame the scroll container and the photo never moves.
  */
-@utility motion-rise {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: motion-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 30vh;
-    }
+@layer components {
+  html[data-motion] .motion-rise,
+  html[data-motion] .motion-stagger > * {
+    transition:
+      opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      translate 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  html[data-motion] .motion-rise:not([data-inview]) {
+    opacity: 0;
+    translate: 0 64px;
+  }
+  html[data-motion] .motion-stagger:not([data-inview]) > * {
+    opacity: 0;
+    translate: 0 40px;
+  }
+  html[data-motion] .motion-rise[data-from="top"]:not([data-inview]) {
+    translate: 0 -64px;
+  }
+  html[data-motion] .motion-stagger[data-from="top"]:not([data-inview]) > * {
+    translate: 0 -40px;
+  }
+  html[data-motion] .motion-stagger[data-inview] > * {
+    transition-delay: calc(min(var(--i, 0), 7) * 90ms + 120ms);
+  }
+  .motion-stagger > :nth-child(2) {
+    --i: 1;
+  }
+  .motion-stagger > :nth-child(3) {
+    --i: 2;
+  }
+  .motion-stagger > :nth-child(4) {
+    --i: 3;
+  }
+  .motion-stagger > :nth-child(5) {
+    --i: 4;
+  }
+  .motion-stagger > :nth-child(6) {
+    --i: 5;
+  }
+  .motion-stagger > :nth-child(7) {
+    --i: 6;
+  }
+  .motion-stagger > :nth-child(n + 8) {
+    --i: 7;
+  }
+  html[data-motion]:not([data-motion-ready]) :is(.motion-rise, .motion-stagger > *) {
+    animation: motion-failsafe 0.4s 2.5s both;
+  }
+}
+
+@keyframes motion-failsafe {
+  to {
+    opacity: 1;
+    translate: 0 0;
   }
 }
 
@@ -282,26 +330,14 @@
     @supports (animation-timeline: view()) {
       animation: motion-photo linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 55%;
+      animation-range: entry 0% cover 60%;
     }
-  }
-}
-
-@keyframes motion-rise {
-  from {
-    opacity: 0;
-    translate: 0 40px;
-    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
   }
 }
 
 @keyframes motion-photo {
   from {
-    scale: 1.06;
+    scale: 1.12;
     animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
   }
   to {
