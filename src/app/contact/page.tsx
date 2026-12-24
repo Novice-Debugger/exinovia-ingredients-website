@@ -231,7 +231,7 @@ function BusinessDetails() {
   return (
     <aside
       aria-labelledby="business-details"
-      className="relative overflow-hidden rounded-[24px] bg-surface p-[22px] md:p-7"
+      className="relative motion-rise overflow-hidden rounded-[24px] bg-surface p-[22px] md:p-7"
     >
       <Topo name="contact-details" className="opacity-70" />
       <div className="relative">

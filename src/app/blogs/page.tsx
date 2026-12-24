@@ -78,7 +78,7 @@ export default async function BlogsPage({ searchParams }: Props) {
         {!filtered && featured && (
           <section
             aria-label="Featured"
-            className="pt-5 md:pt-10 lg:grid lg:grid-cols-[1.35fr_1fr] lg:gap-5 lg:pt-10"
+            className="motion-rise pt-5 md:pt-10 lg:grid lg:grid-cols-[1.35fr_1fr] lg:gap-5 lg:pt-10"
           >
             <FeaturedCard article={featured} />
             <div className="max-md:hidden md:mt-6 lg:mt-0">

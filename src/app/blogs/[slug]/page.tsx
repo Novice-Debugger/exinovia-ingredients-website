@@ -94,7 +94,7 @@ export default async function ArticlePage({ params }: Props) {
           {source && <SourceCard product={source} className="mt-6 md:hidden" />}
 
           {article.sections.map((section) => (
-            <section key={section.id} aria-labelledby={section.id}>
+            <section key={section.id} aria-labelledby={section.id} className="motion-rise">
               <h2
                 id={section.id}
                 className="mt-7 scroll-mt-28 text-[21px] leading-[1.25] font-bold text-primary md:mt-9 md:text-[26px]"

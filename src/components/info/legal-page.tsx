@@ -88,7 +88,7 @@ export function LegalPage({ doc }: { doc: LegalDocument }) {
               key={section.id}
               id={section.id}
               aria-labelledby={`${section.id}-title`}
-              className="scroll-mt-28 border-b border-hairline py-7 first:pt-0 last:border-b-0 lg:py-9"
+              className="motion-rise scroll-mt-28 border-b border-hairline py-7 first:pt-0 last:border-b-0 lg:py-9"
             >
               <h2
                 id={`${section.id}-title`}

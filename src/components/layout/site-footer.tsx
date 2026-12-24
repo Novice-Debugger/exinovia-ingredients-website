@@ -83,7 +83,7 @@ export function SiteFooter() {
     // 72 px above the footer, unless the page ends with a section that has its own bottom padding
     // and marks it with `data-footer-flush` (the home page). Tablets use the desktop footer layout.
     <div className="mt-[72px] [main:has([data-footer-flush])+&]:mt-0">
-      <footer className="relative overflow-hidden rounded-t-[28px] bg-surface px-5 pt-10 sm:px-8 md:mx-8 md:rounded-t-[48px] md:px-8 md:pt-16 lg:px-12">
+      <footer className="relative motion-rise overflow-hidden rounded-t-[28px] bg-surface px-5 pt-10 sm:px-8 md:mx-8 md:rounded-t-[48px] md:px-8 md:pt-16 lg:px-12">
         <Topo
           name="footer"
           mobile="footer-mobile"

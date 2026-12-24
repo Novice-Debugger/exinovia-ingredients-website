@@ -260,8 +260,9 @@
  * support, and visitors who ask for reduced motion, simply see the content. Never used on the
  * catalogue list, filters, search or the enquiry and contact forms.
  *
- *   motion-rise   a section's content fades and rises 24 px as it comes into view
- *   motion-card   the white card over a photo band rises a little further
+ *   motion-rise   every section fades in and rises 40 px as it comes into view. One strength
+ *                 everywhere: it always finishes over the same 30vh of scroll, however tall the
+ *                 section is, so a long section never sits faded while it is being read.
  *   motion-photo  a photo settles from a 6% zoom while its band crosses the screen. Its frame must
  *                 clip with overflow: clip, not hidden: hidden makes the frame the scroll container
  *                 the animation follows, and the photo never moves.
@@ -271,17 +272,7 @@
     @supports (animation-timeline: view()) {
       animation: motion-rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 45%;
-    }
-  }
-}
-
-@utility motion-card {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: motion-card linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 35%;
+      animation-range: entry 0% entry 30vh;
     }
   }
 }
@@ -299,19 +290,7 @@
 @keyframes motion-rise {
   from {
     opacity: 0;
-    translate: 0 24px;
-    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-
-@keyframes motion-card {
-  from {
-    opacity: 0.35;
-    translate: 0 48px;
+    translate: 0 40px;
     animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
   }
   to {

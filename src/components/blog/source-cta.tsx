@@ -13,7 +13,7 @@ export function SourceCta() {
     <div className="mt-12 max-md:-mb-[72px] md:mt-16 md:px-8">
       <section
         aria-labelledby="blog-cta-title"
-        className="on-navy relative overflow-hidden rounded-t-[28px] bg-navy-panel px-5 pt-7 pb-10 sm:px-8 md:rounded-[32px] md:px-10 md:py-10 lg:rounded-[40px] lg:bg-navy-panel-wide lg:px-[72px] lg:py-11"
+        className="on-navy relative motion-rise overflow-hidden rounded-t-[28px] bg-navy-panel px-5 pt-7 pb-10 sm:px-8 md:rounded-[32px] md:px-10 md:py-10 lg:rounded-[40px] lg:bg-navy-panel-wide lg:px-[72px] lg:py-11"
       >
         <Topo name="hero-panel" mobile="hero-panel-mobile" className="opacity-10 lg:opacity-12" />
         <div className="relative md:flex md:items-center md:justify-between md:gap-10">

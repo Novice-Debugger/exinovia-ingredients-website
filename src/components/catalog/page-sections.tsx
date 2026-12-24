@@ -64,7 +64,7 @@ export function PageSections({ sections, aside }: { sections: PageSection[]; asi
   };
 
   return (
-    <Container size="wide">
+    <Container size="wide" className="motion-rise">
       <div
         role="tablist"
         aria-label="About this ingredient"
