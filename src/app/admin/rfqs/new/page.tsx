@@ -18,7 +18,7 @@ export const maxDuration = 60;
 
 export default function NewRfqPage({ searchParams }: PageProps<"/admin/rfqs/new">) {
   return (
-    <Suspense fallback={<div className="h-96 rounded-card bg-canvas" />}>
+    <Suspense fallback={<div className="h-96 rounded-[14px] bg-canvas" />}>
       <NewRfq searchParams={searchParams} />
     </Suspense>
   );
@@ -41,15 +41,17 @@ async function NewRfq({ searchParams }: Pick<PageProps<"/admin/rfqs/new">, "sear
       <Link href="/admin/suppliers" className="text-sm font-semibold text-primary hover:underline">
         ← Suppliers
       </Link>
-      <h1 className="mt-2 text-2xl font-bold text-ink">Request a quotation</h1>
-      <p className="mt-1 max-w-3xl text-sm text-ink-muted">
+      <h1 className="mt-2 font-display text-[22px] font-extrabold text-crm-navy sm:text-[26px]">
+        Request a quotation
+      </h1>
+      <p className="mt-1 max-w-3xl text-sm text-crm-muted">
         One email goes to each supplier, with a reference number. Replies arrive in the{" "}
         {rfqCompany.email} inbox; record each reply on the request&apos;s page to compare quotes.
       </p>
       {suppliers.length === 0 ? (
-        <div className="mt-6 rounded-card border border-line bg-canvas p-8 text-center">
+        <div className="mt-6 rounded-[14px] border border-crm-line bg-canvas p-8 text-center">
           <p className="font-semibold text-ink">No suppliers chosen.</p>
-          <p className="mt-1 text-sm text-ink-muted">
+          <p className="mt-1 text-sm text-crm-muted">
             On the{" "}
             <Link href="/admin/suppliers" className="font-semibold text-primary hover:underline">
               Suppliers

@@ -8,6 +8,10 @@ export function createResendMailer(
   return {
     provider: "resend",
     async send(message) {
+      const headers: Record<string, string> = {};
+      if (message.messageId) headers["Message-ID"] = message.messageId;
+      if (message.inReplyTo) headers["In-Reply-To"] = message.inReplyTo;
+      if (message.references?.length) headers.References = message.references.join(" ");
       const response = await fetchImpl("https://api.resend.com/emails", {
         method: "POST",
         headers: {
@@ -17,10 +21,20 @@ export function createResendMailer(
         body: JSON.stringify({
           from: message.from,
           to: message.to,
+          cc: message.cc,
           reply_to: message.replyTo,
           subject: message.subject,
           html: message.html,
           text: message.text,
+          ...(Object.keys(headers).length ? { headers } : {}),
+          ...(message.attachments?.length
+            ? {
+                attachments: message.attachments.map((a) => ({
+                  filename: a.filename,
+                  content: Buffer.from(a.content).toString("base64"),
+                })),
+              }
+            : {}),
         }),
       });
       if (!response.ok) {

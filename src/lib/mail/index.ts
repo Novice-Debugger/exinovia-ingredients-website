@@ -5,7 +5,7 @@ import { createSmtpMailer } from "./providers/smtp";
 import type { Mailer } from "./types";
 
 export { MailConfigError, readMailSettings, type MailSettings } from "./config";
-export type { Mailer, MailMessage } from "./types";
+export type { Mailer, MailAttachment, MailMessage, SentMail } from "./types";
 
 export function createMailer(settings: ProviderSettings): Mailer {
   switch (settings.MAIL_PROVIDER) {

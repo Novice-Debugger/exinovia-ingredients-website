@@ -93,8 +93,8 @@ export function SelectField({
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <fieldset className="border-t border-line pt-5 first:border-t-0 first:pt-0">
-      <legend className="float-left mb-3 w-full text-sm font-bold tracking-wide text-ink-muted uppercase">
+    <fieldset className="border-t border-crm-line pt-5 first:border-t-0 first:pt-0">
+      <legend className="float-left mb-3 w-full text-sm font-bold tracking-wide text-crm-muted uppercase">
         {title}
       </legend>
       <div className="clear-left grid gap-4 sm:grid-cols-2">{children}</div>

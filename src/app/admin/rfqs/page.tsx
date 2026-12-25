@@ -14,15 +14,17 @@ const day = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "A
 export default function RfqsPage() {
   return (
     <>
-      <h1 className="text-2xl font-bold text-ink">Requests for quotation</h1>
-      <p className="mt-1 max-w-3xl text-sm text-ink-muted">
+      <h1 className="font-display text-[22px] font-extrabold text-crm-navy sm:text-[26px]">
+        Requests for quotation
+      </h1>
+      <p className="mt-1 max-w-3xl text-sm text-crm-muted">
         To ask suppliers for a price, go to{" "}
         <Link href="/admin/suppliers" className="font-semibold text-primary hover:underline">
           Suppliers
         </Link>
         , filter by the ingredient, tick the suppliers and press Request quotation.
       </p>
-      <Suspense fallback={<Skeleton className="mt-6 h-64 w-full rounded-card" />}>
+      <Suspense fallback={<Skeleton className="mt-6 h-64 w-full rounded-[14px]" />}>
         <RfqList />
       </Suspense>
     </>
@@ -35,14 +37,14 @@ async function RfqList() {
   const rfqs = await listRfqs(await getDb());
   if (rfqs.length === 0)
     return (
-      <p className="mt-6 rounded-card border border-line bg-canvas p-8 text-center text-ink-muted">
+      <p className="mt-6 rounded-[14px] border border-crm-line bg-canvas p-8 text-center text-crm-muted">
         No requests sent yet.
       </p>
     );
   return (
-    <div className="mt-6 overflow-x-auto rounded-card border border-line bg-canvas">
+    <div className="mt-6 overflow-x-auto rounded-[14px] border border-crm-line bg-canvas">
       <table className="w-full text-left text-sm">
-        <thead className="bg-surface text-xs font-semibold tracking-wide text-ink-muted uppercase">
+        <thead className="bg-crm-head text-xs font-semibold tracking-wide text-crm-muted uppercase">
           <tr>
             <th scope="col" className="px-4 py-3">
               Ingredient
@@ -61,7 +63,7 @@ async function RfqList() {
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-line">
+        <tbody className="divide-y divide-crm-row">
           {rfqs.map((r) => {
             const unsent = r.counts.queued + r.counts.failed + r.counts.sending;
             return (
@@ -73,7 +75,7 @@ async function RfqList() {
                   >
                     {r.ingredient.name}
                   </Link>
-                  {r.grade && <span className="block text-xs text-ink-muted">{r.grade}</span>}
+                  {r.grade && <span className="block text-xs text-crm-muted">{r.grade}</span>}
                   {r.status === "closed" && (
                     <span className="block text-xs text-ink-subtle">Closed</span>
                   )}
@@ -82,13 +84,13 @@ async function RfqList() {
                 <td className="px-4 py-3 text-ink">
                   {day.format(r.createdAt)}
                   {r.createdBy && (
-                    <span className="block text-xs text-ink-muted">by {r.createdBy}</span>
+                    <span className="block text-xs text-crm-muted">by {r.createdBy}</span>
                   )}
                 </td>
                 <td className="px-4 py-3 text-ink">{r.counts.total}</td>
                 <td className="px-4 py-3 text-ink">
                   <span className="font-semibold">{r.counts.quoted} quoted</span>
-                  <span className="block text-xs text-ink-muted">
+                  <span className="block text-xs text-crm-muted">
                     {r.counts.sent} awaiting · {r.counts.replied} replied · {r.counts.declined}{" "}
                     cannot supply
                     {unsent > 0 && <span className="text-danger"> · {unsent} not sent</span>}

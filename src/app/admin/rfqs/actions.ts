@@ -4,7 +4,7 @@ import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import type { FormState } from "@/components/admin/action-form";
 import { getDb } from "@/lib/admin/db";
-import { rfqSendOptions } from "@/lib/admin/rfq-mail";
+import { crmSendOptions } from "@/lib/crm/outbox";
 import {
   createRfq,
   getRfq,
@@ -57,7 +57,7 @@ export async function sendRfqAction(_: FormState, data: FormData): Promise<FormS
   const sender = { name: user.name, email: user.email };
   let options;
   try {
-    options = rfqSendOptions(sender);
+    options = await crmSendOptions(db, sender);
   } catch (error) {
     return mailProblem(error);
   }
@@ -112,7 +112,7 @@ export async function resendRfqAction(_: FormState, data: FormData): Promise<For
   if (!validId(id) || !(await getRfq(db, id))) return fail("This request no longer exists.");
   let options;
   try {
-    options = rfqSendOptions({ name: user.name, email: user.email });
+    options = await crmSendOptions(db, { name: user.name, email: user.email });
   } catch (error) {
     return mailProblem(error);
   }

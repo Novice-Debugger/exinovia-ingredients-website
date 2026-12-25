@@ -8,9 +8,9 @@ const reset = () => {
 describe("getEnquiryStore", () => {
   afterEach(reset);
 
-  it("uses memory in development", () => {
+  it("uses the admin database (PGlite) in development", () => {
     reset();
-    expect(getEnquiryStore({ NODE_ENV: "development" }).backend).toBe("memory");
+    expect(getEnquiryStore({ NODE_ENV: "development" }).backend).toBe("postgres");
   });
 
   it("refuses to run production without a database", () => {

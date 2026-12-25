@@ -99,7 +99,7 @@ export function SupplierFilters({
       ref={card}
       role="group"
       aria-label="Filter suppliers"
-      className="relative z-10 mt-6 rounded-2xl border border-line bg-canvas p-3 shadow-float lg:px-4"
+      className="relative z-10 mt-6 rounded-2xl border border-crm-line bg-canvas p-3 shadow-float lg:px-4"
     >
       <form action={PATH} role="search" className="flex gap-2">
         {Object.entries(values).map(([name, value]) =>
@@ -107,7 +107,7 @@ export function SupplierFilters({
             <input key={name} type="hidden" name={name} value={value} />
           ) : null,
         )}
-        <div className="flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-xl border border-divider bg-surface px-3 focus-within:border-accent lg:h-[42px] lg:rounded-[10px]">
+        <div className="flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-xl border border-divider bg-crm-head px-3 focus-within:border-accent lg:h-[42px] lg:rounded-[10px]">
           <Icon name="search" strokeWidth={2} className="size-4 shrink-0 text-ink-subtle" />
           <input
             name="q"

@@ -1,231 +1,429 @@
-import { AlertTriangle, Download } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { connection } from "next/server";
-import { Suspense } from "react";
-import { Skeleton } from "@/components/ui/skeleton";
-import { controlStyles } from "@/components/ui/form-controls";
-import { enquiryStatuses } from "@/config/enquiries";
 import {
-  formatReceived,
-  kindLabel,
-  kindOptions,
-  statusLabel,
-  summariseRequirement,
-} from "@/lib/enquiry/present";
+  btn,
+  ButtonLink,
+  Card,
+  Chip,
+  EmptyState,
+  field,
+  FollowUpText,
+  mono,
+  PageHeader,
+  StageChip,
+  stageTone,
+  table,
+  toneClass,
+} from "@/components/crm/ui";
+import { getDb } from "@/lib/admin/db";
 import { requireUser } from "@/lib/admin/session";
-import { getEnquiryStore } from "@/lib/enquiry/store";
+import { catalogLookup } from "@/lib/crm/catalog";
+import { emailCounts } from "@/lib/crm/emails";
+import { dateTime, todayIso } from "@/lib/crm/dates";
+import {
+  ensureAllProducts,
+  listEnquiries,
+  stageCounts,
+  teamMembers,
+  type EnquirySummary,
+} from "@/lib/crm/enquiries";
+import { enquiriesHref, enquiryListParams, PAGE_SIZE } from "@/lib/crm/query";
+import { quantityText } from "@/lib/crm/rfq-email";
+import { sourceLabel, sources, stages } from "@/lib/crm/values";
 import { cn } from "@/lib/utils";
 
-type SearchParams = PageProps<"/admin/enquiries">["searchParams"];
-const one = (value: string | string[] | undefined) =>
-  (Array.isArray(value) ? value[0] : value) || undefined;
+export const metadata: Metadata = { title: "Enquiries" };
 
-export default function EnquiriesPage({ searchParams }: PageProps<"/admin/enquiries">) {
+const productLine = (p: EnquirySummary["products"][number]) =>
+  [p.name, quantityText(p.quantity, p.unit)].filter(Boolean).join(" · ");
+
+function FollowUpCell({ e }: { e: EnquirySummary }) {
+  const supplier =
+    e.supplierFollowUpOn && (!e.buyerFollowUpOn || e.supplierFollowUpOn <= e.buyerFollowUpOn);
+  if (supplier)
+    return (
+      <FollowUpText
+        on={e.supplierFollowUpOn!}
+        prefix={e.supplierFollowUpCount > 1 ? "Suppliers" : (e.supplierFollowUpName ?? "Supplier")}
+      />
+    );
+  if (e.buyerFollowUpOn) return <FollowUpText on={e.buyerFollowUpOn} prefix="Buyer" />;
+  return <span className="text-crm-muted">–</span>;
+}
+
+export default async function EnquiriesPage({ searchParams }: PageProps<"/admin/enquiries">) {
+  await requireUser();
+  const params = await searchParams;
+  const { filter, page, view } = enquiryListParams(params);
+  const db = await getDb();
+  await ensureAllProducts(db, catalogLookup());
+  const [counts, team, list, mail] = await Promise.all([
+    stageCounts(db),
+    teamMembers(db),
+    view === "list"
+      ? listEnquiries(db, { ...filter, limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE })
+      : Promise.resolve(undefined),
+    emailCounts(db),
+  ]);
+  const today = todayIso();
+  const open = counts.byStage.registered + counts.byStage.sourcing + counts.byStage.quoted;
+  const exportHref = `/api/admin/enquiries/export${filter.stage ? `?stage=${filter.stage}` : ""}`;
+
+  const chips = [
+    {
+      label: `All · ${counts.total}`,
+      active: !filter.stage && !filter.followUpsDue,
+      href: enquiriesHref(params, { stage: undefined, due: undefined }),
+    },
+    ...stages.map((s) => ({
+      label: `${s.label} · ${counts.byStage[s.id]}`,
+      active: filter.stage === s.id,
+      href: enquiriesHref(params, { stage: s.id, due: undefined }),
+      tone: stageTone[s.id],
+    })),
+    {
+      label: `Follow-ups due · ${counts.followUpsDue}`,
+      active: !!filter.followUpsDue,
+      href: enquiriesHref(params, { due: "1", stage: undefined }),
+      danger: counts.followUpsDue > 0,
+    },
+  ];
+
   return (
     <>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-ink">Enquiry inbox</h1>
-          <p className="mt-1 text-sm text-ink-muted">
-            Every registered website enquiry, newest first.
-          </p>
-        </div>
-      </div>
-      <Suspense fallback={<Skeleton className="mt-6 h-96 w-full rounded-card" />}>
-        <EnquiryList searchParams={searchParams} />
-      </Suspense>
+      <PageHeader
+        title="Enquiries"
+        description="Every enquiry from the website, email, phone and WhatsApp, fresh or referred by another business."
+        actions={
+          <>
+            <ButtonLink href="/admin/enquiries/potential" tone="outline">
+              Potential · {mail.potential}
+            </ButtonLink>
+            <nav
+              aria-label="View"
+              className="flex rounded-[10px] bg-[#e9eef5] p-1 text-[13px] font-semibold"
+            >
+              {(["list", "board"] as const).map((v) => (
+                <Link
+                  key={v}
+                  href={enquiriesHref(params, { view: v === "list" ? undefined : "board" })}
+                  aria-current={view === v ? "page" : undefined}
+                  className={cn(
+                    "rounded-[8px] px-3.5 py-1.5 capitalize hover:no-underline",
+                    view === v ? "bg-canvas text-crm-navy shadow-sm" : "text-crm-body",
+                  )}
+                >
+                  {v}
+                </Link>
+              ))}
+            </nav>
+            <ButtonLink href="/admin/enquiries/new" tone="primary">
+              + New enquiry
+            </ButtonLink>
+          </>
+        }
+      />
+
+      {view === "list" && (
+        <>
+          <nav aria-label="Stages" className="flex flex-wrap gap-2">
+            {chips.map((c) => (
+              <Link
+                key={c.label}
+                href={c.href}
+                aria-current={c.active ? "page" : undefined}
+                className={cn(
+                  "rounded-full border px-3.5 py-1.5 text-[13px] font-semibold hover:no-underline",
+                  c.active
+                    ? "border-crm-navy bg-crm-navy text-white"
+                    : "danger" in c && c.danger
+                      ? "border-crm-red/25 bg-crm-red-soft text-crm-red"
+                      : "border-crm-line bg-canvas text-crm-body hover:bg-crm-hover",
+                )}
+              >
+                {c.label}
+              </Link>
+            ))}
+          </nav>
+
+          <form className="flex flex-wrap items-center gap-2.5" action="/admin/enquiries">
+            {filter.stage && <input type="hidden" name="stage" value={filter.stage} />}
+            {filter.followUpsDue && <input type="hidden" name="due" value="1" />}
+            <label className="sr-only" htmlFor="enquiry-q">
+              Search enquiries
+            </label>
+            <input
+              id="enquiry-q"
+              name="q"
+              type="search"
+              defaultValue={filter.query}
+              placeholder="Reference, customer, product, CAS or email"
+              className={cn(field.input, "min-w-[220px] flex-[1_1_320px]")}
+            />
+            <label className="sr-only" htmlFor="enquiry-source">
+              Source
+            </label>
+            <select
+              id="enquiry-source"
+              name="source"
+              defaultValue={filter.source ?? ""}
+              className={cn(field.input, "w-auto")}
+            >
+              <option value="">Source: all</option>
+              {sources.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.label}
+                </option>
+              ))}
+            </select>
+            <label className="sr-only" htmlFor="enquiry-owner">
+              Owner
+            </label>
+            <select
+              id="enquiry-owner"
+              name="owner"
+              defaultValue={filter.owner ?? ""}
+              className={cn(field.input, "w-auto")}
+            >
+              <option value="">Owner: anyone</option>
+              <option value="none">Unassigned</option>
+              {team.map((u) => (
+                <option key={u.id} value={u.id}>
+                  {u.name}
+                </option>
+              ))}
+            </select>
+            <label className="flex items-center gap-2 text-[13px] text-crm-body">
+              <input
+                type="checkbox"
+                name="waiting"
+                value="1"
+                defaultChecked={filter.waitingOnSuppliers}
+                className="size-4 accent-primary"
+              />
+              Waiting on suppliers only
+            </label>
+            <button className={cn(btn.base, btn.outline)}>Apply</button>
+          </form>
+
+          <Card className="overflow-hidden">
+            {list!.rows.length === 0 ? (
+              <EmptyState title="No enquiries match">
+                Change the filters, or <Link href="/admin/enquiries/new">add an enquiry</Link> taken
+                by phone, email or WhatsApp.
+              </EmptyState>
+            ) : (
+              <>
+                <div className={table.wrap}>
+                  <table className={cn(table.table, "min-w-[980px]")}>
+                    <thead>
+                      <tr className={table.headRow}>
+                        <th className={table.th}>Reference</th>
+                        <th className={table.th}>Received</th>
+                        <th className={table.th}>Customer</th>
+                        <th className={table.th}>Products</th>
+                        <th className={table.th}>Source / type</th>
+                        <th className={table.th}>Stage</th>
+                        <th className={table.th}>Follow-up</th>
+                        <th className={table.th}>Suppliers</th>
+                        <th className={table.th}>Owner</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {list!.rows.map((e) => {
+                        const due =
+                          (e.buyerFollowUpOn && e.buyerFollowUpOn <= today) ||
+                          (e.supplierFollowUpOn && e.supplierFollowUpOn <= today);
+                        return (
+                          <tr key={e.id} className={table.row}>
+                            <td className={cn(table.td, "whitespace-nowrap")}>
+                              <Link href={`/admin/enquiries/${e.reference}`} className={mono}>
+                                {e.reference}
+                              </Link>
+                            </td>
+                            <td className={cn(table.td, "text-crm-body")}>
+                              {dateTime(e.createdAt)}
+                            </td>
+                            <td className={table.td}>
+                              <b className="font-semibold">
+                                {e.customer.name || e.customer.organisation || "Unnamed"}
+                              </b>
+                              {e.customer.name && e.customer.organisation && (
+                                <span className="block text-[12.5px] text-crm-muted">
+                                  {e.customer.organisation}
+                                </span>
+                              )}
+                            </td>
+                            <td className={table.td}>
+                              {e.products.length === 0 ? (
+                                <span className="text-crm-muted">Not added yet</span>
+                              ) : (
+                                <>
+                                  {e.products.length > 1 && (
+                                    <span className="block text-[12.5px] text-crm-muted">
+                                      {e.products.length} products
+                                    </span>
+                                  )}
+                                  {e.products.slice(0, 2).map((p, i) => (
+                                    <span key={i} className="block">
+                                      {productLine(p)}
+                                    </span>
+                                  ))}
+                                  {e.products.length > 2 && (
+                                    <span className="block text-[12.5px] text-crm-muted">
+                                      + {e.products.length - 2} more
+                                    </span>
+                                  )}
+                                </>
+                              )}
+                            </td>
+                            <td className={table.td}>
+                              <Chip tone={e.type === "reference" ? "amber" : "blue"}>
+                                {e.type === "reference" ? "Reference" : sourceLabel(e.source)}
+                              </Chip>
+                              {e.type === "reference" && (
+                                <span className="mt-1 block text-[12.5px] text-crm-muted">
+                                  {sourceLabel(e.source)}
+                                  {e.referrer?.business ? ` · via ${e.referrer.business}` : ""}
+                                </span>
+                              )}
+                            </td>
+                            <td className={table.td}>
+                              <StageChip stage={e.stage} />
+                              {e.stage === "quoted" && e.buyerSteps.includes("po_received") && (
+                                <span className="mt-1 block text-[12.5px] font-semibold text-crm-green">
+                                  PO received · confirm
+                                </span>
+                              )}
+                              {due && (
+                                <span className="mt-1 block text-[12.5px] font-semibold text-crm-red">
+                                  Follow-up due
+                                </span>
+                              )}
+                            </td>
+                            <td className={cn(table.td, "text-crm-body")}>
+                              <FollowUpCell e={e} />
+                            </td>
+                            <td className={cn(table.td, "text-crm-body")}>
+                              {e.suppliersAsked
+                                ? `${e.suppliersReplied} / ${e.suppliersAsked} replied`
+                                : "–"}
+                            </td>
+                            <td className={cn(table.td, "text-crm-body")}>
+                              {e.ownerName ?? "Unassigned"}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-crm-row px-[18px] py-3 text-[13px] text-crm-muted">
+                  <span>
+                    Showing {(page - 1) * PAGE_SIZE + 1}–
+                    {(page - 1) * PAGE_SIZE + list!.rows.length} of {list!.total} · newest first
+                  </span>
+                  <div className="flex gap-2">
+                    <a href={exportHref} className={cn(btn.base, btn.outline, btn.small)}>
+                      Export CSV
+                    </a>
+                    {page > 1 && (
+                      <ButtonLink small href={enquiriesHref(params, { page: String(page - 1) })}>
+                        Previous page
+                      </ButtonLink>
+                    )}
+                    {page * PAGE_SIZE < list!.total && (
+                      <ButtonLink small href={enquiriesHref(params, { page: String(page + 1) })}>
+                        Next page
+                      </ButtonLink>
+                    )}
+                  </div>
+                </div>
+              </>
+            )}
+          </Card>
+          <p className="text-xs text-crm-muted">{open} open enquiries.</p>
+        </>
+      )}
+
+      {view === "board" && <Board />}
     </>
   );
 }
 
-async function EnquiryList({ searchParams }: { searchParams: SearchParams }) {
-  await connection();
-  await requireUser();
-  const params = await searchParams;
-  const filter = {
-    status: one(params.status),
-    kind: one(params.kind),
-    query: one(params.q),
-    delivery: one(params.delivery) === "failed" ? ("failed" as const) : undefined,
-  };
-  const store = getEnquiryStore();
-  const [records, failed] = await Promise.all([
-    store.list({ ...filter, limit: 300 }),
-    store.list({ delivery: "failed", limit: 300 }),
-  ]);
-  const exportQuery = new URLSearchParams(
-    Object.entries({
-      status: filter.status,
-      kind: filter.kind,
-      q: filter.query,
-      delivery: filter.delivery,
-    }).filter((e): e is [string, string] => !!e[1]),
-  ).toString();
+const boardLimit = 40;
 
+async function Board() {
+  const db = await getDb();
+  const columns = await Promise.all(
+    stages.map(async (s) => ({
+      stage: s,
+      ...(await listEnquiries(db, { stage: s.id, limit: boardLimit })),
+    })),
+  );
+  const today = todayIso();
   return (
-    <>
-      {failed.length > 0 && !filter.delivery && (
-        <div
-          role="status"
-          className="mt-6 flex flex-wrap items-start gap-3 rounded-card border border-danger/30 bg-danger-soft p-4 text-sm text-ink"
-        >
-          <AlertTriangle className="mt-0.5 size-5 shrink-0 text-danger" aria-hidden="true" />
-          <p className="min-w-0 flex-1">
-            <strong>
-              {failed.length === 1
-                ? "1 enquiry has an email that failed to send."
-                : `${failed.length} enquiries have an email that failed to send.`}
-            </strong>{" "}
-            The enquiries are saved here. Contact the customers directly, and check the mail
-            settings in Vercel if this keeps happening.
-          </p>
-          <Link
-            href="/admin/enquiries?delivery=failed"
-            className="font-semibold whitespace-nowrap text-danger underline"
+    <div className="-mx-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+      <div className="grid min-w-[1100px] grid-cols-5 gap-3">
+        {columns.map(({ stage, rows, total }) => (
+          <section
+            key={stage.id}
+            aria-labelledby={`col-${stage.id}`}
+            className="flex min-w-0 flex-col gap-2 rounded-[14px] bg-[#e9eef5] p-2.5"
           >
-            Show them
-          </Link>
-        </div>
-      )}
-
-      <form className="mt-6 flex flex-wrap items-end gap-3" action="/admin/enquiries">
-        <input
-          name="q"
-          defaultValue={filter.query}
-          placeholder="Reference, name, email or phone"
-          aria-label="Search enquiries"
-          className={controlStyles(false, "h-10 w-72")}
-        />
-        <select
-          name="status"
-          defaultValue={filter.status ?? ""}
-          aria-label="Status"
-          className={controlStyles(false, "h-10")}
-        >
-          <option value="">All statuses</option>
-          {enquiryStatuses.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.label}
-            </option>
-          ))}
-        </select>
-        <select
-          name="kind"
-          defaultValue={filter.kind ?? ""}
-          aria-label="Type"
-          className={controlStyles(false, "h-10")}
-        >
-          <option value="">All types</option>
-          {kindOptions.map((k) => (
-            <option key={k.id} value={k.id}>
-              {k.label}
-            </option>
-          ))}
-        </select>
-        <label className="flex h-10 items-center gap-2 text-sm text-ink">
-          <input
-            type="checkbox"
-            name="delivery"
-            value="failed"
-            defaultChecked={filter.delivery === "failed"}
-            className="size-4 accent-primary"
-          />
-          Email problems only
-        </label>
-        <button className="h-10 rounded-control bg-primary px-4 text-sm font-semibold text-white">
-          Filter
-        </button>
-        <a
-          href={`/api/admin/enquiries/export${exportQuery ? `?${exportQuery}` : ""}`}
-          className="ml-auto inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-        >
-          <Download className="size-4" aria-hidden="true" /> Export CSV
-        </a>
-      </form>
-
-      {records.length === 0 ? (
-        <p className="mt-6 rounded-card border border-line bg-canvas p-8 text-center text-ink-muted">
-          No enquiries found.
-        </p>
-      ) : (
-        <div className="mt-6 overflow-x-auto rounded-card border border-line bg-canvas">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-surface text-xs font-semibold tracking-wide text-ink-muted uppercase">
-              <tr>
-                <th scope="col" className="px-4 py-3">
-                  Reference
-                </th>
-                <th scope="col" className="px-4 py-3">
-                  Received
-                </th>
-                <th scope="col" className="px-4 py-3">
-                  Type
-                </th>
-                <th scope="col" className="px-4 py-3">
-                  Customer
-                </th>
-                <th scope="col" className="px-4 py-3">
-                  Requirement
-                </th>
-                <th scope="col" className="px-4 py-3">
-                  Status
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {records.map((r) => (
-                <tr key={r.reference} className="align-top hover:bg-surface/60">
-                  <td className="px-4 py-3">
-                    <Link
-                      href={`/admin/enquiries/${r.reference}`}
-                      className="font-mono font-semibold text-primary hover:underline"
-                    >
-                      {r.reference}
-                    </Link>
-                    {r.teamNotification === "failed" && (
-                      <span className="mt-1 block w-fit rounded bg-danger-soft px-1.5 text-[11px] font-semibold text-danger">
-                        Team email failed
-                      </span>
+            <h2
+              id={`col-${stage.id}`}
+              className="flex items-center justify-between px-1 pt-1 text-[13px] font-bold text-crm-navy"
+            >
+              {stage.label}
+              <span
+                className={cn("rounded-full px-2 py-0.5 text-xs", toneClass[stageTone[stage.id]])}
+              >
+                {total}
+              </span>
+            </h2>
+            {rows.length === 0 && <p className="px-1 py-3 text-xs text-crm-muted">None</p>}
+            {rows.map((e) => {
+              const due =
+                (e.buyerFollowUpOn && e.buyerFollowUpOn <= today) ||
+                (e.supplierFollowUpOn && e.supplierFollowUpOn <= today);
+              return (
+                <Link
+                  key={e.id}
+                  href={`/admin/enquiries/${e.reference}`}
+                  className="flex flex-col gap-1 rounded-[12px] border border-crm-line bg-canvas p-3 text-inherit hover:border-crm-outline hover:no-underline"
+                >
+                  <span className={cn(mono, "text-xs")}>{e.reference}</span>
+                  <b className="text-[13.5px] font-semibold">
+                    {e.customer.name || e.customer.organisation || "Unnamed"}
+                  </b>
+                  <span className="text-[12.5px] text-crm-body">
+                    {e.products[0] ? productLine(e.products[0]) : "No products yet"}
+                    {e.products.length > 1 ? ` + ${e.products.length - 1} more` : ""}
+                  </span>
+                  <span className="flex flex-wrap gap-1 pt-1">
+                    {e.type === "reference" && <Chip tone="amber">Reference</Chip>}
+                    {e.suppliersAsked > 0 && (
+                      <Chip tone="grey">
+                        {e.suppliersReplied}/{e.suppliersAsked} replied
+                      </Chip>
                     )}
-                    {r.customerAcknowledgement === "failed" && (
-                      <span className="mt-1 block w-fit rounded bg-danger-soft px-1.5 text-[11px] font-semibold text-danger">
-                        Confirmation failed
-                      </span>
-                    )}
-                  </td>
-                  <td className="px-4 py-3 whitespace-nowrap text-ink-muted">
-                    {formatReceived(r.createdAt)}
-                  </td>
-                  <td className="px-4 py-3 text-ink-muted">{kindLabel(r.kind)}</td>
-                  <td className="px-4 py-3">
-                    <span className="block font-medium text-ink">{r.contact.name}</span>
-                    <span className="block text-xs text-ink-subtle">
-                      {[r.contact.organisation, r.contact.email ?? r.contact.phone]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </span>
-                  </td>
-                  <td className="max-w-sm px-4 py-3 text-ink-muted">
-                    <span className="line-clamp-2">{summariseRequirement(r)}</span>
-                  </td>
-                  <td className="px-4 py-3">
-                    <span
-                      className={cn(
-                        "inline-flex rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap",
-                        r.status === "received"
-                          ? "bg-accent-soft text-accent-strong"
-                          : "bg-surface-strong text-ink-muted",
-                      )}
-                    >
-                      {statusLabel(r.status)}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </>
+                    {due && <Chip tone="red">Follow-up due</Chip>}
+                  </span>
+                </Link>
+              );
+            })}
+            {total > rows.length && (
+              <Link
+                href={`/admin/enquiries?stage=${stage.id}`}
+                className="px-1 py-1 text-xs font-semibold"
+              >
+                All {total} →
+              </Link>
+            )}
+          </section>
+        ))}
+      </div>
+    </div>
   );
 }

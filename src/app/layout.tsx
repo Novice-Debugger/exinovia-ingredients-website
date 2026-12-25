@@ -1,13 +1,8 @@
 import { brand } from "@content/brand";
 import { company } from "@content/company";
 import type { Metadata, Viewport } from "next";
-import { SiteFooter } from "@/components/layout/site-footer";
 import { ScrollMotion } from "@/components/layout/scroll-motion";
-import { SiteHeader } from "@/components/layout/site-header";
-import { WhatsAppButton } from "@/components/layout/whatsapp-button";
-import { JsonLd } from "@/components/seo/json-ld";
 import { siteConfig } from "@/config/site";
-import { organizationJsonLd } from "@/lib/seo";
 import { fontVariables } from "@/styles/fonts";
 import "./globals.css";
 
@@ -42,20 +37,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }} />
       </head>
       <body className="flex min-h-dvh flex-col">
-        <a
-          href="#main"
-          className="sr-only z-50 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-        >
-          Skip to content
-        </a>
-        <SiteHeader />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter />
-        <WhatsAppButton />
+        {children}
         <ScrollMotion />
-        <JsonLd data={organizationJsonLd()} />
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Form from "next/form";
 import Link from "next/link";
+import { SiteChrome } from "@/components/layout/site-chrome";
 import { CatalogueBand } from "@/components/catalog/catalogue-band";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
@@ -37,7 +38,7 @@ const destinations = [
 export default function NotFound() {
   const { segments } = getCatalog();
   return (
-    <>
+    <SiteChrome>
       <CatalogueBand
         labelledBy="not-found-title"
         gradient
@@ -128,6 +129,6 @@ export default function NotFound() {
           ))}
         </ul>
       </Container>
-    </>
+    </SiteChrome>
   );
 }

@@ -51,7 +51,7 @@ export function ImportForm() {
           setImported(undefined);
           return checkAction(data);
         }}
-        className="rounded-card border border-line bg-canvas p-6"
+        className="rounded-[14px] border border-crm-line bg-canvas p-6"
       >
         <label className="block">
           <span className="text-sm font-medium text-ink">
@@ -62,20 +62,20 @@ export function ImportForm() {
             name="file"
             required
             accept=".xlsx,.csv,.tsv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"
-            className="mt-2 block w-full text-sm text-ink file:mr-3 file:h-10 file:rounded-control file:border-0 file:bg-primary-soft file:px-4 file:font-semibold file:text-primary"
+            className="mt-2 block w-full text-sm text-ink file:mr-3 file:h-10 file:rounded-[10px] file:border-0 file:bg-primary-soft file:px-4 file:font-semibold file:text-primary"
           />
         </label>
         <button
           type="submit"
           disabled={checking}
-          className="mt-4 inline-flex h-10 items-center rounded-control bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-60"
+          className="mt-4 inline-flex h-10 items-center rounded-[10px] bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-60"
         >
           {checking ? "Checking…" : "Check file"}
         </button>
         {check.ok === false && check.message && (
           <div
             role="alert"
-            className="mt-4 rounded-control border border-danger/30 bg-danger-soft px-3 py-2 text-sm text-ink"
+            className="mt-4 rounded-[10px] border border-danger/30 bg-danger-soft px-3 py-2 text-sm text-ink"
           >
             {check.message}
             {check.problems && check.problems.length > 0 && <Problems problems={check.problems} />}
@@ -86,12 +86,12 @@ export function ImportForm() {
       {check.ok && check.id && (
         <section
           aria-labelledby="check-title"
-          className="rounded-card border border-line bg-canvas p-6"
+          className="rounded-[14px] border border-crm-line bg-canvas p-6"
         >
           <h2 id="check-title" className="text-lg font-bold text-ink">
             {imported ? "Imported" : "Ready to import"}
           </h2>
-          <p className="mt-1 text-sm text-ink-muted">
+          <p className="mt-1 text-sm text-crm-muted">
             {check.fileName}
             {check.sheet && check.sheet !== check.fileName && <> · sheet “{check.sheet}”</>} ·{" "}
             {check.dataRows} row
@@ -106,7 +106,7 @@ export function ImportForm() {
           <h3 className="mt-5 text-sm font-bold text-ink">Columns used</h3>
           <ul className="mt-2 flex flex-wrap gap-1.5 text-xs">
             {check.columns?.map((c) => (
-              <li key={c.header} className="rounded bg-surface px-2 py-1 text-ink-muted">
+              <li key={c.header} className="rounded bg-crm-head px-2 py-1 text-crm-muted">
                 {c.header} →{" "}
                 <span className="font-semibold text-ink">{FIELD_LABELS[c.field] ?? c.field}</span>
               </li>
@@ -124,11 +124,11 @@ export function ImportForm() {
               <h3 className="mt-5 text-sm font-bold text-ink">First suppliers in the file</h3>
               <ul className="mt-2 space-y-1 text-sm">
                 {check.sample.map((s, i) => (
-                  <li key={i} className="text-ink-muted">
+                  <li key={i} className="text-crm-muted">
                     <span className="font-medium text-ink">{s.name}</span> · {s.ingredients}{" "}
                     ingredient
                     {s.ingredients === 1 ? "" : "s"} ·{" "}
-                    <span className={cn(s.existing ? "text-ink-muted" : "text-success")}>
+                    <span className={cn(s.existing ? "text-crm-muted" : "text-success")}>
                       {s.existing ? "already here, will be updated" : "new"}
                     </span>
                   </li>
@@ -138,7 +138,7 @@ export function ImportForm() {
           )}
 
           {check.problems && check.problems.length > 0 && (
-            <div className="mt-5 rounded-control border border-line bg-surface p-3 text-sm text-ink">
+            <div className="mt-5 rounded-[10px] border border-crm-line bg-crm-head p-3 text-sm text-ink">
               <p className="font-semibold">
                 {check.problems.length} value{check.problems.length === 1 ? " was" : "s were"} left
                 out. The rest of each row is still imported.
@@ -150,7 +150,7 @@ export function ImportForm() {
           {imported ? (
             <div
               role="status"
-              className="mt-5 rounded-control border border-accent/40 bg-accent-soft px-3 py-2 text-sm text-ink"
+              className="mt-5 rounded-[10px] border border-accent/40 bg-accent-soft px-3 py-2 text-sm text-ink"
             >
               {imported}{" "}
               <Link href="/admin/suppliers" className="font-semibold text-primary underline">
@@ -179,16 +179,18 @@ export function ImportForm() {
 
 function Stat({ label, value }: { label: string; value?: number }) {
   return (
-    <div className="rounded-control bg-surface p-3">
-      <dt className="text-xs font-semibold tracking-wide text-ink-muted uppercase">{label}</dt>
-      <dd className="mt-1 text-2xl font-bold text-ink">{value ?? 0}</dd>
+    <div className="rounded-[10px] bg-crm-head p-3">
+      <dt className="text-xs font-semibold tracking-wide text-crm-muted uppercase">{label}</dt>
+      <dd className="mt-1 font-display text-[22px] font-extrabold text-crm-navy sm:text-[26px]">
+        {value ?? 0}
+      </dd>
     </div>
   );
 }
 
 function Problems({ problems }: { problems: string[] }) {
   return (
-    <ul className="mt-2 max-h-56 list-disc space-y-0.5 overflow-y-auto pl-5 text-xs text-ink-muted">
+    <ul className="mt-2 max-h-56 list-disc space-y-0.5 overflow-y-auto pl-5 text-xs text-crm-muted">
       {problems.map((p, i) => (
         <li key={i}>{p}</li>
       ))}

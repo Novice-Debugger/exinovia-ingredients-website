@@ -162,7 +162,7 @@ export async function submitEnquiry(
       {
         ...enquiry,
         reference,
-        status: "received",
+        status: "registered",
         teamNotification: "pending",
         customerAcknowledgement: "pending",
         createdAt: now,

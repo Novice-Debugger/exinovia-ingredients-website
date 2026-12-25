@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Add supplier" };
 
 export default function NewSupplierPage() {
   return (
-    <Suspense fallback={<div className="h-96 rounded-card bg-canvas" />}>
+    <Suspense fallback={<div className="h-96 rounded-[14px] bg-canvas" />}>
       <NewSupplier />
     </Suspense>
   );
@@ -25,8 +25,10 @@ async function NewSupplier() {
       <Link href="/admin/suppliers" className="text-sm font-semibold text-primary hover:underline">
         ← All suppliers
       </Link>
-      <h1 className="mt-2 text-2xl font-bold text-ink">Add a supplier</h1>
-      <p className="mt-1 text-sm text-ink-muted">
+      <h1 className="mt-2 font-display text-[22px] font-extrabold text-crm-navy sm:text-[26px]">
+        Add a supplier
+      </h1>
+      <p className="mt-1 text-sm text-crm-muted">
         Only the name is needed now. You add the ingredients they offer on the next page.
       </p>
       <ActionForm
@@ -34,7 +36,7 @@ async function NewSupplier() {
         submitLabel="Add supplier"
         pendingLabel="Adding…"
         reset="never"
-        className="mt-6 rounded-card border border-line bg-canvas p-6"
+        className="mt-6 rounded-[14px] border border-crm-line bg-canvas p-6"
       >
         <SupplierFields />
       </ActionForm>

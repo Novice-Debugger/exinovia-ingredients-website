@@ -18,7 +18,7 @@ const dateTime = new Intl.DateTimeFormat("en-GB", {
 
 export default function TeamPage() {
   return (
-    <Suspense fallback={<div className="h-96 rounded-card bg-canvas" />}>
+    <Suspense fallback={<div className="h-96 rounded-[14px] bg-canvas" />}>
       <Team />
     </Suspense>
   );
@@ -30,8 +30,8 @@ async function Team() {
   const users = await listUsers(await getDb());
   return (
     <>
-      <h1 className="text-2xl font-bold text-ink">Team</h1>
-      <p className="mt-1 text-sm text-ink-muted">
+      <h1 className="font-display text-[22px] font-extrabold text-crm-navy sm:text-[26px]">Team</h1>
+      <p className="mt-1 text-sm text-crm-muted">
         Everyone who can sign in to the admin. Owners also manage this list; team members work on
         enquiries and suppliers.
       </p>
@@ -41,7 +41,7 @@ async function Team() {
           <li
             key={user.id}
             className={cn(
-              "rounded-card border border-line bg-canvas p-5",
+              "rounded-[14px] border border-crm-line bg-canvas p-5",
               !user.active && "opacity-70",
             )}
           >
@@ -52,12 +52,12 @@ async function Team() {
 
       <section
         aria-labelledby="add-title"
-        className="mt-8 max-w-xl rounded-card border border-line bg-canvas p-6"
+        className="mt-8 max-w-xl rounded-[14px] border border-crm-line bg-canvas p-6"
       >
         <h2 id="add-title" className="text-lg font-bold text-ink">
           Add a team member
         </h2>
-        <p className="mt-1 text-sm text-ink-muted">
+        <p className="mt-1 text-sm text-crm-muted">
           They get a temporary password to share with them, and choose their own when they first
           sign in.
         </p>
@@ -74,7 +74,7 @@ async function Team() {
             <select
               name="role"
               defaultValue="member"
-              className="mt-1 block h-10 w-full rounded-control border border-line bg-canvas px-3 text-[15px]"
+              className="mt-1 block h-10 w-full rounded-[10px] border border-crm-line bg-canvas px-3 text-[15px]"
             >
               {roles.map((role) => (
                 <option key={role.id} value={role.id}>
@@ -95,9 +95,9 @@ function TeamMember({ user, self }: { user: AdminUser; self: boolean }) {
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div>
         <p className="font-semibold text-ink">
-          {user.name} {self && <span className="font-normal text-ink-muted">(you)</span>}
+          {user.name} {self && <span className="font-normal text-crm-muted">(you)</span>}
         </p>
-        <p className="text-sm text-ink-muted">
+        <p className="text-sm text-crm-muted">
           {user.email} · {role} · {user.active ? "Active" : "Switched off"}
         </p>
         <p className="mt-1 text-xs text-ink-subtle">

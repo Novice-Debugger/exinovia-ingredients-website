@@ -48,6 +48,34 @@
   --color-whatsapp: #1fa855; /* button fill only */
   --color-whatsapp-strong: #15803d; /* WhatsApp text links (5:1 on white) */
 
+  /* CRM (admin) palette, from the CRM design. Internal screens only. */
+  --color-crm-navy: #14305a; /* sidebar, headings, figures */
+  --color-crm-page: #f3f5f9;
+  --color-crm-body: #3e4a5c;
+  --color-crm-muted: #5b6779; /* labels; 5.9:1 on white */
+  --color-crm-line: #e3e8ef;
+  --color-crm-row: #eef2f6; /* table row dividers */
+  --color-crm-head: #f7f9fc; /* table headings */
+  --color-crm-hover: #f7fafd;
+  --color-crm-nav: #dce8f5; /* sidebar links */
+  --color-crm-nav-sub: #9fc3e6;
+  --color-crm-outline: #c9d5e6; /* outline buttons */
+  --color-crm-blue-soft: #eaf3fb;
+  --color-crm-teal-soft: #e6f6f9;
+  --color-crm-teal: #0f6c7e;
+  --color-crm-amber-soft: #fff6e2;
+  --color-crm-amber: #8a5a00;
+  --color-crm-amber-edge: #d99a1e;
+  --color-crm-green-soft: #e7f5ec;
+  --color-crm-green: #1e7a4c;
+  --color-crm-green-edge: #2f9e62;
+  --color-crm-grey-soft: #f4f5f7;
+  --color-crm-grey-edge: #8a94a3;
+  --color-crm-red-soft: #fdecea;
+  --color-crm-red: #a8231b;
+  /* The CRM shows its full sidebar from 1101 px; below that an icon rail, below 640 px a top bar. */
+  --breakpoint-crm: 68.8125rem;
+
   /* Typography (WS06): Red Hat Display headings, Red Hat Text body, Red Hat Mono identifiers,
      Fraunces italic for selective editorial expression only. */
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;

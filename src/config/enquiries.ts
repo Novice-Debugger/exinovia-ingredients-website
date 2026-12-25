@@ -389,16 +389,28 @@ export function getEnquiryKind(id: string): EnquiryKindDefinition | undefined {
   return Object.hasOwn(enquiryKinds, id) ? enquiryKinds[id as EnquiryKindId] : undefined;
 }
 
-/** Lifecycle statuses for the admin inbox (Website Blueprint WS04). */
+/**
+ * Stages of a registered enquiry in the CRM. Potential enquiries (emails not registered yet) have
+ * no code and live apart, so they are not a stage here.
+ */
 export const enquiryStatuses = [
-  { id: "received", label: "Received" },
-  { id: "under_review", label: "Under review" },
-  { id: "awaiting_information", label: "Awaiting information" },
-  { id: "quotation_issued", label: "Quotation issued" },
-  { id: "under_discussion", label: "Under discussion" },
-  { id: "converted", label: "Converted" },
-  { id: "closed", label: "Closed" },
+  { id: "registered", label: "Registered" },
+  { id: "sourcing", label: "Sourcing" },
+  { id: "quoted", label: "Quoted to buyer" },
+  { id: "won", label: "Won" },
+  { id: "lost", label: "Lost" },
 ] as const;
+
+/** Labels of the statuses used before the CRM, still found in older timeline entries. */
+export const legacyStatusLabels: Record<string, string> = {
+  received: "Received",
+  under_review: "Under review",
+  awaiting_information: "Awaiting information",
+  quotation_issued: "Quotation issued",
+  under_discussion: "Under discussion",
+  converted: "Converted",
+  closed: "Closed",
+};
 
 export type EnquiryStatus = (typeof enquiryStatuses)[number]["id"];
 

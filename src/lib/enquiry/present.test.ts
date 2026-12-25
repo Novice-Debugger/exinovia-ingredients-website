@@ -7,7 +7,7 @@ const record = (overrides: Partial<EnquiryRecord> = {}): EnquiryRecord => ({
   submissionId: "x",
   kind: "requirements",
   family: "RF02",
-  status: "received",
+  status: "registered",
   contact: { name: "Asha", email: "asha@example.com" },
   fields: {},
   lines: [

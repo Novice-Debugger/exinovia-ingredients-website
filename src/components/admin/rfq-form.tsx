@@ -91,14 +91,14 @@ export function RfqForm({
   return (
     <form onSubmit={submit} method="post" className="mt-6 grid gap-6 lg:grid-cols-[1fr_1fr]">
       <div className="space-y-6">
-        <fieldset className="rounded-card border border-line bg-canvas p-5">
+        <fieldset className="rounded-[14px] border border-crm-line bg-canvas p-5">
           <legend className="px-1 text-base font-bold text-ink">
             Suppliers ({count} of {suppliers.length} ticked)
           </legend>
-          <p className="text-sm text-ink-muted">
+          <p className="text-sm text-crm-muted">
             Each supplier gets a separate email. No one sees who else was asked.
           </p>
-          <ul className="mt-3 max-h-72 divide-y divide-hairline overflow-y-auto rounded-control border border-line">
+          <ul className="mt-3 max-h-72 divide-y divide-hairline overflow-y-auto rounded-[10px] border border-crm-line">
             {suppliers.map((s) => {
               const disabled = s.emails.length === 0;
               return (
@@ -128,11 +128,11 @@ export function RfqForm({
                     <span className="min-w-0">
                       <span className="font-semibold text-ink">{s.name}</span>
                       {s.inactiveLabel && (
-                        <span className="ml-2 rounded-full bg-surface px-2 py-0.5 text-xs text-ink-muted">
+                        <span className="ml-2 rounded-full bg-crm-head px-2 py-0.5 text-xs text-crm-muted">
                           {s.inactiveLabel}
                         </span>
                       )}
-                      <span className="block truncate text-xs text-ink-muted">
+                      <span className="block truncate text-xs text-crm-muted">
                         {disabled ? "No email address saved" : s.emails.join(", ")}
                       </span>
                     </span>
@@ -143,7 +143,7 @@ export function RfqForm({
           </ul>
         </fieldset>
 
-        <fieldset className="rounded-card border border-line bg-canvas p-5">
+        <fieldset className="rounded-[14px] border border-crm-line bg-canvas p-5">
           <legend className="px-1 text-base font-bold text-ink">What you need</legend>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block sm:col-span-2">
@@ -204,7 +204,7 @@ export function RfqForm({
           </div>
         </fieldset>
 
-        <div className="rounded-card border border-line bg-canvas p-5">
+        <div className="rounded-[14px] border border-crm-line bg-canvas p-5">
           <label className="flex items-start gap-3 text-sm text-ink">
             <input
               type="checkbox"
@@ -221,7 +221,7 @@ export function RfqForm({
             <div
               role={state.ok ? "status" : "alert"}
               className={cn(
-                "mt-4 rounded-control border px-3 py-2 text-sm",
+                "mt-4 rounded-[10px] border px-3 py-2 text-sm",
                 state.ok
                   ? "border-accent/40 bg-accent-soft text-ink"
                   : "border-danger/30 bg-danger-soft text-ink",
@@ -241,7 +241,7 @@ export function RfqForm({
               value="send"
               onClick={() => setIntent("send")}
               disabled={pending || count === 0 || tooMany}
-              className="inline-flex h-10 items-center gap-1.5 rounded-control bg-primary px-5 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-60"
+              className="inline-flex h-10 items-center gap-1.5 rounded-[10px] bg-primary px-5 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-60"
             >
               <Send className="size-4" aria-hidden="true" />
               {pending && intent === "send"
@@ -253,7 +253,7 @@ export function RfqForm({
               value="test"
               onClick={() => setIntent("test")}
               disabled={pending || count === 0}
-              className="inline-flex h-10 items-center gap-1.5 rounded-control border border-line bg-canvas px-4 text-sm font-semibold text-primary hover:border-primary disabled:opacity-60"
+              className="inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-crm-line bg-canvas px-4 text-sm font-semibold text-primary hover:border-primary disabled:opacity-60"
             >
               <Mail className="size-4" aria-hidden="true" />
               {pending && intent === "test" ? "Sending test…" : "Send a test to me"}
@@ -270,11 +270,11 @@ export function RfqForm({
           Preview{first ? ` (as ${first.name} receives it)` : ""}
         </h2>
         {preview ? (
-          <div className="mt-3 rounded-card border border-line bg-canvas p-5 text-sm">
-            <p className="text-ink-muted">
+          <div className="mt-3 rounded-[14px] border border-crm-line bg-canvas p-5 text-sm">
+            <p className="text-crm-muted">
               <span className="font-semibold text-ink">Subject:</span> {preview.subject}
             </p>
-            <p className="mt-1 text-ink-muted">
+            <p className="mt-1 text-crm-muted">
               <span className="font-semibold text-ink">Reply to:</span> {company.email}
             </p>
             <pre className="mt-4 font-sans text-[13.5px] leading-relaxed whitespace-pre-wrap text-ink">
@@ -285,7 +285,7 @@ export function RfqForm({
             </p>
           </div>
         ) : (
-          <p className="mt-3 text-sm text-ink-muted">Tick a supplier to see the email.</p>
+          <p className="mt-3 text-sm text-crm-muted">Tick a supplier to see the email.</p>
         )}
       </section>
     </form>

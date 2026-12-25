@@ -65,19 +65,19 @@ describe("memory enquiry store", () => {
     const store = createMemoryStore();
     const { reference } = await store.register(enquiry("a"), now);
     await store.recordDelivery(reference, "team", "sent");
-    expect(
-      await store.updateStatus(reference, "under_review", "Checking supplier", "founder"),
-    ).toBe(true);
+    expect(await store.updateStatus(reference, "sourcing", "Checking supplier", "founder")).toBe(
+      true,
+    );
     expect(await store.addNote(reference, "Called customer")).toBe(true);
     const detail = await store.get(reference);
-    expect(detail).toMatchObject({ status: "under_review", teamNotification: "sent" });
+    expect(detail).toMatchObject({ status: "sourcing", teamNotification: "sent" });
     expect(detail!.events.map((e) => e.type)).toEqual(["delivery", "status_change", "note"]);
     expect(detail!.events[1]).toMatchObject({
-      fromStatus: "received",
-      toStatus: "under_review",
+      fromStatus: "registered",
+      toStatus: "sourcing",
       actor: "founder",
     });
-    expect(await store.updateStatus("EI-ENQ-2026-99999", "closed")).toBe(false);
+    expect(await store.updateStatus("EI-ENQ-2026-99999", "lost")).toBe(false);
   });
 
   it("counts recent submissions per hashed IP for rate limiting", async () => {

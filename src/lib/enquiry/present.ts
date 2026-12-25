@@ -1,11 +1,16 @@
-import { enquiryKinds, enquiryStatuses, getEnquiryKind } from "@/config/enquiries";
+import {
+  enquiryKinds,
+  enquiryStatuses,
+  getEnquiryKind,
+  legacyStatusLabels,
+} from "@/config/enquiries";
 import { quantityConfig } from "@/config/quantities";
 import type { EnquiryRecord } from "./types";
 import { formatQuantity } from "./units";
 
 /** Display helpers shared by the admin inbox and CSV export. */
 export const statusLabel = (status: string) =>
-  enquiryStatuses.find((s) => s.id === status)?.label ?? status;
+  enquiryStatuses.find((s) => s.id === status)?.label ?? legacyStatusLabels[status] ?? status;
 export const kindLabel = (kind: string) => getEnquiryKind(kind)?.label ?? kind;
 export const kindOptions = Object.values(enquiryKinds).map((kind) => ({
   id: kind.id,

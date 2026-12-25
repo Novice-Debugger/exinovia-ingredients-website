@@ -1,0 +1,154 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ActionButton } from "@/components/crm/crm-form";
+import { Highlighted } from "@/components/crm/email-view";
+import { RegisterPanel } from "@/components/crm/register-panel";
+import { btn, Card, Chip, PageHeader } from "@/components/crm/ui";
+import { getDb } from "@/lib/admin/db";
+import { requireUser } from "@/lib/admin/session";
+import { catalogLookup } from "@/lib/crm/catalog";
+import { dateTime } from "@/lib/crm/dates";
+import { getEmail, ownAddresses } from "@/lib/crm/emails";
+import { teamMembers } from "@/lib/crm/enquiries";
+import { registerDefaults } from "@/lib/crm/register-defaults";
+import { getSettings } from "@/lib/crm/settings";
+import { cn } from "@/lib/utils";
+import { discardCaptureAction } from "../email/actions";
+import { CaptureUpload } from "./upload";
+
+export const metadata: Metadata = { title: "Capture from email" };
+
+export default async function CapturePage({ searchParams }: PageProps<"/admin/capture">) {
+  const user = await requireUser();
+  const params = await searchParams;
+  const db = await getDb();
+  const email = typeof params.email === "string" ? await getEmail(db, params.email) : undefined;
+  const [settings, team, own] = await Promise.all([
+    getSettings(db),
+    teamMembers(db),
+    ownAddresses(db),
+  ]);
+  const defaults =
+    email && !email.enquiryId
+      ? await registerDefaults(db, email, settings, catalogLookup(), own)
+      : undefined;
+  const step = defaults ? 2 : 1;
+  const terms = email?.reading.enquiry?.highlights ?? [];
+
+  return (
+    <>
+      <PageHeader
+        title="Capture from email"
+        description="Turn any email or email chain into a registered enquiry. The enquiry code is generated only when you register it."
+      />
+      <ol className="flex flex-wrap gap-2 text-xs font-semibold">
+        {["1 · Add email", "2 · Check details", "3 · Register enquiry"].map((s, i) => (
+          <li
+            key={s}
+            aria-current={i + 1 === step ? "step" : undefined}
+            className={cn(
+              "rounded-full border px-3 py-1",
+              i + 1 === step
+                ? "border-crm-navy bg-crm-navy text-white"
+                : i + 1 < step
+                  ? "border-crm-green-soft bg-crm-green-soft text-crm-green"
+                  : "border-crm-line bg-canvas text-crm-body",
+            )}
+          >
+            {s}
+          </li>
+        ))}
+      </ol>
+
+      <CaptureUpload />
+
+      {email?.enquiryId && (
+        <Card className="p-[18px] text-sm">
+          This email is already on{" "}
+          <Link
+            href={`/admin/enquiries/${email.enquiryReference}`}
+            className="font-semibold text-primary"
+          >
+            {email.enquiryReference}
+          </Link>
+          .
+        </Card>
+      )}
+
+      {email && defaults && (
+        <div className="grid gap-5 crm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] crm:items-start">
+          <Card className="p-[18px]" aria-labelledby="thread-heading">
+            <h2
+              id="thread-heading"
+              className="font-display text-base font-bold break-words text-crm-navy"
+            >
+              {email.origin === "paste"
+                ? "Pasted email"
+                : `Thread read from “${email.subject || "email"}”`}
+            </h2>
+            <Chip className="mt-1.5">
+              {defaults.parts?.length ?? 1} {defaults.parts?.length === 1 ? "message" : "messages"}
+            </Chip>
+            <input type="hidden" name="partsShown" value="yes" form="register-form" />
+            <ul className="mt-3 flex flex-col gap-2">
+              {(defaults.parts ?? []).map((part, i) => (
+                <li key={i} className="rounded-[12px] border border-crm-line p-3">
+                  <label className="flex items-start gap-3">
+                    <input
+                      type="checkbox"
+                      name="part"
+                      value={i}
+                      defaultChecked
+                      form="register-form"
+                      className="mt-1 size-[18px] shrink-0 accent-primary"
+                    />
+                    <span className="min-w-0 text-[13px]">
+                      <b className="text-ink">{part.ours ? `You (${part.from})` : part.from}</b>
+                      {part.date && (
+                        <span className="text-crm-muted"> · {partDate(part.date)}</span>
+                      )}
+                      <span className="mt-1 block break-words whitespace-pre-wrap text-crm-body">
+                        <Highlighted
+                          text={part.text.slice(0, 6000)}
+                          terms={part.ours ? [] : terms}
+                        />
+                      </span>
+                    </span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-xs text-crm-muted">
+              Untick a message to leave it out. The ticked messages are saved on the enquiry.
+            </p>
+          </Card>
+
+          <Card className="p-[18px]" aria-labelledby="capture-heading">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <h2 id="capture-heading" className="font-display text-base font-bold text-crm-navy">
+                Capture as enquiry
+              </h2>
+              <Chip tone="amber">Auto-filled · check</Chip>
+            </div>
+            <RegisterPanel defaults={defaults} team={team} ownerId={user.id} />
+            <div className="mt-3 border-t border-crm-row pt-3">
+              <ActionButton
+                action={discardCaptureAction}
+                fields={{ emailId: email.id }}
+                className={cn(btn.base, btn.quiet, btn.small)}
+              >
+                Discard this capture
+              </ActionButton>
+            </div>
+          </Card>
+        </div>
+      )}
+    </>
+  );
+}
+
+/** Thread parts carry the date as text (ISO from a parsed header, or as written in a quoted reply). */
+function partDate(value: string): string {
+  const date = /^\d{4}-\d{2}-\d{2}T/.test(value) ? new Date(value) : null;
+  return date && !Number.isNaN(date.getTime()) ? dateTime(date) : value;
+}

@@ -51,7 +51,7 @@ export function createMemoryStore(): EnquiryStore {
       records.set(reference, {
         ...structuredClone(enquiry),
         reference,
-        status: "received",
+        status: "registered",
         teamNotification: "pending",
         customerAcknowledgement: "pending",
         createdAt: now,

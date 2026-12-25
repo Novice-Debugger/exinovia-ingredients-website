@@ -25,10 +25,19 @@ export function createSmtpMailer(options: SmtpOptions): Mailer {
       await transport.sendMail({
         from: message.from,
         to: message.to,
+        cc: message.cc,
         replyTo: message.replyTo,
         subject: message.subject,
         text: message.text,
         html: message.html,
+        messageId: message.messageId,
+        inReplyTo: message.inReplyTo,
+        references: message.references,
+        attachments: message.attachments?.map((a) => ({
+          filename: a.filename,
+          content: Buffer.from(a.content),
+          contentType: a.contentType,
+        })),
       });
     },
   };

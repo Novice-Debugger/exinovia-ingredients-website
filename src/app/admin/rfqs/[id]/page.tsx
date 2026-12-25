@@ -25,7 +25,7 @@ const dateTime = new Intl.DateTimeFormat("en-GB", {
 
 export default function RfqPage({ params, searchParams }: PageProps<"/admin/rfqs/[id]">) {
   return (
-    <Suspense fallback={<div className="h-96 rounded-card bg-canvas" />}>
+    <Suspense fallback={<div className="h-96 rounded-[14px] bg-canvas" />}>
       <RfqDetail params={params} searchParams={searchParams} />
     </Suspense>
   );
@@ -69,12 +69,14 @@ async function RfqDetail({
         ← All requests for quotation
       </Link>
       <div className="mt-2 flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-bold text-ink">{rfq.ingredient.name}</h1>
-        <span className="rounded-full bg-surface-strong px-2 py-0.5 font-mono text-xs font-semibold text-ink">
+        <h1 className="font-display text-[22px] font-extrabold text-crm-navy sm:text-[26px]">
+          {rfq.ingredient.name}
+        </h1>
+        <span className="rounded-full bg-crm-head px-2 py-0.5 font-mono text-xs font-semibold text-ink">
           {rfq.ref}
         </span>
         {rfq.status === "closed" && (
-          <span className="rounded-full bg-surface-strong px-2 py-0.5 text-xs font-semibold text-ink-muted">
+          <span className="rounded-full bg-crm-head px-2 py-0.5 text-xs font-semibold text-crm-muted">
             Closed
           </span>
         )}
@@ -89,8 +91,8 @@ async function RfqDetail({
           role={failed ? "alert" : "status"}
           className={
             failed
-              ? "mt-4 rounded-control border border-danger/30 bg-danger-soft px-3 py-2 text-sm text-ink"
-              : "mt-4 rounded-control border border-accent/40 bg-accent-soft px-3 py-2 text-sm text-ink"
+              ? "mt-4 rounded-[10px] border border-danger/30 bg-danger-soft px-3 py-2 text-sm text-ink"
+              : "mt-4 rounded-[10px] border border-accent/40 bg-accent-soft px-3 py-2 text-sm text-ink"
           }
         >
           Sent to {sent} supplier{sent === 1 ? "" : "s"}.
@@ -100,30 +102,30 @@ async function RfqDetail({
       )}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[2fr_1fr]">
-        <section className="rounded-card border border-line bg-canvas p-5">
+        <section className="rounded-[14px] border border-crm-line bg-canvas p-5">
           <h2 className="font-bold text-ink">What was asked</h2>
           <dl className="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
             {details.map(([label, value]) => (
               <div key={label} className="contents">
-                <dt className="text-ink-muted">{label}</dt>
+                <dt className="text-crm-muted">{label}</dt>
                 <dd className="text-ink">{value}</dd>
               </div>
             ))}
-            <dt className="text-ink-muted">Subject</dt>
+            <dt className="text-crm-muted">Subject</dt>
             <dd className="text-ink">{rfq.subject}</dd>
           </dl>
           {rfq.message && (
             <p className="mt-3 text-sm whitespace-pre-line text-ink">{rfq.message}</p>
           )}
         </section>
-        <section className="rounded-card border border-line bg-canvas p-5 text-sm">
+        <section className="rounded-[14px] border border-crm-line bg-canvas p-5 text-sm">
           <h2 className="font-bold text-ink">Replies</h2>
-          <p className="mt-2 text-ink-muted">
+          <p className="mt-2 text-crm-muted">
             {count("quoted")} quoted · {count("replied")} replied · {count("declined")} cannot
             supply · {count("sent")} awaiting reply
             {unsent.length > 0 && ` · ${unsent.length} not sent`}
           </p>
-          <p className="mt-3 text-ink-muted">
+          <p className="mt-3 text-crm-muted">
             Replies arrive in the {rfqCompany.email} inbox. Search it for{" "}
             <strong className="font-mono text-ink">{rfq.ref}</strong>, then record each one below.
           </p>
@@ -152,8 +154,8 @@ async function RfqDetail({
         <h2 id="suppliers-title" className="text-lg font-bold text-ink">
           Suppliers ({rfq.recipients.length})
         </h2>
-        <p className="mt-1 text-sm text-ink-muted">Quotes first, lowest price first.</p>
-        <ul className="mt-3 divide-y divide-line rounded-card border border-line bg-canvas">
+        <p className="mt-1 text-sm text-crm-muted">Quotes first, lowest price first.</p>
+        <ul className="mt-3 divide-y divide-crm-row rounded-[14px] border border-crm-line bg-canvas">
           {rfq.recipients.map((r) => {
             const canRecord = !["queued", "failed", "sending"].includes(r.status);
             return (
@@ -179,14 +181,14 @@ async function RfqDetail({
                           </span>
                         )}
                     </p>
-                    <p className="text-xs text-ink-muted">{r.emails.join(", ")}</p>
+                    <p className="text-xs text-crm-muted">{r.emails.join(", ")}</p>
                     {r.status === "quoted" && (
                       <p className="mt-1 text-sm font-semibold text-ink">
                         {describeQuote(r.quote) || "Quote recorded without a price"}
                       </p>
                     )}
                     {r.quote.notes && (
-                      <p className="mt-0.5 text-sm text-ink-muted">{r.quote.notes}</p>
+                      <p className="mt-0.5 text-sm text-crm-muted">{r.quote.notes}</p>
                     )}
                     {r.error && <p className="mt-1 text-sm text-danger">{r.error}</p>}
                     <p className="mt-0.5 text-xs text-ink-subtle">
@@ -237,7 +239,7 @@ async function RfqDetail({
                           <span>
                             Also save this quote as {r.supplierName}&apos;s offer for{" "}
                             {rfq.ingredient.name}
-                            <span className="block text-xs text-ink-muted">
+                            <span className="block text-xs text-crm-muted">
                               Updates their price, MOQ and lead time on the supplier&apos;s page
                               (only for &ldquo;Quoted&rdquo;).
                             </span>

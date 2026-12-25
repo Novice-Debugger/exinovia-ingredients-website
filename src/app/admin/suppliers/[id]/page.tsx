@@ -39,7 +39,7 @@ const dateTime = new Intl.DateTimeFormat("en-GB", {
 
 export default function SupplierPage({ params, searchParams }: PageProps<"/admin/suppliers/[id]">) {
   return (
-    <Suspense fallback={<div className="h-96 rounded-card bg-canvas" />}>
+    <Suspense fallback={<div className="h-96 rounded-[14px] bg-canvas" />}>
       <SupplierDetail params={params} searchParams={searchParams} />
     </Suspense>
   );
@@ -68,19 +68,21 @@ async function SupplierDetail({
         ← All suppliers
       </Link>
       <div className="mt-2 flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-bold text-ink">{supplier.name}</h1>
+        <h1 className="font-display text-[22px] font-extrabold text-crm-navy sm:text-[26px]">
+          {supplier.name}
+        </h1>
         <span
           className={cn(
             "rounded-full px-2 py-0.5 text-xs font-semibold",
             supplier.status === "active" && "bg-accent-soft text-accent-strong",
-            supplier.status === "paused" && "bg-surface-strong text-ink-muted",
+            supplier.status === "paused" && "bg-crm-head text-crm-muted",
             supplier.status === "blocked" && "bg-danger-soft text-danger",
           )}
         >
           {labelOf(supplierStatuses, supplier.status)}
         </span>
       </div>
-      <p className="mt-1 text-sm text-ink-muted">
+      <p className="mt-1 text-sm text-crm-muted">
         {[labelOf(supplierTypes, supplier.type), supplier.city, supplier.state]
           .filter(Boolean)
           .join(" · ")}
@@ -95,7 +97,7 @@ async function SupplierDetail({
       {query.added === "1" && (
         <p
           role="status"
-          className="mt-4 rounded-control border border-accent/40 bg-accent-soft px-3 py-2 text-sm text-ink"
+          className="mt-4 rounded-[10px] border border-accent/40 bg-accent-soft px-3 py-2 text-sm text-ink"
         >
           Supplier added. Now add the ingredients they offer.
         </p>
@@ -104,12 +106,12 @@ async function SupplierDetail({
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
         <Link
           href={`/admin/rfqs/new?supplier=${supplier.id}`}
-          className="inline-flex h-9 items-center rounded-control bg-primary px-3 font-semibold text-white hover:bg-primary-hover"
+          className="inline-flex h-9 items-center rounded-[10px] bg-primary px-3 font-semibold text-white hover:bg-primary-hover"
         >
           Request quotation
         </Link>
         {rfqs.length > 0 && (
-          <span className="text-ink-muted">
+          <span className="text-crm-muted">
             Asked before:{" "}
             {rfqs.slice(0, 5).map((r, index) => (
               <span key={r.id}>
@@ -134,7 +136,7 @@ async function SupplierDetail({
         </h2>
 
         {supplier.ingredients.length > 0 && (
-          <ul className="mt-3 divide-y divide-line rounded-card border border-line bg-canvas">
+          <ul className="mt-3 divide-y divide-crm-row rounded-[14px] border border-crm-line bg-canvas">
             {supplier.ingredients.map((i) => {
               const href = ingredientPageHref(i.slug);
               return (
@@ -144,7 +146,7 @@ async function SupplierDetail({
                       <p className="font-semibold text-ink">
                         {i.name}
                         {i.grade && (
-                          <span className="font-normal text-ink-muted"> · {i.grade}</span>
+                          <span className="font-normal text-crm-muted"> · {i.grade}</span>
                         )}
                         {href ? (
                           <a
@@ -162,7 +164,7 @@ async function SupplierDetail({
                           </span>
                         )}
                       </p>
-                      <p className="mt-0.5 text-sm text-ink-muted">
+                      <p className="mt-0.5 text-sm text-crm-muted">
                         {[
                           formatMoney(i.price, i.currency, i.priceUnit) || "No price yet",
                           i.moqKg !== undefined && `MOQ ${formatKg(i.moqKg)}`,
@@ -172,7 +174,7 @@ async function SupplierDetail({
                           .filter(Boolean)
                           .join(" · ")}
                       </p>
-                      {i.notes && <p className="mt-0.5 text-sm text-ink-muted">{i.notes}</p>}
+                      {i.notes && <p className="mt-0.5 text-sm text-crm-muted">{i.notes}</p>}
                       <p className="mt-0.5 text-xs text-ink-subtle">
                         Updated {dateTime.format(i.updatedAt)}
                       </p>
@@ -209,9 +211,9 @@ async function SupplierDetail({
           </ul>
         )}
 
-        <div className="mt-4 rounded-card border border-line bg-canvas p-5">
+        <div className="mt-4 rounded-[14px] border border-crm-line bg-canvas p-5">
           <h3 className="font-bold text-ink">Add an ingredient</h3>
-          <p className="mt-1 text-sm text-ink-muted">
+          <p className="mt-1 text-sm text-crm-muted">
             Pick a catalogue name from the suggestions to link it, or type any other name. Adding
             the same ingredient and grade again updates its terms.
           </p>
@@ -249,7 +251,7 @@ async function SupplierDetail({
           action={updateSupplierAction}
           submitLabel="Save details"
           reset="never"
-          className="mt-3 rounded-card border border-line bg-canvas p-6"
+          className="mt-3 rounded-[14px] border border-crm-line bg-canvas p-6"
         >
           <input type="hidden" name="id" value={supplier.id} />
           <SupplierFields supplier={supplier} />
@@ -259,12 +261,12 @@ async function SupplierDetail({
       {user.role === "owner" && (
         <section
           aria-labelledby="delete-title"
-          className="mt-10 max-w-3xl rounded-card border border-danger/30 bg-canvas p-6"
+          className="mt-10 max-w-3xl rounded-[14px] border border-danger/30 bg-canvas p-6"
         >
           <h2 id="delete-title" className="text-lg font-bold text-ink">
             Delete supplier
           </h2>
-          <p className="mt-1 text-sm text-ink-muted">
+          <p className="mt-1 text-sm text-crm-muted">
             Removes the supplier and its {supplier.ingredients.length} ingredient offer
             {supplier.ingredients.length === 1 ? "" : "s"} for good. To stop using them but keep the
             record, set the status to “Do not use” instead.

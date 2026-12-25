@@ -66,19 +66,19 @@ export function SupplierTable({
   return (
     <>
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-        <span className="text-ink-muted">
+        <span className="text-crm-muted">
           {selected.length} of {rows.length} ticked
         </span>
         {selected.length > 0 ? (
           <Link
             href={rfqHref}
-            className="inline-flex h-9 items-center gap-1.5 rounded-control bg-primary px-3 font-semibold text-white hover:bg-primary-hover"
+            className="inline-flex h-9 items-center gap-1.5 rounded-[10px] bg-primary px-3 font-semibold text-white hover:bg-primary-hover"
           >
             <Send className="size-4" aria-hidden="true" />
             Request quotation from {selected.length}
           </Link>
         ) : (
-          <span className="inline-flex h-9 items-center gap-1.5 rounded-control bg-primary px-3 font-semibold text-white opacity-50">
+          <span className="inline-flex h-9 items-center gap-1.5 rounded-[10px] bg-primary px-3 font-semibold text-white opacity-50">
             <Send className="size-4" aria-hidden="true" />
             Request quotation
           </span>
@@ -89,7 +89,7 @@ export function SupplierTable({
           onClick={() => {
             void navigator.clipboard?.writeText(emails.join(", ")).then(() => setCopied(true));
           }}
-          className="inline-flex h-9 items-center gap-1.5 rounded-control border border-line bg-canvas px-3 font-semibold text-primary hover:border-primary disabled:opacity-50"
+          className="inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-crm-line bg-canvas px-3 font-semibold text-primary hover:border-primary disabled:opacity-50"
         >
           {copied ? (
             <Check className="size-4" aria-hidden="true" />
@@ -111,9 +111,9 @@ export function SupplierTable({
         </span>
       </div>
 
-      <div className="mt-3 overflow-x-auto rounded-card border border-line bg-canvas">
+      <div className="mt-3 overflow-x-auto rounded-[14px] border border-crm-line bg-canvas">
         <table className="w-full text-left text-sm">
-          <thead className="bg-surface text-xs font-semibold tracking-wide text-ink-muted uppercase">
+          <thead className="bg-crm-head text-xs font-semibold tracking-wide text-crm-muted uppercase">
             <tr>
               <th scope="col" className="w-10 px-4 py-3">
                 <input
@@ -144,13 +144,13 @@ export function SupplierTable({
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-line">
+          <tbody className="divide-y divide-crm-row">
             {rows.map((r) => (
               <tr
                 key={r.id}
                 className={cn(
-                  "align-top hover:bg-surface/60",
-                  r.status !== "active" && "text-ink-muted",
+                  "align-top hover:bg-crm-head/60",
+                  r.status !== "active" && "text-crm-muted",
                 )}
               >
                 <td className="px-4 py-3">
@@ -178,7 +178,7 @@ export function SupplierTable({
                         "mt-1 inline-flex rounded px-1.5 text-[11px] font-semibold",
                         r.status === "blocked"
                           ? "bg-danger-soft text-danger"
-                          : "bg-surface-strong text-ink-muted",
+                          : "bg-crm-head text-crm-muted",
                       )}
                     >
                       {r.statusLabel}
@@ -203,8 +203,8 @@ export function SupplierTable({
                       {r.offers.map((o, i) => (
                         <li key={i}>
                           <span className="font-medium text-ink">{o.name}</span>
-                          {o.grade && <span className="text-ink-muted"> · {o.grade}</span>}
-                          <span className="block text-xs text-ink-muted">
+                          {o.grade && <span className="text-crm-muted"> · {o.grade}</span>}
+                          <span className="block text-xs text-crm-muted">
                             {[
                               o.price || "No price yet",
                               o.moq && `MOQ ${o.moq}`,
@@ -217,7 +217,7 @@ export function SupplierTable({
                       ))}
                     </ul>
                   ) : (
-                    <span className="text-ink-muted">
+                    <span className="text-crm-muted">
                       <span className="font-medium text-ink">{r.ingredientCount}</span>
                       {r.preview.length > 0 && (
                         <span className="line-clamp-2 text-xs">
@@ -233,7 +233,7 @@ export function SupplierTable({
                     {r.certifications.map((c) => (
                       <span
                         key={c}
-                        className="rounded bg-surface px-1.5 py-0.5 text-[11px] font-medium text-ink-muted"
+                        className="rounded bg-crm-head px-1.5 py-0.5 text-[11px] font-medium text-crm-muted"
                       >
                         {c}
                       </span>

@@ -77,7 +77,7 @@ export function ActionForm({
         <div
           role={state.ok ? "status" : "alert"}
           className={cn(
-            "mt-3 rounded-control border px-3 py-2 text-sm",
+            "mt-3 rounded-[10px] border px-3 py-2 text-sm",
             state.ok
               ? "border-accent/40 bg-accent-soft text-ink"
               : "border-danger/30 bg-danger-soft text-ink",
@@ -91,9 +91,9 @@ export function ActionForm({
         type="submit"
         disabled={pending}
         className={cn(
-          "mt-3 inline-flex h-10 items-center justify-center rounded-control px-4 text-sm font-semibold transition-colors disabled:opacity-60",
+          "mt-3 inline-flex h-10 items-center justify-center rounded-[10px] px-4 text-sm font-semibold transition-colors disabled:opacity-60",
           tone === "primary" && "bg-primary text-white hover:bg-primary-hover",
-          tone === "quiet" && "border border-line bg-canvas text-primary hover:border-primary",
+          tone === "quiet" && "border border-crm-line bg-canvas text-primary hover:border-primary",
           tone === "danger" && "border border-danger/40 bg-canvas text-danger hover:bg-danger-soft",
           buttonClassName,
         )}
@@ -156,7 +156,7 @@ export function Field({
         required={required}
         autoComplete={autoComplete}
         defaultValue={defaultValue}
-        className="mt-1 block h-10 w-full rounded-control border border-line bg-canvas px-3 text-[15px] text-ink outline-none focus:border-accent"
+        className="mt-1 block h-10 w-full rounded-[10px] border border-crm-line bg-canvas px-3 text-[15px] text-ink outline-none focus:border-accent"
       />
       {hint && <span className="mt-1 block text-xs text-ink-subtle">{hint}</span>}
     </label>

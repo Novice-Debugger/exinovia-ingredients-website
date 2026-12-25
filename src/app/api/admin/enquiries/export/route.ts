@@ -7,7 +7,7 @@ export async function GET(request: Request) {
   if (!(await apiUser())) return new Response("Sign in again.", { status: 401 });
   const url = new URL(request.url);
   const records = await getEnquiryStore().list({
-    status: url.searchParams.get("status") || undefined,
+    status: url.searchParams.get("stage") || url.searchParams.get("status") || undefined,
     kind: url.searchParams.get("kind") || undefined,
     query: url.searchParams.get("q") || undefined,
     delivery: url.searchParams.get("delivery") === "failed" ? "failed" : undefined,

@@ -32,27 +32,29 @@ export default function SuppliersPage({ searchParams }: PageProps<"/admin/suppli
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-ink">Suppliers</h1>
-          <p className="mt-1 text-sm text-ink-muted">
+          <h1 className="font-display text-[22px] font-extrabold text-crm-navy sm:text-[26px]">
+            Suppliers
+          </h1>
+          <p className="mt-1 text-sm text-crm-muted">
             Suppliers and manufacturers, and the ingredients each one offers. Internal only.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Link
             href="/admin/suppliers/import"
-            className="inline-flex h-10 items-center gap-1.5 rounded-control border border-line bg-canvas px-4 text-sm font-semibold text-primary hover:border-primary"
+            className="inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-crm-line bg-canvas px-4 text-sm font-semibold text-primary hover:border-primary"
           >
             <Upload className="size-4" aria-hidden="true" /> Import spreadsheet
           </Link>
           <Link
             href="/admin/suppliers/new"
-            className="inline-flex h-10 items-center gap-1.5 rounded-control bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover"
+            className="inline-flex h-10 items-center gap-1.5 rounded-[10px] bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover"
           >
             <Plus className="size-4" aria-hidden="true" /> Add supplier
           </Link>
         </div>
       </div>
-      <Suspense fallback={<Skeleton className="mt-6 h-96 w-full rounded-card" />}>
+      <Suspense fallback={<Skeleton className="mt-6 h-96 w-full rounded-[14px]" />}>
         <SupplierList searchParams={searchParams} />
       </Suspense>
     </>
@@ -111,7 +113,7 @@ async function SupplierList({
       {params.deleted === "1" && (
         <p
           role="status"
-          className="mt-6 rounded-control border border-accent/40 bg-accent-soft px-3 py-2 text-sm text-ink"
+          className="mt-6 rounded-[10px] border border-accent/40 bg-accent-soft px-3 py-2 text-sm text-ink"
         >
           Supplier deleted.
         </p>
@@ -124,7 +126,7 @@ async function SupplierList({
       />
 
       {filter.ingredient && (
-        <p className="mt-4 text-sm text-ink-muted">
+        <p className="mt-4 text-sm text-crm-muted">
           {filter.ingredient.slug ? (
             <>
               Showing suppliers of <strong className="text-ink">{filter.ingredient.name}</strong>{" "}
@@ -141,9 +143,9 @@ async function SupplierList({
       )}
 
       {total === 0 ? (
-        <div className="mt-6 rounded-card border border-line bg-canvas p-8 text-center">
+        <div className="mt-6 rounded-[14px] border border-crm-line bg-canvas p-8 text-center">
           <p className="font-semibold text-ink">No suppliers yet.</p>
-          <p className="mt-1 text-sm text-ink-muted">
+          <p className="mt-1 text-sm text-crm-muted">
             <Link
               href="/admin/suppliers/import"
               className="font-semibold text-primary hover:underline"
@@ -161,7 +163,7 @@ async function SupplierList({
           </p>
         </div>
       ) : rows.length === 0 ? (
-        <p className="mt-6 rounded-card border border-line bg-canvas p-8 text-center text-ink-muted">
+        <p className="mt-6 rounded-[14px] border border-crm-line bg-canvas p-8 text-center text-crm-muted">
           No suppliers match these filters.
         </p>
       ) : (
