@@ -1,4 +1,5 @@
 import { fragment, joinSql, sql, type Db, type Query, type Row } from "@/lib/admin/db";
+import { keepableHtml, saveEmailHtml } from "./email-html";
 import { splitThread, type ParsedMessage } from "./mail/parse";
 import type { EnquiryReading, ForwardInfo, Reader, SupplierReading } from "./reader";
 import { findForward, findReferences, isAutomated, readCompany, readSenderKind } from "./reader";
@@ -362,6 +363,8 @@ export async function ingestMessage(
     };
   }
   const id = String(row.id);
+  // The sender's formatting, shown in the email view; "" records that there is none.
+  await saveEmailHtml(db, id, keepableHtml(message.html));
   if (enquiryId && !ctx.captureOnly)
     await onLinked(db, id, enquiryId, supplierId, direction, message, ctx.settings, ctx.actor);
   return { id, duplicate: false, category, enquiryId, supplierId };

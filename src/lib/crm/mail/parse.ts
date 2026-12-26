@@ -1,5 +1,6 @@
 import MsgReader, { type FieldsData } from "@kenjiuno/msgreader";
 import PostalMime, { type Address } from "postal-mime";
+import { inlineImages, type InlinePart } from "./inline-images";
 
 /**
  * Reading emails the team uploads or pastes: .eml (Gmail, Apple Mail, Thunderbird, Outlook "Save
@@ -26,6 +27,8 @@ export interface ParsedMessage {
   references: string[];
   /** Plain-text body (HTML converted to text when there is no text part). */
   text: string;
+  /** The HTML body as sent, with pictures from inside the email put in (not yet cleaned). */
+  html?: string;
   attachments: ParsedAttachment[];
   /** Header names lower-cased; the first value of each. */
   headers: Record<string, string>;
@@ -193,6 +196,23 @@ export async function parseEml(bytes: Uint8Array): Promise<ParsedMessage> {
     inReplyTo: email.inReplyTo ?? "",
     references: splitIds(email.references),
     text: capText(text.replace(/\r\n?/g, "\n").trim()),
+    html: email.html
+      ? inlineImages(
+          email.html,
+          email.attachments
+            .filter((a) => a.contentId)
+            .map((a) => ({
+              contentId: a.contentId ?? "",
+              type: a.mimeType,
+              content:
+                a.content instanceof ArrayBuffer
+                  ? new Uint8Array(a.content)
+                  : a.content instanceof Uint8Array
+                    ? a.content
+                    : new Uint8Array(),
+            })),
+        )
+      : undefined,
     attachments: email.attachments
       .filter((a) => !a.related || a.disposition === "attachment")
       .map((a) => {
@@ -256,8 +276,22 @@ export function parseMsg(bytes: Uint8Array): ParsedMessage {
   if (!html && data.html) html = new TextDecoder().decode(data.html);
   const text = data.body?.trim() ? data.body : html ? htmlToText(html) : "";
   const attachments: ParsedAttachment[] = [];
+  const inline: InlinePart[] = [];
   for (const att of data.attachments ?? []) {
-    if (att.attachmentHidden) continue;
+    if (att.attachmentHidden || (att.pidContentId && html.includes("cid:"))) {
+      // A picture shown inside the email (a logo or signature), not a file sent with it.
+      if (att.pidContentId)
+        try {
+          inline.push({
+            contentId: att.pidContentId,
+            type: att.attachMimeTag ?? "image/png",
+            content: reader.getAttachment(att).content,
+          });
+        } catch {
+          // Unreadable picture: the email shows without it.
+        }
+      if (att.attachmentHidden || html.includes(`cid:${att.pidContentId}`)) continue;
+    }
     try {
       const file = reader.getAttachment(att);
       attachments.push({
@@ -295,6 +329,7 @@ export function parseMsg(bytes: Uint8Array): ParsedMessage {
     inReplyTo: headers["in-reply-to"] ?? "",
     references: splitIds(headers.references),
     text: capText(text.replace(/\r\n?/g, "\n").trim()),
+    html: html ? inlineImages(html, inline) : undefined,
     attachments,
     headers,
   };

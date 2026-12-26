@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { emailHtml } from "@/lib/crm/email-html";
 import Link from "next/link";
 import { Flag } from "lucide-react";
 import { after } from "next/server";
@@ -64,7 +65,9 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
   ]);
   const selectedId = typeof params.id === "string" ? params.id : list.rows[0]?.id;
   const selected = selectedId ? await getEmail(db, selectedId) : undefined;
-  const thread = selected ? await threadOf(db, selected) : [];
+  const [thread, html] = selected
+    ? await Promise.all([threadOf(db, selected), emailHtml(db, selected)])
+    : [[], undefined];
   // Opening an email marks it read, in Gmail too when the mailbox allows it.
   if (selected?.unread && typeof params.id === "string") {
     await setEmailState(db, selected.id, { unread: false });
@@ -276,6 +279,7 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
               chips={categoryChip(selected)}
               sentFrom={account?.email}
               canModify={Boolean(account?.canModify)}
+              html={html}
               note={
                 selected.reading.prices &&
                 (selected.reading.prices.overall.price !== undefined ||

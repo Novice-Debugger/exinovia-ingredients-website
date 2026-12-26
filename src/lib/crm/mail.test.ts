@@ -34,6 +34,7 @@ import {
   startImport,
   validImportDate,
 } from "./mail-import";
+import { emailHtml } from "./email-html";
 import { changeEmailState } from "./mail-labels";
 import type { ParsedMessage } from "./mail/parse";
 import { syncAccount } from "./mail-sync";
@@ -865,6 +866,67 @@ describe("Mailbox import that cannot get stuck", () => {
     await importStep(db, accountId, { reader, settings, fetchImpl, budgetMs: 0 });
     const background = await importDue(db, { reader, settings, fetchImpl, background: true });
     expect(background.find((r) => r.accountId === accountId)).toBeUndefined();
+    vi.unstubAllEnvs();
+  });
+});
+
+describe("Email formatting from Gmail", () => {
+  it("is kept on arrival, and fetched once for emails brought in before", async () => {
+    vi.stubEnv("GOOGLE_CLIENT_ID", "id");
+    vi.stubEnv("GOOGLE_CLIENT_SECRET", "secret");
+    vi.stubEnv("MAIL_TOKEN_KEY", "a-long-random-test-key-1234567890");
+    const config = googleConfig()!;
+    const accountId = await saveAccount(db, config, {
+      userId: String((await db.query(sql`SELECT id FROM admin_users LIMIT 1`))[0]!.id),
+      email: "format@exinovia.com",
+      refreshToken: "r",
+      accessToken: "a",
+      expiresIn: 3600,
+    });
+    const raw = Buffer.from(
+      [
+        "From: Sales <sales@format.example>",
+        "To: format@exinovia.com",
+        "Subject: Offer table",
+        "Message-ID: <fmt-1@format.example>",
+        "Content-Type: text/html; charset=utf-8",
+        "",
+        "<p>Offer</p><table><tr><td>Urea</td><td>1275 INR/Kg</td></tr></table>",
+      ].join("\r\n"),
+    ).toString("base64url");
+    let fetches = 0;
+    const fetchImpl = (async () => {
+      fetches++;
+      return Response.json({ id: "f1", threadId: "ft", raw });
+    }) as typeof fetch;
+    // An email brought in before formatting was kept: no row in email_bodies yet.
+    const [row] = await db.query(sql`
+      INSERT INTO emails (account_id, mailbox, origin, external_id, thread_key, message_id, direction,
+        status, from_email, subject, body, sent_at, category, created_by)
+      VALUES (${accountId}, 'format@exinovia.com', 'gmail', 'f1', 'ft', '<fmt-old@x>', 'in',
+        'received', 'sales@format.example', 'Offer table', 'Offer Urea 1275 INR/Kg', now(),
+        'unlinked', 'test')
+      RETURNING id`);
+    const email = (await getEmail(db, String(row!.id)))!;
+    const first = await emailHtml(db, email, { fetchImpl });
+    expect(first).toContain("<td>1275 INR/Kg</td>");
+    expect(await emailHtml(db, email, { fetchImpl })).toBe(first);
+    expect(fetches).toBe(1);
+    // A pasted email has plain text only.
+    const pasted = await ingestMessage(
+      db,
+      message({
+        messageId: "<fmt-paste@x>",
+        fromEmail: "p@paste.example",
+        subject: "Pasted",
+        text: "Hello",
+      }),
+      {
+        ...ctx,
+        origin: "paste",
+      },
+    );
+    expect(await emailHtml(db, (await getEmail(db, pasted.id))!)).toBeUndefined();
     vi.unstubAllEnvs();
   });
 });

@@ -1,8 +1,10 @@
 import { Download, Paperclip } from "lucide-react";
 import type { ReactNode } from "react";
 import type { CrmEmail } from "@/lib/crm/emails";
+import type { ForwardInfo } from "@/lib/crm/reader";
 import { dateTime } from "@/lib/crm/dates";
 import { cn } from "@/lib/utils";
+import { FormattedEmail } from "./formatted-email";
 import { Chip } from "./ui";
 
 /** Email display pieces: avatar, the body with read words highlighted, a forwarded original. */
@@ -165,6 +167,7 @@ export function EmailMessage({
   terms = [],
   chip,
   actions,
+  html,
 }: {
   email: CrmEmail;
   terms?: string[];
@@ -172,6 +175,8 @@ export function EmailMessage({
   chip?: ReactNode;
   /** Reply / Forward buttons under the message. */
   actions?: ReactNode;
+  /** The email as its sender formatted it, cleaned; shown first when there is one. */
+  html?: string;
 }) {
   const forward = email.reading.forward;
   const original = forward?.forwarded ? forward.original : undefined;
@@ -185,6 +190,7 @@ export function EmailMessage({
           )
           .trim()
       : email.body;
+  const plainBody = <PlainBody ownText={ownText} original={original} terms={terms} />;
   return (
     <article className="flex flex-col gap-3">
       <div className="flex items-start gap-3">
@@ -211,31 +217,14 @@ export function EmailMessage({
       </div>
       <div className="flex flex-col gap-3 sm:pl-12">
         <Attachments email={email} />
-        <div className="text-[14px] leading-relaxed break-words whitespace-pre-wrap text-crm-body">
-          <Highlighted text={ownText.slice(0, 20_000)} terms={original ? [] : terms} />
-        </div>
-        {original && (
-          <div className="rounded-[10px] border border-crm-amber-edge/40 bg-crm-amber-soft/50 p-3">
-            <p className="inline-block rounded-[4px] bg-crm-amber-soft px-1.5 text-[11px] font-bold tracking-[0.08em] text-crm-amber uppercase">
-              Customer&apos;s original message · read separately
-            </p>
-            <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-2 text-[12.5px] text-crm-body">
-              <dt className="font-bold">From:</dt>
-              <dd className="break-words">
-                {original.name || original.email}
-                {original.email && original.name ? ` <${original.email}>` : ""}
-              </dd>
-              {original.date && (
-                <>
-                  <dt className="font-bold">Sent:</dt>
-                  <dd>{original.date}</dd>
-                </>
-              )}
-            </dl>
-            <div className="mt-2 text-[14px] leading-relaxed break-words whitespace-pre-wrap text-crm-body">
-              <Highlighted text={original.text.slice(0, 20_000)} terms={terms} />
-            </div>
-          </div>
+        {html ? (
+          <FormattedEmail
+            html={html}
+            title={`Email: ${email.subject || "(no subject)"}`}
+            plain={plainBody}
+          />
+        ) : (
+          plainBody
         )}
         {actions}
         {original && (
@@ -246,6 +235,48 @@ export function EmailMessage({
         )}
       </div>
     </article>
+  );
+}
+
+/** The plain text: the email's own words, and a forwarded customer's message read separately. */
+function PlainBody({
+  ownText,
+  original,
+  terms,
+}: {
+  ownText: string;
+  original?: ForwardInfo["original"];
+  terms: string[];
+}) {
+  return (
+    <>
+      <div className="text-[14px] leading-relaxed break-words whitespace-pre-wrap text-crm-body">
+        <Highlighted text={ownText.slice(0, 20_000)} terms={original ? [] : terms} />
+      </div>
+      {original && (
+        <div className="rounded-[10px] border border-crm-amber-edge/40 bg-crm-amber-soft/50 p-3">
+          <p className="inline-block rounded-[4px] bg-crm-amber-soft px-1.5 text-[11px] font-bold tracking-[0.08em] text-crm-amber uppercase">
+            Customer&apos;s original message · read separately
+          </p>
+          <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-2 text-[12.5px] text-crm-body">
+            <dt className="font-bold">From:</dt>
+            <dd className="break-words">
+              {original.name || original.email}
+              {original.email && original.name ? ` <${original.email}>` : ""}
+            </dd>
+            {original.date && (
+              <>
+                <dt className="font-bold">Sent:</dt>
+                <dd>{original.date}</dd>
+              </>
+            )}
+          </dl>
+          <div className="mt-2 text-[14px] leading-relaxed break-words whitespace-pre-wrap text-crm-body">
+            <Highlighted text={original.text.slice(0, 20_000)} terms={terms} />
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 

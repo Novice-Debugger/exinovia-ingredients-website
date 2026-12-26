@@ -59,6 +59,7 @@ export function MailReader({
   sentFrom,
   canModify,
   note,
+  html,
 }: {
   email: CrmEmail;
   /** The conversation, oldest first, including this email. */
@@ -76,6 +77,8 @@ export function MailReader({
   /** Whether Flag and Mark unread also change Gmail. */
   canModify: boolean;
   note?: ReactNode;
+  /** The open email as its sender formatted it (cleaned), when it has one. */
+  html?: string;
 }) {
   const others = thread.filter((m) => m.id !== email.id);
   const r = compose ? recipients(email, compose, own) : undefined;
@@ -222,6 +225,7 @@ export function MailReader({
               email={email}
               terms={terms}
               chip={chip}
+              html={html}
               actions={
                 <div className="flex flex-wrap gap-2">
                   <ButtonLink href={`${href("reply")}#composer`} tone="outline" small>

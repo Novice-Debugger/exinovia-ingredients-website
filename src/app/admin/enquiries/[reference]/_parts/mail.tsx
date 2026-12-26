@@ -9,6 +9,8 @@ import { startQuotationAction } from "@/app/admin/quotations/actions";
 import { ActionButton, CrmForm } from "@/components/crm/crm-form";
 import { btn, Card, Chip, field, mono } from "@/components/crm/ui";
 import { dateTime, shortDate } from "@/lib/crm/dates";
+import { getDb } from "@/lib/admin/db";
+import { emailHtml } from "@/lib/crm/email-html";
 import type { CrmEmail } from "@/lib/crm/emails";
 import type { EnquiryDetail } from "@/lib/crm/enquiries";
 import { formatInr } from "@/lib/crm/quotation-math";
@@ -94,15 +96,17 @@ export function EmailComposer({
  * Emails on one side, newest first: the newest shown in full (Outlook style), older ones folded
  * to one line. Each links to the Email page to reply, forward or flag.
  */
-export function EmailList({ emails, empty }: { emails: CrmEmail[]; empty?: string }) {
+export async function EmailList({ emails, empty }: { emails: CrmEmail[]; empty?: string }) {
   if (emails.length === 0)
     return empty ? <p className="text-[13px] text-crm-muted">{empty}</p> : null;
   const [newest, ...older] = emails;
+  const html = await emailHtml(await getDb(), newest!);
   return (
     <div className="flex flex-col gap-2">
       <div className="rounded-[12px] border border-crm-line bg-canvas p-3.5">
         <EmailMessage
           email={newest!}
+          html={html}
           actions={
             <p className="flex flex-wrap items-center gap-3 text-[13px]">
               {newest!.status === "failed" && <Chip tone="red">Not sent</Chip>}
