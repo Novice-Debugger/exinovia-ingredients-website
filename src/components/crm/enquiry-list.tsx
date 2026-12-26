@@ -9,6 +9,7 @@ import {
   Settings2,
 } from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { addDays, shortDate, todayIso } from "@/lib/crm/dates";
 import type { EnquirySummary, LastNote } from "@/lib/crm/enquiries";
 import { quantityText } from "@/lib/crm/rfq-email";
@@ -548,5 +549,283 @@ export function EnquiryCards({
         );
       })}
     </ul>
+  );
+}
+
+/* ---------- Option B: five-column list with a preview panel (Enquiries page, desktop) ---------- */
+
+const dotClass: Record<string, string> = {
+  blue: "bg-primary",
+  teal: "bg-crm-teal",
+  mint: "bg-crm-mint",
+  purple: "bg-crm-purple",
+  green: "bg-crm-green",
+  grey: "bg-crm-muted",
+};
+
+/** Follow-up in the list's words: Today, 23 Dec · overdue, 25 Dec · pending, Not set. */
+function previewFollowUp(e: EnquirySummary, today: string) {
+  const s = followUpState(e, today);
+  if (s.text.startsWith("Today")) return { ...s, main: "Today", note: "" };
+  const [main, note] = s.text.split(" · ");
+  return { ...s, main: main ?? s.text, note: note ?? "" };
+}
+
+const previewColumns: { id: ListColumn | "reference"; label: string; width?: string }[] = [
+  { id: "reference", label: "Enquiry no.", width: "w-[152px]" },
+  { id: "buyer", label: "Buyer · POC" },
+  { id: "product", label: "Product", width: "w-[190px]" },
+  { id: "stage", label: "Stage", width: "w-[150px]" },
+  { id: "followUp", label: "Follow-up", width: "w-[128px]" },
+];
+export const PREVIEW_COLUMN_COUNT = previewColumns.length;
+
+export function PreviewHead({ query }: { query: string }) {
+  return (
+    <thead className="sticky top-0 z-[2]">
+      <tr>
+        {previewColumns.map((c) => (
+          <th
+            key={c.id}
+            scope="col"
+            className={cn(
+              "h-11 border-b border-crm-line bg-crm-head px-3 text-left text-[11px] font-bold tracking-[0.05em] whitespace-nowrap text-crm-muted uppercase",
+              c.width,
+            )}
+          >
+            <ColumnMenu
+              {...columnMenus[c.id]}
+              label={c.label}
+              query={query}
+              stages={stages.map((s) => ({ id: s.id, label: s.label }))}
+              align={c.id === "followUp" ? "right" : undefined}
+            />
+          </th>
+        ))}
+      </tr>
+    </thead>
+  );
+}
+
+export function previewCells(e: EnquirySummary, today: string): ReactNode[] {
+  const fu = previewFollowUp(e, today);
+  const first = e.products[0];
+  return [
+    <Link
+      key="ref"
+      href={`/admin/enquiries/${e.reference}`}
+      className="font-mono text-[12.5px] font-medium whitespace-nowrap text-primary"
+    >
+      {e.reference}
+    </Link>,
+    <div key="buyer" className="min-w-0">
+      <div className="flex min-w-0 items-baseline gap-1">
+        <span
+          className={cn(
+            "truncate text-[13.5px] font-semibold text-ink",
+            !e.customer.organisation && !e.customer.name && "font-normal text-crm-muted italic",
+          )}
+        >
+          {buyerName(e)}
+        </span>
+        {e.repeatNo > 1 && (
+          <span className="shrink-0 text-[12px] font-bold text-crm-amber">(R-{e.repeatNo})</span>
+        )}
+      </div>
+      {e.customer.organisation && e.customer.name && (
+        <div className="truncate text-[12.5px] text-crm-muted">{e.customer.name}</div>
+      )}
+    </div>,
+    first ? (
+      <span key="product" className="flex min-w-0 items-center gap-1.5">
+        <span className="truncate text-[13.5px] font-medium text-ink">{productLine(first)}</span>
+        {e.products.length > 1 && (
+          <span className="shrink-0 rounded-full bg-crm-line px-1.5 text-[11px] font-bold text-crm-body">
+            +{e.products.length - 1}
+            <span className="sr-only"> more products</span>
+          </span>
+        )}
+      </span>
+    ) : (
+      <span key="product" className="text-[13px] text-crm-muted">
+        Not added yet
+      </span>
+    ),
+    <span
+      key="stage"
+      className="inline-flex items-center gap-[7px] text-[13px] font-semibold whitespace-nowrap text-ink"
+    >
+      <span
+        aria-hidden="true"
+        className={cn("size-[7px] shrink-0 rounded-full", dotClass[stageTone[e.stage]])}
+      />
+      {stageLabel(e.stage)}
+    </span>,
+    <span key="fu" className={cn("text-[13px] whitespace-nowrap", fu.className)}>
+      {fu.main}
+      {fu.note && <span className="text-[12px] font-medium"> · {fu.note}</span>}
+    </span>,
+  ];
+}
+
+export const previewLabel = (e: EnquirySummary) =>
+  `${e.reference}, ${buyerName(e)}, ${stageLabel(e.stage)}`;
+
+const panelButton =
+  "inline-flex h-10 flex-1 basis-0 items-center justify-center gap-1.5 rounded-[10px] border border-crm-line bg-canvas text-[13px] font-semibold text-ink hover:bg-crm-hover hover:no-underline";
+
+/** The selected enquiry: who, what, where from, when, the last note and what to do next. */
+export function PreviewPanel({ e, today }: { e: EnquirySummary; today: string }) {
+  const fu = previewFollowUp(e, today);
+  const phone = e.customer.phone.replace(/[^\d+]/g, "");
+  const wa = phone.replace(/^\+/, "");
+  const waNumber = wa.length === 10 ? `91${wa}` : wa;
+  const createdTime = noteTime(e.createdAt, today).split(" ").pop();
+  const created = `${createdText(e, today)} · ${createdTime}`;
+  const detail = (label: string, value: ReactNode) => (
+    <div className="flex justify-between gap-3 border-b border-crm-row py-[9px] text-[13.5px]">
+      <span className="text-crm-muted">{label}</span>
+      <span className="min-w-0 text-right font-semibold text-ink">{value}</span>
+    </div>
+  );
+  const noPhone = (label: string, icon: ReactNode) => (
+    <span className={cn(panelButton, "opacity-40 hover:bg-canvas")} title="No phone number">
+      {icon}
+      {label}
+      <span className="sr-only"> (no phone number)</span>
+    </span>
+  );
+  return (
+    <aside
+      aria-label={`Selected enquiry ${e.reference}`}
+      className="flex flex-col gap-3.5 rounded-[14px] border border-crm-line bg-canvas p-[18px]"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <Link
+          href={`/admin/enquiries/${e.reference}`}
+          className="font-mono text-[12.5px] font-medium text-primary"
+        >
+          {e.reference}
+        </Link>
+        <span className="flex items-center gap-1">
+          <span
+            className={cn(
+              "rounded-full px-2.5 py-[3px] text-xs font-bold whitespace-nowrap",
+              toneClass[stageTone[e.stage]],
+            )}
+          >
+            {stageLabel(e.stage)}
+          </span>
+          <RowMenu enquiryId={e.id} reference={e.reference} deleted={Boolean(e.deletedAt)} />
+        </span>
+      </div>
+      <div>
+        <b className="font-display text-lg font-bold text-crm-navy">
+          {buyerName(e)}
+          {e.repeatNo > 1 && (
+            <span className="ml-1 text-[13px] text-crm-amber">(R-{e.repeatNo})</span>
+          )}
+        </b>
+        <p className="mt-0.5 text-[13.5px] break-words text-crm-muted">
+          {[e.customer.organisation ? e.customer.name : "", e.customer.email]
+            .filter(Boolean)
+            .join(" · ") || "No contact details yet"}
+        </p>
+      </div>
+      <div>
+        {detail(
+          e.products.length > 1 ? `Products · ${e.products.length}` : "Product",
+          e.products.length ? (
+            <span className="flex flex-col">
+              {e.products.map((p, i) => (
+                <span key={i}>{productLine(p)}</span>
+              ))}
+            </span>
+          ) : (
+            <span className="font-normal text-crm-muted">Not added yet</span>
+          ),
+        )}
+        {detail(
+          "Source",
+          e.type === "reference" ? (
+            <>
+              Reference
+              <br />
+              <span className="font-medium text-crm-muted">
+                via {e.referrer?.business || "partner business"}
+              </span>
+            </>
+          ) : (
+            sourceLabel(e.source)
+          ),
+        )}
+        {detail("Created", created)}
+        {detail(
+          "Follow-up",
+          <span className={fu.className}>
+            {fu.main}
+            {fu.note && <span className="text-[12px] font-medium"> · {fu.note}</span>}
+          </span>,
+        )}
+        {e.ownerName && detail("Owner", e.ownerName)}
+      </div>
+      <div className="flex flex-col gap-1.5 rounded-[12px] border border-crm-row bg-crm-head p-3">
+        <span className="text-[11px] font-bold tracking-[0.06em] text-crm-muted uppercase">
+          Last conversation note
+        </span>
+        {e.lastNote ? (
+          <>
+            <span className="text-sm leading-normal text-ink">{e.lastNote.text}</span>
+            <span className="inline-flex items-center gap-1.5 text-xs text-crm-muted">
+              <KindIcon kind={e.lastNote.kind} />
+              {kindLabel[e.lastNote.kind]} · {noteTime(e.lastNote.at, today)}
+            </span>
+          </>
+        ) : (
+          <span className="text-sm text-crm-muted">Nothing logged yet</span>
+        )}
+      </div>
+      <div className="flex gap-2">
+        <Link
+          href={`/admin/enquiries/${e.reference}?compose=1#compose`}
+          className={cn(panelButton, "border-0 bg-primary text-white hover:bg-crm-navy")}
+        >
+          <Mail aria-hidden="true" className="size-4" />
+          Email
+        </Link>
+        {phone ? (
+          <a
+            href={`https://wa.me/${waNumber}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={panelButton}
+          >
+            <MessageCircle aria-hidden="true" className="size-4" />
+            WhatsApp
+            <span className="sr-only"> (opens WhatsApp)</span>
+          </a>
+        ) : (
+          noPhone("WhatsApp", <MessageCircle aria-hidden="true" className="size-4" />)
+        )}
+        {phone ? (
+          <a href={`tel:${phone}`} className={panelButton}>
+            <Phone aria-hidden="true" className="size-4" />
+            Call
+          </a>
+        ) : (
+          noPhone("Call", <Phone aria-hidden="true" className="size-4" />)
+        )}
+      </div>
+      <div className="flex gap-2">
+        <Link href={`/admin/enquiries/${e.reference}#note`} className={panelButton}>
+          <FileText aria-hidden="true" className="size-4" />
+          Add note
+        </Link>
+        <Link href={`/admin/enquiries/${e.reference}`} className={panelButton}>
+          <Pencil aria-hidden="true" className="size-4" />
+          Open enquiry
+        </Link>
+      </div>
+    </aside>
   );
 }

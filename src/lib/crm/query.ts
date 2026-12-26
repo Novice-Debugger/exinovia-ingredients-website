@@ -14,7 +14,7 @@ type Params = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) =>
   (Array.isArray(v) ? v[0] : v)?.trim() || undefined;
 
-export const PAGE_SIZE = 25;
+export const PAGE_SIZE = 10;
 export const ROW_CHOICES = [10, 25, 50, 100] as const;
 
 const views: EnquiryView[] = ["all", "mine", "team", "unassigned", "deleted"];

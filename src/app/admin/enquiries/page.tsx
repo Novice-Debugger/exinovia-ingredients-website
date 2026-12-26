@@ -1,30 +1,27 @@
 import {
   ChevronDown,
-  Filter,
   Globe,
+  Search,
+  SlidersHorizontal,
   Trash2,
   Upload,
   User,
   UserX,
   Users,
-  CalendarDays,
   X,
 } from "lucide-react";
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
 import Link from "next/link";
 import {
   EnquiryCards,
-  EnquiryTable,
-  listColumns,
-  type ListColumn,
+  PREVIEW_COLUMN_COUNT,
+  PreviewHead,
+  PreviewPanel,
+  previewCells,
+  previewLabel,
 } from "@/components/crm/enquiry-list";
-import {
-  AutoSubmitSelect,
-  COLUMNS_COOKIE,
-  ManageColumns,
-  RefreshButton,
-} from "@/components/crm/list-controls";
+import { EnquiryPreviewList } from "@/components/crm/enquiry-preview-list";
+import { AutoSubmitSelect } from "@/components/crm/list-controls";
 import { btn, Card, EmptyState, field, PageHeader } from "@/components/crm/ui";
 import { getDb } from "@/lib/admin/db";
 import { requireUser } from "@/lib/admin/session";
@@ -46,18 +43,23 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Enquiries" };
 
-const viewTabs: { id: EnquiryView; label: string; icon: typeof Globe }[] = [
-  { id: "all", label: "All", icon: Globe },
-  { id: "mine", label: "My enquiries", icon: User },
-  { id: "team", label: "Team's", icon: Users },
-  { id: "unassigned", label: "Unassigned", icon: UserX },
-  { id: "deleted", label: "Deleted", icon: Trash2 },
+const viewTabs: { id: EnquiryView; label: string; menuLabel: string; icon: typeof Globe }[] = [
+  { id: "all", label: "All enquiries", menuLabel: "All", icon: Globe },
+  { id: "mine", label: "My enquiries", menuLabel: "My enquiries", icon: User },
+  { id: "team", label: "Team's enquiries", menuLabel: "Team's", icon: Users },
+  { id: "unassigned", label: "Unassigned", menuLabel: "Unassigned", icon: UserX },
+  { id: "deleted", label: "Deleted", menuLabel: "Deleted", icon: Trash2 },
 ];
 
-const followUpChips: { id: FollowUpGroup; label: string; className: string }[] = [
-  { id: "today", label: "Today's follow-ups", className: "bg-crm-teal-soft text-crm-teal" },
-  { id: "pending", label: "Pending", className: "bg-crm-amber-soft text-crm-amber" },
-  { id: "overdue", label: "Overdue", className: "bg-crm-red-soft text-crm-red" },
+const followUpChips: { id: FollowUpGroup; label: string; className: string; dot: string }[] = [
+  { id: "today", label: "Today", className: "bg-crm-teal-soft text-crm-teal", dot: "bg-crm-teal" },
+  {
+    id: "pending",
+    label: "Pending",
+    className: "bg-crm-amber-soft text-crm-amber",
+    dot: "bg-crm-amber",
+  },
+  { id: "overdue", label: "Overdue", className: "bg-crm-red-soft text-crm-red", dot: "bg-crm-red" },
 ];
 
 const sortOptions: [string, string][] = [
@@ -86,16 +88,18 @@ function columnSortLabel(sort: string | undefined) {
   return `${columnNames[m[1]!]} · ${m[2] === "asc" ? "A to Z" : "Z to A"}`;
 }
 
+const pill =
+  "inline-flex h-[34px] items-center gap-1.5 rounded-full border px-3 text-[13px] font-semibold whitespace-nowrap hover:no-underline";
+const pillCount = "rounded-full px-[7px] py-px text-[11.5px] font-bold";
+const toolButton =
+  "inline-flex h-10 cursor-pointer list-none items-center gap-2 rounded-[10px] border border-crm-line bg-canvas px-3 text-[13px] font-semibold whitespace-nowrap text-ink hover:bg-crm-hover [&::-webkit-details-marker]:hidden";
+
 export default async function EnquiriesPage({ searchParams }: PageProps<"/admin/enquiries">) {
   const user = await requireUser();
   const params = await searchParams;
   const { filter, page, pageSize, stageParam } = enquiryListParams(params, user.id);
   const db = await getDb();
   await ensureAllProducts(db, catalogLookup());
-  const jar = await cookies();
-  const hidden = (jar.get(COLUMNS_COOKIE)?.value ?? "")
-    .split(".")
-    .filter((c): c is ListColumn => listColumns.some((l) => l.id === c));
   const [counts, team, list, mail] = await Promise.all([
     listCounts(db, filter.view ?? "all", user.id),
     teamMembers(db),
@@ -106,7 +110,10 @@ export default async function EnquiriesPage({ searchParams }: PageProps<"/admin/
   const pages = Math.max(1, Math.ceil(list.total / pageSize));
   const first = list.total ? (page - 1) * pageSize + 1 : 0;
   const last = Math.min(list.total, page * pageSize);
-  const deletedView = filter.view === "deleted";
+  const view = filter.view ?? "all";
+  const deletedView = view === "deleted";
+  const currentView = viewTabs.find((t) => t.id === view) ?? viewTabs[0]!;
+  const ViewIcon = currentView.icon;
   const filtersOn =
     Boolean(filter.source || filter.owner || filter.waitingOnSuppliers) ||
     Boolean(filter.from || filter.to);
@@ -128,8 +135,31 @@ export default async function EnquiriesPage({ searchParams }: PageProps<"/admin/
       const value = Array.isArray(v) ? v[0] : v;
       return value ? <input key={n} type="hidden" name={n} value={value} /> : null;
     });
-
-  const stageTabs = [
+  const listParams = [
+    "stage",
+    "who",
+    "fu",
+    "source",
+    "owner",
+    "q",
+    "waiting",
+    "date",
+    "from",
+    "to",
+    "sort",
+    ...columnKeys,
+  ];
+  const pageHref = (n: number) => enquiriesHref(params, { page: n === 1 ? undefined : String(n) });
+  const pageNumbers = Array.from({ length: pages }, (_, i) => i + 1).filter(
+    (n) => n === 1 || n === pages || Math.abs(n - page) <= 1,
+  );
+  const stagePills = [
+    {
+      id: "active",
+      label: "Active",
+      count: counts.active,
+      href: enquiriesHref(params, { stage: undefined, fu: undefined }),
+    },
     ...stages.map((s) => ({
       id: s.id as string,
       label: s.label,
@@ -137,9 +167,56 @@ export default async function EnquiriesPage({ searchParams }: PageProps<"/admin/
       href: enquiriesHref(params, { stage: s.id, fu: undefined }),
     })),
   ];
-  const pageHref = (n: number) => enquiriesHref(params, { page: n === 1 ? undefined : String(n) });
-  const pageNumbers = Array.from({ length: pages }, (_, i) => i + 1).filter(
-    (n) => n === 1 || n === pages || Math.abs(n - page) <= 1,
+
+  const pager = pages > 1 && (
+    <nav aria-label="Pages" className="flex items-center gap-1.5">
+      <PageLink href={page > 1 ? pageHref(page - 1) : undefined} label="Previous page">
+        ‹
+      </PageLink>
+      {pageNumbers.map((n, i) => (
+        <span key={n} className="flex items-center gap-1.5">
+          {i > 0 && n - pageNumbers[i - 1]! > 1 && <span className="text-crm-muted">…</span>}
+          <PageLink href={pageHref(n)} current={n === page} label={`Page ${n}`}>
+            {n}
+          </PageLink>
+        </span>
+      ))}
+      <PageLink href={page < pages ? pageHref(page + 1) : undefined} label="Next page">
+        ›
+      </PageLink>
+    </nav>
+  );
+  const footer = (
+    <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-crm-line px-4 py-1.5">
+      <form action="/admin/enquiries" className="flex items-center text-[13px] text-crm-muted">
+        {keep(listParams)}
+        <span>
+          Showing {first}–{last} of {list.total}
+          {deletedView ? " deleted" : ""} ·
+        </span>
+        <AutoSubmitSelect
+          name="rows"
+          value={String(pageSize)}
+          label="Rows per page"
+          className="[&_select]:h-9 [&_select]:px-1.5 [&_select]:font-bold"
+        >
+          {ROW_CHOICES.map((n) => (
+            <option key={n} value={n}>
+              {n} rows per page
+            </option>
+          ))}
+        </AutoSubmitSelect>
+      </form>
+      {pager || (
+        <span className="flex gap-1.5" aria-hidden="true">
+          <PageLink label="Previous page">‹</PageLink>
+          <PageLink label="Page 1" current>
+            1
+          </PageLink>
+          <PageLink label="Next page">›</PageLink>
+        </span>
+      )}
+    </div>
   );
 
   return (
@@ -149,108 +226,261 @@ export default async function EnquiriesPage({ searchParams }: PageProps<"/admin/
         description="Every enquiry from the website, email, phone and WhatsApp, fresh or referred by another business."
       />
 
-      <Card className="flex flex-col gap-3 px-[14px] py-3">
-        <nav
-          aria-label="Whose enquiries"
-          className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-0.5"
-        >
-          {viewTabs.map((t) => {
-            const on = (filter.view ?? "all") === t.id;
-            const Icon = t.icon;
-            return (
-              <Link
-                key={t.id}
-                href={enquiriesHref(params, { who: t.id === "all" ? undefined : t.id })}
-                aria-current={on ? "page" : undefined}
-                className={cn(
-                  "flex shrink-0 items-center gap-2 rounded-full py-1 pr-3.5 pl-1 text-[13px] font-semibold whitespace-nowrap hover:no-underline",
-                  on ? "bg-crm-blue-soft text-crm-navy" : "text-crm-body hover:bg-crm-hover",
-                )}
-              >
-                <span
+      <form
+        id="enquiry-export"
+        method="get"
+        action="/api/admin/enquiries/crm-export"
+        className="hidden"
+      >
+        {keep(listParams)}
+      </form>
+
+      <div className="flex flex-wrap items-center gap-2.5">
+        <details className="relative">
+          <summary className={cn(toolButton, "h-[38px]")}>
+            <ViewIcon aria-hidden="true" className="size-4 text-primary" />
+            {currentView.label}
+            <span className="font-medium text-crm-muted">({counts.views[view]})</span>
+            <ChevronDown aria-hidden="true" className="size-3.5 text-crm-muted" />
+          </summary>
+          <nav
+            aria-label="Whose enquiries"
+            className="absolute left-0 z-40 mt-1 w-60 rounded-[12px] border border-crm-line bg-canvas p-1.5 shadow-lg"
+          >
+            {viewTabs.map((t) => {
+              const on = view === t.id;
+              const Icon = t.icon;
+              return (
+                <Link
+                  key={t.id}
+                  href={enquiriesHref(params, { who: t.id === "all" ? undefined : t.id })}
+                  aria-current={on ? "page" : undefined}
                   className={cn(
-                    "flex size-7 items-center justify-center rounded-full",
-                    on ? "bg-primary text-white" : "bg-crm-grey-soft text-crm-muted",
+                    "flex items-center gap-2.5 rounded-[8px] px-2.5 py-2 text-[13px] font-semibold hover:no-underline",
+                    on ? "bg-crm-blue-soft text-crm-navy" : "text-crm-body hover:bg-crm-hover",
                   )}
                 >
-                  <Icon aria-hidden="true" className="size-3.5" />
+                  <Icon aria-hidden="true" className="size-4 text-primary" />
+                  <span className="flex-1">{t.menuLabel}</span>
+                  <span className="font-normal text-crm-muted">{counts.views[t.id]}</span>
+                </Link>
+              );
+            })}
+          </nav>
+        </details>
+
+        <form action="/admin/enquiries" className="min-w-[220px] flex-[1_1_260px]" role="search">
+          {keep([
+            "stage",
+            "who",
+            "fu",
+            "source",
+            "owner",
+            "waiting",
+            "date",
+            "from",
+            "to",
+            "sort",
+            "rows",
+            ...columnKeys,
+          ])}
+          <label className="flex h-10 items-center gap-2.5 rounded-[10px] border border-crm-line bg-canvas px-3 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20">
+            <Search aria-hidden="true" className="size-4 shrink-0 text-crm-muted" />
+            <span className="sr-only">Search enquiries</span>
+            <input
+              name="q"
+              type="search"
+              defaultValue={filter.query}
+              placeholder="Search enquiry no., buyer, POC, product or email"
+              className="min-w-0 flex-1 bg-transparent text-[13.5px] font-medium text-ink placeholder:font-normal placeholder:text-crm-muted focus:outline-none"
+            />
+          </label>
+        </form>
+
+        <details className="relative">
+          <summary className={cn(toolButton, filtersOn && "border-primary text-primary")}>
+            <SlidersHorizontal aria-hidden="true" className="size-4" />
+            Filter{filtersOn ? " · on" : ""}
+          </summary>
+          <form
+            action="/admin/enquiries"
+            className="absolute right-0 z-40 mt-1 grid w-72 gap-2.5 rounded-[12px] border border-crm-line bg-canvas p-3 shadow-lg"
+          >
+            {keep(["stage", "who", "fu", "q", "rows", ...columnKeys])}
+            <label>
+              <span className={field.label}>Source</span>
+              <select name="source" defaultValue={filter.source ?? ""} className={field.input}>
+                <option value="">All sources</option>
+                {sources.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span className={field.label}>Owner</span>
+              <select name="owner" defaultValue={filter.owner ?? ""} className={field.input}>
+                <option value="">Anyone</option>
+                <option value="none">Unassigned</option>
+                {team.map((u) => (
+                  <option key={u.id} value={u.id}>
+                    {u.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span className={field.label}>Date to use</span>
+              <select
+                name="date"
+                defaultValue={filter.dateField ?? "follow_up"}
+                className={field.input}
+              >
+                <option value="follow_up">Follow-up date</option>
+                <option value="created">Created date</option>
+              </select>
+            </label>
+            <div className="grid grid-cols-2 gap-2">
+              <label>
+                <span className={field.label}>From</span>
+                <input type="date" name="from" defaultValue={filter.from} className={field.input} />
+              </label>
+              <label>
+                <span className={field.label}>To</span>
+                <input type="date" name="to" defaultValue={filter.to} className={field.input} />
+              </label>
+            </div>
+            <label>
+              <span className={field.label}>Sort by</span>
+              <select
+                name="sort"
+                defaultValue={filter.sort ?? "created_desc"}
+                className={field.input}
+              >
+                {extraSort && <option value={filter.sort}>{extraSort}</option>}
+                {sortOptions.map(([v, l]) => (
+                  <option key={v} value={v}>
+                    {l}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="flex items-center gap-2 text-[13px] text-crm-body">
+              <input
+                type="checkbox"
+                name="waiting"
+                value="1"
+                defaultChecked={filter.waitingOnSuppliers}
+                className="size-4 accent-primary"
+              />
+              Waiting on suppliers only
+            </label>
+            <div className="flex gap-2">
+              <button className={cn(btn.base, btn.primary, btn.small)}>Apply</button>
+              <Link
+                href={enquiriesHref(params, {
+                  source: undefined,
+                  owner: undefined,
+                  waiting: undefined,
+                  date: undefined,
+                  from: undefined,
+                  to: undefined,
+                  sort: undefined,
+                })}
+                className={cn(btn.base, btn.outline, btn.small)}
+              >
+                Clear
+              </Link>
+            </div>
+          </form>
+        </details>
+
+        <button
+          type="submit"
+          form="enquiry-export"
+          aria-label="Export this list (CSV)"
+          title="Export (CSV)"
+          className={cn(toolButton, "w-10 justify-center px-0")}
+        >
+          <Upload aria-hidden="true" className="size-4" />
+        </button>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <nav aria-label="Stages" className="flex flex-wrap gap-0.5">
+          {stagePills.slice(0, 1).map((s) => {
+            const on = stageParam === "active";
+            return (
+              <Link
+                key={s.id}
+                href={s.href}
+                aria-current={on ? "page" : undefined}
+                className={cn(
+                  pill,
+                  on
+                    ? "border-crm-navy bg-crm-navy text-white"
+                    : "border-transparent text-crm-body hover:bg-crm-hover",
+                )}
+              >
+                {s.label}
+                <span
+                  className={cn(
+                    pillCount,
+                    on ? "bg-white/20 text-white" : "bg-crm-grey-soft text-crm-muted",
+                  )}
+                >
+                  {s.count}
                 </span>
-                {t.label}
-                <span className="font-normal text-crm-muted">({counts.views[t.id]})</span>
               </Link>
             );
           })}
-        </nav>
-
-        <nav aria-label="Stages" className="-mx-1 overflow-x-auto px-1">
-          <ul className="flex min-w-max items-end gap-1 border-b border-crm-row">
-            <li>
-              <details className="relative">
-                <summary
+          <Link
+            href="/admin/enquiries/potential"
+            className={cn(pill, "border-transparent text-crm-body hover:bg-crm-hover")}
+          >
+            Potential New
+            <span className={cn(pillCount, "bg-crm-grey-soft text-crm-muted")}>
+              {mail.potential}
+            </span>
+          </Link>
+          {stagePills.slice(1).map((s) => {
+            const on = stageParam === s.id;
+            return (
+              <Link
+                key={s.id}
+                href={s.href}
+                aria-current={on ? "page" : undefined}
+                className={cn(
+                  pill,
+                  on
+                    ? "border-crm-navy bg-crm-navy text-white"
+                    : "border-transparent text-crm-body hover:bg-crm-hover",
+                )}
+              >
+                {s.label}
+                <span
                   className={cn(
-                    "flex cursor-pointer list-none flex-col items-center border-b-[3px] px-3 pt-1 pb-2 text-[13px] font-semibold [&::-webkit-details-marker]:hidden",
-                    stageParam === "active" || stageParam === "all"
-                      ? "border-primary text-crm-navy"
-                      : "border-transparent text-crm-body",
+                    pillCount,
+                    on ? "bg-white/20 text-white" : "bg-crm-grey-soft text-crm-muted",
                   )}
                 >
-                  <span className="flex items-center gap-1">
-                    {stageParam === "all" ? "All stages" : "Active enquiries"}
-                    <ChevronDown aria-hidden="true" className="size-3.5" />
-                  </span>
-                  <span className="text-xs font-normal text-crm-muted">
-                    ({stageParam === "all" ? counts.views[filter.view ?? "all"] : counts.active})
-                  </span>
-                </summary>
-                <div className="absolute left-0 z-40 mt-1 w-52 rounded-[10px] border border-crm-line bg-canvas p-1 shadow-lg">
-                  <Link
-                    href={enquiriesHref(params, { stage: undefined })}
-                    className="block rounded-[6px] px-3 py-2 text-[13px] font-semibold text-crm-body hover:bg-crm-hover hover:no-underline"
-                  >
-                    Active enquiries ({counts.active})
-                  </Link>
-                  <Link
-                    href={enquiriesHref(params, { stage: "all" })}
-                    className="block rounded-[6px] px-3 py-2 text-[13px] font-semibold text-crm-body hover:bg-crm-hover hover:no-underline"
-                  >
-                    All stages
-                  </Link>
-                </div>
-              </details>
-            </li>
-            <li>
-              <Link
-                href="/admin/enquiries/potential"
-                className="flex flex-col items-center border-b-[3px] border-transparent px-3 pt-1 pb-2 text-[13px] font-semibold text-crm-body hover:no-underline"
-              >
-                Potential New
-                <span className="text-xs font-normal text-crm-muted">({mail.potential})</span>
+                  {s.count}
+                </span>
               </Link>
-            </li>
-            {stageTabs.map((t) => {
-              const on = stageParam === t.id;
-              return (
-                <li key={t.id}>
-                  <Link
-                    href={t.href}
-                    aria-current={on ? "page" : undefined}
-                    className={cn(
-                      "flex flex-col items-center border-b-[3px] px-3 pt-1 pb-2 text-[13px] font-semibold whitespace-nowrap hover:no-underline",
-                      on ? "border-primary text-crm-navy" : "border-transparent text-crm-body",
-                    )}
-                  >
-                    {t.label}
-                    <span className="text-xs font-normal text-crm-muted">({t.count})</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+            );
+          })}
+          {stageParam === "all" && (
+            <span
+              className={cn(pill, "border-crm-navy bg-crm-navy text-white")}
+              aria-current="page"
+            >
+              All stages
+            </span>
+          )}
         </nav>
-
         {!deletedView && (
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[12.5px] text-crm-muted">Follow-ups</span>
+          <div className="flex flex-wrap gap-1.5" aria-label="Follow-ups">
             {followUpChips.map((c) => {
               const on = filter.followUp === c.id;
               return (
@@ -259,193 +489,22 @@ export default async function EnquiriesPage({ searchParams }: PageProps<"/admin/
                   href={enquiriesHref(params, { fu: on ? undefined : c.id })}
                   aria-current={on ? "true" : undefined}
                   className={cn(
-                    "rounded-full px-3 py-1 text-[12.5px] font-bold hover:no-underline",
+                    "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[12.5px] font-bold whitespace-nowrap hover:no-underline",
                     c.className,
                     on && "ring-2 ring-current",
                   )}
                 >
+                  <span aria-hidden="true" className={cn("size-[7px] rounded-full", c.dot)} />
                   {c.label} · {counts.followUps[c.id]}
+                  <span className="sr-only">
+                    {on ? " (showing, select to clear)" : " follow-ups"}
+                  </span>
                 </Link>
               );
             })}
-            <RefreshButton />
           </div>
         )}
-      </Card>
-
-      <form
-        id="enquiry-export"
-        method="get"
-        action="/api/admin/enquiries/crm-export"
-        className="hidden"
-      >
-        {keep([
-          "stage",
-          "who",
-          "fu",
-          "source",
-          "owner",
-          "q",
-          "waiting",
-          "date",
-          "from",
-          "to",
-          "sort",
-          ...columnKeys,
-        ])}
-      </form>
-
-      <Card className="overflow-visible">
-        <form
-          action="/admin/enquiries"
-          className="flex flex-wrap items-stretch divide-crm-line [&>*]:border-crm-line"
-        >
-          {keep(["stage", "who", "fu", ...columnKeys])}
-          <div className="flex min-w-[240px] flex-[1_1_360px] items-center gap-2 px-3">
-            <label htmlFor="enquiry-q" className="sr-only">
-              Search enquiries
-            </label>
-            <input
-              id="enquiry-q"
-              name="q"
-              type="search"
-              defaultValue={filter.query}
-              placeholder="Search by enquiry no., company, POC, product, CAS or email"
-              className="h-[42px] min-w-0 flex-1 bg-transparent text-sm text-ink placeholder:text-crm-muted/80 focus:outline-none"
-            />
-            <span className="hidden text-xs text-crm-muted md:inline">Press Enter to search</span>
-          </div>
-          <button
-            type="submit"
-            form="enquiry-export"
-            className="flex h-[42px] items-center gap-2 bg-accent px-4 text-[13px] font-bold text-white hover:brightness-95 max-sm:flex-1 max-sm:justify-center"
-          >
-            <Upload aria-hidden="true" className="size-4" />
-            Export
-          </button>
-          <details className="relative border-l">
-            <summary className="flex h-[42px] cursor-pointer list-none items-center gap-2 px-3.5 text-[13px] text-crm-body hover:bg-crm-hover [&::-webkit-details-marker]:hidden">
-              <CalendarDays aria-hidden="true" className="size-4" />
-              Date:
-              <b className="font-semibold">
-                {filter.dateField === "created" ? "Created date" : "Follow-up date"}
-              </b>
-              <ChevronDown aria-hidden="true" className="size-3.5" />
-            </summary>
-            <div className="absolute right-0 z-40 mt-1 grid w-72 gap-2.5 rounded-[10px] border border-crm-line bg-canvas p-3 shadow-lg">
-              <label>
-                <span className={field.label}>Date to use</span>
-                <select
-                  name="date"
-                  defaultValue={filter.dateField ?? "follow_up"}
-                  className={field.input}
-                >
-                  <option value="follow_up">Follow-up date</option>
-                  <option value="created">Created date</option>
-                </select>
-              </label>
-              <div className="grid grid-cols-2 gap-2">
-                <label>
-                  <span className={field.label}>From</span>
-                  <input
-                    type="date"
-                    name="from"
-                    defaultValue={filter.from}
-                    className={field.input}
-                  />
-                </label>
-                <label>
-                  <span className={field.label}>To</span>
-                  <input type="date" name="to" defaultValue={filter.to} className={field.input} />
-                </label>
-              </div>
-              <button className={cn(btn.base, btn.primary, btn.small)}>Apply</button>
-            </div>
-          </details>
-          <div className="border-l max-crm:hidden">
-            <ManageColumns columns={[...listColumns]} hidden={hidden} />
-          </div>
-          <details className="relative">
-            <summary
-              className={cn(
-                "flex h-[42px] cursor-pointer list-none items-center gap-2 bg-crm-navy px-4 text-[13px] font-bold text-white [&::-webkit-details-marker]:hidden",
-                filtersOn && "ring-2 ring-accent ring-inset",
-              )}
-            >
-              <Filter aria-hidden="true" className="size-4" />
-              Filter{filtersOn ? " · on" : ""}
-            </summary>
-            <div className="absolute right-0 z-40 mt-1 grid w-72 gap-2.5 rounded-[10px] border border-crm-line bg-canvas p-3 shadow-lg">
-              <label>
-                <span className={field.label}>Source</span>
-                <select name="source" defaultValue={filter.source ?? ""} className={field.input}>
-                  <option value="">All sources</option>
-                  {sources.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                <span className={field.label}>Owner</span>
-                <select name="owner" defaultValue={filter.owner ?? ""} className={field.input}>
-                  <option value="">Anyone</option>
-                  <option value="none">Unassigned</option>
-                  {team.map((u) => (
-                    <option key={u.id} value={u.id}>
-                      {u.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="flex items-center gap-2 text-[13px] text-crm-body">
-                <input
-                  type="checkbox"
-                  name="waiting"
-                  value="1"
-                  defaultChecked={filter.waitingOnSuppliers}
-                  className="size-4 accent-primary"
-                />
-                Waiting on suppliers only
-              </label>
-              <div className="flex gap-2">
-                <button className={cn(btn.base, btn.primary, btn.small)}>Apply</button>
-                <Link
-                  href={enquiriesHref(params, {
-                    source: undefined,
-                    owner: undefined,
-                    waiting: undefined,
-                    date: undefined,
-                    from: undefined,
-                    to: undefined,
-                  })}
-                  className={cn(btn.base, btn.outline, btn.small)}
-                >
-                  Clear
-                </Link>
-              </div>
-            </div>
-          </details>
-          <div className="flex items-center border-l">
-            <AutoSubmitSelect name="sort" value={filter.sort ?? "created_desc"} label="Sort by">
-              {extraSort && <option value={filter.sort}>{extraSort}</option>}
-              {sortOptions.map(([v, l]) => (
-                <option key={v} value={v}>
-                  {l}
-                </option>
-              ))}
-            </AutoSubmitSelect>
-            <AutoSubmitSelect name="rows" value={String(pageSize)} label="Rows per page">
-              {ROW_CHOICES.map((n) => (
-                <option key={n} value={n}>
-                  {n} rows
-                </option>
-              ))}
-            </AutoSubmitSelect>
-          </div>
-        </form>
-      </Card>
+      </div>
 
       {columnSearches.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 text-[13px]" aria-label="Column searches">
@@ -475,13 +534,15 @@ export default async function EnquiriesPage({ searchParams }: PageProps<"/admin/
         </div>
       )}
 
-      <Card className="overflow-hidden">
-        {deletedView && (
-          <p className="border-b border-crm-row bg-crm-amber-soft px-[18px] py-2.5 text-[13px] text-crm-amber">
-            Deleted enquiries are hidden everywhere else. Use More → Restore to bring one back.
-          </p>
-        )}
-        {list.rows.length === 0 ? (
+      {deletedView && (
+        <p className="rounded-[10px] bg-crm-amber-soft px-[18px] py-2.5 text-[13px] text-crm-amber">
+          Deleted enquiries are hidden everywhere else. Choose one, then More (⋯) → Restore to bring
+          it back.
+        </p>
+      )}
+
+      {list.rows.length === 0 ? (
+        <Card>
           <EmptyState title={deletedView ? "Nothing deleted" : "No enquiries match"}>
             {deletedView ? (
               "Deleted enquiries appear here and can be restored."
@@ -492,59 +553,30 @@ export default async function EnquiriesPage({ searchParams }: PageProps<"/admin/
               </>
             )}
           </EmptyState>
-        ) : (
-          <>
-            <EnquiryTable
-              rows={list.rows}
-              today={today}
-              hidden={hidden}
-              selectable
-              menus={{ query }}
-              className="max-crm:hidden"
-            />
-            <p className="flex justify-between gap-3 border-t border-crm-row px-[18px] py-2 text-xs text-crm-muted max-crm:hidden">
-              <span>
-                Click a column heading to sort A to Z or Z to A, or search it · scroll sideways for
-                more columns
-              </span>
-              <span>
-                Columns · {listColumns.length - hidden.length + 2} of {listColumns.length + 2} shown
-              </span>
-            </p>
-            <p className="px-4 pt-3 text-[13px] text-crm-muted crm:hidden">
-              {list.total ? `${first}–${last}` : 0} of {list.total} · tap a card to open
-            </p>
-            <EnquiryCards rows={list.rows} today={today} className="crm:hidden" />
-          </>
-        )}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-crm-row px-[18px] py-3">
-          <p className="text-[13px] text-crm-muted">
-            Showing {first}–{last} of {list.total}
-            {deletedView ? " deleted" : " registered"}
-            {!deletedView && mail.potential > 0 && ` · plus ${mail.potential} potential new`}
-          </p>
-          {pages > 1 && (
-            <nav aria-label="Pages" className="flex items-center gap-1.5">
-              <PageLink href={page > 1 ? pageHref(page - 1) : undefined} label="Previous page">
-                ‹
-              </PageLink>
-              {pageNumbers.map((n, i) => (
-                <span key={n} className="flex items-center gap-1.5">
-                  {i > 0 && n - pageNumbers[i - 1]! > 1 && (
-                    <span className="text-crm-muted">…</span>
-                  )}
-                  <PageLink href={pageHref(n)} current={n === page} label={`Page ${n}`}>
-                    {n}
-                  </PageLink>
-                </span>
+        </Card>
+      ) : (
+        <>
+          <div className="max-crm:hidden">
+            <EnquiryPreviewList
+              head={<PreviewHead query={query} />}
+              rows={list.rows.map((e) => ({
+                id: e.id,
+                label: previewLabel(e),
+                cells: previewCells(e, today),
+              }))}
+              panels={list.rows.map((e) => (
+                <PreviewPanel key={e.id} e={e} today={today} />
               ))}
-              <PageLink href={page < pages ? pageHref(page + 1) : undefined} label="Next page">
-                ›
-              </PageLink>
-            </nav>
-          )}
-        </div>
-      </Card>
+              footer={footer}
+              columnCount={PREVIEW_COLUMN_COUNT}
+            />
+          </div>
+          <Card className="overflow-hidden crm:hidden">
+            <EnquiryCards rows={list.rows} today={today} />
+            {footer}
+          </Card>
+        </>
+      )}
     </>
   );
 }
@@ -561,14 +593,14 @@ function PageLink({
   children: React.ReactNode;
 }) {
   const cls = cn(
-    "flex size-9 items-center justify-center rounded-[8px] border text-[13px] font-semibold hover:no-underline",
+    "flex h-[30px] min-w-[30px] items-center justify-center rounded-[8px] px-1.5 text-[13px] font-semibold hover:no-underline",
     current
-      ? "border-crm-navy bg-crm-navy text-white"
-      : "border-crm-line bg-canvas text-crm-body hover:bg-crm-hover",
+      ? "bg-crm-navy text-white"
+      : "border border-crm-line bg-canvas text-crm-body hover:bg-crm-hover",
   );
   if (!href)
     return (
-      <span className={cn(cls, "opacity-40")} aria-hidden="true">
+      <span className={cn(cls, !current && "text-crm-muted/60")} aria-hidden="true">
         {children}
       </span>
     );
