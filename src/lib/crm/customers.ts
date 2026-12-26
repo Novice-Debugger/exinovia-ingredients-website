@@ -81,7 +81,7 @@ export async function listCustomers(
       OR c.phone ILIKE ${like} OR c.city ILIKE ${like} OR c.gstin ILIKE ${like})`);
   }
   const where = joinSql(parts, " AND ");
-  const limit = Math.min(filter.limit ?? 50, 500);
+  const limit = Math.min(filter.limit ?? 50, 100_000);
   const [rows, [count], typeCounts] = await Promise.all([
     db.query(sql`
       SELECT c.*,

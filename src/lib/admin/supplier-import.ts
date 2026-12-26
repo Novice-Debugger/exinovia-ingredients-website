@@ -718,6 +718,7 @@ export async function claimPendingImport(db: Db, id: string): Promise<ParsedImpo
   const [row] = await db.query(sql`
     UPDATE supplier_imports SET applied_at = now()
     WHERE id = ${id} AND applied_at IS NULL AND created_at > now() - interval '1 day'
+      AND coalesce(data->>'kind', '') <> 'customers'
     RETURNING data`);
   if (!row) return undefined;
   return (typeof row.data === "string" ? JSON.parse(row.data) : row.data) as ParsedImport;

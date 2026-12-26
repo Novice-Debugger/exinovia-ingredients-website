@@ -1,6 +1,16 @@
+import { Download, Upload } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ButtonLink, Card, Chip, EmptyState, field, PageHeader, table } from "@/components/crm/ui";
+import {
+  btn,
+  ButtonLink,
+  Card,
+  Chip,
+  EmptyState,
+  field,
+  PageHeader,
+  table,
+} from "@/components/crm/ui";
 import { getDb } from "@/lib/admin/db";
 import { requireUser } from "@/lib/admin/session";
 import {
@@ -38,15 +48,28 @@ export default async function CustomersPage({ searchParams }: PageProps<"/admin/
     for (const [k, v] of Object.entries(merged)) if (v) next.set(k, v);
     return `/admin/customers${next.size ? `?${next}` : ""}`;
   };
+  // The export follows the list's type and search.
+  const exportQuery = new URLSearchParams();
+  if (type) exportQuery.set("type", type);
+  if (q) exportQuery.set("q", q);
+  const exportHref = `/api/admin/customers/export${exportQuery.size ? `?${exportQuery}` : ""}`;
   return (
     <>
       <PageHeader
         title="Customers"
         description="Buyers and referral partners, with every enquiry and email."
         actions={
-          <ButtonLink href="/admin/customers/new" tone="primary">
-            + New customer
-          </ButtonLink>
+          <>
+            <ButtonLink href="/admin/customers/import" tone="outline">
+              <Upload className="size-4" aria-hidden="true" /> Import spreadsheet
+            </ButtonLink>
+            <a href={exportHref} className={cn(btn.base, btn.outline)} download>
+              <Download className="size-4" aria-hidden="true" /> Export CSV
+            </a>
+            <ButtonLink href="/admin/customers/new" tone="primary">
+              + New customer
+            </ButtonLink>
+          </>
         }
       />
       <div className="flex flex-wrap items-center gap-2">
