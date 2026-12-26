@@ -4,6 +4,8 @@ import { randomBytes } from "node:crypto";
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import type { FormState } from "@/components/admin/action-form";
+import type { MatchState } from "@/components/crm/match-dialog";
+import { fillCustomerFrom, matchStep } from "@/lib/crm/contacts";
 import { getDb } from "@/lib/admin/db";
 import { requireUser } from "@/lib/admin/session";
 import { EMAIL_PATTERN, GSTIN_PATTERN } from "@/lib/admin/supplier-values";
@@ -51,7 +53,7 @@ function parse(data: FormData): { input: CustomerInput } | { error: string } {
   return { input };
 }
 
-export async function saveCustomerAction(_: FormState, data: FormData): Promise<FormState> {
+export async function saveCustomerAction(_: MatchState, data: FormData): Promise<MatchState> {
   const user = await requireUser();
   const parsed = parse(data);
   if ("error" in parsed) return fail(parsed.error);
@@ -67,6 +69,18 @@ export async function saveCustomerAction(_: FormState, data: FormData): Promise<
       return fail("This customer no longer exists.");
     refresh();
     return { ok: true, message: "Customer saved." };
+  }
+  // Probably a customer already here (same email domain, GSTIN, phone or company name): ask first.
+  const step = await matchStep(db, "customer", data, {
+    name: parsed.input.organisation,
+    emails: [parsed.input.email],
+    gstin: parsed.input.gstin,
+    phones: [parsed.input.phone],
+  });
+  if ("ask" in step) return { ok: false, matches: step.ask };
+  if (step.into) {
+    await fillCustomerFrom(db, step.into, parsed.input, user.name);
+    redirect(`/admin/customers/${step.into}?merged=1`);
   }
   const newId = await createCustomer(db, parsed.input, user.name);
   redirect(`/admin/customers/${newId}`);
@@ -97,6 +111,8 @@ export interface CustomerImportCheck {
   updatedCustomers?: number;
   problems?: string[];
   sample?: { name: string; type: string; existing: boolean }[];
+  /** New people whose email domain belongs to a customer already here: ask before adding. */
+  sameCompany?: { index: number; person: string; email: string; id: string; company: string }[];
 }
 
 const MAX_IMPORT_BYTES = 3.5 * 1024 * 1024;
@@ -148,6 +164,14 @@ export async function checkCustomerImportAction(
       type: customerTypeLabel(c.type),
       existing: Boolean(plan.matches[i]),
     })),
+    sameCompany: plan.sameCompany
+      .flatMap((m, index) => {
+        const c = parsed.customers[index]!;
+        return m
+          ? [{ index, person: c.name || c.email, email: c.email, id: m.id, company: m.name }]
+          : [];
+      })
+      .slice(0, 500),
   };
 }
 
@@ -162,11 +186,20 @@ export async function applyCustomerImportAction(_: FormState, data: FormData): P
       "This check has already been imported or is more than a day old. Check the file again.",
     );
   try {
-    const result = await applyCustomerImport(db, parsed, user.name);
+    // Ticked "add as a contact of …" boxes: join:<row> = customer id.
+    const joinTo: Record<number, string> = {};
+    for (const [key, value] of data.entries())
+      if (key.startsWith("join:") && typeof value === "string" && /^\d{1,18}$/.test(value))
+        joinTo[Number(key.slice(5))] = value;
+    const result = await applyCustomerImport(db, parsed, user.name, joinTo);
     refresh();
     return {
       ok: true,
       message: `Imported. ${result.added} new customer${result.added === 1 ? "" : "s"}, ${result.updated} updated${
+        result.contacts
+          ? `, ${result.contacts} added as contact${result.contacts === 1 ? "" : "s"} of customers already here`
+          : ""
+      }${
         result.skipped
           ? `, ${result.skipped} left as they were (email already used by another customer)`
           : ""

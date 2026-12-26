@@ -1,4 +1,5 @@
 import { sql, type Db } from "@/lib/admin/db";
+import { fillSupplierFrom, findCompanyMatches, supplierProbe, type CompanyMatch } from "./contacts";
 import type { ResolvedIngredient } from "@/lib/admin/ingredient-match";
 import { getIngredientMatcher } from "@/lib/admin/supplier-query";
 import { addSupplierIngredient, createSupplier, type SupplierInput } from "@/lib/admin/suppliers";
@@ -313,7 +314,7 @@ export type AcceptResult =
   | { ok: true; kind: "enquiry"; reference: string; ack?: boolean }
   | { ok: true; kind: "supplier"; supplierId: string; ingredients: number }
   | { ok: true; kind: "skipped" }
-  | { ok: false; error: string };
+  | { ok: false; error: string; matches?: CompanyMatch[] };
 
 /** Accepts an email as read: a buyer becomes an enquiry, a supplier is added, others are skipped. */
 export async function acceptEmail(
@@ -321,7 +322,7 @@ export async function acceptEmail(
   email: CrmEmail,
   settings: CrmSettings,
   user: { id: string; name: string; email: string },
-  options: { sendAck: boolean },
+  options: { sendAck: boolean; matchDecision?: string },
 ): Promise<AcceptResult> {
   if (email.enquiryId) return { ok: false, error: `Already on ${email.enquiryReference}.` };
   if (email.category !== "potential") return { ok: false, error: "Already handled." };
@@ -334,22 +335,38 @@ export async function acceptEmail(
     const s = reading.supplier;
     const name = (s?.company || email.fromName || email.fromEmail).trim().slice(0, 200);
     const gstin = (s?.gstin ?? "").toUpperCase().replace(/\s/g, "");
-    const supplierId = await createSupplier(
-      db,
-      supplierInput(
-        {
-          name,
-          contactName: (s?.contact ?? "").slice(0, 200),
-          email: (s?.email.includes("@") ? s.email : email.fromEmail).toLowerCase().slice(0, 200),
-          phone: (s?.phone ?? "").slice(0, 100),
-          city: (s?.city ?? "").slice(0, 100),
-          gstin: /^[0-9A-Z]{15}$/.test(gstin) ? gstin : "",
-          notes: `Added from the email “${email.subject.slice(0, 120)}”`,
-        },
-        supplierTypeOf(reading.type),
-      ),
-      user.name,
+    const input = supplierInput(
+      {
+        name,
+        contactName: (s?.contact ?? "").slice(0, 200),
+        email: (s?.email.includes("@") ? s.email : email.fromEmail).toLowerCase().slice(0, 200),
+        phone: (s?.phone ?? "").slice(0, 100),
+        city: (s?.city ?? "").slice(0, 100),
+        gstin: /^[0-9A-Z]{15}$/.test(gstin) ? gstin : "",
+        notes: `Added from the email “${email.subject.slice(0, 120)}”`,
+      },
+      supplierTypeOf(reading.type),
     );
+    // Probably a supplier already here: never added twice without asking.
+    const decision = options.matchDecision ?? "";
+    let supplierId: string;
+    if (decision && decision !== "new") {
+      const [known] = await db.query(sql`SELECT id FROM suppliers WHERE id = ${decision}`);
+      if (!known) return { ok: false, error: "That supplier is no longer here." };
+      supplierId = decision;
+      await fillSupplierFrom(db, supplierId, input, user.name);
+    } else {
+      if (!decision) {
+        const matches = await findCompanyMatches(db, "supplier", supplierProbe(input));
+        if (matches.length)
+          return {
+            ok: false,
+            error: `may already be here as ${matches[0]!.name} (${matches[0]!.reasons.join(", ")}). Accept it on its own to choose.`,
+            matches,
+          };
+      }
+      supplierId = await createSupplier(db, input, user.name);
+    }
     const ingredients = await addIngredientsToSupplier(
       db,
       supplierId,

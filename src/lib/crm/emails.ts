@@ -1,4 +1,5 @@
 import { fragment, joinSql, sql, type Db, type Query, type Row } from "@/lib/admin/db";
+import { contactByEmail } from "./contacts";
 import { keepableHtml, saveEmailHtml } from "./email-html";
 import { splitThread, type ParsedMessage } from "./mail/parse";
 import type { EnquiryReading, ForwardInfo, Reader, SupplierReading } from "./reader";
@@ -155,7 +156,7 @@ async function supplierByEmail(db: Db, email: string): Promise<string | undefine
     WHERE lower(email) = ${address}
       OR ${address} = ANY (string_to_array(regexp_replace(lower(extra_emails), '\\s+', '', 'g'), ','))
     ORDER BY status = 'active' DESC, id LIMIT 1`);
-  return row ? String(row.id) : undefined;
+  return row ? String(row.id) : (await contactByEmail(db, address, "supplier"))?.ownerId;
 }
 
 async function customerByEmail(db: Db, email: string): Promise<string | undefined> {
@@ -164,7 +165,7 @@ async function customerByEmail(db: Db, email: string): Promise<string | undefine
   const [row] = await db.query(
     sql`SELECT id FROM customers WHERE lower(email) = ${address} ORDER BY type = 'buyer' DESC LIMIT 1`,
   );
-  return row ? String(row.id) : undefined;
+  return row ? String(row.id) : (await contactByEmail(db, address, "customer"))?.ownerId;
 }
 
 /** Our own addresses: connected mailboxes and team members. Mail from these is outgoing. */

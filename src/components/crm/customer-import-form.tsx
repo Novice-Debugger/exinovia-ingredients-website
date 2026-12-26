@@ -151,6 +151,41 @@ export function CustomerImportForm() {
               className="mt-5"
             >
               <input type="hidden" name="id" value={check.id} />
+              {check.sameCompany && check.sameCompany.length > 0 && (
+                <fieldset className="mb-4 rounded-[10px] border border-crm-amber-edge/50 bg-crm-amber-soft p-3">
+                  <legend className="px-1 text-sm font-bold text-ink">
+                    {check.sameCompany.length} new{" "}
+                    {check.sameCompany.length === 1 ? "person works" : "people work"} at a company
+                    already here
+                  </legend>
+                  <p className="text-xs text-crm-muted">
+                    Tick to add them as a contact of that customer. Unticked, they are added as a
+                    new customer.
+                  </p>
+                  <ul className="mt-2 max-h-64 space-y-1.5 overflow-y-auto text-sm">
+                    {check.sameCompany.map((m) => (
+                      <li key={m.index}>
+                        <label className="flex items-start gap-2">
+                          <input
+                            type="checkbox"
+                            name={`join:${m.index}`}
+                            value={m.id}
+                            className="mt-1 size-4 accent-primary"
+                          />
+                          <span>
+                            Add <span className="font-medium text-ink">{m.person}</span>
+                            {m.person !== m.email && (
+                              <span className="text-crm-muted"> ({m.email})</span>
+                            )}{" "}
+                            as a contact of{" "}
+                            <span className="font-semibold text-ink">{m.company}</span>
+                          </span>
+                        </label>
+                      </li>
+                    ))}
+                  </ul>
+                </fieldset>
+              )}
             </ActionForm>
           )}
         </section>

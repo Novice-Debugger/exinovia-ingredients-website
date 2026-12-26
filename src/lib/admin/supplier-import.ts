@@ -18,6 +18,7 @@ import {
   supplierStatuses,
 } from "./supplier-values";
 import { insertSupplierQuery, type IngredientTerms, type SupplierInput } from "./suppliers";
+import { syncContactsFromCompanies } from "@/lib/crm/contacts";
 
 /**
  * Spreadsheet import for the supplier database. A sheet has one row per supplier and ingredient
@@ -700,7 +701,11 @@ export async function applyImport(db: Db, parsed: ParsedImport, actor: string) {
         : cte,
     );
   });
-  if (queries.length) await db.batch(queries);
+  if (queries.length) {
+    await db.batch(queries);
+    // The main contact and the addresses copied on price requests follow the imported values.
+    await syncContactsFromCompanies(db, "supplier");
+  }
   return plan;
 }
 

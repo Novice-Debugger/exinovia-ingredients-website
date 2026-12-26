@@ -94,6 +94,7 @@ describe("customer import and export", () => {
       added: 1,
       updated: 1,
       skipped: 0,
+      contacts: 0,
     });
     const { rows } = await listCustomers(db, { limit: 100 });
     const cosmetics = rows.find((r) => r.email === "purchase@example.com")!;
@@ -110,5 +111,44 @@ describe("customer import and export", () => {
     expect(csv.split("\r\n")[0]).toContain('"Type","Contact name","Company","Email"');
     const again = await planCustomerImport(db, parseCustomerRows(sheet(csv)));
     expect(again).toMatchObject({ newCustomers: 0, updatedCustomers: 2 });
+  });
+
+  it("asks before adding a new person at a known company domain", async () => {
+    const id = await createCustomer(
+      db,
+      {
+        type: "buyer",
+        name: "Lead Buyer",
+        organisation: "Domain Foods",
+        email: "lead@domainfoods.in",
+        phone: "",
+        city: "",
+        gstin: "",
+        notes: "",
+      },
+      "test",
+    );
+    const parsed = parseCustomerRows(
+      sheet(
+        [
+          "Type,Contact name,Company,Email",
+          "Buyer,Second Buyer,Domain Foods,second@domainfoods.in",
+          "Buyer,Third Buyer,Domain Foods,third@domainfoods.in",
+          "Buyer,Free Mail,,someone@gmail.com",
+        ].join("\n"),
+      ),
+    );
+    const plan = await planCustomerImport(db, parsed);
+    expect(plan.sameCompany.map((m) => m?.id)).toEqual([id, id, undefined]);
+    // Only the ticked person joins the company; the other becomes a customer of their own.
+    const result = await applyCustomerImport(db, parsed, "test", { 0: id });
+    expect(result).toMatchObject({ added: 2, contacts: 1 });
+    const { rows } = await listCustomers(db, { limit: 100 });
+    expect(
+      rows
+        .filter((r) => r.email.endsWith("domainfoods.in"))
+        .map((r) => r.email)
+        .sort(),
+    ).toEqual(["lead@domainfoods.in", "third@domainfoods.in"]);
   });
 });

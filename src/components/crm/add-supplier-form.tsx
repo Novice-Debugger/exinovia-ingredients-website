@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { startTransition, useActionState, useCallback, useState } from "react";
+import { useActionState, useCallback, useState } from "react";
 import { createSupplierWithIngredientsAction } from "@/app/admin/suppliers/actions";
 import { cn } from "@/lib/utils";
 import { IngredientCollector } from "./ingredient-collector";
+import { MatchDialog, useMatchedSubmit, type MatchState } from "./match-dialog";
 import { btn, field } from "./ui";
 
 const kinds = [
@@ -15,7 +16,11 @@ const kinds = [
 
 /** Add supplier or manufacturer: details on the left, the ingredients they offer on the right. */
 export function AddSupplierForm({ names }: { names: string[] }) {
-  const [state, action, pending] = useActionState(createSupplierWithIngredientsAction, {});
+  const [state, action, pending] = useActionState(
+    createSupplierWithIngredientsAction,
+    {} as MatchState,
+  );
+  const match = useMatchedSubmit(action);
   const [kind, setKind] = useState("distributor");
   const [count, setCount] = useState(0);
   const onCount = useCallback((n: number) => setCount(n), []);
@@ -24,8 +29,7 @@ export function AddSupplierForm({ names }: { names: string[] }) {
       method="post"
       onSubmit={(e) => {
         e.preventDefault();
-        const data = new FormData(e.currentTarget);
-        startTransition(() => action(data));
+        match.submit(new FormData(e.currentTarget));
       }}
       className="flex flex-col gap-4"
     >
@@ -84,6 +88,10 @@ export function AddSupplierForm({ names }: { names: string[] }) {
               <input name="phone" type="tel" maxLength={100} className={field.input} />
             </label>
             <label>
+              <span className={field.label}>Website</span>
+              <input name="website" maxLength={200} className={field.input} />
+            </label>
+            <label>
               <span className={field.label}>City</span>
               <input name="city" maxLength={100} className={field.input} />
             </label>
@@ -106,6 +114,16 @@ export function AddSupplierForm({ names }: { names: string[] }) {
           <IngredientCollector names={names} onCountChange={onCount} />
         </section>
       </div>
+      {match.isOpen(state) && (
+        <MatchDialog
+          matches={state.matches!}
+          noun="supplier"
+          addLabel="Add to this supplier"
+          onAdd={(id) => match.choose(id, state)}
+          onNew={() => match.choose("new", state)}
+          onCancel={() => match.dismiss(state)}
+        />
+      )}
       {state.message && !state.ok && (
         <p
           role="alert"

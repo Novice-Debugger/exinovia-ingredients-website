@@ -51,6 +51,7 @@ import {
   rfqContent,
   selectQuote,
   sendRfqs,
+  setEnquirySupplierContact,
   setShortlisted,
   setSupplierFollowUp,
 } from "@/lib/crm/sourcing";
@@ -477,6 +478,21 @@ export async function shortlistAction(_: FormState, data: FormData): Promise<For
   if (!enquiryId) return fail(GONE);
   await setShortlisted(db, enquiryId, text(data, "supplierId"), text(data, "on") === "yes");
   return done();
+}
+
+/** "Send to": which of the supplier's contacts gets this enquiry's price request. */
+export async function supplierContactAction(_: FormState, data: FormData): Promise<FormState> {
+  const { db, enquiryId } = await context(data);
+  if (!enquiryId) return fail(GONE);
+  const contact = text(data, "contactId");
+  const ok = await setEnquirySupplierContact(
+    db,
+    enquiryId,
+    text(data, "supplierId"),
+    validId(contact) ? contact : undefined,
+  );
+  if (!ok) return fail("This contact is no longer here. Reload the page.");
+  return done("Recipient saved.");
 }
 
 export async function supplierFollowUpAction(_: FormState, data: FormData): Promise<FormState> {

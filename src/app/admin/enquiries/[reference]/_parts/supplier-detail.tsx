@@ -18,6 +18,7 @@ import { matchLabel, openStages, supplierSteps } from "@/lib/crm/values";
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
 import { Composer, customerName } from "./buyer";
+import { SendTo } from "./send-to";
 import { quoteText, supplierStatus } from "./suppliers";
 
 function Track({ s, quotes }: { s: SourcingSupplier; quotes: SourcingQuote[] }) {
@@ -223,6 +224,9 @@ export function SupplierDetail({
           {s.rfqSentAt && (
             <p className="mt-1 text-crm-muted">Request sent {dateTime(s.rfqSentAt)}</p>
           )}
+          <div className="mt-2">
+            <SendTo reference={e.reference} s={s} />
+          </div>
           {s.repliedAt && <p className="text-crm-muted">Replied {dateTime(s.repliedAt)}</p>}
         </div>
 

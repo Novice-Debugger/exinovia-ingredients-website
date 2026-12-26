@@ -60,6 +60,9 @@ export default async function CustomersPage({ searchParams }: PageProps<"/admin/
         description="Buyers and referral partners, with every enquiry and email."
         actions={
           <>
+            <ButtonLink href="/admin/customers/duplicates" tone="outline">
+              Possible duplicates
+            </ButtonLink>
             <ButtonLink href="/admin/customers/import" tone="outline">
               <Upload className="size-4" aria-hidden="true" /> Import spreadsheet
             </ButtonLink>

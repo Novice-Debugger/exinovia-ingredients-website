@@ -4,6 +4,7 @@ import { randomBytes } from "node:crypto";
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import type { FormState } from "@/components/admin/action-form";
+import type { MatchState } from "@/components/crm/match-dialog";
 import { getDb } from "@/lib/admin/db";
 import { requireOwner, requireUser } from "@/lib/admin/session";
 import {
@@ -18,6 +19,7 @@ import {
 } from "@/lib/admin/supplier-import";
 import { getIngredientMatcher } from "@/lib/admin/supplier-query";
 import { addIngredientsToSupplier, ingredientsFromForm } from "@/lib/crm/claude-capture";
+import { fillSupplierFrom, matchStep, supplierProbe } from "@/lib/crm/contacts";
 import {
   addSupplierIngredient,
   createSupplier,
@@ -27,6 +29,8 @@ import {
   parseSupplierForm,
   parseTermsForm,
   removeSupplierIngredient,
+  similarSupplierIngredients,
+  type SimilarIngredient,
   updateSupplier,
   updateSupplierIngredient,
 } from "@/lib/admin/suppliers";
@@ -36,23 +40,33 @@ import {
  * can add and edit; only owners can delete a supplier.
  */
 
+/** "Add an ingredient": may come back with entries already listed, to update one instead. */
+export type IngredientAddState = FormState & { similar?: SimilarIngredient[] };
+
 const text = (data: FormData, name: string) => String(data.get(name) ?? "").trim();
 const fail = (message: string): FormState => ({ ok: false, message });
 const validId = (id: string) => /^\d{1,18}$/.test(id);
 
-export async function createSupplierAction(_: FormState, data: FormData): Promise<FormState> {
+export async function createSupplierAction(_: MatchState, data: FormData): Promise<MatchState> {
   const user = await requireUser();
   const parsed = parseSupplierForm(data);
   if (parsed.error !== undefined) return fail(parsed.error);
-  const id = await createSupplier(await getDb(), parsed.input, user.name);
+  const db = await getDb();
+  const step = await matchStep(db, "supplier", data, supplierProbe(parsed.input));
+  if ("ask" in step) return { ok: false, matches: step.ask };
+  if (step.into) {
+    await fillSupplierFrom(db, step.into, parsed.input, user.name);
+    redirect(`/admin/suppliers/${step.into}?merged=1`);
+  }
+  const id = await createSupplier(db, parsed.input, user.name);
   redirect(`/admin/suppliers/${id}?added=1`);
 }
 
 /** Add supplier or manufacturer: the details plus every ingredient typed, pasted or uploaded. */
 export async function createSupplierWithIngredientsAction(
-  _: FormState,
+  _: MatchState,
   data: FormData,
-): Promise<FormState> {
+): Promise<MatchState> {
   const user = await requireUser();
   const kind = text(data, "kind");
   data.set("type", kind === "distributor" ? "distributor" : "manufacturer");
@@ -64,15 +78,23 @@ export async function createSupplierWithIngredientsAction(
   const parsed = parseSupplierForm(data);
   if (parsed.error !== undefined) return fail(parsed.error);
   const db = await getDb();
-  const id = await createSupplier(db, parsed.input, user.name);
+  const step = await matchStep(db, "supplier", data, supplierProbe(parsed.input));
+  if ("ask" in step) return { ok: false, matches: step.ask };
+  let id: string;
+  if (step.into) {
+    id = step.into;
+    await fillSupplierFrom(db, id, parsed.input, user.name);
+  } else id = await createSupplier(db, parsed.input, user.name);
   const added = await addIngredientsToSupplier(
     db,
     id,
     ingredientsFromForm(data),
-    "added with the supplier",
+    step.into ? "added to the supplier" : "added with the supplier",
     user.name,
   );
-  redirect(`/admin/suppliers/${id}?added=1${added ? `&products=${added}` : ""}`);
+  redirect(
+    `/admin/suppliers/${id}?${step.into ? "merged" : "added"}=1${added ? `&products=${added}` : ""}`,
+  );
 }
 
 export async function updateSupplierAction(_: FormState, data: FormData): Promise<FormState> {
@@ -94,7 +116,10 @@ export async function deleteSupplierAction(_: FormState, data: FormData): Promis
   redirect("/admin/suppliers?deleted=1");
 }
 
-export async function addIngredientAction(_: FormState, data: FormData): Promise<FormState> {
+export async function addIngredientAction(
+  _: IngredientAddState,
+  data: FormData,
+): Promise<IngredientAddState> {
   const user = await requireUser();
   const supplierId = text(data, "supplierId");
   const ingredient = getIngredientMatcher().resolve(text(data, "ingredient").slice(0, 200));
@@ -104,6 +129,46 @@ export async function addIngredientAction(_: FormState, data: FormData): Promise
   const db = await getDb();
   if (!validId(supplierId) || !(await getSupplier(db, supplierId)))
     return fail("This supplier no longer exists.");
+  // The same or a nearly identical ingredient already listed: ask whether to update that entry.
+  const decision = text(data, "ingredientDecision");
+  const update = /^update:(\d{1,18})$/.exec(decision)?.[1];
+  if (update) {
+    const similar = await similarSupplierIngredients(
+      db,
+      supplierId,
+      ingredient,
+      parsed.terms.grade,
+    );
+    const target = similar.find((s) => s.id === update);
+    if (!target)
+      return fail("That entry is no longer listed. Check the ingredients and try again.");
+    try {
+      await updateSupplierIngredient(
+        db,
+        supplierId,
+        update,
+        { ...parsed.terms, grade: parsed.terms.grade || target.grade },
+        user.name,
+      );
+    } catch (error) {
+      if (error instanceof DuplicateIngredientError) return fail(error.message);
+      throw error;
+    }
+    refresh();
+    return {
+      ok: true,
+      message: `Updated ${target.name}${target.grade ? ` · ${target.grade}` : ""}.`,
+    };
+  }
+  if (decision !== "new") {
+    const similar = await similarSupplierIngredients(
+      db,
+      supplierId,
+      ingredient,
+      parsed.terms.grade,
+    );
+    if (similar.length) return { ok: false, similar } as IngredientAddState;
+  }
   await addSupplierIngredient(db, supplierId, ingredient, parsed.terms, user.name);
   refresh();
   return {
@@ -238,4 +303,39 @@ export async function applyImportAction(_: FormState, data: FormData): Promise<F
       "The import failed and nothing was saved. Try again, or check the file for unusual values.",
     );
   }
+}
+
+/**
+ * Ingredients → Add a supplier: a short form for a supplier of the open ingredient. If it is
+ * probably a supplier already here, the pop-up asks first; adding to it fills in blanks only.
+ */
+export async function addSupplierForIngredientAction(
+  _: MatchState,
+  data: FormData,
+): Promise<MatchState> {
+  const user = await requireUser();
+  const ingredient = getIngredientMatcher().resolve(text(data, "ingredient").slice(0, 200));
+  if (!ingredient) return fail("This ingredient is no longer listed. Reload the page.");
+  const parsed = parseSupplierForm(data);
+  if (parsed.error !== undefined) return fail(parsed.error);
+  const terms = parseTermsForm(data);
+  if (terms.error !== undefined) return fail(terms.error);
+  const input = { ...parsed.input, notes: "" };
+  const db = await getDb();
+  const step = await matchStep(db, "supplier", data, supplierProbe(input));
+  if ("ask" in step) return { ok: false, matches: step.ask };
+  let id: string;
+  if (step.into) {
+    id = step.into;
+    await fillSupplierFrom(db, id, input, user.name);
+  } else id = await createSupplier(db, input, user.name);
+  await addSupplierIngredient(db, id, ingredient, terms.terms, user.name);
+  refresh();
+  const [row] = await db.query({ text: "SELECT name FROM suppliers WHERE id = $1", params: [id] });
+  return {
+    ok: true,
+    message: step.into
+      ? `${ingredient.name} added to ${String(row?.name ?? "the supplier")}.`
+      : `${String(row?.name ?? "Supplier")} added with ${ingredient.name}.`,
+  };
 }

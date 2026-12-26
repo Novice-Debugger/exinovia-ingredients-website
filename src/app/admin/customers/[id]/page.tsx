@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { ActionButton, CrmForm } from "@/components/crm/crm-form";
+import { ContactsCard } from "@/components/crm/contacts-card";
 import { categoryChip } from "@/components/crm/email-view";
 import {
   btn,
@@ -39,9 +40,13 @@ export async function generateMetadata({
   return { title: customer ? customerDisplayName(customer) : "Customer" };
 }
 
-export default async function CustomerPage({ params }: PageProps<"/admin/customers/[id]">) {
+export default async function CustomerPage({
+  params,
+  searchParams,
+}: PageProps<"/admin/customers/[id]">) {
   const user = await requireUser();
   const { id } = await params;
+  const query = await searchParams;
   const db = await getDb();
   const customer = await getCustomer(db, id);
   if (!customer) notFound();
@@ -68,6 +73,14 @@ export default async function CustomerPage({ params }: PageProps<"/admin/custome
           .filter(Boolean)
           .join(" · ")}
       />
+      {query.merged === "1" && (
+        <p
+          role="status"
+          className="rounded-[10px] border border-accent/40 bg-accent-soft px-3 py-2 text-sm text-ink"
+        >
+          Added to this customer. Blank details were filled in; nothing saved was changed.
+        </p>
+      )}
       <div className="grid gap-3 sm:grid-cols-3">
         {[
           ["Enquiries", String(enquiries.length)],
@@ -99,6 +112,7 @@ export default async function CustomerPage({ params }: PageProps<"/admin/custome
                   <thead>
                     <tr className={table.headRow}>
                       <th className={table.th}>Enquiry</th>
+                      <th className={table.th}>From</th>
                       <th className={table.th}>Products</th>
                       <th className={table.th}>Stage</th>
                       <th className={table.th}>Date</th>
@@ -116,6 +130,9 @@ export default async function CustomerPage({ params }: PageProps<"/admin/custome
                               Referred
                             </Chip>
                           )}
+                        </td>
+                        <td className={cn(table.td, "text-crm-body")}>
+                          {e.role === "buyer" ? e.person || "–" : "–"}
                         </td>
                         <td className={cn(table.td, "text-crm-body")}>{e.products || "–"}</td>
                         <td className={table.td}>
@@ -159,29 +176,35 @@ export default async function CustomerPage({ params }: PageProps<"/admin/custome
             )}
           </Card>
         </div>
-        <Card className="self-start p-[18px]" aria-labelledby="details-heading">
-          <h2 id="details-heading" className="mb-3 font-display text-base font-bold text-crm-navy">
-            Details
-          </h2>
-          <CrmForm action={saveCustomerAction} submitLabel="Save customer">
-            <input type="hidden" name="id" value={customer.id} />
-            <CustomerFields customer={customer} />
-          </CrmForm>
-          {user.role === "owner" && (
-            <div className="mt-4 border-t border-crm-row pt-3">
-              <ActionButton
-                action={deleteCustomerAction}
-                fields={{ id: customer.id }}
-                className={cn(btn.base, btn.danger, btn.small)}
-              >
-                Delete customer
-              </ActionButton>
-              <p className="mt-1 text-xs text-crm-muted">
-                Enquiries stay; they lose the link to this record.
-              </p>
-            </div>
-          )}
-        </Card>
+        <div className="flex min-w-0 flex-col gap-5 self-start">
+          <ContactsCard kind="customer" ownerId={customer.id} />
+          <Card className="p-[18px]" aria-labelledby="details-heading">
+            <h2
+              id="details-heading"
+              className="mb-3 font-display text-base font-bold text-crm-navy"
+            >
+              Details
+            </h2>
+            <CrmForm action={saveCustomerAction} submitLabel="Save customer">
+              <input type="hidden" name="id" value={customer.id} />
+              <CustomerFields customer={customer} />
+            </CrmForm>
+            {user.role === "owner" && (
+              <div className="mt-4 border-t border-crm-row pt-3">
+                <ActionButton
+                  action={deleteCustomerAction}
+                  fields={{ id: customer.id }}
+                  className={cn(btn.base, btn.danger, btn.small)}
+                >
+                  Delete customer
+                </ActionButton>
+                <p className="mt-1 text-xs text-crm-muted">
+                  Enquiries stay; they lose the link to this record.
+                </p>
+              </div>
+            )}
+          </Card>
+        </div>
       </div>
     </>
   );

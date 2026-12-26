@@ -1,5 +1,6 @@
 import { joinSql, sql, fragment, type Db, type Query, type Row } from "@/lib/admin/db";
 import { validId } from "./enquiries";
+import { fillCustomerFrom, syncContactsFromCompanies } from "./contacts";
 
 /**
  * Customers (buyers) and referral partners (businesses that pass enquiries on to us). Enquiries
@@ -125,6 +126,7 @@ export async function createCustomer(db: Db, input: CustomerInput, actor: string
     VALUES (${input.type}, ${input.name}, ${input.organisation}, ${input.email.toLowerCase()}, ${input.phone},
       ${input.city}, ${input.gstin}, ${input.notes}, ${actor})
     RETURNING id`);
+  await syncContactsFromCompanies(db, "customer", [String(row!.id)]);
   return String(row!.id);
 }
 
@@ -134,6 +136,7 @@ export async function updateCustomerRecord(db: Db, id: string, input: CustomerIn
       email = ${input.email.toLowerCase()}, phone = ${input.phone}, city = ${input.city}, gstin = ${input.gstin},
       notes = ${input.notes}, updated_at = now()
     WHERE id = ${id} RETURNING id`);
+  if (rows.length) await syncContactsFromCompanies(db, "customer", [id]);
   return rows.length > 0;
 }
 
@@ -153,6 +156,11 @@ export async function findCustomer(
       sql`SELECT * FROM customers WHERE type = ${type} AND lower(email) = ${email} LIMIT 1`,
     );
     if (row) return toCustomer(row);
+    // One of the customer's other contacts.
+    const [viaContact] = await db.query(sql`
+      SELECT cu.* FROM contacts c JOIN customers cu ON cu.id = c.customer_id
+      WHERE cu.type = ${type} AND lower(c.email) = ${email} ORDER BY c.is_primary DESC, c.id LIMIT 1`);
+    if (viaContact) return toCustomer(viaContact);
   }
   const phone = digits(c.phone ?? "");
   if (phone.length === 10) {
@@ -200,6 +208,7 @@ export async function matchOrCreateCustomer(
         city = CASE WHEN city = '' THEN ${input.city} ELSE city END,
         updated_at = now()
       WHERE id = ${existing.id}`);
+    await syncContactsFromCompanies(db, "customer", [existing.id]);
     return existing.id;
   }
   try {
@@ -217,8 +226,24 @@ export async function linkEnquiryCustomers(
   buyer: { name?: string; organisation?: string; email?: string; phone?: string; city?: string },
   referrer: { business: string; email: string } | undefined,
   actor: string,
+  options: { joinCustomerId?: string } = {},
 ) {
-  const customerId = await matchOrCreateCustomer(db, "buyer", buyer, actor);
+  // Ticked "add as a contact of …": the person joins that buyer (blank details filled in).
+  const join = options.joinCustomerId ? await getCustomer(db, options.joinCustomerId) : undefined;
+  if (join)
+    await fillCustomerFrom(
+      db,
+      join.id,
+      {
+        name: buyer.name ?? "",
+        organisation: buyer.organisation ?? "",
+        email: buyer.email ?? "",
+        phone: buyer.phone ?? "",
+        city: buyer.city,
+      },
+      actor,
+    );
+  const customerId = join ? join.id : await matchOrCreateCustomer(db, "buyer", buyer, actor);
   const referrerId = referrer
     ? await matchOrCreateCustomer(
         db,
@@ -227,8 +252,18 @@ export async function linkEnquiryCustomers(
         actor,
       )
     : undefined;
+  // The enquiry stays with the person who sent it: their own contact entry at the customer, if
+  // they are one (a colleague's enquiries are not mixed in).
+  const email = (buyer.email ?? "").trim().toLowerCase();
+  const [contact] =
+    customerId && email
+      ? await db.query(
+          sql`SELECT id FROM contacts WHERE customer_id = ${customerId} AND lower(email) = ${email} LIMIT 1`,
+        )
+      : [];
   await db.query(sql`
-    UPDATE enquiries SET customer_id = ${customerId ?? null}, referrer_id = ${referrerId ?? null}
+    UPDATE enquiries SET customer_id = ${customerId ?? null}, referrer_id = ${referrerId ?? null},
+      customer_contact_id = ${contact ? String(contact.id) : null}
     WHERE id = ${enquiryId}`);
   return { customerId, referrerId };
 }
@@ -240,14 +275,18 @@ export interface CustomerEnquiry {
   role: "buyer" | "referrer";
   products: string;
   orderValue?: number;
+  /** The person who sent it (their contact entry, or the name on the enquiry). */
+  person: string;
 }
 
 export async function customerEnquiries(db: Db, id: string): Promise<CustomerEnquiry[]> {
   const rows = await db.query(sql`
     SELECT e.reference, e.created_at, e.status, e.order_value,
       CASE WHEN e.customer_id = ${id} THEN 'buyer' ELSE 'referrer' END AS role,
-      (SELECT string_agg(p.name, ' · ' ORDER BY p.position) FROM enquiry_products p WHERE p.enquiry_id = e.id) AS products
-    FROM enquiries e WHERE e.customer_id = ${id} OR e.referrer_id = ${id}
+      (SELECT string_agg(p.name, ' · ' ORDER BY p.position) FROM enquiry_products p WHERE p.enquiry_id = e.id) AS products,
+      coalesce(nullif(ct.name, ''), nullif(ct.email, ''), nullif(e.contact->>'name', ''), e.contact->>'email', '') AS person
+    FROM enquiries e LEFT JOIN contacts ct ON ct.id = e.customer_contact_id
+    WHERE e.customer_id = ${id} OR e.referrer_id = ${id}
     ORDER BY e.created_at DESC LIMIT 200`);
   return rows.map((row) => ({
     reference: str(row.reference),
@@ -255,6 +294,7 @@ export async function customerEnquiries(db: Db, id: string): Promise<CustomerEnq
     stage: str(row.status),
     role: row.role === "referrer" ? "referrer" : "buyer",
     products: str(row.products),
+    person: str(row.person),
     orderValue:
       row.order_value === null || row.order_value === undefined
         ? undefined

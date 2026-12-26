@@ -10,10 +10,11 @@ import {
 } from "react";
 import type { FormState } from "@/components/admin/action-form";
 import { cn } from "@/lib/utils";
+import { MatchDialog, useMatchedSubmit, type MatchState } from "./match-dialog";
 import { announce } from "./toast";
 import { btn } from "./ui";
 
-type Action = (state: FormState, data: FormData) => Promise<FormState>;
+type Action = (state: MatchState, data: FormData) => Promise<MatchState>;
 
 /** Confirmations go to the shared toast, so they show even when the form leaves the page. */
 const withToast =
@@ -41,8 +42,9 @@ export function CrmForm({
   resetOnSuccess = false,
   id,
   inline = false,
+  matchNoun,
 }: {
-  action: (state: FormState, data: FormData) => Promise<FormState>;
+  action: Action;
   submitLabel: string;
   pendingLabel?: string;
   children?: ReactNode;
@@ -55,8 +57,11 @@ export function CrmForm({
   id?: string;
   /** Button on the same line as the fields (for one-line forms). */
   inline?: boolean;
+  /** The action may answer with suppliers or customers the entry probably is: ask in a pop-up. */
+  matchNoun?: "supplier" | "customer";
 }) {
-  const [state, formAction, pending] = useActionState(withToast(action), {});
+  const [state, formAction, pending] = useActionState(withToast(action), {} as MatchState);
+  const match = useMatchedSubmit(formAction);
   const ref = useRef<HTMLFormElement>(null);
   useEffect(() => {
     if (resetOnSuccess && state.ok) ref.current?.reset();
@@ -66,7 +71,7 @@ export function CrmForm({
     const data = new FormData(event.currentTarget);
     const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
     if (submitter?.name) data.set(submitter.name, submitter.value);
-    startTransition(() => formAction(data));
+    match.submit(data);
   };
   return (
     <form
@@ -77,6 +82,16 @@ export function CrmForm({
       className={cn(inline && "flex flex-wrap items-end gap-2", className)}
     >
       {children}
+      {matchNoun && match.isOpen(state) && (
+        <MatchDialog
+          matches={state.matches!}
+          noun={matchNoun}
+          addLabel={`Add to this ${matchNoun}`}
+          onAdd={(id) => match.choose(id, state)}
+          onNew={() => match.choose("new", state)}
+          onCancel={() => match.dismiss(state)}
+        />
+      )}
       <div className={cn("flex flex-wrap items-center gap-2", !inline && "mt-3")}>
         <button
           type="submit"

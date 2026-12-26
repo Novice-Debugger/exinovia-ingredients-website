@@ -41,6 +41,12 @@ export default function SuppliersPage({ searchParams }: PageProps<"/admin/suppli
         </div>
         <div className="flex flex-wrap gap-2">
           <Link
+            href="/admin/suppliers/duplicates"
+            className="inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-crm-line bg-canvas px-4 text-sm font-semibold text-primary hover:border-primary"
+          >
+            Possible duplicates
+          </Link>
+          <Link
             href="/admin/suppliers/import"
             className="inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-crm-line bg-canvas px-4 text-sm font-semibold text-primary hover:border-primary"
           >

@@ -5,14 +5,15 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import {
-  addIngredientAction,
   deleteSupplierAction,
   removeIngredientAction,
   updateIngredientAction,
   updateSupplierAction,
 } from "@/app/admin/suppliers/actions";
 import { ActionForm } from "@/components/admin/action-form";
-import { SupplierFields, TermsFields, TextField } from "@/components/admin/supplier-fields";
+import { AddIngredientForm } from "@/components/crm/add-ingredient-form";
+import { ContactsCard } from "@/components/crm/contacts-card";
+import { SupplierFields, TermsFields } from "@/components/admin/supplier-fields";
 import { getDb } from "@/lib/admin/db";
 import { requireUser } from "@/lib/admin/session";
 import { catalogueIngredientNames, ingredientPageHref } from "@/lib/admin/supplier-query";
@@ -94,6 +95,16 @@ async function SupplierDetail({
         {supplier.updatedBy && ` by ${supplier.updatedBy}`}
       </p>
 
+      {query.merged === "1" && (
+        <p
+          role="status"
+          className="mt-4 rounded-[10px] border border-accent/40 bg-accent-soft px-3 py-2 text-sm text-ink"
+        >
+          {typeof query.products === "string" && Number(query.products) > 0
+            ? `Added to this supplier, with ${Number(query.products)} ${Number(query.products) === 1 ? "ingredient" : "ingredients"}. Blank details were filled in; nothing saved was changed.`
+            : "Added to this supplier. Blank details were filled in; nothing saved was changed."}
+        </p>
+      )}
       {(query.added === "1" || query.created === "1") && (
         <p
           role="status"
@@ -130,6 +141,10 @@ async function SupplierDetail({
             {rfqs.length > 5 && ` and ${rfqs.length - 5} more`}
           </span>
         )}
+      </div>
+
+      <div className="mt-8 max-w-3xl">
+        <ContactsCard kind="supplier" ownerId={supplier.id} />
       </div>
 
       <section aria-labelledby="ingredients-title" className="mt-8">
@@ -216,27 +231,11 @@ async function SupplierDetail({
         <div className="mt-4 rounded-[14px] border border-crm-line bg-canvas p-5">
           <h3 className="font-bold text-ink">Add an ingredient</h3>
           <p className="mt-1 text-sm text-crm-muted">
-            Pick a catalogue name from the suggestions to link it, or type any other name. Adding
-            the same ingredient and grade again updates its terms.
+            Pick a catalogue name from the suggestions to link it, or type any other name. If this
+            supplier already lists it, or a nearly identical name, you are asked whether to update
+            that entry.
           </p>
-          <ActionForm
-            action={addIngredientAction}
-            submitLabel="Add ingredient"
-            pendingLabel="Adding…"
-            reset="on-success"
-            className="mt-4"
-          >
-            <input type="hidden" name="supplierId" value={supplier.id} />
-            <TextField
-              label="Ingredient"
-              name="ingredient"
-              required
-              list="ingredient-names"
-              maxLength={200}
-              className="mb-4"
-            />
-            <TermsFields />
-          </ActionForm>
+          <AddIngredientForm supplierId={supplier.id} />
           <datalist id="ingredient-names">
             {ingredientNames.map((n) => (
               <option key={n} value={n} />

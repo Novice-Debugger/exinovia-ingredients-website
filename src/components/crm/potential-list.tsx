@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { startTransition, useActionState, useState, type ReactNode } from "react";
 import { acceptEmailsAction, readAgainAction, skipEmailsAction } from "@/app/admin/email/actions";
-import type { FormState } from "@/components/admin/action-form";
+import { MatchDialog, type MatchState } from "./match-dialog";
 import { cn } from "@/lib/utils";
 import { announce } from "./toast";
 import { btn, Chip, type Tone } from "./ui";
@@ -31,14 +31,14 @@ export interface PotentialRow {
   editHref: string;
 }
 
-type Action = (state: FormState, data: FormData) => Promise<FormState>;
+type Action = (state: MatchState, data: FormData) => Promise<MatchState>;
 
 function useAction(action: Action) {
-  return useActionState(async (state: FormState, data: FormData) => {
+  return useActionState(async (state: MatchState, data: FormData) => {
     const result = await action(state, data);
     if (result.ok && result.message) announce(result.message);
     return result;
-  }, {});
+  }, {} as MatchState);
 }
 
 const sparkle = <Sparkles aria-hidden="true" className="size-3.5 shrink-0 text-[#B4541E]" />;
@@ -236,6 +236,7 @@ export function SelectedActions({
 }) {
   const [ack, setAck] = useState(true);
   const [acceptState, accept, accepting] = useAction(acceptEmailsAction);
+  const [answered, setAnswered] = useState<MatchState | null>(null);
   const [readState, read, reading] = useAction(readAgainAction);
   const problem = [acceptState, readState].find((s) => s.message && !s.ok)?.message;
   const post = (action: (data: FormData) => void, extra: Record<string, string> = {}) => {
@@ -284,6 +285,22 @@ export function SelectedActions({
         <p role="alert" className="text-[13px] text-crm-red">
           {problem}
         </p>
+      )}
+      {acceptState.matches && answered !== acceptState && (
+        <MatchDialog
+          matches={acceptState.matches}
+          noun="supplier"
+          addLabel="Add to this supplier"
+          onAdd={(id) => {
+            setAnswered(acceptState);
+            post(accept, { sendAck: "no", go: "yes", matchDecision: id });
+          }}
+          onNew={() => {
+            setAnswered(acceptState);
+            post(accept, { sendAck: "no", go: "yes", matchDecision: "new" });
+          }}
+          onCancel={() => setAnswered(acceptState)}
+        />
       )}
     </div>
   );

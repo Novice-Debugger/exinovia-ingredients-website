@@ -10,6 +10,7 @@ import {
   PageHeader,
   table,
 } from "@/components/crm/ui";
+import { IngredientSupplierForm } from "@/components/crm/ingredient-supplier-form";
 import { getDb } from "@/lib/admin/db";
 import { requireUser } from "@/lib/admin/session";
 import { formatMoney } from "@/lib/admin/supplier-values";
@@ -256,7 +257,7 @@ export default async function IngredientsPage({ searchParams }: PageProps<"/admi
               </p>
               {offers.length === 0 ? (
                 <p className="border-t border-crm-row px-[18px] py-4 text-sm text-crm-muted">
-                  No supplier lists this yet. Add it from a supplier&apos;s profile.
+                  No supplier lists this yet.
                 </p>
               ) : (
                 <ul className="border-t border-crm-row">
@@ -290,6 +291,19 @@ export default async function IngredientsPage({ searchParams }: PageProps<"/admi
                   ))}
                 </ul>
               )}
+              <details
+                className="border-t border-crm-row px-[18px] py-3"
+                open={offers.length === 0}
+              >
+                <summary className="cursor-pointer text-[13px] font-bold text-primary">
+                  Add a supplier for {selected.name}
+                </summary>
+                <p className="mt-1 text-xs text-crm-muted">
+                  If they are probably a supplier already here, you are asked before anything is
+                  saved.
+                </p>
+                <IngredientSupplierForm key={selected.key} ingredient={selected.name} />
+              </details>
             </>
           ) : (
             <EmptyState title="Choose an ingredient">

@@ -25,6 +25,8 @@ export interface SourcingSupplier {
   state: string;
   contactName: string;
   emails: string[];
+  /** The supplier's contact chosen for this enquiry; unset means the main contact. */
+  contactId?: string;
   status: EnquirySupplierStatus;
   shortlisted: boolean;
   error: string;
@@ -194,6 +196,43 @@ export async function refreshMatches(db: Db, enquiryId: string, catalog: Catalog
   return best.size;
 }
 
+/**
+ * Who at the supplier gets this enquiry's price request: the chosen contact plus the contacts
+ * copied on every request. No contact chosen means the main contact, as before.
+ */
+export async function setEnquirySupplierContact(
+  db: Db,
+  enquiryId: string,
+  supplierId: string,
+  contactId: string | undefined,
+) {
+  if (!validId(supplierId)) return false;
+  const [supplier] = await db.query(
+    sql`SELECT email, extra_emails FROM suppliers WHERE id = ${supplierId}`,
+  );
+  if (!supplier) return false;
+  let emails: string[];
+  if (contactId) {
+    const contacts = await db.query(sql`
+      SELECT id, email, copy_on_rfq FROM contacts WHERE supplier_id = ${supplierId} AND email <> ''`);
+    const chosen = contacts.find((c) => String(c.id) === contactId);
+    if (!chosen) return false;
+    emails = [
+      ...new Set([
+        str(chosen.email),
+        ...contacts.filter((c) => c.copy_on_rfq === true).map((c) => str(c.email)),
+      ]),
+    ];
+  } else
+    emails = [
+      ...new Set([str(supplier.email), ...splitEmails(str(supplier.extra_emails))].filter(Boolean)),
+    ];
+  const rows = await db.query(sql`
+    UPDATE enquiry_suppliers SET contact_id = ${contactId ?? null}, emails = ${emails}::text[], updated_at = now()
+    WHERE enquiry_id = ${enquiryId} AND supplier_id = ${supplierId} RETURNING id`);
+  return rows.length > 0;
+}
+
 /** Adds a supplier by hand, for the products given (or every product). */
 export async function addSupplier(
   db: Db,
@@ -302,6 +341,7 @@ const toSupplier = (row: Row): SourcingSupplier => ({
   state: str(row.state),
   contactName: str(row.contact_name),
   emails: (row.emails as string[] | null) ?? [],
+  contactId: row.contact_id ? String(row.contact_id) : undefined,
   status: str(row.status) as EnquirySupplierStatus,
   shortlisted: row.shortlisted === true,
   error: str(row.error),

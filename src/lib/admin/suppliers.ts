@@ -1,5 +1,6 @@
 import { fragment, joinSql, sql, type Db, type Query, type Row } from "./db";
 import type { ResolvedIngredient } from "./ingredient-match";
+import { syncContactsFromCompanies } from "@/lib/crm/contacts";
 import {
   clean,
   currencies,
@@ -302,6 +303,7 @@ export function insertSupplierQuery(input: SupplierInput, actor: string): Query 
 
 export async function createSupplier(db: Db, input: SupplierInput, actor: string): Promise<string> {
   const [row] = await db.query(insertSupplierQuery(input, actor));
+  await syncContactsFromCompanies(db, "supplier", [String(row!.id)]);
   return String(row!.id);
 }
 
@@ -315,6 +317,7 @@ export async function updateSupplier(db: Db, id: string, input: SupplierInput, a
       certifications = ${c.certifications}::text[], rating = ${c.rating},
       payment_terms = ${c.payment_terms}, notes = ${c.notes}, updated_by = ${actor}, updated_at = now()
     WHERE id = ${id} RETURNING id`);
+  if (rows.length) await syncContactsFromCompanies(db, "supplier", [id]);
   return rows.length > 0;
 }
 
@@ -354,6 +357,53 @@ export async function addSupplierIngredient(
         updated_at = now()`,
     touch(supplierId, actor),
   ]);
+}
+
+export interface SimilarIngredient {
+  id: string;
+  name: string;
+  grade: string;
+  /** Same ingredient and grade: adding again would update it. */
+  same: boolean;
+}
+
+const ingredientKey = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "");
+
+/**
+ * Ingredients this supplier already lists that are the same as, or nearly the same as, one being
+ * added (same catalogue entry, or names equal or one inside the other ignoring spaces and marks).
+ */
+export async function similarSupplierIngredients(
+  db: Db,
+  supplierId: string,
+  ingredient: ResolvedIngredient,
+  grade: string,
+): Promise<SimilarIngredient[]> {
+  const rows = await db.query(sql`
+    SELECT id, ingredient_key, ingredient_name, grade FROM supplier_ingredients
+    WHERE supplier_id = ${supplierId} ORDER BY ingredient_name, grade`);
+  const key = ingredientKey(ingredient.name);
+  return rows
+    .filter((r) => {
+      if (String(r.ingredient_key) === ingredient.key) return true;
+      const other = ingredientKey(String(r.ingredient_name));
+      if (!key || !other) return false;
+      return (
+        other === key ||
+        (Math.min(other.length, key.length) >= 5 && (other.includes(key) || key.includes(other)))
+      );
+    })
+    .map((r) => ({
+      id: String(r.id),
+      name: String(r.ingredient_name),
+      grade: String(r.grade ?? ""),
+      same:
+        String(r.ingredient_key) === ingredient.key &&
+        String(r.grade ?? "")
+          .trim()
+          .toLowerCase() === grade.trim().toLowerCase(),
+    }))
+    .slice(0, 8);
 }
 
 export async function updateSupplierIngredient(

@@ -1,4 +1,5 @@
 import { sql, type Db } from "@/lib/admin/db";
+import { companyForEmail } from "./contacts";
 import type { CrmEmail } from "./emails";
 import type { CatalogLookup } from "./enquiries";
 import { splitThread } from "./mail/parse";
@@ -37,6 +38,8 @@ export interface RegisterDefaults {
   /** Uploaded threads: the messages, oldest first, each with a checkbox. */
   parts?: { from: string; date: string; text: string; ours: boolean }[];
   existingCustomer?: { id: string; name: string };
+  /** No customer has this email, but its domain is a buyer's: ask whether they work there. */
+  sameCompany?: { id: string; name: string; domain: string };
   /** From Claude's reading: when it is needed, and notes (documents, target price). */
   neededBy?: string;
   notes?: string;
@@ -108,9 +111,18 @@ export async function registerDefaults(
   });
   const [existing] = contact.email
     ? await db.query(sql`
-        SELECT id, coalesce(nullif(organisation, ''), nullif(name, ''), email) AS label FROM customers
-        WHERE type = 'buyer' AND lower(email) = ${contact.email.toLowerCase()} LIMIT 1`)
+        SELECT cu.id, coalesce(nullif(cu.organisation, ''), nullif(cu.name, ''), cu.email) AS label
+        FROM customers cu
+        WHERE cu.type = 'buyer' AND (lower(cu.email) = ${contact.email.toLowerCase()}
+          OR EXISTS (SELECT 1 FROM contacts c WHERE c.customer_id = cu.id
+            AND lower(c.email) = ${contact.email.toLowerCase()}))
+        ORDER BY lower(cu.email) = ${contact.email.toLowerCase()} DESC LIMIT 1`)
     : [];
+  // A new person at a buyer's company domain: offered as that buyer's contact (never automatic).
+  const sameCompany =
+    !existing && contact.email
+      ? await companyForEmail(db, "customer", contact.email, "buyer")
+      : undefined;
   const defaults: RegisterDefaults = {
     emailId: email.id,
     subject: email.subject,
@@ -143,6 +155,7 @@ export async function registerDefaults(
     existingCustomer: existing
       ? { id: String(existing.id), name: String(existing.label) }
       : undefined,
+    sameCompany,
   };
   if (!claude) return { ...defaults, readBy: "rules" };
   const reference = claude.type === "buyer_reference";

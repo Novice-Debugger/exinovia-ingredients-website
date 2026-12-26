@@ -25,6 +25,8 @@ export interface RegisterInput extends Omit<NewCrmEnquiry, "source"> {
   ackText?: string;
   thankReferrerNow: boolean;
   thankText?: string;
+  /** Ticked "add as a contact of …": the buyer this person works for. */
+  joinCustomerId?: string;
 }
 
 export interface RegisterResult {
@@ -63,6 +65,7 @@ export async function registerFromEmail(
     { ...input.customer, city: input.deliverTo },
     input.referrer,
     actor.name,
+    { joinCustomerId: input.joinCustomerId },
   );
   await markRegistered(db, email.id, id, customerId, actor.name);
   await refreshMatches(db, id, catalog);

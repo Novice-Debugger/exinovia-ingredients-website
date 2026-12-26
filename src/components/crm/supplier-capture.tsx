@@ -32,6 +32,7 @@ export async function SupplierCapture({
         action={createSupplierFromEmailAction}
         submitLabel="Create supplier"
         className="mt-3"
+        matchNoun="supplier"
       >
         <input type="hidden" name="emailId" value={selected.id} />
         <div className="grid gap-2.5">

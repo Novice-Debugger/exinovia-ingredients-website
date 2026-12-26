@@ -218,6 +218,20 @@ export function RegisterPanel({
               Existing customer: {defaults.existingCustomer.name}. The enquiry is added to their
               record.
             </p>
+          ) : defaults.sameCompany ? (
+            <label className="-mt-2 flex items-start gap-2 rounded-[8px] bg-crm-amber-soft px-3 py-2 text-xs text-ink">
+              <input
+                type="checkbox"
+                name="joinCustomer"
+                value={defaults.sameCompany.id}
+                className="mt-0.5 size-4 shrink-0 accent-primary"
+              />
+              <span>
+                New person at <b>{defaults.sameCompany.domain}</b>, the domain of the buyer{" "}
+                <b>{defaults.sameCompany.name}</b>. Tick to add them as its contact; the enquiry
+                stays linked to them. Unticked, a new customer record is created.
+              </span>
+            </label>
           ) : (
             <p className="-mt-2 rounded-[8px] bg-crm-amber-soft px-3 py-1.5 text-xs text-crm-amber">
               New customer · no match by email. A customer record is created when you register.

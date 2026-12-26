@@ -23,6 +23,7 @@ export default async function NewCustomerPage() {
         <CrmForm
           action={saveCustomerAction}
           submitLabel="Add customer"
+          matchNoun="customer"
           actions={
             <ButtonLink href="/admin/customers" tone="quiet">
               Cancel

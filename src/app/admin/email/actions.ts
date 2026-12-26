@@ -3,6 +3,8 @@
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import type { FormState } from "@/components/admin/action-form";
+import type { MatchState } from "@/components/crm/match-dialog";
+import { fillSupplierFrom, matchStep, readMatchDecision, supplierProbe } from "@/lib/crm/contacts";
 import { getDb } from "@/lib/admin/db";
 import { requireUser } from "@/lib/admin/session";
 import { EMAIL_PATTERN, splitEmails } from "@/lib/admin/supplier-values";
@@ -174,6 +176,9 @@ export async function registerEmailAction(_: FormState, data: FormData): Promise
       sendAck,
       ackText: formParagraph(data, "ackText", 3000),
       thankReferrerNow: data.get("thankNow") === "yes",
+      joinCustomerId: validId(formText(data, "joinCustomer", 20))
+        ? formText(data, "joinCustomer", 20)
+        : undefined,
     },
     catalog,
     user,
@@ -350,9 +355,9 @@ export async function setSenderKindAction(_: FormState, data: FormData): Promise
  * if ticked, adds the products read from an attached price list.
  */
 export async function createSupplierFromEmailAction(
-  _: FormState,
+  _: MatchState,
   data: FormData,
-): Promise<FormState> {
+): Promise<MatchState> {
   const user = await requireUser();
   const db = await getDb();
   const email = await getEmail(db, formText(data, "emailId", 20));
@@ -366,16 +371,19 @@ export async function createSupplierFromEmailAction(
     const parsed = parseSupplierForm(data);
     if (parsed.error !== undefined) return fail(parsed.error);
     const categories = data.getAll("category").map(String).filter(Boolean);
-    supplierId = await createSupplier(
-      db,
-      {
-        ...parsed.input,
-        notes: [parsed.input.notes, categories.length ? `Categories: ${categories.join(", ")}` : ""]
-          .filter(Boolean)
-          .join("\n"),
-      },
-      user.name,
-    );
+    const input = {
+      ...parsed.input,
+      notes: [parsed.input.notes, categories.length ? `Categories: ${categories.join(", ")}` : ""]
+        .filter(Boolean)
+        .join("\n"),
+    };
+    // Probably a supplier already here (same email, domain, GSTIN, phone or name): ask first.
+    const step = await matchStep(db, "supplier", data, supplierProbe(input));
+    if ("ask" in step) return { ok: false, matches: step.ask };
+    if (step.into) {
+      supplierId = step.into;
+      await fillSupplierFrom(db, supplierId, input, user.name);
+    } else supplierId = await createSupplier(db, input, user.name);
   }
   const added = await addIngredientsToSupplier(
     db,
@@ -397,7 +405,7 @@ const emailIds = (data: FormData) =>
  * Accept (one or a batch): each buyer becomes an enquiry with its code, each supplier or
  * manufacturer is added with its ingredients, and "not an enquiry" emails are set aside.
  */
-export async function acceptEmailsAction(_: FormState, data: FormData): Promise<FormState> {
+export async function acceptEmailsAction(_: MatchState, data: FormData): Promise<MatchState> {
   const user = await requireUser();
   const db = await getDb();
   const ids = emailIds(data);
@@ -412,8 +420,13 @@ export async function acceptEmailsAction(_: FormState, data: FormData): Promise<
   for (const id of ids) {
     const email = await getEmail(db, id);
     if (!email) continue;
-    const result = await acceptEmail(db, email, settings, user, { sendAck });
+    const result = await acceptEmail(db, email, settings, user, {
+      sendAck,
+      matchDecision: ids.length === 1 ? readMatchDecision(data) : "",
+    });
     if (!result.ok) {
+      // One email: ask in the pop-up whether it is that supplier.
+      if (ids.length === 1 && result.matches) return { ok: false, matches: result.matches };
       problems.push(`${email.fromName || email.fromEmail}: ${result.error}`);
       continue;
     }

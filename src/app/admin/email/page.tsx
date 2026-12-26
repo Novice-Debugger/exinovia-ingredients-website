@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { KnownCompanyBanner } from "@/components/crm/known-company-banner";
 import { PartyMark } from "@/components/crm/party-mark";
 import { emailHtml } from "@/lib/crm/email-html";
 import Link from "next/link";
@@ -335,12 +336,18 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
               canModify={Boolean(account?.canModify)}
               html={html}
               mark={
-                <PartyMark
-                  key={selected.id}
-                  emailId={selected.id}
-                  party={selected.party}
-                  address={otherSide(selected, own)}
-                />
+                <>
+                  <PartyMark
+                    key={selected.id}
+                    emailId={selected.id}
+                    party={selected.party}
+                    address={otherSide(selected, own)}
+                  />
+                  <KnownCompanyBanner
+                    address={otherSide(selected, own)}
+                    name={selected.direction === "in" ? selected.fromName : ""}
+                  />
+                </>
               }
               note={
                 selected.reading.prices &&

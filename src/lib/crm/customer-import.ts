@@ -5,10 +5,13 @@ import {
   createCustomer,
   customerTypeLabel,
   findCustomer,
+  getCustomer,
   type CustomerInput,
   type CustomerSummary,
   type CustomerType,
 } from "./customers";
+
+import { addContact, emailDomain, knownDomains, syncContactsFromCompanies } from "./contacts";
 
 export { ImportFileError, readSpreadsheet } from "@/lib/admin/supplier-import";
 
@@ -281,6 +284,11 @@ export interface CustomerImportPlan {
   updatedCustomers: number;
   /** For each customer in the file: the id of the one already here, if any. */
   matches: (string | undefined)[];
+  /**
+   * For new people whose email domain belongs to a customer already here: that customer, to ask
+   * whether they should be added as its contact instead of as a new customer.
+   */
+  sameCompany: ({ id: string; name: string; domain: string } | undefined)[];
 }
 
 export async function planCustomerImport(
@@ -289,19 +297,48 @@ export async function planCustomerImport(
 ): Promise<CustomerImportPlan> {
   const matches: (string | undefined)[] = [];
   for (const c of parsed.customers) matches.push((await findCustomer(db, c.type, c))?.id);
+  const domains = await knownDomains(db, "customer");
+  const sameCompany = parsed.customers.map((c, i) => {
+    const domain = matches[i] ? undefined : emailDomain(c.email);
+    const found = domain ? domains.get(`${c.type}:${domain}`) : undefined;
+    return found && domain ? { ...found, domain } : undefined;
+  });
   const updated = matches.filter(Boolean).length;
-  return { newCustomers: matches.length - updated, updatedCustomers: updated, matches };
+  return {
+    newCustomers: matches.length - updated,
+    updatedCustomers: updated,
+    matches,
+    sameCompany,
+  };
 }
 
-/** Saves the customers: new ones added, existing ones given the sheet's filled-in values. */
-export async function applyCustomerImport(db: Db, parsed: ParsedCustomers, actor: string) {
+/**
+ * Saves the customers: new ones added, existing ones given the sheet's filled-in values. People
+ * ticked to join a customer already here (`joinTo`: row index → customer id) become its contacts.
+ */
+export async function applyCustomerImport(
+  db: Db,
+  parsed: ParsedCustomers,
+  actor: string,
+  joinTo: Record<number, string> = {},
+) {
   let added = 0;
   let updated = 0;
   let skipped = 0;
-  for (const c of parsed.customers) {
+  let contacts = 0;
+  for (const [index, c] of parsed.customers.entries()) {
     const existing = await findCustomer(db, c.type, c);
     try {
-      if (existing) {
+      const join = !existing && joinTo[index] ? await getCustomer(db, joinTo[index]) : undefined;
+      if (join) {
+        await addContact(
+          db,
+          { kind: "customer", id: join.id },
+          { name: c.name, designation: "", email: c.email, phone: c.phone },
+          actor,
+        );
+        contacts++;
+      } else if (existing) {
         await db.query(sql`
           UPDATE customers SET
             name = CASE WHEN ${c.name} = '' THEN name ELSE ${c.name} END,
@@ -313,6 +350,7 @@ export async function applyCustomerImport(db: Db, parsed: ParsedCustomers, actor
             notes = CASE WHEN ${c.notes} = '' THEN notes ELSE ${c.notes} END,
             updated_at = now()
           WHERE id = ${existing.id}`);
+        await syncContactsFromCompanies(db, "customer", [existing.id]);
         updated++;
       } else {
         await createCustomer(db, c, actor);
@@ -324,7 +362,7 @@ export async function applyCustomerImport(db: Db, parsed: ParsedCustomers, actor
       skipped++;
     }
   }
-  return { added, updated, skipped };
+  return { added, updated, skipped, contacts };
 }
 
 /* ---------- Checked files waiting for "Import now" (shared with the supplier import) ---------- */
