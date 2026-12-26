@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { createSupplierAction } from "@/app/admin/suppliers/actions";
-import { ActionForm } from "@/components/admin/action-form";
-import { SupplierFields } from "@/components/admin/supplier-fields";
+import { AddSupplierForm } from "@/components/crm/add-supplier-form";
+import { PageHeader } from "@/components/crm/ui";
+import { getDb } from "@/lib/admin/db";
 import { requireUser } from "@/lib/admin/session";
+import { ingredientNames } from "@/lib/crm/supplier-documents";
 
 export const metadata: Metadata = { title: "Add supplier" };
 
@@ -20,26 +20,15 @@ export default function NewSupplierPage() {
 async function NewSupplier() {
   await connection();
   await requireUser();
+  const names = await ingredientNames(await getDb());
   return (
-    <div className="max-w-3xl">
-      <Link href="/admin/suppliers" className="text-sm font-semibold text-primary hover:underline">
-        ← All suppliers
-      </Link>
-      <h1 className="mt-2 font-display text-[22px] font-extrabold text-crm-navy sm:text-[26px]">
-        Add a supplier
-      </h1>
-      <p className="mt-1 text-sm text-crm-muted">
-        Only the name is needed now. You add the ingredients they offer on the next page.
-      </p>
-      <ActionForm
-        action={createSupplierAction}
-        submitLabel="Add supplier"
-        pendingLabel="Adding…"
-        reset="never"
-        className="mt-6 rounded-[14px] border border-crm-line bg-canvas p-6"
-      >
-        <SupplierFields />
-      </ActionForm>
-    </div>
+    <>
+      <PageHeader
+        crumbs={[{ href: "/admin/suppliers", label: "Suppliers" }]}
+        title="Add supplier or manufacturer"
+        description="Add as many ingredients as they offer: type them, paste a list, or upload their document."
+      />
+      <AddSupplierForm names={names} />
+    </>
   );
 }

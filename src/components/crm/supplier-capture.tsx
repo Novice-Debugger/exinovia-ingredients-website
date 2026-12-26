@@ -1,4 +1,7 @@
 import { createSupplierFromEmailAction } from "@/app/admin/email/actions";
+import { getDb } from "@/lib/admin/db";
+import { emailDocuments, ingredientNames } from "@/lib/crm/supplier-documents";
+import { IngredientCollector } from "./ingredient-collector";
 import { supplierTypes } from "@/lib/admin/supplier-values";
 import type { CrmEmail } from "@/lib/crm/emails";
 import { CrmForm } from "./crm-form";
@@ -8,7 +11,7 @@ import { field } from "./ui";
  * Capture as supplier / manufacturer: creates a supplier from an email's sender (or adds the email
  * to an existing one), with the products read from an attached price list.
  */
-export function SupplierCapture({
+export async function SupplierCapture({
   selected,
   categories,
   suppliers,
@@ -20,7 +23,9 @@ export function SupplierCapture({
   defaultType?: string;
 }) {
   const company = selected.reading.company;
-  const priceList = selected.reading.priceList ?? [];
+  const supplier = selected.reading.claude?.supplier;
+  const db = await getDb();
+  const [names, initial] = await Promise.all([ingredientNames(db), emailDocuments(db, selected)]);
   return (
     <>
       <CrmForm
@@ -32,7 +37,11 @@ export function SupplierCapture({
         <div className="grid gap-2.5">
           <label>
             <span className={field.label}>Company name</span>
-            <input name="name" defaultValue={company?.company ?? ""} className={field.input} />
+            <input
+              name="name"
+              defaultValue={supplier?.company || company?.company || ""}
+              className={field.input}
+            />
           </label>
           <div className="grid grid-cols-2 gap-2.5">
             <label>
@@ -47,7 +56,11 @@ export function SupplierCapture({
             </label>
             <label>
               <span className={field.label}>City</span>
-              <input name="city" defaultValue={company?.city ?? ""} className={field.input} />
+              <input
+                name="city"
+                defaultValue={supplier?.city || company?.city || ""}
+                className={field.input}
+              />
             </label>
           </div>
           <input type="hidden" name="state" value={company?.state ?? ""} />
@@ -56,13 +69,17 @@ export function SupplierCapture({
               <span className={field.label}>Contact person</span>
               <input
                 name="contactName"
-                defaultValue={company?.contact || selected.fromName}
+                defaultValue={supplier?.contact || company?.contact || selected.fromName}
                 className={field.input}
               />
             </label>
             <label>
               <span className={field.label}>Phone</span>
-              <input name="phone" defaultValue={company?.phone ?? ""} className={field.input} />
+              <input
+                name="phone"
+                defaultValue={supplier?.phone || company?.phone || ""}
+                className={field.input}
+              />
             </label>
           </div>
           <label>
@@ -76,7 +93,11 @@ export function SupplierCapture({
           </label>
           <label>
             <span className={field.label}>GSTIN</span>
-            <input name="gstin" defaultValue={company?.gstin ?? ""} className={field.input} />
+            <input
+              name="gstin"
+              defaultValue={supplier?.gstin || company?.gstin || ""}
+              className={field.input}
+            />
           </label>
           <fieldset>
             <legend className={field.label}>Categories</legend>
@@ -97,36 +118,15 @@ export function SupplierCapture({
               ))}
             </div>
           </fieldset>
-          <div className="rounded-[10px] border border-dashed border-crm-line p-3 text-xs text-crm-muted">
-            {priceList.length ? (
-              <>
-                <p className="font-semibold text-ink">
-                  Product list from attachments · {priceList.length} products
-                </p>
-                <ul className="mt-1 max-h-40 overflow-y-auto">
-                  {priceList.slice(0, 30).map((p, i) => (
-                    <li key={i}>
-                      {p.name}
-                      {p.cas ? ` · CAS ${p.cas}` : ""}
-                      {p.price !== undefined ? ` · ₹ ${p.price}/${p.unit}` : ""}
-                    </li>
-                  ))}
-                </ul>
-                <label className="mt-2 flex items-center gap-2 text-[13px] text-ink">
-                  <input
-                    type="checkbox"
-                    name="importPriceList"
-                    value="yes"
-                    defaultChecked
-                    className="size-4 accent-primary"
-                  />
-                  Add these products to the supplier
-                </label>
-              </>
-            ) : (
-              "No price list in this email. An attached Excel or CSV list is read for products, CAS numbers and prices."
-            )}
-          </div>
+          <fieldset>
+            <legend className={field.label}>Ingredients they offer · as many as needed</legend>
+            <IngredientCollector
+              names={names}
+              initial={initial}
+              compact
+              note="Attachments in this email are read too. Claude lists every ingredient found, all ticked, for you to check and confirm."
+            />
+          </fieldset>
         </div>
       </CrmForm>
       <CrmForm
@@ -137,7 +137,20 @@ export function SupplierCapture({
         className="mt-3"
       >
         <input type="hidden" name="emailId" value={selected.id} />
-        {priceList.length > 0 && <input type="hidden" name="importPriceList" value="yes" />}
+        <input
+          type="hidden"
+          name="ingredients"
+          value={JSON.stringify(
+            initial.flatMap((d) =>
+              d.ingredients.map((i) => ({
+                name: i.listedName && i.status === "duplicate" ? i.listedName : i.name,
+                cas: i.cas,
+                grade: i.grade,
+                pack: i.pack,
+              })),
+            ),
+          )}
+        />
         <label className="block">
           <span className={field.label}>Or add to an existing supplier</span>
           <select name="supplierId" required className={field.input} defaultValue="">

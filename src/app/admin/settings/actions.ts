@@ -6,11 +6,15 @@ import { getDb } from "@/lib/admin/db";
 import { requireUser } from "@/lib/admin/session";
 import { clean, GSTIN_PATTERN } from "@/lib/admin/supplier-values";
 import { crmReader } from "@/lib/crm/catalog";
+import { allClaudeFieldIds, claudeConfigured, claudeModels } from "@/lib/crm/claude";
+import { readEmailNow } from "@/lib/crm/claude-capture";
+import { getEmail, listEmails } from "@/lib/crm/emails";
 import { validId } from "@/lib/crm/enquiries";
 import { disconnectAccount, googleConfig, listAccounts, setScan } from "@/lib/crm/google";
 import { startImport, stopImport, validImportDate } from "@/lib/crm/mail-import";
 import { syncDue } from "@/lib/crm/mail-sync";
 import {
+  getSettings,
   defaultCompany,
   flagSettings,
   saveSettings,
@@ -65,6 +69,13 @@ export async function saveSettingsAction(_: FormState, data: FormData): Promise<
       if (!value) return fail("A template cannot be empty.");
       if (value.length > 3000) return fail("Keep each template under 3,000 characters.");
       changes[key as TextSetting] = value;
+    } else if (key === "claudeModel") {
+      const model = claudeModels.find((m) => m.id === data.get("claudeModel"))?.id;
+      if (!model) return fail("Choose a Claude model.");
+      changes.claudeModel = model;
+    } else if (key === "claudeFields") {
+      const ticked = new Set(data.getAll("claudeFields").map(String));
+      changes.claudeFields = allClaudeFieldIds.filter((f) => ticked.has(f));
     } else if (key === "company") {
       const company = {} as CompanyDetails;
       for (const field of Object.keys(defaultCompany) as (keyof CompanyDetails)[]) {
@@ -156,4 +167,26 @@ export async function stopImportAction(_: FormState, data: FormData): Promise<Fo
   await stopImport(db, id);
   refresh();
   return { ok: true, message: "Import stopped. Emails already brought in stay." };
+}
+
+/** Test with an email: Claude reads the newest email in Potential new, as it would on arrival. */
+export async function testClaudeAction(): Promise<FormState> {
+  const user = await requireUser();
+  if (user.role !== "owner") return fail("Only an owner can test Claude capture.");
+  if (!claudeConfigured())
+    return fail(
+      "Add ANTHROPIC_API_KEY to the server settings first (Vercel → Environment Variables).",
+    );
+  const db = await getDb();
+  const { rows } = await listEmails(db, { tab: "potential", limit: 1 });
+  const email = rows[0] ? await getEmail(db, rows[0].id) : undefined;
+  if (!email) return fail("There is no email in Potential new to test with.");
+  const result = await readEmailNow(db, email, await getSettings(db));
+  if (!result.ok || !result.reading) return fail(result.error ?? "Claude could not read it.");
+  const r = result.reading;
+  refresh();
+  return {
+    ok: true,
+    message: `Claude read “${email.subject.slice(0, 60) || "(no subject)"}”: ${r.summary}`,
+  };
 }

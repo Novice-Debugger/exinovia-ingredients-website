@@ -37,6 +37,11 @@ export interface RegisterDefaults {
   /** Uploaded threads: the messages, oldest first, each with a checkbox. */
   parts?: { from: string; date: string; text: string; ours: boolean }[];
   existingCustomer?: { id: string; name: string };
+  /** From Claude's reading: when it is needed, and notes (documents, target price). */
+  neededBy?: string;
+  notes?: string;
+  /** Who filled the panel: Claude, or the rule-based reading. */
+  readBy?: "claude" | "rules";
 }
 
 async function supplierCounts(db: Db, keys: string[]) {
@@ -62,10 +67,26 @@ export async function registerDefaults(
     forward.original?.email &&
     forward.original.email.toLowerCase() !== email.fromEmail &&
     !own.has(email.fromEmail);
+  const claude =
+    reading.claude?.by === "claude" &&
+    (reading.claude.type === "buyer_fresh" || reading.claude.type === "buyer_reference")
+      ? reading.claude
+      : undefined;
+  const value = (f: keyof NonNullable<typeof claude>["fields"]) =>
+    claude?.fields[f]?.value.trim() ?? "";
   const contact = reading.contact ?? { name: email.fromName, email: email.fromEmail };
   const company = reading.company;
   const enquiry = reading.enquiry;
-  const read = enquiry?.products ?? [];
+  const read = claude?.products.length
+    ? claude.products.map((p) => ({
+        name: p.name,
+        cas: p.cas,
+        grade: p.grade,
+        quantity: p.quantity ?? undefined,
+        unit: p.unit,
+        sample: p.sample,
+      }))
+    : (enquiry?.products ?? []);
   const resolved = read.map((p) => catalog.resolve(p.name));
   const counts = await supplierCounts(
     db,
@@ -90,7 +111,7 @@ export async function registerDefaults(
         SELECT id, coalesce(nullif(organisation, ''), nullif(name, ''), email) AS label FROM customers
         WHERE type = 'buyer' AND lower(email) = ${contact.email.toLowerCase()} LIMIT 1`)
     : [];
-  return {
+  const defaults: RegisterDefaults = {
     emailId: email.id,
     subject: email.subject,
     type: forwardedByOther ? "reference" : "fresh",
@@ -122,5 +143,39 @@ export async function registerDefaults(
     existingCustomer: existing
       ? { id: String(existing.id), name: String(existing.label) }
       : undefined,
+  };
+  if (!claude) return { ...defaults, readBy: "rules" };
+  const reference = claude.type === "buyer_reference";
+  const unit = (u: string) =>
+    /^(g|gm|grams?)$/i.test(u) ? "g" : /^(l|ltr|litres?|liters?)$/i.test(u) ? "L" : u || "kg";
+  return {
+    ...defaults,
+    readBy: "claude",
+    type: reference ? "reference" : "fresh",
+    referrer: reference
+      ? {
+          business: value("referrer") || defaults.referrer.business || email.fromName,
+          email: defaults.referrer.email || email.fromEmail,
+        }
+      : { business: "", email: "" },
+    customer: {
+      name: value("poc") || defaults.customer.name,
+      organisation: value("company") || defaults.customer.organisation,
+      email: (value("email").includes("@")
+        ? value("email")
+        : defaults.customer.email
+      ).toLowerCase(),
+      phone: value("phone") || defaults.customer.phone,
+    },
+    deliverTo: value("city") || defaults.deliverTo,
+    neededBy: value("deliveryDate"),
+    notes: [
+      value("documents") ? `Documents: ${value("documents")}` : "",
+      value("targetPrice") ? `Target price: ${value("targetPrice")}` : "",
+      value("designation") ? `POC: ${value("designation")}` : "",
+    ]
+      .filter(Boolean)
+      .join(" · "),
+    products: defaults.products.map((p) => ({ ...p, unit: unit(p.unit) })),
   };
 }

@@ -205,7 +205,12 @@ export function RegisterPanel({
             </label>
             <label>
               <span className={field.label}>Needed by</span>
-              <input name="neededBy" className={field.input} placeholder="e.g. this week" />
+              <input
+                name="neededBy"
+                defaultValue={defaults.neededBy}
+                className={field.input}
+                placeholder="e.g. this week"
+              />
             </label>
           </fieldset>
           {defaults.existingCustomer ? (
@@ -336,12 +341,15 @@ export function RegisterPanel({
               <span className={field.label}>Notes</span>
               <input
                 name="message"
-                defaultValue={[
-                  defaults.wantsCoa ? "COA needed" : "",
-                  defaults.wantsSample ? "Sample asked for" : "",
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
+                defaultValue={
+                  defaults.notes ??
+                  [
+                    defaults.wantsCoa ? "COA needed" : "",
+                    defaults.wantsSample ? "Sample asked for" : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")
+                }
                 className={field.input}
               />
             </label>

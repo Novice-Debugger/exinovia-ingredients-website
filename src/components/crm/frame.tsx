@@ -9,6 +9,9 @@ import { stageCounts } from "@/lib/crm/enquiries";
 import { googleConfig, sharedAccount } from "@/lib/crm/google";
 import { syncDue } from "@/lib/crm/mail-sync";
 import { CrmChrome } from "./chrome";
+import { claudeConfigured } from "@/lib/crm/claude";
+import { readPendingEmails } from "@/lib/crm/claude-capture";
+import { getSettings } from "@/lib/crm/settings";
 
 const initialsOf = (name: string) =>
   name
@@ -50,10 +53,11 @@ export async function CrmFrame({ children }: { children: ReactNode }) {
     emailCounts(db),
     google ? sharedAccount(db) : Promise.resolve(undefined),
   ]);
-  if (google)
+  if (google || claudeConfigured())
     after(async () => {
       try {
-        await syncDue(db, crmReader());
+        if (google) await syncDue(db, crmReader());
+        await readPendingEmails(db, await getSettings(db), { budgetMs: 15_000, limit: 3 });
       } catch (error) {
         console.error("[crm] mailbox sync failed", error);
       }

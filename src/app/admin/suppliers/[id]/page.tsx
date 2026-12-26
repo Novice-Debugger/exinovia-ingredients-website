@@ -94,12 +94,14 @@ async function SupplierDetail({
         {supplier.updatedBy && ` by ${supplier.updatedBy}`}
       </p>
 
-      {query.added === "1" && (
+      {(query.added === "1" || query.created === "1") && (
         <p
           role="status"
           className="mt-4 rounded-[10px] border border-accent/40 bg-accent-soft px-3 py-2 text-sm text-ink"
         >
-          Supplier added. Now add the ingredients they offer.
+          {typeof query.products === "string" && Number(query.products) > 0
+            ? `Supplier added with ${Number(query.products)} ${Number(query.products) === 1 ? "ingredient" : "ingredients"}.`
+            : "Supplier added. Now add the ingredients they offer."}
         </p>
       )}
 

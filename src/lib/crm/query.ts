@@ -47,6 +47,7 @@ export function enquiryListParams(params: Params, userId?: string) {
     waitingOnSuppliers: one(params.waiting) === "1",
     sort: isEnquirySort(sort) ? sort : undefined,
     columns: columnSearches(params),
+    values: columnValueLists(params),
     dateField: one(params.date) === "created" ? "created" : "follow_up",
     from: isIsoDate(from) ? from : undefined,
     to: isIsoDate(to) ? to : undefined,
@@ -64,6 +65,27 @@ function columnSearches(params: Params): EnquiryFilter["columns"] {
   for (const column of filterColumns) {
     const value = one(params[columnParam(column)])?.slice(0, 80);
     if (value) out[column] = value;
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
+/** Header-menu tick lists, one parameter per column, values on separate lines: v_buyer=A%0AB. */
+export const valuesParam = (column: FilterColumn) => `v_${column}`;
+
+function columnValueLists(params: Params): EnquiryFilter["values"] {
+  const out: NonNullable<EnquiryFilter["values"]> = {};
+  for (const column of filterColumns) {
+    const raw = one(params[valuesParam(column)]);
+    if (!raw) continue;
+    const list = [
+      ...new Set(
+        raw
+          .split("\n")
+          .map((v) => v.trim().slice(0, 200))
+          .filter(Boolean),
+      ),
+    ];
+    if (list.length) out[column] = list.slice(0, 100);
   }
   return Object.keys(out).length ? out : undefined;
 }

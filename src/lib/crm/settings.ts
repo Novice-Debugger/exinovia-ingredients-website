@@ -1,4 +1,5 @@
 import { sql, type Db } from "@/lib/admin/db";
+import { allClaudeFieldIds, claudeModels, type ClaudeField, type ClaudeModel } from "./claude";
 
 /**
  * CRM settings the team can change. Stored per key in crm_settings; defaults fill the gaps. Numbers
@@ -50,6 +51,16 @@ export interface CrmSettings {
   /** Website enquiries never get a second acknowledgement (the form sends its own). */
   skipWebsiteAck: boolean;
 
+  /** Claude capture: every new email in the scanned mailboxes is read on arrival. */
+  claudeOnArrival: boolean;
+  /** Claude capture: PDF, Excel and Word attachments are read too. */
+  claudeAttachments: boolean;
+  /** Claude capture: a person accepts each one (always on). */
+  claudeAskFirst: boolean;
+  claudeModel: ClaudeModel;
+  /** The fields Claude fills. */
+  claudeFields: ClaudeField[];
+
   ackTemplate: string;
   reminderTemplate: string;
   quoteEmailTemplate: string;
@@ -86,6 +97,11 @@ export const defaultSettings: CrmSettings = {
   ackOnRegister: true,
   thankReferrerDefault: true,
   skipWebsiteAck: true,
+  claudeOnArrival: true,
+  claudeAttachments: true,
+  claudeAskFirst: true,
+  claudeModel: "claude-sonnet-5-6",
+  claudeFields: allClaudeFieldIds,
 
   ackTemplate:
     "Dear {name},\n\nThank you for your enquiry. Your reference is {reference}. We will share the price with COA shortly.\n\nRegards,\n{sender}\nExinovia Ingredients",
@@ -118,7 +134,10 @@ export type FlagSetting =
   | "suggestSuppliers"
   | "ackOnRegister"
   | "thankReferrerDefault"
-  | "skipWebsiteAck";
+  | "skipWebsiteAck"
+  | "claudeOnArrival"
+  | "claudeAttachments"
+  | "claudeAskFirst";
 
 export type TextSetting =
   "ackTemplate" | "reminderTemplate" | "quoteEmailTemplate" | "thankYouTemplate" | "quoteTerms";
@@ -143,6 +162,9 @@ export const flagSettings: FlagSetting[] = [
   "ackOnRegister",
   "thankReferrerDefault",
   "skipWebsiteAck",
+  "claudeOnArrival",
+  "claudeAttachments",
+  "claudeAskFirst",
 ];
 
 export const textSettings: TextSetting[] = [
@@ -164,6 +186,12 @@ function validValue(key: string, value: unknown): boolean {
   if ((flagSettings as string[]).includes(key)) return typeof value === "boolean";
   if ((textSettings as string[]).includes(key))
     return typeof value === "string" && value.length <= TEXT_MAX;
+  if (key === "claudeModel") return claudeModels.some((m) => m.id === value);
+  if (key === "claudeFields")
+    return (
+      Array.isArray(value) &&
+      value.every((v) => (allClaudeFieldIds as string[]).includes(v as string))
+    );
   if (key === "company")
     return (
       typeof value === "object" &&
@@ -182,7 +210,9 @@ export async function getSettings(db: Db): Promise<CrmSettings> {
   const settings: CrmSettings = { ...defaultSettings, company: { ...defaultCompany } };
   for (const row of rows) {
     const value =
-      typeof row.value === "string" && row.key === "company" ? JSON.parse(row.value) : row.value;
+      typeof row.value === "string" && (row.key === "company" || row.key === "claudeFields")
+        ? JSON.parse(row.value)
+        : row.value;
     if (!validValue(row.key, value)) continue;
     if (row.key === "company") settings.company = { ...defaultCompany, ...(value as object) };
     else (settings as unknown as Record<string, unknown>)[row.key] = value;

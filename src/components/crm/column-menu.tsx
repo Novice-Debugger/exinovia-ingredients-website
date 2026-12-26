@@ -62,14 +62,22 @@ export function ColumnMenu({
     kind === "date" &&
     (params.get("date") ?? "follow_up") === dateField &&
     Boolean(params.get("from") || params.get("to"));
+  const currentValues = search ? (params.get(`v_${search}`) ?? "").split("\n").filter(Boolean) : [];
   const filtered =
-    kind === "text" ? Boolean(searchValue) : kind === "stage" ? stageValue !== "active" : dateOn;
+    kind === "text"
+      ? Boolean(searchValue) || currentValues.length > 0
+      : kind === "stage"
+        ? stageValue !== "active"
+        : dateOn;
 
   const [open, setOpen] = useState(false);
   const [text, setText] = useState(searchValue);
   const [options, setOptions] = useState<{ value: string; count: number }[]>([]);
   const [active, setActive] = useState(-1);
   const [loading, setLoading] = useState(false);
+  const [values, setValues] = useState<{ value: string; count: number }[] | undefined>();
+  const [ticked, setTicked] = useState<Set<string>>(() => new Set());
+  const [tickError, setTickError] = useState("");
   const wrap = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const request = useRef<AbortController | undefined>(undefined);
@@ -144,6 +152,40 @@ export function ColumnMenu({
     }, 180);
   };
 
+  // The tick list: every value the column holds in the list, loaded when the menu opens.
+  const loadValues = async () => {
+    if (!search) return;
+    setValues(undefined);
+    setTickError("");
+    const url = new URLSearchParams(query);
+    url.set("col", search);
+    url.set("mode", "values");
+    try {
+      const res = await fetch(`/api/admin/enquiries/suggest?${url}`);
+      const data = (await res.json()) as { values?: { value: string; count: number }[] };
+      const list = data.values ?? [];
+      setValues(list);
+      setTicked(new Set(currentValues.length ? currentValues : list.map((v) => v.value)));
+    } catch {
+      setValues([]);
+    }
+  };
+  const shownValues = (values ?? []).filter(
+    (v) => !text.trim() || v.value.toLowerCase().includes(text.trim().toLowerCase()),
+  );
+  const allShownTicked = shownValues.length > 0 && shownValues.every((v) => ticked.has(v.value));
+  const applyValues = () => {
+    if (!search || !values) return;
+    const chosen = values.map((v) => v.value).filter((v) => ticked.has(v));
+    if (chosen.length === 0) {
+      setTickError("Tick at least one value, or press Clear.");
+      return;
+    }
+    go({
+      [`v_${search}`]: chosen.length === values.length ? undefined : chosen.join("\n"),
+    });
+  };
+
   const applySearch = (value: string) =>
     search && go({ [`c_${search}`]: value.trim() || undefined });
 
@@ -161,11 +203,13 @@ export function ColumnMenu({
         onClick={() => {
           setText(searchValue);
           setOptions([]);
+          if (!open && kind === "text") void loadValues();
           setOpen((v) => !v);
         }}
         onKeyDown={(event) => {
           if (event.key === "ArrowDown" && !open) {
             event.preventDefault();
+            if (kind === "text") void loadValues();
             setOpen(true);
           }
         }}
@@ -241,7 +285,7 @@ export function ColumnMenu({
                   value={text}
                   maxLength={80}
                   autoComplete="off"
-                  placeholder="Type to see suggestions"
+                  placeholder={`Search ${label.toLowerCase()}`}
                   onChange={(event) => suggest(event.target.value)}
                   onKeyDown={(event) => {
                     if (event.key === "ArrowDown" && options.length) {
@@ -285,7 +329,7 @@ export function ColumnMenu({
               </ul>
               <p className="px-2.5 pt-1 text-xs text-crm-muted" aria-live="polite">
                 {!text.trim()
-                  ? "Top 5 matches appear as you type."
+                  ? "Top 5 matches appear as you type. Tick values below to show only those."
                   : loading
                     ? "Looking…"
                     : options.length
@@ -302,6 +346,77 @@ export function ColumnMenu({
                   Clear search “{searchValue}”
                 </button>
               )}
+              <fieldset className="mt-2 border-t border-crm-row pt-1.5">
+                <legend className="sr-only">Show only these values</legend>
+                <div className="max-h-[196px] overflow-y-auto">
+                  {values === undefined ? (
+                    <p className="px-2.5 py-1.5 text-xs text-crm-muted">Loading values…</p>
+                  ) : shownValues.length === 0 ? (
+                    <p className="px-2.5 py-1.5 text-xs text-crm-muted">No values to tick.</p>
+                  ) : (
+                    <>
+                      <label className={cn(optionClass, "cursor-pointer font-semibold")}>
+                        <input
+                          type="checkbox"
+                          checked={allShownTicked}
+                          onChange={(event) =>
+                            setTicked((prev) => {
+                              const next = new Set(prev);
+                              for (const v of shownValues)
+                                if (event.target.checked) next.add(v.value);
+                                else next.delete(v.value);
+                              return next;
+                            })
+                          }
+                          className="size-[15px] shrink-0 accent-primary"
+                        />
+                        Select all
+                      </label>
+                      {shownValues.map((v) => (
+                        <label key={v.value} className={cn(optionClass, "cursor-pointer")}>
+                          <input
+                            type="checkbox"
+                            checked={ticked.has(v.value)}
+                            onChange={(event) =>
+                              setTicked((prev) => {
+                                const next = new Set(prev);
+                                if (event.target.checked) next.add(v.value);
+                                else next.delete(v.value);
+                                return next;
+                              })
+                            }
+                            className="size-[15px] shrink-0 accent-primary"
+                          />
+                          <span className="min-w-0 flex-1 truncate">{v.value}</span>
+                          <span className="shrink-0 text-xs text-crm-muted">{v.count}</span>
+                        </label>
+                      ))}
+                    </>
+                  )}
+                </div>
+                {tickError && (
+                  <p role="alert" className="px-2.5 pt-1 text-xs text-crm-red">
+                    {tickError}
+                  </p>
+                )}
+                <div className="mt-2 flex items-center justify-between gap-2 border-t border-crm-row px-1 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => go({ [`v_${search}`]: undefined, [`c_${search}`]: undefined })}
+                    className="rounded-[6px] px-2 py-1.5 text-[13px] font-semibold text-crm-muted hover:bg-crm-hover"
+                  >
+                    Clear
+                  </button>
+                  <button
+                    type="button"
+                    onClick={applyValues}
+                    disabled={!values?.length}
+                    className="h-8 rounded-[8px] bg-crm-navy px-3.5 text-[13px] font-bold text-white hover:bg-primary disabled:opacity-60"
+                  >
+                    Apply
+                  </button>
+                </div>
+              </fieldset>
             </div>
           )}
 

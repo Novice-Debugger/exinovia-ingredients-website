@@ -3,6 +3,7 @@ import { splitThread, type ParsedMessage } from "./mail/parse";
 import type { EnquiryReading, ForwardInfo, Reader, SupplierReading } from "./reader";
 import { findForward, findReferences, isAutomated, readCompany, readSenderKind } from "./reader";
 import { eventQuery, validId } from "./enquiries";
+import type { ClaudeReading } from "./claude";
 import type { CrmSettings } from "./settings";
 
 /**
@@ -31,6 +32,11 @@ export interface EmailReading {
   priceList?: { name: string; cas: string; price?: number; unit: string }[];
   /** Who the scan thinks a new sender is: a buyer (enquiry), a supplier or a manufacturer. */
   senderKind?: SenderKind;
+  /** Claude capture: what Claude read, or why it could not. */
+  claude?: ClaudeReading;
+  claudeError?: string;
+  claudeTries?: number;
+  claudeClaim?: string;
 }
 
 export type SenderKind = "buyer" | "supplier" | "manufacturer";
@@ -494,6 +500,14 @@ export async function setSenderKind(db: Db, emailId: string, kind: SenderKind) {
     UPDATE emails SET reading = reading || jsonb_build_object('senderKind', ${kind}::text,
       'supplierSuggestion', ${kind !== "buyer"}::boolean)
     WHERE id = ${emailId}`);
+  // Claude's reading follows the correction (a buyer keeps fresh or reference).
+  await db.query(sql`
+    UPDATE emails SET reading = jsonb_set(reading, '{claude,type}', to_jsonb(
+      CASE WHEN ${kind}::text <> 'buyer' THEN ${kind}::text
+        WHEN reading->'claude'->>'type' LIKE 'buyer%' THEN reading->'claude'->>'type'
+        WHEN reading->'forward'->>'forwarded' = 'true' THEN 'buyer_reference'
+        ELSE 'buyer_fresh' END))
+    WHERE id = ${emailId} AND reading ? 'claude'`);
 }
 
 /* ---------- Reading the list ---------- */

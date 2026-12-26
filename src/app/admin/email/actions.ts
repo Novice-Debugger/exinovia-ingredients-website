@@ -5,14 +5,8 @@ import { redirect } from "next/navigation";
 import type { FormState } from "@/components/admin/action-form";
 import { getDb } from "@/lib/admin/db";
 import { requireUser } from "@/lib/admin/session";
-import { getIngredientMatcher } from "@/lib/admin/supplier-query";
 import { EMAIL_PATTERN, splitEmails } from "@/lib/admin/supplier-values";
-import {
-  addSupplierIngredient,
-  createSupplier,
-  getSupplier,
-  parseSupplierForm,
-} from "@/lib/admin/suppliers";
+import { createSupplier, getSupplier, parseSupplierForm } from "@/lib/admin/suppliers";
 import { catalogLookup, crmReader } from "@/lib/crm/catalog";
 import {
   deleteCapture,
@@ -38,6 +32,16 @@ import { replySubject, sendCrmEmail } from "@/lib/crm/outbox";
 import { priceListFrom } from "@/lib/crm/price-list";
 import { keepThreadParts, registerFromEmail } from "@/lib/crm/register";
 import { getSettings } from "@/lib/crm/settings";
+import { claudeConfigured } from "@/lib/crm/claude";
+import {
+  acceptEmail,
+  addIngredientsToSupplier,
+  ingredientsFromForm,
+  keptFields,
+  markKept,
+  readEmailNow,
+  readingOf,
+} from "@/lib/crm/claude-capture";
 
 const fail = (message: string): FormState => ({ ok: false, message });
 const done = (message: string): FormState => {
@@ -92,6 +96,15 @@ export async function captureAction(_: FormState, data: FormData): Promise<FormS
       priceList: priceListFrom(message.attachments),
     },
   );
+  if (!result.duplicate && result.category === "potential" && claudeConfigured()) {
+    const settings = await getSettings(db);
+    const files = message.attachments
+      .filter((a) => a.content)
+      .map((a) => ({ name: a.name, type: a.type, content: a.content! }));
+    const email = await getEmail(db, result.id);
+    if (email && settings.claudeOnArrival)
+      await readEmailNow(db, email, settings, { attachments: files });
+  }
   if (result.duplicate && result.enquiryId) {
     const email = await getEmail(db, result.id);
     if (email?.enquiryReference)
@@ -162,6 +175,25 @@ export async function registerEmailAction(_: FormState, data: FormData): Promise
     user,
   );
   if (!result) return fail("This email is no longer here. Reload the page.");
+  if (email.reading.claude?.by === "claude") {
+    const reading = email.reading.claude;
+    await markKept(
+      db,
+      email,
+      reading,
+      keptFields(reading, {
+        company: customer.customer.organisation ?? "",
+        poc: customer.customer.name ?? "",
+        email: customer.customer.email ?? "",
+        phone: customer.customer.phone ?? "",
+        city: formText(data, "deliverTo", 160),
+        products: data
+          .getAll("productName")
+          .map(String)
+          .filter((n) => n.trim()),
+      }),
+    );
+  }
   const ack = result.ack ? (result.ack.ok ? "sent" : "failed") : "none";
   redirect(`/admin/enquiries/${result.reference}?created=1&ack=${ack}`);
 }
@@ -315,30 +347,94 @@ export async function createSupplierFromEmailAction(
       user.name,
     );
   }
-  let added = 0;
-  if (data.get("importPriceList") === "yes" && email.reading.priceList?.length) {
-    const matcher = getIngredientMatcher();
-    for (const row of email.reading.priceList.slice(0, 300)) {
-      const resolved = matcher.resolve(row.name);
-      if (!resolved) continue;
-      await addSupplierIngredient(
-        db,
-        supplierId,
-        resolved,
-        {
-          grade: "",
-          price: row.price,
-          currency: "INR",
-          priceUnit: /^(g|gm|gram)/i.test(row.unit) ? "g" : /^l/i.test(row.unit) ? "litre" : "kg",
-          notes: row.cas
-            ? `CAS ${row.cas} · from ${email.subject.slice(0, 80)}`
-            : `From ${email.subject.slice(0, 80)}`,
-        },
-        user.name,
-      );
-      added++;
-    }
-  }
+  const added = await addIngredientsToSupplier(
+    db,
+    supplierId,
+    ingredientsFromForm(data),
+    `from the email ${email.subject.slice(0, 60)}`,
+    user.name,
+  );
   await linkEmailToSupplier(db, email.id, supplierId, user.name);
   redirect(`/admin/suppliers/${supplierId}?created=1${added ? `&products=${added}` : ""}`);
+}
+
+/* ---------- Potential new: Claude capture ---------- */
+
+const emailIds = (data: FormData) =>
+  [...new Set(data.getAll("emailId").map(String))].filter((id) => validId(id)).slice(0, 50);
+
+/**
+ * Accept (one or a batch): each buyer becomes an enquiry with its code, each supplier or
+ * manufacturer is added with its ingredients, and "not an enquiry" emails are set aside.
+ */
+export async function acceptEmailsAction(_: FormState, data: FormData): Promise<FormState> {
+  const user = await requireUser();
+  const db = await getDb();
+  const ids = emailIds(data);
+  if (ids.length === 0) return fail("Tick at least one email.");
+  const settings = await getSettings(db);
+  const sendAck = data.get("sendAck") === "yes";
+  let enquiries = 0;
+  let suppliers = 0;
+  let skipped = 0;
+  const problems: string[] = [];
+  let only: string | undefined;
+  for (const id of ids) {
+    const email = await getEmail(db, id);
+    if (!email) continue;
+    const result = await acceptEmail(db, email, settings, user, { sendAck });
+    if (!result.ok) {
+      problems.push(`${email.fromName || email.fromEmail}: ${result.error}`);
+      continue;
+    }
+    if (result.kind === "enquiry") {
+      enquiries++;
+      only = `/admin/enquiries/${result.reference}?created=1&ack=${result.ack === undefined ? "none" : result.ack ? "sent" : "failed"}`;
+    } else if (result.kind === "supplier") {
+      suppliers++;
+      only = `/admin/suppliers/${result.supplierId}?created=1&products=${result.ingredients}`;
+    } else skipped++;
+  }
+  if (ids.length === 1 && only && problems.length === 0 && data.get("go") === "yes") redirect(only);
+  const parts = [
+    enquiries ? `${enquiries} ${enquiries === 1 ? "enquiry" : "enquiries"} created` : "",
+    suppliers ? `${suppliers} ${suppliers === 1 ? "supplier" : "suppliers"} added` : "",
+    skipped ? `${skipped} set aside` : "",
+  ].filter(Boolean);
+  if (parts.length === 0) return fail(problems.join(" · ") || "Nothing was accepted.");
+  refresh();
+  return {
+    ok: true,
+    message: `${parts.join(", ")}.${problems.length ? ` Not accepted: ${problems.join(" · ")}` : ""}`,
+  };
+}
+
+/** Skip: the ticked emails leave Potential new without being added (undo from Email). */
+export async function skipEmailsAction(_: FormState, data: FormData): Promise<FormState> {
+  const user = await requireUser();
+  const db = await getDb();
+  const ids = emailIds(data);
+  if (ids.length === 0) return fail("Tick at least one email.");
+  for (const id of ids) await dismissEmail(db, id, user.name);
+  return done(`${ids.length} ${ids.length === 1 ? "email" : "emails"} skipped.`);
+}
+
+/** Read again: Claude reads the email (and its attachments) once more. */
+export async function readAgainAction(_: FormState, data: FormData): Promise<FormState> {
+  await requireUser();
+  const db = await getDb();
+  const email = await getEmail(db, formText(data, "emailId", 20));
+  if (!email) return fail("This email is no longer here. Reload the page.");
+  const settings = await getSettings(db);
+  const result = await readEmailNow(db, email, settings);
+  if (!result.ok) return fail(result.error ?? "Claude could not read this email.");
+  const r = readingOf(
+    { ...email, reading: { ...email.reading, claude: result.reading } },
+    settings,
+  );
+  return done(
+    r.type === "buyer_fresh" || r.type === "buyer_reference"
+      ? `Read again: ${r.read} of ${r.of} fields.`
+      : "Read again.",
+  );
 }

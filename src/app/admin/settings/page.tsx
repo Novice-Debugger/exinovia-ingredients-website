@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Sparkles } from "lucide-react";
 import { ActionButton, CrmForm } from "@/components/crm/crm-form";
 import { btn, Card, CardHeader, Chip, field, PageHeader } from "@/components/crm/ui";
 import { getDb } from "@/lib/admin/db";
@@ -15,7 +16,14 @@ import {
   type TextSetting,
 } from "@/lib/crm/settings";
 import { cn } from "@/lib/utils";
-import { disconnectAction, saveSettingsAction, setScanAction, syncNowAction } from "./actions";
+import {
+  disconnectAction,
+  saveSettingsAction,
+  setScanAction,
+  syncNowAction,
+  testClaudeAction,
+} from "./actions";
+import { claudeConfigured, claudeFields, claudeModels } from "@/lib/crm/claude";
 import { ConnectForm, MailboxImport } from "./mail-import";
 
 /** What happened on the way back from Google (the callback adds ?google=…). */
@@ -46,6 +54,7 @@ export const metadata: Metadata = { title: "Settings" };
 
 const sections = [
   ["email-connection", "Email connection"],
+  ["claude", "Claude capture"],
   ["capture", "Automatic capture"],
   ["follow-ups", "Follow-up defaults"],
   ["acknowledgements", "Acknowledgements"],
@@ -195,6 +204,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/admin/s
   const shared = sharedMailboxAddress();
   const mine = accounts.find((a) => a.userId === user.id);
   const c = settings.company;
+  const claudeOn = claudeConfigured();
 
   return (
     <div className="flex flex-col gap-5 crm:flex-row crm:items-start">
@@ -360,10 +370,146 @@ export default async function SettingsPage({ searchParams }: PageProps<"/admin/s
           </div>
         </Card>
 
+        <Card id="claude" aria-labelledby="claude-heading" className="scroll-mt-24">
+          <div className="flex flex-wrap items-start justify-between gap-2 px-[18px] pt-[18px]">
+            <div className="flex items-start gap-2.5">
+              <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-[9px] bg-[#FCF1EA] text-[#B4541E]">
+                <Sparkles aria-hidden="true" className="size-4" />
+              </span>
+              <div>
+                <h2 id="claude-heading" className="font-display text-base font-bold text-crm-navy">
+                  Claude capture
+                </h2>
+                <p className="text-xs text-crm-muted">
+                  Claude reads new emails and attachments, sorts them and fills the CRM fields.
+                </p>
+              </div>
+            </div>
+            {claudeOn ? (
+              <span className="flex items-center gap-1.5 text-xs font-bold text-crm-green">
+                <span aria-hidden="true" className="size-2 rounded-full bg-crm-green" />
+                Connected
+              </span>
+            ) : (
+              <Chip tone="amber">Not set up</Chip>
+            )}
+          </div>
+          <div className="px-[18px] pt-3 pb-[18px]">
+            <CrmForm action={saveSettingsAction} submitLabel="Save">
+              <input
+                type="hidden"
+                name="keys"
+                value="claudeModel,claudeOnArrival,claudeAttachments,claudeFields"
+              />
+              <fieldset disabled={!owner} className="flex flex-col gap-4">
+                <legend className="sr-only">Claude capture</legend>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <span className={field.label}>Claude API key</span>
+                    <p
+                      className={`${field.input} flex items-center font-mono text-[13px] text-crm-muted`}
+                      aria-label={claudeOn ? "API key added" : "No API key"}
+                    >
+                      {claudeOn ? "••••••••••••••••" : "Not added"}
+                    </p>
+                    <span className={field.hint}>
+                      {claudeOn
+                        ? "Kept on the server only. Added by the admin."
+                        : "Kept on the server only: the admin adds ANTHROPIC_API_KEY in Vercel → Environment Variables. Until then the built-in rules read the emails."}
+                    </span>
+                  </div>
+                  <label>
+                    <span className={field.label}>Model</span>
+                    <select
+                      name="claudeModel"
+                      defaultValue={settings.claudeModel}
+                      className={field.input}
+                    >
+                      {claudeModels.map((m) => (
+                        <option key={m.id} value={m.id}>
+                          {m.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+                <FlagRow
+                  name="claudeOnArrival"
+                  label="Read new emails on arrival"
+                  hint="Every email in the scanned mailboxes goes to Potential new, already read"
+                  settings={settings}
+                />
+                <FlagRow
+                  name="claudeAttachments"
+                  label="Read attachments"
+                  hint="PDF, Excel and Word price lists, specs and catalogues"
+                  settings={settings}
+                />
+                <label className="flex items-start gap-3">
+                  <input
+                    type="checkbox"
+                    checked
+                    disabled
+                    readOnly
+                    className="mt-0.5 size-[18px] shrink-0 accent-primary"
+                  />
+                  <span>
+                    <span className="block text-sm font-semibold text-ink">Ask before adding</span>
+                    <span className="block text-xs text-crm-muted">
+                      Claude fills and sorts; a person accepts each one. Always on.
+                    </span>
+                  </span>
+                </label>
+                <fieldset>
+                  <legend className="mb-1.5 text-sm font-semibold text-ink">
+                    Fields Claude fills
+                  </legend>
+                  <div className="flex flex-wrap gap-1.5">
+                    {claudeFields.map((f) => (
+                      <label
+                        key={f.id}
+                        className="flex items-center gap-1.5 rounded-full border border-crm-line px-2.5 py-1 text-xs font-semibold text-ink"
+                      >
+                        <input
+                          type="checkbox"
+                          name="claudeFields"
+                          value={f.id}
+                          defaultChecked={settings.claudeFields.includes(f.id)}
+                          className="size-3.5 accent-primary"
+                        />
+                        {f.label}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                <p className="text-xs text-crm-muted">
+                  Email text and attachments are sent to Claude (Anthropic) to be read. Tell anyone
+                  whose emails are read.
+                </p>
+              </fieldset>
+            </CrmForm>
+            {owner && (
+              <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-crm-row pt-3">
+                <ActionButton
+                  action={testClaudeAction}
+                  fields={{}}
+                  pendingLabel="Reading…"
+                  className={`${btn.base} ${btn.outline} ${btn.small} text-ink`}
+                >
+                  Test with an email
+                </ActionButton>
+                <span className="text-xs text-crm-muted">
+                  Claude reads the newest email in Potential new.
+                </span>
+              </div>
+            )}
+          </div>
+        </Card>
+
         <SettingsCard
           id="capture"
           title="Automatic capture"
-          description="Rule-based reading: no AI service is used, and nothing leaves the CRM."
+          description="Rule-based reading: used for linking and prices, and for new emails when Claude capture is not set up."
           owner={owner}
           keys={["linkByReference", "draftEnquiries", "readPrices", "suggestSuppliers"]}
         >

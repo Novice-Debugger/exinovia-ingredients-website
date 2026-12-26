@@ -17,6 +17,7 @@ import {
   savePendingImport,
 } from "@/lib/admin/supplier-import";
 import { getIngredientMatcher } from "@/lib/admin/supplier-query";
+import { addIngredientsToSupplier, ingredientsFromForm } from "@/lib/crm/claude-capture";
 import {
   addSupplierIngredient,
   createSupplier,
@@ -45,6 +46,33 @@ export async function createSupplierAction(_: FormState, data: FormData): Promis
   if (parsed.error !== undefined) return fail(parsed.error);
   const id = await createSupplier(await getDb(), parsed.input, user.name);
   redirect(`/admin/suppliers/${id}?added=1`);
+}
+
+/** Add supplier or manufacturer: the details plus every ingredient typed, pasted or uploaded. */
+export async function createSupplierWithIngredientsAction(
+  _: FormState,
+  data: FormData,
+): Promise<FormState> {
+  const user = await requireUser();
+  const kind = text(data, "kind");
+  data.set("type", kind === "distributor" ? "distributor" : "manufacturer");
+  if (kind === "both")
+    data.set(
+      "notes",
+      [text(data, "notes"), "Manufacturer and distributor"].filter(Boolean).join("\n"),
+    );
+  const parsed = parseSupplierForm(data);
+  if (parsed.error !== undefined) return fail(parsed.error);
+  const db = await getDb();
+  const id = await createSupplier(db, parsed.input, user.name);
+  const added = await addIngredientsToSupplier(
+    db,
+    id,
+    ingredientsFromForm(data),
+    "added with the supplier",
+    user.name,
+  );
+  redirect(`/admin/suppliers/${id}?added=1${added ? `&products=${added}` : ""}`);
 }
 
 export async function updateSupplierAction(_: FormState, data: FormData): Promise<FormState> {

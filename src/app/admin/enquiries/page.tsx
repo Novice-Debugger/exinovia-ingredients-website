@@ -37,7 +37,13 @@ import {
   type EnquiryView,
   type FollowUpGroup,
 } from "@/lib/crm/enquiries";
-import { columnParam, enquiriesHref, enquiryListParams, ROW_CHOICES } from "@/lib/crm/query";
+import {
+  columnParam,
+  enquiriesHref,
+  enquiryListParams,
+  ROW_CHOICES,
+  valuesParam,
+} from "@/lib/crm/query";
 import { sources, stages } from "@/lib/crm/values";
 import { cn } from "@/lib/utils";
 
@@ -117,7 +123,7 @@ export default async function EnquiriesPage({ searchParams }: PageProps<"/admin/
   const filtersOn =
     Boolean(filter.source || filter.owner || filter.waitingOnSuppliers) ||
     Boolean(filter.from || filter.to);
-  const columnKeys = filterColumns.map(columnParam);
+  const columnKeys = [...filterColumns.map(columnParam), ...filterColumns.map(valuesParam)];
   const query = new URLSearchParams(
     Object.entries(params).flatMap(([k, v]) => {
       const value = Array.isArray(v) ? v[0] : v;
@@ -126,7 +132,22 @@ export default async function EnquiriesPage({ searchParams }: PageProps<"/admin/
   ).toString();
   const columnSearches = filterColumns.flatMap((c) => {
     const value = filter.columns?.[c];
-    return value ? [{ column: c, value }] : [];
+    const list = filter.values?.[c];
+    return [
+      ...(value ? [{ column: c, key: columnParam(c), text: `contains “${value}”` }] : []),
+      ...(list?.length
+        ? [
+            {
+              column: c,
+              key: valuesParam(c),
+              text:
+                list.length === 1
+                  ? `is “${list[0]}”`
+                  : `is one of ${list.length} (${list.slice(0, 2).join(", ")}${list.length > 2 ? "…" : ""})`,
+            },
+          ]
+        : []),
+    ];
   });
   const extraSort = columnSortLabel(filter.sort);
   const keep = (names: string[]) =>
@@ -511,11 +532,11 @@ export default async function EnquiriesPage({ searchParams }: PageProps<"/admin/
           <span className="text-crm-muted">Searching columns:</span>
           {columnSearches.map((s) => (
             <Link
-              key={s.column}
-              href={enquiriesHref(params, { [columnParam(s.column)]: undefined })}
+              key={s.key}
+              href={enquiriesHref(params, { [s.key]: undefined })}
               className="inline-flex items-center gap-1.5 rounded-full bg-crm-blue-soft px-3 py-1 font-semibold text-primary hover:no-underline"
             >
-              {columnNames[s.column]} contains “{s.value}”
+              {columnNames[s.column]} {s.text}
               <X aria-hidden="true" className="size-3.5" />
               <span className="sr-only">, remove</span>
             </Link>

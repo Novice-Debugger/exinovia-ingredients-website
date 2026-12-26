@@ -166,6 +166,8 @@ export interface EnquiryFilter {
   query?: string;
   /** Header-menu searches: the column contains this text. */
   columns?: Partial<Record<FilterColumn, string>>;
+  /** Header-menu value lists: the column is exactly one of these. */
+  values?: Partial<Record<FilterColumn, string[]>>;
   followUpsDue?: boolean;
   waitingOnSuppliers?: boolean;
   limit?: number;
@@ -383,6 +385,18 @@ function filterSql(filter: EnquiryFilter, today: string): Query {
         : sql`${fragment(columnText[column])} ILIKE ${likeText(text)}`,
     );
   }
+  for (const column of filterColumns) {
+    const list = filter.values?.[column];
+    if (!list?.length) continue;
+    parts.push(
+      column === "product"
+        ? sql`EXISTS (SELECT 1 FROM enquiry_products p WHERE p.enquiry_id = e.id
+            AND p.name = ANY (${list}::text[]))`
+        : column === "note"
+          ? sql`left(${fragment(columnText.note)}, 120) = ANY (${list}::text[])`
+          : sql`${fragment(columnText[column])} = ANY (${list}::text[])`,
+    );
+  }
   if (filter.followUpsDue)
     parts.push(sql`${fragment(nextFollowUp)} <= ${today} AND ${fragment(openSql)}`);
   if (filter.waitingOnSuppliers)
@@ -448,6 +462,48 @@ export async function suggestColumn(
     GROUP BY x.value
     ORDER BY (x.value ILIKE ${starts}) DESC, n DESC, lower(x.value)
     LIMIT 5`);
+  return rows.map((r) => ({ value: String(r.value), count: Number(r.n) }));
+}
+
+/**
+ * The values a column holds in the current list (its own search and value list left out), A to Z,
+ * for the header menu's tick list. Optionally only values containing the typed text.
+ */
+export async function columnValues(
+  db: Db,
+  column: FilterColumn,
+  text: string,
+  filter: EnquiryFilter = {},
+  now = new Date(),
+  limit = 60,
+): Promise<{ value: string; count: number }[]> {
+  const typed = text.trim().slice(0, 80);
+  const where = filterSql(
+    {
+      ...filter,
+      columns: { ...filter.columns, [column]: undefined },
+      values: { ...filter.values, [column]: undefined },
+    },
+    todayIso(now),
+  );
+  const value =
+    column === "note"
+      ? sql`left(${fragment(columnText.note)}, 120)`
+      : column === "product"
+        ? sql`p.name`
+        : columnText[column];
+  const from =
+    column === "product"
+      ? sql`enquiries e ${fragment(followUpJoin)} JOIN enquiry_products p ON p.enquiry_id = e.id`
+      : sql`enquiries e ${fragment(followUpJoin)}`;
+  const rows = await db.query(sql`
+    SELECT x.value, count(*)::int AS n FROM (
+      SELECT ${fragment(value)} AS value FROM ${fragment(from)} WHERE ${fragment(where)}
+    ) x
+    WHERE x.value <> '' AND x.value ILIKE ${likeText(typed)}
+    GROUP BY x.value
+    ORDER BY lower(x.value)
+    LIMIT ${limit}`);
   return rows.map((r) => ({ value: String(r.value), count: Number(r.n) }));
 }
 
