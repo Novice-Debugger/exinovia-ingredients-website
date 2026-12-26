@@ -57,7 +57,6 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
 
   const pipeline = [
     {
-      n: 1,
       label: "Potential New",
       value: p.potential.count,
       note: p.potential.count ? `from scanned email · ${potentialNote}` : "from scanned email",
@@ -65,7 +64,6 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
       href: "/admin/enquiries/potential",
     },
     {
-      n: 2,
       label: "New Registered",
       value: p.registered,
       note: "code generated · no RFQ sent yet",
@@ -73,7 +71,6 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
       href: "/admin/enquiries?stage=registered",
     },
     {
-      n: 3,
       label: "Sourcing",
       value: p.sourcing.count,
       note: "RFQs out · waiting on suppliers",
@@ -82,7 +79,6 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
       href: "/admin/enquiries?stage=sourcing",
     },
     {
-      n: 4,
       label: "Quotes Received",
       value: p.quotesIn,
       note: "supplier prices in · build the quote",
@@ -90,7 +86,6 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
       href: "/admin/enquiries?stage=quotes_in",
     },
     {
-      n: 5,
       label: "Quoted to Buyer",
       value: p.quoted.count,
       note: p.quoted.poToConfirm
@@ -101,7 +96,6 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
       href: "/admin/enquiries?stage=quoted",
     },
     {
-      n: 6,
       label: "Won",
       value: p.won,
       note: "this month",
@@ -109,7 +103,6 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
       href: "/admin/enquiries?stage=won",
     },
     {
-      n: 7,
       label: "Lost",
       value: p.lost.count,
       note: `this month${p.lost.topReason ? ` · top reason: ${p.lost.topReason.toLowerCase()}` : ""}`,
@@ -194,9 +187,6 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
                   s.className,
                 )}
               >
-                <span className="text-[10.5px] font-bold tracking-[0.1em] text-crm-muted uppercase">
-                  Stage {s.n}
-                </span>
                 <span className="text-[13px] font-bold text-crm-navy">{s.label}</span>
                 <b className="font-display text-[26px] leading-none font-extrabold text-crm-navy">
                   {s.value}
