@@ -60,6 +60,7 @@ export function MailReader({
   canModify,
   note,
   html,
+  mark,
 }: {
   email: CrmEmail;
   /** The conversation, oldest first, including this email. */
@@ -79,6 +80,8 @@ export function MailReader({
   note?: ReactNode;
   /** The open email as its sender formatted it (cleaned), when it has one. */
   html?: string;
+  /** "This conversation is with a buyer / supplier / manufacturer". */
+  mark?: ReactNode;
 }) {
   const others = thread.filter((m) => m.id !== email.id);
   const r = compose ? recipients(email, compose, own) : undefined;
@@ -103,6 +106,7 @@ export function MailReader({
               </span>
             )}
           </div>
+          {mark && <div className="mt-2.5">{mark}</div>}
         </div>
         <div
           role="toolbar"

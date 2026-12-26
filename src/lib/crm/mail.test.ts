@@ -9,7 +9,15 @@ import {
   listCustomers,
   matchOrCreateCustomer,
 } from "./customers";
-import { emailCounts, getEmail, ingestMessage, listEmails, type IngestContext } from "./emails";
+import {
+  emailCounts,
+  getEmail,
+  ingestMessage,
+  listEmails,
+  mailboxCounts,
+  markParty,
+  type IngestContext,
+} from "./emails";
 import {
   createEnquiry,
   getEnquiry,
@@ -928,6 +936,80 @@ describe("Email formatting from Gmail", () => {
     );
     expect(await emailHtml(db, (await getEmail(db, pasted.id))!)).toBeUndefined();
     vi.unstubAllEnvs();
+  });
+});
+
+describe("Marking a conversation as buyer or supplier", () => {
+  it("marks the trail, remembers the person, and sorts the folders", async () => {
+    const own = new Set(["contact@exinovia.com"]);
+    const base = { ...ctx, origin: "paste" as const, own };
+    const first = await ingestMessage(
+      db,
+      message({
+        messageId: "<party-1@vendor.example>",
+        fromEmail: "sales@vendor.example",
+        fromName: "Vendor Sales",
+        subject: "Our product list",
+        text: "Hello, please find our offer.",
+      }),
+      { ...base, threadKey: "party-thread" },
+    );
+    const reply = await ingestMessage(
+      db,
+      message({
+        messageId: "<party-2@exinovia.com>",
+        fromEmail: "contact@exinovia.com",
+        to: ["sales@vendor.example"],
+        subject: "Re: Our product list",
+        inReplyTo: "<party-1@vendor.example>",
+        text: "Thank you, noted.",
+      }),
+      { ...base, threadKey: "party-thread" },
+    );
+    const email = (await getEmail(db, first.id))!;
+    const result = await markParty(db, email, "supplier", { future: true, own, actor: "test" });
+    expect(result).toMatchObject({ emails: 2, address: "sales@vendor.example" });
+    expect((await getEmail(db, reply.id))!.party).toBe("supplier");
+
+    // A later email from the same person, in a new conversation, is marked as it arrives.
+    const later = await ingestMessage(
+      db,
+      message({
+        messageId: "<party-3@vendor.example>",
+        fromEmail: "sales@vendor.example",
+        subject: "New price list",
+        text: "Updated prices attached.",
+      }),
+      { ...base, threadKey: "party-thread-2" },
+    );
+    expect((await getEmail(db, later.id))!.party).toBe("supplier");
+
+    // Folders and the Suppliers filter follow the mark.
+    const sent = await listEmails(db, { box: "sent", tab: "suppliers" });
+    expect(sent.rows.map((r) => r.id)).toContain(reply.id);
+    expect(sent.rows.every((r) => r.direction === "out")).toBe(true);
+    const inbox = await listEmails(db, { box: "inbox", tab: "suppliers" });
+    expect(inbox.rows.map((r) => r.id)).toEqual(expect.arrayContaining([first.id, later.id]));
+    expect(inbox.rows.every((r) => r.direction === "in")).toBe(true);
+    const customers = await listEmails(db, { tab: "customers", limit: 500 });
+    expect(customers.rows.map((r) => r.id)).not.toContain(first.id);
+    const counts = await mailboxCounts(db, "inbox");
+    expect(counts.suppliers).toBeGreaterThanOrEqual(2);
+
+    // Clearing removes it from the conversation and forgets the person.
+    await markParty(db, email, undefined, { future: true, own, actor: "test" });
+    expect((await getEmail(db, first.id))!.party).toBeUndefined();
+    const again = await ingestMessage(
+      db,
+      message({
+        messageId: "<party-4@vendor.example>",
+        fromEmail: "sales@vendor.example",
+        subject: "Hello again",
+        text: "Checking in.",
+      }),
+      { ...base, threadKey: "party-thread-3" },
+    );
+    expect((await getEmail(db, again.id))!.party).toBeUndefined();
   });
 });
 

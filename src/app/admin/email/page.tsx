@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PartyMark } from "@/components/crm/party-mark";
 import { emailHtml } from "@/lib/crm/email-html";
 import Link from "next/link";
 import { Flag } from "lucide-react";
@@ -17,6 +18,10 @@ import {
   getEmail,
   setEmailState,
   listEmails,
+  mailboxCounts,
+  otherSide,
+  type EmailBox,
+  type MailParty,
   ownAddresses,
   threadOf,
   type EmailTab,
@@ -41,6 +46,19 @@ const tabs: [EmailTab, string][] = [
 const PAGE = 60;
 const MAX_SHOWN = 1000;
 
+const boxes: [EmailBox, string][] = [
+  ["inbox", "Inbox"],
+  ["sent", "Sent"],
+  ["all", "All mail"],
+];
+
+const partyChip = (party: MailParty | undefined) =>
+  party ? (
+    <Chip tone={party === "buyer" ? "blue" : "teal"}>
+      {party === "buyer" ? "Buyer" : party === "supplier" ? "Supplier" : "Manufacturer"}
+    </Chip>
+  ) : null;
+
 const href = (params: Record<string, string | undefined>) => {
   const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v) as [string, string][]);
   return `/admin/email${q.size ? `?${q}` : ""}`;
@@ -50,6 +68,9 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
   const user = await requireUser();
   const params = await searchParams;
   const tab = (tabs.find(([t]) => t === params.tab)?.[0] ?? "all") as EmailTab;
+  // Folders, as in a mailbox: Inbox (received) first, Sent, or everything.
+  const box = (boxes.find(([b]) => b === params.box)?.[0] ?? "inbox") as EmailBox;
+  const boxParam = box === "inbox" ? undefined : box;
   const q = typeof params.q === "string" ? params.q.trim().slice(0, 100) : "";
   // How many emails the list shows: 60 at first, 60 more each time "Show more" is clicked.
   const shown = Math.min(
@@ -58,8 +79,9 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
   );
   const n = shown > PAGE ? String(shown) : undefined;
   const db = await getDb();
-  const [list, counts, account] = await Promise.all([
-    listEmails(db, { tab, query: q || undefined, limit: shown }),
+  const [list, counts, totals, account] = await Promise.all([
+    listEmails(db, { tab, box, query: q || undefined, limit: shown }),
+    mailboxCounts(db, box),
     emailCounts(db),
     googleConfig() ? sharedAccount(db) : Promise.resolve(undefined),
   ]);
@@ -97,8 +119,12 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
   const priceList = selected?.reading.priceList ?? [];
   const looksLikeSupplier = Boolean(selected?.reading.supplierSuggestion || priceList.length);
   const hasChoice = typeof params.id === "string";
+  const hasSide = Boolean(
+    selected && (defaults || selected.enquiryId || selected.direction === "in"),
+  );
   const readerHref = (mode?: ComposeMode) =>
     href({
+      box: boxParam,
       tab: tab === "all" ? undefined : tab,
       q: q || undefined,
       n,
@@ -118,7 +144,7 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
         actions={
           <>
             <ButtonLink href="/admin/enquiries/potential" tone="outline">
-              Potential · {counts.potential}
+              Potential · {totals.potential}
             </ButtonLink>
             <ButtonLink href="/admin/capture" tone="primary">
               Capture email
@@ -137,6 +163,7 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
         >
           <form action="/admin/email" role="search" className="px-3 pt-3">
             <input type="hidden" name="tab" value={tab === "all" ? "" : tab} />
+            {boxParam && <input type="hidden" name="box" value={boxParam} />}
             <label htmlFor="mail-search" className="sr-only">
               Search mail
             </label>
@@ -149,11 +176,34 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
               className={field.input}
             />
           </form>
+          <nav
+            aria-label="Folders"
+            className="mx-3 mt-3 grid grid-cols-3 rounded-[10px] bg-crm-head p-1 text-[13px] font-semibold"
+          >
+            {boxes.map(([b, label]) => (
+              <Link
+                key={b}
+                href={href({
+                  box: b === "inbox" ? undefined : b,
+                  tab: tab === "all" ? undefined : tab,
+                  q: q || undefined,
+                })}
+                aria-current={box === b ? "page" : undefined}
+                className={cn(
+                  "rounded-[8px] px-2 py-1.5 text-center hover:no-underline",
+                  box === b ? "bg-white text-crm-navy shadow-sm" : "text-crm-body",
+                )}
+              >
+                {label}
+                {b === "inbox" ? ` · ${counts.inbox}` : b === "sent" ? ` · ${counts.sent}` : ""}
+              </Link>
+            ))}
+          </nav>
           <nav aria-label="Filter" className="flex flex-wrap gap-1.5 px-3 py-3">
             {tabs.map(([t, label]) => (
               <Link
                 key={t}
-                href={href({ tab: t === "all" ? undefined : t, q: q || undefined })}
+                href={href({ box: boxParam, tab: t === "all" ? undefined : t, q: q || undefined })}
                 aria-current={tab === t ? "page" : undefined}
                 className={cn(
                   "rounded-full border px-3 py-1 text-[13px] font-semibold hover:no-underline",
@@ -162,14 +212,7 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
                     : "border-crm-line text-crm-body",
                 )}
               >
-                {label}
-                {t === "all"
-                  ? ` · ${counts.all}`
-                  : t === "unlinked"
-                    ? ` · ${counts.unlinked}`
-                    : t === "flagged"
-                      ? ` · ${counts.flagged}`
-                      : ""}
+                {label} · {counts[t as Exclude<EmailTab, "potential">]}
               </Link>
             ))}
           </nav>
@@ -184,6 +227,7 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
                   <li key={e.id}>
                     <Link
                       href={href({
+                        box: boxParam,
                         tab: tab === "all" ? undefined : tab,
                         q: q || undefined,
                         n,
@@ -231,7 +275,10 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
                       <span className="line-clamp-2 text-xs text-crm-muted">
                         {e.body.slice(0, 160)}
                       </span>
-                      <span className="mt-1.5 block">{categoryChip(e)}</span>
+                      <span className="mt-1.5 flex flex-wrap gap-1.5">
+                        {partyChip(e.party)}
+                        {categoryChip(e)}
+                      </span>
                     </Link>
                   </li>
                 ))}
@@ -241,6 +288,7 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
                 {list.total > list.rows.length && shown < MAX_SHOWN && (
                   <Link
                     href={href({
+                      box: boxParam,
                       tab: tab === "all" ? undefined : tab,
                       q: q || undefined,
                       n: String(shown + PAGE),
@@ -260,13 +308,19 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
         {selected ? (
           // The open email stays in view while the panels beside it scroll; a long email scrolls
           // inside its own column.
-          <div className="flex min-w-0 flex-col gap-4 crm:sticky crm:top-5 crm:max-h-[calc(100dvh-2.5rem)] crm:self-start crm:overflow-y-auto">
+          <div
+            className={cn(
+              "flex min-w-0 flex-col gap-4 crm:sticky crm:top-5 crm:max-h-[calc(100dvh-2.5rem)] crm:self-start crm:overflow-y-auto",
+              // Nothing to show beside it (mail sent, say): the email takes the space.
+              !hasSide && "crm:col-span-2",
+            )}
+          >
             {hasChoice && (
               <Link
-                href={href({ tab: tab === "all" ? undefined : tab })}
+                href={href({ box: boxParam, tab: tab === "all" ? undefined : tab })}
                 className="text-sm font-semibold text-primary crm:hidden"
               >
-                ← All mail
+                ← {boxes.find(([b]) => b === box)?.[1]}
               </Link>
             )}
             <MailReader
@@ -280,6 +334,14 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
               sentFrom={account?.email}
               canModify={Boolean(account?.canModify)}
               html={html}
+              mark={
+                <PartyMark
+                  key={selected.id}
+                  emailId={selected.id}
+                  party={selected.party}
+                  address={otherSide(selected, own)}
+                />
+              }
               note={
                 selected.reading.prices &&
                 (selected.reading.prices.overall.price !== undefined ||
@@ -303,7 +365,7 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
           </Card>
         )}
 
-        {selected && (
+        {selected && hasSide && (
           <div className="flex min-w-0 flex-col gap-4">
             {defaults && (
               <Card className="p-[18px]" aria-labelledby="reg-heading">

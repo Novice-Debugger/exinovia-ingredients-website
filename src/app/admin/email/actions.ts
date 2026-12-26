@@ -15,8 +15,12 @@ import {
   ingestMessage,
   linkEmail,
   linkEmailToSupplier,
+  markParty,
   markPotential,
+  mailParties,
+  ownAddresses,
   setSenderKind,
+  type MailParty,
 } from "@/lib/crm/emails";
 import { changeEmailState } from "@/lib/crm/mail-labels";
 import { enquiryIdOf, validId } from "@/lib/crm/enquiries";
@@ -300,6 +304,32 @@ export async function emailStateAction(_: FormState, data: FormData): Promise<Fo
   if (result.gmail === "failed")
     return done(`${label} in the CRM. Gmail could not be updated: ${result.error ?? "try again"}.`);
   return done(`${label}.`);
+}
+
+/**
+ * "This conversation is with a buyer / supplier / manufacturer": marks the whole email trail and,
+ * if ticked, later emails with the same person.
+ */
+export async function markPartyAction(_: FormState, data: FormData): Promise<FormState> {
+  const user = await requireUser();
+  const db = await getDb();
+  const email = await getEmail(db, formText(data, "emailId", 20));
+  if (!email) return fail("This email is no longer here. Reload the page.");
+  const value = String(data.get("party") ?? "");
+  const party = mailParties.includes(value as MailParty) ? (value as MailParty) : undefined;
+  if (!party && value !== "clear") return fail("Choose buyer, supplier or manufacturer.");
+  const result = await markParty(db, email, party, {
+    future: data.get("future") === "yes",
+    own: await ownAddresses(db),
+    actor: user.name,
+  });
+  if (!party) return done("Mark removed from this conversation.");
+  const label = party === "buyer" ? "a buyer" : `a ${party}`;
+  return done(
+    `Marked as ${label}: ${result.emails} email${result.emails === 1 ? "" : "s"}${
+      result.address ? `, and later emails from ${result.address}` : ""
+    }.`,
+  );
 }
 
 /** "Sorted as": corrects the scan when it took a buyer for a supplier, or the other way round. */

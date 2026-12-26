@@ -48,8 +48,14 @@ export interface EmailAttachmentInfo {
   size: number;
 }
 
+/** Who a conversation is with, as marked by the team. */
+export type MailParty = "buyer" | "supplier" | "manufacturer";
+export const mailParties: MailParty[] = ["buyer", "supplier", "manufacturer"];
+
 export interface CrmEmail {
   id: string;
+  /** Marked by the team: the conversation is with a buyer, supplier or manufacturer. */
+  party?: MailParty;
   accountId?: string;
   mailbox: string;
   origin: "gmail" | "upload" | "paste" | "crm";
@@ -95,6 +101,7 @@ const json = <T>(v: unknown, fallback: T): T =>
 
 const toEmail = (row: Row): CrmEmail => ({
   id: String(row.id),
+  party: mailParties.includes(row.party as MailParty) ? (row.party as MailParty) : undefined,
   accountId: optId(row.account_id),
   mailbox: str(row.mailbox),
   origin: (str(row.origin) || "upload") as CrmEmail["origin"],
@@ -331,6 +338,19 @@ export async function ingestMessage(
     }
   }
 
+  // A conversation already marked keeps its mark; otherwise the other side's address may be.
+  const party = automated
+    ? undefined
+    : await partyFor(db, {
+        threadKey: ctx.threadKey,
+        inReplyTo: message.inReplyTo.trim(),
+        address: direction === "in" ? fromEmail : (message.to[0] ?? "").toLowerCase(),
+      });
+  if (party && reading.senderKind) {
+    reading.senderKind = party;
+    reading.supplierSuggestion = party !== "buyer" || undefined;
+  }
+
   const attachments = message.attachments.map((a) => ({
     name: a.name,
     type: a.type,
@@ -342,14 +362,15 @@ export async function ingestMessage(
   const [row] = await db.query(sql`
     INSERT INTO emails (account_id, mailbox, origin, external_id, thread_key, message_id, in_reply_to,
       direction, status, from_name, from_email, to_addrs, cc_addrs, subject, body, sent_at, attachments,
-      category, enquiry_id, supplier_id, customer_id, reading, capture_id, created_by)
+      category, enquiry_id, supplier_id, customer_id, reading, capture_id, created_by, party)
     VALUES (${ctx.accountId ?? null}, ${ctx.mailbox}, ${ctx.origin}, ${ctx.externalId ?? null},
       ${ctx.threadKey ?? messageId}, ${messageId}, ${message.inReplyTo.trim()}, ${direction},
       ${direction === "out" ? "sent" : "received"}, ${message.fromName.slice(0, 200)}, ${fromEmail},
       ${message.to.map((t) => t.toLowerCase())}::text[], ${message.cc.map((t) => t.toLowerCase())}::text[],
       ${message.subject.slice(0, 500)}, ${message.text.slice(0, 100_000)}, ${sentAt},
       ${JSON.stringify(attachments)}::jsonb, ${category}, ${enquiryId ?? null}, ${supplierId ?? null},
-      ${customerId ?? null}, ${JSON.stringify(reading)}::jsonb, ${ctx.captureId ?? null}, ${ctx.actor})
+      ${customerId ?? null}, ${JSON.stringify(reading)}::jsonb, ${ctx.captureId ?? null}, ${ctx.actor},
+      ${party ?? null})
     ON CONFLICT (account_id, external_id) DO NOTHING
     RETURNING id`);
   if (!row) {
@@ -517,8 +538,15 @@ export async function setSenderKind(db: Db, emailId: string, kind: SenderKind) {
 
 export type EmailTab = "all" | "unlinked" | "customers" | "suppliers" | "potential" | "flagged";
 
+/** Like a mailbox's folders: mail received, or mail sent. */
+export type EmailBox = "inbox" | "sent" | "all";
+
+const boxSql = (box: EmailBox | undefined): Query =>
+  box === "inbox" ? sql`m.direction = 'in'` : box === "sent" ? sql`m.direction = 'out'` : sql`TRUE`;
+
 export interface EmailFilter {
   tab?: EmailTab;
+  box?: EmailBox;
   /** Potential emails from one kind of sender. */
   senderKind?: SenderKind;
   query?: string;
@@ -531,9 +559,9 @@ function tabSql(tab: EmailTab): Query {
     case "unlinked":
       return sql`m.enquiry_id IS NULL AND m.supplier_id IS NULL AND m.category NOT IN ('ignored')`;
     case "customers":
-      return sql`m.supplier_id IS NULL AND (m.customer_id IS NOT NULL OR m.category IN ('enquiry', 'potential', 'customer'))`;
+      return sql`(m.party = 'buyer' OR (m.party IS NULL AND m.supplier_id IS NULL AND (m.customer_id IS NOT NULL OR m.category IN ('enquiry', 'potential', 'customer'))))`;
     case "suppliers":
-      return sql`m.supplier_id IS NOT NULL`;
+      return sql`(m.party IN ('supplier', 'manufacturer') OR (m.party IS NULL AND m.supplier_id IS NOT NULL))`;
     case "potential":
       return sql`m.category = 'potential' AND m.handled_at IS NULL`;
     case "flagged":
@@ -547,7 +575,11 @@ export async function listEmails(
   db: Db,
   filter: EmailFilter = {},
 ): Promise<{ rows: CrmEmail[]; total: number }> {
-  const parts: Query[] = [tabSql(filter.tab ?? "all"), sql`m.status <> 'draft'`];
+  const parts: Query[] = [
+    tabSql(filter.tab ?? "all"),
+    boxSql(filter.box),
+    sql`m.status <> 'draft'`,
+  ];
   if (filter.senderKind)
     parts.push(sql`coalesce(m.reading->>'senderKind', 'buyer') = ${filter.senderKind}`);
   if (filter.query) {
@@ -743,4 +775,102 @@ export async function linkEmailToSupplier(
 
 export async function deleteCapture(db: Db, captureId: string) {
   await db.query(sql`DELETE FROM emails WHERE capture_id = ${captureId} AND enquiry_id IS NULL`);
+}
+
+/* ---------- Buyer, supplier or manufacturer ---------- */
+
+/** The mark a new email takes: its conversation's, or the one remembered for the other side. */
+async function partyFor(
+  db: Db,
+  where: { threadKey?: string; inReplyTo: string; address: string },
+): Promise<MailParty | undefined> {
+  const [row] = await db.query(sql`
+    SELECT party FROM (
+      SELECT party, 1 AS rank FROM emails
+        WHERE party IS NOT NULL AND (
+          (${where.threadKey ?? ""} <> '' AND thread_key = ${where.threadKey ?? ""})
+          OR (${where.inReplyTo} <> '' AND message_id = ${where.inReplyTo}))
+      UNION ALL
+      SELECT party, 2 FROM mail_parties WHERE ${where.address} <> '' AND address = ${where.address}
+    ) p ORDER BY rank LIMIT 1`);
+  const party = row?.party as MailParty | undefined;
+  return party && mailParties.includes(party) ? party : undefined;
+}
+
+/** The other side of an email: who sent it, or for mail sent, who it went to. */
+export function otherSide(email: CrmEmail, own: Set<string>): string | undefined {
+  const address = (email.direction === "in" ? email.fromEmail : email.to[0])?.trim().toLowerCase();
+  return address && !own.has(address) ? address : undefined;
+}
+
+/**
+ * Marks a conversation as with a buyer, supplier or manufacturer (or clears the mark): every
+ * email of the conversation, and, with `future`, the other side's address, so its earlier unmarked
+ * emails and every later one are marked too. Potential emails are sorted the same way.
+ */
+export async function markParty(
+  db: Db,
+  email: CrmEmail,
+  party: MailParty | undefined,
+  options: { future: boolean; own: Set<string>; actor: string },
+): Promise<{ emails: number; address?: string }> {
+  const thread = email.captureId
+    ? sql`capture_id = ${email.captureId}`
+    : email.threadKey
+      ? sql`thread_key = ${email.threadKey}`
+      : sql`id = ${email.id}`;
+  const address = otherSide(email, options.own);
+  const changed = await db.query(sql`
+    UPDATE emails SET party = ${party ?? null} WHERE id = ${email.id} OR ${fragment(thread)}
+    RETURNING id`);
+  let count = changed.length;
+  if (address) {
+    if (party && options.future) {
+      await db.query(sql`
+        INSERT INTO mail_parties (address, party, set_by) VALUES (${address}, ${party}, ${options.actor})
+        ON CONFLICT (address) DO UPDATE SET party = excluded.party, set_by = excluded.set_by, set_at = now()`);
+      const more = await db.query(sql`
+        UPDATE emails SET party = ${party}
+        WHERE party IS NULL AND (lower(from_email) = ${address} OR ${address} = ANY (to_addrs))
+        RETURNING id`);
+      count += more.length;
+    } else if (!party) {
+      await db.query(sql`DELETE FROM mail_parties WHERE address = ${address}`);
+    }
+  }
+  if (party) {
+    const potential = await db.query(sql`
+      SELECT id FROM emails
+      WHERE party = ${party} AND category = 'potential' AND handled_at IS NULL
+        AND coalesce(reading->>'senderKind', 'buyer') <> ${party}
+      LIMIT 200`);
+    for (const row of potential) await setSenderKind(db, String(row.id), party);
+  }
+  return { emails: count, address: party && options.future ? address : undefined };
+}
+
+/** Counts for the Email page's folders and filters, within one folder. */
+export async function mailboxCounts(db: Db, box: EmailBox) {
+  const [row] = await db.query(sql`
+    SELECT
+      count(*) FILTER (WHERE m.direction = 'in' AND m.category <> 'ignored') AS inbox,
+      count(*) FILTER (WHERE m.direction = 'out' AND m.category <> 'ignored') AS sent,
+      count(*) FILTER (WHERE ${fragment(boxSql(box))} AND ${fragment(tabSql("all"))}) AS all_count,
+      count(*) FILTER (WHERE ${fragment(boxSql(box))} AND ${fragment(tabSql("unlinked"))}) AS unlinked,
+      count(*) FILTER (WHERE ${fragment(boxSql(box))} AND ${fragment(tabSql("customers"))}) AS customers,
+      count(*) FILTER (WHERE ${fragment(boxSql(box))} AND ${fragment(tabSql("suppliers"))}) AS suppliers,
+      count(*) FILTER (WHERE ${fragment(boxSql(box))} AND ${fragment(tabSql("flagged"))}) AS flagged
+    FROM emails m
+    WHERE m.status <> 'draft'
+      AND (m.capture_id IS NULL OR m.id = (SELECT max(x.id) FROM emails x WHERE x.capture_id = m.capture_id))`);
+  const n = (key: string) => Number(row?.[key] ?? 0);
+  return {
+    inbox: n("inbox"),
+    sent: n("sent"),
+    all: n("all_count"),
+    unlinked: n("unlinked"),
+    customers: n("customers"),
+    suppliers: n("suppliers"),
+    flagged: n("flagged"),
+  };
 }
