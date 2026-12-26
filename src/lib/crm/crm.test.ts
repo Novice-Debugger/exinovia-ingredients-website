@@ -12,6 +12,7 @@ import {
   deleteEnquiry,
   listCounts,
   restoreEnquiry,
+  suggestColumn,
   ensureProducts,
   getEnquiry,
   listEnquiries,
@@ -24,6 +25,7 @@ import {
   type CatalogLookup,
 } from "./enquiries";
 import { listIngredients } from "./ingredients";
+import { enquiryListParams } from "./query";
 import { durationText, getReport, periodDates, reportPeriod, reportTables } from "./reports";
 import { enquiryRfqSubject, renderEnquiryRfq } from "./rfq-email";
 import { getSettings, saveSettings } from "./settings";
@@ -615,5 +617,40 @@ describe("delete, list counts and reports", () => {
       { from: "2026-12-01", to: "2026-12-31" },
     );
     expect(reportPeriod({ period: "custom", from: "bad" }).choice).toBe("month");
+  });
+});
+
+describe("column header menus", () => {
+  it("sorts by any column both ways, searches a column and suggests the top five", async () => {
+    await newEnquiry([["Zinc oxide", 3]], {
+      customer: { name: "Asha", organisation: "Aloe Works", email: "a@aloe.example", phone: "" },
+    });
+    await newEnquiry([["Urea", 3]], {
+      customer: { name: "Zed", organisation: "Zest Labs", email: "z@zest.example", phone: "" },
+    });
+    const names = (rows: { customer: { organisation: string; name: string } }[]) =>
+      rows.map((r) => (r.customer.organisation || r.customer.name).toLowerCase());
+    const asc = names((await listEnquiries(db, { sort: "buyer_asc", limit: 500 })).rows);
+    expect(asc).toEqual([...asc].sort());
+    const desc = names((await listEnquiries(db, { sort: "buyer_desc", limit: 500 })).rows);
+    expect(desc[0]).toBe("zest labs");
+
+    const { filter } = enquiryListParams({ c_buyer: "zest", sort: "stage_desc", stage: "all" });
+    expect(filter).toMatchObject({ columns: { buyer: "zest" }, sort: "stage_desc" });
+    const found = await listEnquiries(db, filter);
+    expect(found.rows.map((r) => r.customer.organisation)).toEqual(["Zest Labs"]);
+    expect((await listEnquiries(db, { columns: { product: "zinc" } })).total).toBe(1);
+    expect(enquiryListParams({ sort: "buyer_sideways" }).filter.sort).toBeUndefined();
+
+    const products = await suggestColumn(db, "product", "n");
+    expect(products.length).toBeLessThanOrEqual(5);
+    expect(products[0]!.value.toLowerCase().startsWith("n")).toBe(true);
+    expect(products.find((x) => x.value === "Niacinamide")!.count).toBeGreaterThan(1);
+    // The column's own search is left out, other filters still apply.
+    const buyers = await suggestColumn(db, "buyer", "l", { columns: { buyer: "zest" } });
+    expect(buyers.map((b) => b.value)).toContain("Aloe Works");
+    expect(await suggestColumn(db, "source", "email")).toEqual([
+      expect.objectContaining({ value: "Email" }),
+    ]);
   });
 });

@@ -2,9 +2,10 @@
 
 import { MoreHorizontal } from "lucide-react";
 import Link from "next/link";
-import { startTransition, useActionState, useEffect, useRef } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { deleteEnquiryAction, restoreEnquiryAction } from "@/app/admin/enquiries/actions";
 import type { FormState } from "@/components/admin/action-form";
+import { useAnchoredPosition } from "./floating";
 import { announce } from "./toast";
 
 const item =
@@ -21,6 +22,13 @@ export function RowMenu({
   deleted: boolean;
 }) {
   const ref = useRef<HTMLDetailsElement>(null);
+  const [open, setOpen] = useState(false);
+  // Placed against the window, so the menu is never cut off by the scrolling table.
+  const { anchorRef, panelRef, style } = useAnchoredPosition<HTMLElement, HTMLDivElement>(open, {
+    width: 192,
+    align: "right",
+    zIndex: 70,
+  });
   const [state, formAction, pending] = useActionState(async (prev: FormState, data: FormData) => {
     const result = await (deleted ? restoreEnquiryAction : deleteEnquiryAction)(prev, data);
     if (result.message) announce(result.message);
@@ -43,15 +51,31 @@ export function RowMenu({
     };
   }, []);
   return (
-    <details ref={ref} className="relative" data-enquiry={enquiryId}>
+    <details
+      ref={ref}
+      className="relative"
+      data-enquiry={enquiryId}
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && ref.current?.open) {
+          ref.current.open = false;
+          ref.current.querySelector("summary")?.focus();
+        }
+      }}
+    >
       <summary
+        ref={anchorRef}
         className="inline-flex size-8 cursor-pointer list-none items-center justify-center rounded-[8px] text-crm-muted hover:bg-crm-hover hover:text-primary [&::-webkit-details-marker]:hidden"
         aria-label={`More for ${reference}`}
         title="More"
       >
         <MoreHorizontal aria-hidden="true" className="size-4" />
       </summary>
-      <div className="absolute right-0 z-40 mt-1 w-48 rounded-[10px] border border-crm-line bg-canvas p-1 shadow-lg">
+      <div
+        ref={panelRef}
+        style={style}
+        className="rounded-[10px] border border-crm-line bg-canvas p-1 shadow-lg"
+      >
         {!deleted && (
           <>
             <Link href={`/admin/enquiries/${reference}#note`} className={item}>

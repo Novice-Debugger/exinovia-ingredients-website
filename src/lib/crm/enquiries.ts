@@ -117,7 +117,35 @@ export interface EnquiryDetail extends EnquirySummary {
 /** Whose enquiries: everyone's, mine, the rest of the team's, nobody's, or the deleted ones. */
 export type EnquiryView = "all" | "mine" | "team" | "unassigned" | "deleted";
 export type FollowUpGroup = "today" | "pending" | "overdue";
-export type EnquirySort = "created_desc" | "created_asc" | "follow_up" | "reference";
+/** Columns the list can sort by from the column header menus. */
+export const sortColumns = [
+  "reference",
+  "buyer",
+  "poc",
+  "product",
+  "source",
+  "created",
+  "stage",
+  "followUp",
+  "note",
+] as const;
+export type SortColumn = (typeof sortColumns)[number];
+/** Columns with a search box in their header menu. */
+export const filterColumns = ["reference", "buyer", "poc", "product", "source", "note"] as const;
+export type FilterColumn = (typeof filterColumns)[number];
+
+export type EnquirySort =
+  | "created_desc"
+  | "created_asc"
+  | "follow_up"
+  | "reference"
+  | `${SortColumn}_asc`
+  | `${SortColumn}_desc`;
+
+export const isEnquirySort = (v: unknown): v is EnquirySort =>
+  typeof v === "string" &&
+  (["created_desc", "created_asc", "follow_up", "reference"].includes(v) ||
+    sortColumns.some((c) => v === `${c}_asc` || v === `${c}_desc`));
 
 export interface EnquiryFilter {
   /** A stage, or "active" for every open stage. */
@@ -136,6 +164,8 @@ export interface EnquiryFilter {
   /** A user id, or "none" for enquiries nobody owns. */
   owner?: string;
   query?: string;
+  /** Header-menu searches: the column contains this text. */
+  columns?: Partial<Record<FilterColumn, string>>;
   followUpsDue?: boolean;
   waitingOnSuppliers?: boolean;
   limit?: number;
@@ -281,6 +311,27 @@ const followUpJoin = sql`
 const nextFollowUp = sql`least(e.buyer_follow_up_on, f.follow_up_on)`;
 const openSql = sql`e.status IN ('registered', 'sourcing', 'quotes_in', 'quoted')`;
 
+/** What each list column shows, as SQL, for sorting, header searches and suggestions. */
+const columnText: Record<FilterColumn, Query> = {
+  reference: sql`e.reference`,
+  buyer: sql`coalesce(nullif(e.contact->>'organisation', ''), nullif(e.contact->>'name', ''), '')`,
+  poc: sql`coalesce(e.contact->>'name', '')`,
+  product: sql`coalesce((SELECT p.name FROM enquiry_products p WHERE p.enquiry_id = e.id
+    ORDER BY p.position, p.id LIMIT 1), '')`,
+  source: sql`CASE WHEN e.enquiry_type = 'reference'
+    THEN 'Reference · ' || coalesce(nullif(e.referrer->>'business', ''), 'Partner business')
+    ELSE CASE e.source WHEN 'website' THEN 'Website' WHEN 'email' THEN 'Email'
+      WHEN 'phone' THEN 'Phone' WHEN 'whatsapp' THEN 'WhatsApp' ELSE 'Other' END END`,
+  note: sql`coalesce((SELECT v.note FROM enquiry_events v WHERE v.enquiry_id = e.id
+    AND v.type NOT IN ('product', 'products_cleared', 'owner', 'follow_up', 'selected',
+      'supplier_added', 'supplier_removed', 'deleted', 'restored')
+    ORDER BY v.created_at DESC, v.id DESC LIMIT 1), '')`,
+};
+const lastActivity = sql`(SELECT max(v.created_at) FROM enquiry_events v WHERE v.enquiry_id = e.id)`;
+const stageOrder = sql`CASE e.status WHEN 'registered' THEN 1 WHEN 'sourcing' THEN 2
+  WHEN 'quotes_in' THEN 3 WHEN 'quoted' THEN 4 WHEN 'won' THEN 5 ELSE 6 END`;
+const likeText = (text: string) => `%${text.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+
 function filterSql(filter: EnquiryFilter, today: string): Query {
   const parts: Query[] = [
     filter.view === "deleted" ? sql`e.deleted_at IS NOT NULL` : sql`e.deleted_at IS NULL`,
@@ -322,6 +373,16 @@ function filterSql(filter: EnquiryFilter, today: string): Query {
       OR EXISTS (SELECT 1 FROM enquiry_products p WHERE p.enquiry_id = e.id
         AND (p.name ILIKE ${like} OR p.cas ILIKE ${like})))`);
   }
+  for (const column of filterColumns) {
+    const text = filter.columns?.[column];
+    if (!text) continue;
+    parts.push(
+      column === "product"
+        ? sql`EXISTS (SELECT 1 FROM enquiry_products p WHERE p.enquiry_id = e.id
+            AND p.name ILIKE ${likeText(text)})`
+        : sql`${fragment(columnText[column])} ILIKE ${likeText(text)}`,
+    );
+  }
   if (filter.followUpsDue)
     parts.push(sql`${fragment(nextFollowUp)} <= ${today} AND ${fragment(openSql)}`);
   if (filter.waitingOnSuppliers)
@@ -350,7 +411,66 @@ export async function listEnquiries(
   return { rows: rows.map(toSummary), total: Number(count?.n ?? 0) };
 }
 
-const orderSql = (sort: EnquirySort | undefined): Query =>
+/**
+ * Up to five values for a header search: what that column holds in the current list (with the
+ * column's own search left out), matching the typed text. Values starting with it come first,
+ * then the most common.
+ */
+export async function suggestColumn(
+  db: Db,
+  column: FilterColumn,
+  text: string,
+  filter: EnquiryFilter = {},
+  now = new Date(),
+): Promise<{ value: string; count: number }[]> {
+  const typed = text.trim().slice(0, 80);
+  const where = filterSql(
+    { ...filter, columns: { ...filter.columns, [column]: undefined } },
+    todayIso(now),
+  );
+  const starts = `${typed.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+  const like = likeText(typed);
+  const value =
+    column === "note"
+      ? sql`left(${fragment(columnText.note)}, 120)`
+      : column === "product"
+        ? sql`p.name`
+        : columnText[column];
+  const from =
+    column === "product"
+      ? sql`enquiries e ${fragment(followUpJoin)} JOIN enquiry_products p ON p.enquiry_id = e.id`
+      : sql`enquiries e ${fragment(followUpJoin)}`;
+  const rows = await db.query(sql`
+    SELECT x.value, count(*)::int AS n FROM (
+      SELECT ${fragment(value)} AS value FROM ${fragment(from)} WHERE ${fragment(where)}
+    ) x
+    WHERE x.value <> '' AND x.value ILIKE ${like}
+    GROUP BY x.value
+    ORDER BY (x.value ILIKE ${starts}) DESC, n DESC, lower(x.value)
+    LIMIT 5`);
+  return rows.map((r) => ({ value: String(r.value), count: Number(r.n) }));
+}
+
+function orderSql(sort: EnquirySort | undefined): Query {
+  const match = sort?.match(/^(\w+)_(asc|desc)$/);
+  const column = match?.[1] as SortColumn | undefined;
+  if (match && column && sortColumns.includes(column) && column !== "created") {
+    const dir = match[2] === "asc" ? sql`ASC` : sql`DESC`;
+    const expr =
+      column === "stage"
+        ? stageOrder
+        : column === "followUp"
+          ? nextFollowUp
+          : column === "note"
+            ? lastActivity
+            : sql`lower(${fragment(columnText[column])})`;
+    // Empty values always go last, whichever way.
+    return sql`${fragment(expr)} ${fragment(dir)} NULLS LAST, e.created_at DESC, e.id DESC`;
+  }
+  return legacyOrder(sort);
+}
+
+const legacyOrder = (sort: EnquirySort | undefined): Query =>
   sort === "created_asc"
     ? sql`e.created_at ASC, e.id ASC`
     : sort === "follow_up"

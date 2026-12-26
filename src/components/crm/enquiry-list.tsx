@@ -9,13 +9,14 @@ import {
   Settings2,
 } from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { addDays, shortDate, todayIso } from "@/lib/crm/dates";
 import type { EnquirySummary, LastNote } from "@/lib/crm/enquiries";
 import { quantityText } from "@/lib/crm/rfq-email";
-import { sourceLabel, stageLabel } from "@/lib/crm/values";
+import { sourceLabel, stageLabel, stages } from "@/lib/crm/values";
 import { cn } from "@/lib/utils";
+import { ColumnMenu, type ColumnMenuProps } from "./column-menu";
 import { RowMenu } from "./enquiry-row-menu";
+import { HoverCard } from "./floating";
 import { mono, stageTone, table, toneClass } from "./ui";
 
 /**
@@ -34,6 +35,35 @@ export const listColumns = [
   { id: "note", label: "Last conversation note" },
 ] as const;
 export type ListColumn = (typeof listColumns)[number]["id"];
+
+type MenuConfig = Pick<ColumnMenuProps, "column" | "kind" | "search" | "sortLabels">;
+const az: [string, string] = ["A to Z", "Z to A"];
+/** What each column header menu offers. */
+const columnMenus: Record<ListColumn | "reference", MenuConfig> = {
+  reference: {
+    column: "reference",
+    kind: "text",
+    search: "reference",
+    sortLabels: ["Lowest first", "Highest first"],
+  },
+  buyer: { column: "buyer", kind: "text", search: "buyer", sortLabels: az },
+  poc: { column: "poc", kind: "text", search: "poc", sortLabels: az },
+  product: { column: "product", kind: "text", search: "product", sortLabels: az },
+  source: { column: "source", kind: "text", search: "source", sortLabels: az },
+  created: { column: "created", kind: "date", sortLabels: ["Oldest first", "Newest first"] },
+  stage: {
+    column: "stage",
+    kind: "stage",
+    sortLabels: ["Pipeline order", "Reverse pipeline order"],
+  },
+  followUp: { column: "followUp", kind: "date", sortLabels: ["Earliest first", "Latest first"] },
+  note: {
+    column: "note",
+    kind: "text",
+    search: "note",
+    sortLabels: ["Oldest activity first", "Latest activity first"],
+  },
+};
 
 const compactColumns: ListColumn[] = ["buyer", "product", "stage", "followUp", "note"];
 
@@ -100,37 +130,9 @@ function KindIcon({ kind }: { kind: LastNote["kind"] }) {
   return <Icon aria-hidden="true" className="inline size-3.5 shrink-0" />;
 }
 
-/** A small card shown on hover or keyboard focus. The trigger stays readable without it. */
-function Pop({
-  trigger,
-  children,
-  align = "left",
-}: {
-  trigger: ReactNode;
-  children: ReactNode;
-  align?: "left" | "right";
-}) {
-  return (
-    <span className="group/pop relative inline-flex max-w-full">
-      <span tabIndex={0} className="max-w-full rounded-[4px] focus-visible:outline-2">
-        {trigger}
-      </span>
-      <span
-        role="tooltip"
-        className={cn(
-          "invisible absolute top-full z-30 mt-1 w-[260px] rounded-[10px] border border-crm-line bg-canvas p-3 text-left text-[12.5px] font-normal whitespace-normal text-crm-body shadow-lg group-focus-within/pop:visible group-hover/pop:visible",
-          align === "right" ? "right-0" : "left-0",
-        )}
-      >
-        {children}
-      </span>
-    </span>
-  );
-}
-
 function BuyerCell({ e }: { e: EnquirySummary }) {
   return (
-    <Pop
+    <HoverCard
       trigger={
         <span className="inline-flex max-w-full items-baseline gap-1">
           <b
@@ -158,7 +160,7 @@ function BuyerCell({ e }: { e: EnquirySummary }) {
       ) : (
         <span className="mt-1 block text-crm-muted">First enquiry from this buyer</span>
       )}
-    </Pop>
+    </HoverCard>
   );
 }
 
@@ -176,7 +178,7 @@ function ProductCell({ e }: { e: EnquirySummary }) {
         )}
       </span>
       {e.products.length > 1 && (
-        <Pop
+        <HoverCard
           trigger={
             <span className="rounded-full bg-crm-grey-soft px-1.5 text-[11.5px] font-bold text-crm-body">
               +{e.products.length - 1}
@@ -193,7 +195,7 @@ function ProductCell({ e }: { e: EnquirySummary }) {
               <span className="text-crm-muted">{quantityText(p.quantity, p.unit)}</span>
             </span>
           ))}
-        </Pop>
+        </HoverCard>
       )}
     </span>
   );
@@ -203,10 +205,10 @@ function NoteCell({ e, today }: { e: EnquirySummary; today: string }) {
   const n = e.lastNote;
   if (!n) return <span className="text-crm-muted">–</span>;
   return (
-    <Pop
+    <HoverCard
       align="right"
       trigger={
-        <span className="flex max-w-[260px] items-baseline gap-2">
+        <span className="flex max-w-[230px] items-baseline gap-2">
           <span className="truncate">{n.text}</span>
           <span className="shrink-0 text-[12px] text-crm-muted">{noteTime(n.at, today)}</span>
         </span>
@@ -222,7 +224,7 @@ function NoteCell({ e, today }: { e: EnquirySummary; today: string }) {
       <Link href={`/admin/enquiries/${e.reference}?view=all`} className="mt-2 block font-semibold">
         Open the enquiry timeline →
       </Link>
-    </Pop>
+    </HoverCard>
   );
 }
 
@@ -293,6 +295,7 @@ export function EnquiryTable({
   hidden = [],
   compact = false,
   selectable = false,
+  menus,
   className,
 }: {
   rows: EnquirySummary[];
@@ -303,13 +306,31 @@ export function EnquiryTable({
   compact?: boolean;
   /** Tick boxes for exporting chosen rows (form="enquiry-export"). */
   selectable?: boolean;
+  /** Sort and search menus in the column headers, with the list's current address query. */
+  menus?: { query: string };
   className?: string;
 }) {
+  const header = (id: ListColumn | "reference", label: string, align?: "right") =>
+    menus ? (
+      <ColumnMenu
+        {...columnMenus[id]}
+        label={label}
+        query={menus.query}
+        stages={stages.map((s) => ({ id: s.id, label: s.label }))}
+        align={align}
+      />
+    ) : (
+      label
+    );
+  const td = cn(table.td, "py-2!");
   const show = (c: ListColumn) => (compact ? compactColumns.includes(c) : !hidden.includes(c));
   const sticky = "sticky z-[1] bg-canvas group-hover/row:bg-crm-hover";
+  // A hairline on the inner edge of the fixed columns, so scrolled columns read as passing under.
+  const edgeLeft = "shadow-[inset_-1px_0_0_var(--color-crm-line)]";
+  const edgeRight = "shadow-[inset_1px_0_0_var(--color-crm-line)]";
   return (
     <div className={cn(table.wrap, "relative", className)}>
-      <table className={cn(table.table, compact ? "min-w-[760px]" : "min-w-[1180px]")}>
+      <table className={cn(table.table, compact ? "min-w-[760px]" : "min-w-[1040px]")}>
         <thead>
           <tr className={table.headRow}>
             {selectable && (
@@ -321,19 +342,22 @@ export function EnquiryTable({
               className={cn(
                 table.th,
                 "sticky z-[2] bg-crm-head whitespace-nowrap",
+                edgeLeft,
                 selectable ? "left-10 pl-2!" : "left-0",
               )}
             >
-              Enquiry no.
+              {header("reference", "Enquiry no.")}
             </th>
             {listColumns
               .filter((c) => show(c.id))
               .map((c) => (
                 <th key={c.id} className={cn(table.th, "whitespace-nowrap")}>
-                  {c.label}
+                  {header(c.id, c.label, c.id === "note" ? "right" : undefined)}
                 </th>
               ))}
-            <th className={cn(table.th, "sticky right-0 z-[2] bg-crm-head text-right")}>Actions</th>
+            <th className={cn(table.th, edgeRight, "sticky right-0 z-[2] bg-crm-head text-right")}>
+              Actions
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -342,7 +366,7 @@ export function EnquiryTable({
             return (
               <tr key={e.id} className={cn(table.row, "group/row")}>
                 {selectable && (
-                  <td className={cn(table.td, sticky, "left-0 w-10")}>
+                  <td className={cn(td, sticky, "left-0 w-10")}>
                     <input
                       type="checkbox"
                       name="ids"
@@ -355,8 +379,9 @@ export function EnquiryTable({
                 )}
                 <td
                   className={cn(
-                    table.td,
+                    td,
                     sticky,
+                    edgeLeft,
                     "whitespace-nowrap",
                     selectable ? "left-10 pl-2!" : "left-0",
                   )}
@@ -366,18 +391,20 @@ export function EnquiryTable({
                   </Link>
                 </td>
                 {show("buyer") && (
-                  <td className={cn(table.td, "max-w-[230px]")}>
+                  <td className={cn(td, "max-w-[200px]")}>
                     <BuyerCell e={e} />
                   </td>
                 )}
-                {show("poc") && <td className={cn(table.td, "whitespace-nowrap")}>{poc(e)}</td>}
+                {show("poc") && (
+                  <td className={cn(td, "max-w-[150px] truncate whitespace-nowrap")}>{poc(e)}</td>
+                )}
                 {show("product") && (
-                  <td className={cn(table.td, "max-w-[230px]")}>
+                  <td className={cn(td, "max-w-[200px]")}>
                     <ProductCell e={e} />
                   </td>
                 )}
                 {show("source") && (
-                  <td className={cn(table.td, "whitespace-nowrap")}>
+                  <td className={cn(td, "max-w-[180px] truncate whitespace-nowrap")}>
                     {e.type === "reference" ? (
                       <>
                         Reference
@@ -392,10 +419,10 @@ export function EnquiryTable({
                   </td>
                 )}
                 {show("created") && (
-                  <td className={cn(table.td, "whitespace-nowrap")}>{createdText(e, today)}</td>
+                  <td className={cn(td, "whitespace-nowrap")}>{createdText(e, today)}</td>
                 )}
                 {show("stage") && (
-                  <td className={cn(table.td, "whitespace-nowrap")}>
+                  <td className={cn(td, "whitespace-nowrap")}>
                     <span
                       className={cn(
                         "rounded-full px-2 py-0.5 text-xs font-bold",
@@ -407,14 +434,14 @@ export function EnquiryTable({
                   </td>
                 )}
                 {show("followUp") && (
-                  <td className={cn(table.td, "whitespace-nowrap", fu.className)}>{fu.text}</td>
+                  <td className={cn(td, "whitespace-nowrap", fu.className)}>{fu.text}</td>
                 )}
                 {show("note") && (
-                  <td className={table.td}>
+                  <td className={td}>
                     <NoteCell e={e} today={today} />
                   </td>
                 )}
-                <td className={cn(table.td, sticky, "right-0 py-1.5")}>
+                <td className={cn(td, sticky, edgeRight, "right-0 py-1!")}>
                   <RowActions e={e} />
                 </td>
               </tr>

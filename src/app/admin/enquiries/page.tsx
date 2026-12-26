@@ -8,6 +8,7 @@ import {
   UserX,
   Users,
   CalendarDays,
+  X,
 } from "lucide-react";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
@@ -32,13 +33,14 @@ import { todayIso } from "@/lib/crm/dates";
 import { emailCounts } from "@/lib/crm/emails";
 import {
   ensureAllProducts,
+  filterColumns,
   listCounts,
   listEnquiries,
   teamMembers,
   type EnquiryView,
   type FollowUpGroup,
 } from "@/lib/crm/enquiries";
-import { enquiriesHref, enquiryListParams, ROW_CHOICES } from "@/lib/crm/query";
+import { columnParam, enquiriesHref, enquiryListParams, ROW_CHOICES } from "@/lib/crm/query";
 import { sources, stages } from "@/lib/crm/values";
 import { cn } from "@/lib/utils";
 
@@ -58,12 +60,31 @@ const followUpChips: { id: FollowUpGroup; label: string; className: string }[] =
   { id: "overdue", label: "Overdue", className: "bg-crm-red-soft text-crm-red" },
 ];
 
-const sortOptions = [
+const sortOptions: [string, string][] = [
   ["created_desc", "Created · newest"],
   ["created_asc", "Created · oldest"],
   ["follow_up", "Follow-up date"],
   ["reference", "Enquiry no."],
-] as const;
+];
+
+const columnNames: Record<string, string> = {
+  reference: "Enquiry no.",
+  buyer: "Buyer",
+  poc: "POC",
+  product: "Product",
+  source: "Source",
+  created: "Created",
+  stage: "Stage",
+  followUp: "Follow-up",
+  note: "Last conversation note",
+};
+
+/** A header-menu sort (buyer_asc) in words, for the sort dropdown. */
+function columnSortLabel(sort: string | undefined) {
+  const m = sort?.match(/^(\w+)_(asc|desc)$/);
+  if (!m || !columnNames[m[1]!] || sortOptions.some(([v]) => v === sort)) return undefined;
+  return `${columnNames[m[1]!]} · ${m[2] === "asc" ? "A to Z" : "Z to A"}`;
+}
 
 export default async function EnquiriesPage({ searchParams }: PageProps<"/admin/enquiries">) {
   const user = await requireUser();
@@ -89,6 +110,18 @@ export default async function EnquiriesPage({ searchParams }: PageProps<"/admin/
   const filtersOn =
     Boolean(filter.source || filter.owner || filter.waitingOnSuppliers) ||
     Boolean(filter.from || filter.to);
+  const columnKeys = filterColumns.map(columnParam);
+  const query = new URLSearchParams(
+    Object.entries(params).flatMap(([k, v]) => {
+      const value = Array.isArray(v) ? v[0] : v;
+      return value ? [[k, value]] : [];
+    }),
+  ).toString();
+  const columnSearches = filterColumns.flatMap((c) => {
+    const value = filter.columns?.[c];
+    return value ? [{ column: c, value }] : [];
+  });
+  const extraSort = columnSortLabel(filter.sort);
   const keep = (names: string[]) =>
     names.map((n) => {
       const v = params[n];
@@ -258,6 +291,7 @@ export default async function EnquiriesPage({ searchParams }: PageProps<"/admin/
           "from",
           "to",
           "sort",
+          ...columnKeys,
         ])}
       </form>
 
@@ -266,7 +300,7 @@ export default async function EnquiriesPage({ searchParams }: PageProps<"/admin/
           action="/admin/enquiries"
           className="flex flex-wrap items-stretch divide-crm-line [&>*]:border-crm-line"
         >
-          {keep(["stage", "who", "fu"])}
+          {keep(["stage", "who", "fu", ...columnKeys])}
           <div className="flex min-w-[240px] flex-[1_1_360px] items-center gap-2 px-3">
             <label htmlFor="enquiry-q" className="sr-only">
               Search enquiries
@@ -395,6 +429,7 @@ export default async function EnquiriesPage({ searchParams }: PageProps<"/admin/
           </details>
           <div className="flex items-center border-l">
             <AutoSubmitSelect name="sort" value={filter.sort ?? "created_desc"} label="Sort by">
+              {extraSort && <option value={filter.sort}>{extraSort}</option>}
               {sortOptions.map(([v, l]) => (
                 <option key={v} value={v}>
                   {l}
@@ -411,6 +446,34 @@ export default async function EnquiriesPage({ searchParams }: PageProps<"/admin/
           </div>
         </form>
       </Card>
+
+      {columnSearches.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 text-[13px]" aria-label="Column searches">
+          <span className="text-crm-muted">Searching columns:</span>
+          {columnSearches.map((s) => (
+            <Link
+              key={s.column}
+              href={enquiriesHref(params, { [columnParam(s.column)]: undefined })}
+              className="inline-flex items-center gap-1.5 rounded-full bg-crm-blue-soft px-3 py-1 font-semibold text-primary hover:no-underline"
+            >
+              {columnNames[s.column]} contains “{s.value}”
+              <X aria-hidden="true" className="size-3.5" />
+              <span className="sr-only">, remove</span>
+            </Link>
+          ))}
+          {columnSearches.length > 1 && (
+            <Link
+              href={enquiriesHref(
+                params,
+                Object.fromEntries(columnKeys.map((k) => [k, undefined])),
+              )}
+              className="font-semibold"
+            >
+              Clear all
+            </Link>
+          )}
+        </div>
+      )}
 
       <Card className="overflow-hidden">
         {deletedView && (
@@ -436,10 +499,14 @@ export default async function EnquiriesPage({ searchParams }: PageProps<"/admin/
               today={today}
               hidden={hidden}
               selectable
+              menus={{ query }}
               className="max-crm:hidden"
             />
             <p className="flex justify-between gap-3 border-t border-crm-row px-[18px] py-2 text-xs text-crm-muted max-crm:hidden">
-              <span>Scroll sideways for more columns · enquiry no. and actions stay in place</span>
+              <span>
+                Click a column heading to sort A to Z or Z to A, or search it · scroll sideways for
+                more columns
+              </span>
               <span>
                 Columns · {listColumns.length - hidden.length + 2} of {listColumns.length + 2} shown
               </span>

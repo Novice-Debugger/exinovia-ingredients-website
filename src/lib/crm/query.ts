@@ -1,4 +1,11 @@
-import type { EnquiryFilter, EnquirySort, EnquiryView, FollowUpGroup } from "./enquiries";
+import {
+  filterColumns,
+  isEnquirySort,
+  type EnquiryFilter,
+  type EnquiryView,
+  type FilterColumn,
+  type FollowUpGroup,
+} from "./enquiries";
 import { isIsoDate } from "./dates";
 import { isSource, isStage } from "./values";
 
@@ -12,7 +19,6 @@ export const ROW_CHOICES = [10, 25, 50, 100] as const;
 
 const views: EnquiryView[] = ["all", "mine", "team", "unassigned", "deleted"];
 const followUps: FollowUpGroup[] = ["today", "pending", "overdue"];
-const sorts: EnquirySort[] = ["created_desc", "created_asc", "follow_up", "reference"];
 
 /**
  * The enquiry list's filters, page and page size from the address bar. With no stage chosen the
@@ -39,7 +45,8 @@ export function enquiryListParams(params: Params, userId?: string) {
     query: one(params.q)?.slice(0, 120),
     followUpsDue: one(params.due) === "1",
     waitingOnSuppliers: one(params.waiting) === "1",
-    sort: sorts.includes(sort as EnquirySort) ? (sort as EnquirySort) : undefined,
+    sort: isEnquirySort(sort) ? sort : undefined,
+    columns: columnSearches(params),
     dateField: one(params.date) === "created" ? "created" : "follow_up",
     from: isIsoDate(from) ? from : undefined,
     to: isIsoDate(to) ? to : undefined,
@@ -47,6 +54,18 @@ export function enquiryListParams(params: Params, userId?: string) {
   if (!filter.from && !filter.to) filter.dateField = undefined;
   const pageSize = (ROW_CHOICES as readonly number[]).includes(rows) ? rows : PAGE_SIZE;
   return { filter, page, pageSize, stageParam: stage === "all" ? "all" : filter.stage };
+}
+
+/** Header-menu searches, one address parameter per column: c_buyer=urea. */
+export const columnParam = (column: FilterColumn) => `c_${column}`;
+
+function columnSearches(params: Params): EnquiryFilter["columns"] {
+  const out: NonNullable<EnquiryFilter["columns"]> = {};
+  for (const column of filterColumns) {
+    const value = one(params[columnParam(column)])?.slice(0, 80);
+    if (value) out[column] = value;
+  }
+  return Object.keys(out).length ? out : undefined;
 }
 
 /** The list's address with some parameters changed (undefined removes one). */
