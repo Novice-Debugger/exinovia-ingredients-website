@@ -4,7 +4,7 @@ import { ActionButton, CrmForm } from "@/components/crm/crm-form";
 import { btn, Card, CardHeader, Chip, field, PageHeader } from "@/components/crm/ui";
 import { getDb } from "@/lib/admin/db";
 import { requireUser } from "@/lib/admin/session";
-import { dateTime } from "@/lib/crm/dates";
+import { addDays, dateTime, shortDate, todayIso } from "@/lib/crm/dates";
 import { googleConfig, listAccounts, sharedMailboxAddress } from "@/lib/crm/google";
 import {
   getSettings,
@@ -16,6 +16,31 @@ import {
 } from "@/lib/crm/settings";
 import { cn } from "@/lib/utils";
 import { disconnectAction, saveSettingsAction, setScanAction, syncNowAction } from "./actions";
+import { ConnectForm, MailboxImport } from "./mail-import";
+
+/** What happened on the way back from Google (the callback adds ?google=…). */
+const googleResults: Record<string, { ok: boolean; text: string }> = {
+  connected: { ok: true, text: "Mailbox connected. New mail will arrive by itself." },
+  "connected-import": {
+    ok: true,
+    text: "Mailbox connected. Email from the date you chose is being brought in now.",
+  },
+  cancelled: { ok: false, text: "Google sign-in was cancelled. Nothing was connected." },
+  expired: {
+    ok: false,
+    text: "The sign-in took too long or was opened in another tab. Try again.",
+  },
+  "wrong-domain": {
+    ok: false,
+    text: "Only @exinovia.com accounts can be connected. Choose your company account in Google.",
+  },
+  "no-offline-access": {
+    ok: false,
+    text: "Google did not give lasting access. Try again and allow every permission asked for.",
+  },
+  "not-set-up": { ok: false, text: "Google sign-in is not set up yet." },
+  failed: { ok: false, text: "Google sign-in failed. Try again in a minute." },
+};
 
 export const metadata: Metadata = { title: "Settings" };
 
@@ -157,8 +182,12 @@ function SettingsCard({
   );
 }
 
-export default async function SettingsPage() {
+export default async function SettingsPage({ searchParams }: PageProps<"/admin/settings">) {
   const user = await requireUser();
+  const googleParam = (await searchParams).google;
+  const googleResult = googleResults[typeof googleParam === "string" ? googleParam : ""];
+  const today = todayIso();
+  const defaultFrom = addDays(today, -30);
   const db = await getDb();
   const [settings, accounts] = await Promise.all([getSettings(db), listAccounts(db)]);
   const owner = user.role === "owner";
@@ -207,6 +236,19 @@ export default async function SettingsPage() {
               ways: emails sent from the CRM appear in Gmail&apos;s Sent folder, and replies arrive
               here by themselves. The owner connects {shared}, which the CRM sends from.
             </p>
+            {googleResult && (
+              <p
+                role={googleResult.ok ? "status" : "alert"}
+                className={cn(
+                  "rounded-[10px] px-3 py-2 text-[13px] font-semibold",
+                  googleResult.ok
+                    ? "bg-crm-teal-soft text-teal-text"
+                    : "bg-crm-red-soft text-crm-red",
+                )}
+              >
+                {googleResult.text}
+              </p>
+            )}
             {!google ? (
               <div className="rounded-[10px] border border-crm-amber-edge/40 bg-crm-amber-soft p-3 text-[13px] text-crm-amber">
                 <p className="font-bold">Google sign-in is not set up yet.</p>
@@ -242,6 +284,15 @@ export default async function SettingsPage() {
                               {a.lastError}
                             </p>
                           )}
+                          <MailboxImport
+                            key={`${a.import.state}-${a.import.from ?? ""}-${a.import.total}`}
+                            accountId={a.id}
+                            initial={a.import}
+                            canChange={canChange}
+                            today={today}
+                            defaultFrom={a.import.from ?? defaultFrom}
+                            fromLabel={a.import.from ? shortDate(a.import.from) : undefined}
+                          />
                         </div>
                         <Chip tone={a.scan ? "green" : "grey"}>
                           {a.scan ? "Inbox scanned" : "Not scanned"}
@@ -268,10 +319,12 @@ export default async function SettingsPage() {
                     );
                   })}
                 </ul>
+                <ConnectForm
+                  label={mine ? "Reconnect my Google mailbox" : "Connect my Google mailbox"}
+                  today={today}
+                  defaultFrom={defaultFrom}
+                />
                 <div className="flex flex-wrap gap-2">
-                  <a href="/api/admin/google/connect" className={cn(btn.base, btn.primary)}>
-                    {mine ? "Reconnect my Google mailbox" : "Connect my Google mailbox"}
-                  </a>
                   {accounts.some((a) => a.scan) && (
                     <ActionButton
                       action={syncNowAction}
@@ -285,9 +338,9 @@ export default async function SettingsPage() {
                 </div>
                 <p className="text-xs text-crm-muted">
                   Scanned: the Inbox of {shared} (on when connected) and of team members who switch
-                  theirs on. Sent mail is not scanned. Promotions, social, newsletters,
-                  notifications and no-reply senders are skipped. Mail is brought in every two
-                  minutes while the CRM is open, and with Sync now.
+                  theirs on. New sent mail is not scanned (an import can include it). Promotions,
+                  social, newsletters, notifications and no-reply senders are skipped. Mail is
+                  brought in every two minutes while the CRM is open, and with Sync now.
                 </p>
               </>
             )}

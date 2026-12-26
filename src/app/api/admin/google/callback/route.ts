@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getDb } from "@/lib/admin/db";
 import { apiUser } from "@/lib/admin/session";
 import { exchangeCode, gmailProfile, googleConfig, saveAccount } from "@/lib/crm/google";
+import { startImport, validImportDate } from "@/lib/crm/mail-import";
 
 const STATE_COOKIE = "exi_google_state";
 
@@ -22,7 +23,7 @@ export async function GET(request: NextRequest) {
   const expected = jar.get(STATE_COOKIE)?.value ?? "";
   jar.delete({ name: STATE_COOKIE, path: "/api/admin/google" });
   const params = request.nextUrl.searchParams;
-  const [state, userId] = expected.split(".");
+  const [state, userId, importFrom = "", sent = "0"] = expected.split(".");
   if (!state || params.get("state") !== state || userId !== user.id)
     return back(request, "expired");
   if (params.get("error")) return back(request, "cancelled");
@@ -38,13 +39,18 @@ export async function GET(request: NextRequest) {
     const profile = await gmailProfile(tokens.access_token);
     const email = profile.emailAddress.toLowerCase();
     if (!email.endsWith(`@${config.allowedDomain}`)) return back(request, "wrong-domain");
-    await saveAccount(await getDb(), config, {
+    const db = await getDb();
+    const accountId = await saveAccount(db, config, {
       userId: user.id,
       email,
       refreshToken: tokens.refresh_token,
       accessToken: tokens.access_token,
       expiresIn: tokens.expires_in,
     });
+    if (validImportDate(importFrom)) {
+      await startImport(db, accountId, importFrom, sent === "1");
+      return back(request, "connected-import");
+    }
     return back(request, "connected");
   } catch (error) {
     console.error("[crm] Google sign-in failed", error instanceof Error ? error.message : error);

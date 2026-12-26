@@ -28,10 +28,23 @@ export interface GoogleConfig {
   sharedMailbox: string;
 }
 
+/**
+ * Values pasted into Vercel sometimes pick up quote marks, or become links on the way (an
+ * "http://" in front and a "/" at the end). Neither is ever part of a Google ID or secret.
+ */
+export function cleanEnvValue(value: string | undefined): string {
+  return (value ?? "")
+    .trim()
+    .replace(/^["'`]+|["'`]+$/g, "")
+    .replace(/^https?:\/\//i, "")
+    .replace(/\/+$/, "")
+    .trim();
+}
+
 export function googleConfig(env: Env = process.env): GoogleConfig | undefined {
-  const clientId = env.GOOGLE_CLIENT_ID?.trim();
-  const clientSecret = env.GOOGLE_CLIENT_SECRET?.trim();
-  const key = env.MAIL_TOKEN_KEY?.trim();
+  const clientId = cleanEnvValue(env.GOOGLE_CLIENT_ID);
+  const clientSecret = cleanEnvValue(env.GOOGLE_CLIENT_SECRET);
+  const key = cleanEnvValue(env.MAIL_TOKEN_KEY);
   if (!clientId || !clientSecret || !key || key.length < 16) return undefined;
   return {
     clientId,
@@ -167,6 +180,21 @@ async function gmailFetch<T>(
   return (await response.json()) as T;
 }
 
+/** One page of message ids matching a Gmail search, newest first. */
+export async function gmailListPage(
+  token: string,
+  query: string,
+  options: { max?: number; pageToken?: string; fetchImpl?: typeof fetch } = {},
+): Promise<{ messages: { id: string; threadId: string }[]; nextPageToken?: string }> {
+  const params = new URLSearchParams({ q: query, maxResults: String(options.max ?? 500) });
+  if (options.pageToken) params.set("pageToken", options.pageToken);
+  const data = await gmailFetch<{
+    messages?: { id: string; threadId: string }[];
+    nextPageToken?: string;
+  }>(token, `/messages?${params}`, {}, options.fetchImpl);
+  return { messages: data.messages ?? [], nextPageToken: data.nextPageToken || undefined };
+}
+
 export const gmailProfile = (token: string, fetchImpl?: typeof fetch) =>
   gmailFetch<{ emailAddress: string; historyId: string }>(token, "/profile", {}, fetchImpl);
 
@@ -252,7 +280,23 @@ export interface MailAccount {
   lastSyncedAt?: Date;
   lastError: string;
   connectedAt: Date;
+  import: MailImport;
 }
+
+export type MailImportState = "none" | "listing" | "importing" | "done" | "stopped";
+
+export interface MailImport {
+  state: MailImportState;
+  from?: string;
+  includeSent: boolean;
+  total: number;
+  done: number;
+  stored: number;
+  error: string;
+  finishedAt?: Date;
+}
+
+const importStates: MailImportState[] = ["none", "listing", "importing", "done", "stopped"];
 
 const toAccount = (row: Row): MailAccount => ({
   id: String(row.id),
@@ -264,6 +308,18 @@ const toAccount = (row: Row): MailAccount => ({
   lastSyncedAt: row.last_synced_at ? new Date(row.last_synced_at as string) : undefined,
   lastError: String(row.last_error ?? ""),
   connectedAt: new Date(row.connected_at as string),
+  import: {
+    state: importStates.includes(row.import_state as MailImportState)
+      ? (row.import_state as MailImportState)
+      : "none",
+    from: row.import_from ? String(row.import_from).slice(0, 10) : undefined,
+    includeSent: row.import_sent !== false,
+    total: Number(row.import_total ?? 0),
+    done: Number(row.import_done ?? 0),
+    stored: Number(row.import_stored ?? 0),
+    error: String(row.import_error ?? ""),
+    finishedAt: row.import_finished_at ? new Date(row.import_finished_at as string) : undefined,
+  },
 });
 
 export async function listAccounts(db: Db): Promise<MailAccount[]> {

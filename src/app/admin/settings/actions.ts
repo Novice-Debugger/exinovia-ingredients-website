@@ -8,6 +8,7 @@ import { clean, GSTIN_PATTERN } from "@/lib/admin/supplier-values";
 import { crmReader } from "@/lib/crm/catalog";
 import { validId } from "@/lib/crm/enquiries";
 import { disconnectAccount, googleConfig, listAccounts, setScan } from "@/lib/crm/google";
+import { startImport, stopImport, validImportDate } from "@/lib/crm/mail-import";
 import { syncDue } from "@/lib/crm/mail-sync";
 import {
   defaultCompany,
@@ -126,4 +127,33 @@ export async function syncNowAction(): Promise<FormState> {
   if (problem) return fail(`${problem.account}: ${problem.error}`);
   const stored = results.reduce((n, r) => n + r.stored, 0);
   return { ok: true, message: stored ? `${stored} new emails brought in.` : "No new emails." };
+}
+
+/** Brings in older mail from a chosen date for a connected mailbox (yours, or any for an owner). */
+export async function startImportAction(_: FormState, data: FormData): Promise<FormState> {
+  const user = await requireUser();
+  const id = String(data.get("accountId") ?? "");
+  const from = String(data.get("from") ?? "");
+  const db = await getDb();
+  const account = (await listAccounts(db)).find((a) => a.id === id);
+  if (!validId(id) || !account) return fail("This mailbox is no longer connected.");
+  if (account.userId !== user.id && user.role !== "owner")
+    return fail("You can only change your own mailbox.");
+  if (!validImportDate(from)) return fail("Choose a date from 1 January 2004 up to today.");
+  await startImport(db, id, from, data.get("sent") === "yes");
+  refresh();
+  return { ok: true, message: "Bringing in email. You can keep working; it carries on by itself." };
+}
+
+export async function stopImportAction(_: FormState, data: FormData): Promise<FormState> {
+  const user = await requireUser();
+  const id = String(data.get("accountId") ?? "");
+  const db = await getDb();
+  const account = (await listAccounts(db)).find((a) => a.id === id);
+  if (!validId(id) || !account) return fail("This mailbox is no longer connected.");
+  if (account.userId !== user.id && user.role !== "owner")
+    return fail("You can only change your own mailbox.");
+  await stopImport(db, id);
+  refresh();
+  return { ok: true, message: "Import stopped. Emails already brought in stay." };
 }

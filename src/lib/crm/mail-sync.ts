@@ -1,17 +1,9 @@
 import { sql, type Db } from "@/lib/admin/db";
 import { todayIso } from "./dates";
-import { ingestMessage, ownAddresses } from "./emails";
-import {
-  accessToken,
-  gmailList,
-  gmailRaw,
-  googleConfig,
-  listAccounts,
-  type MailAccount,
-} from "./google";
-import { parseEml } from "./mail/parse";
+import { ownAddresses } from "./emails";
+import { accessToken, gmailList, googleConfig, listAccounts, type MailAccount } from "./google";
+import { importDue, ingestGmailMessage } from "./mail-import";
 import { crmMailer, replySubject, sendCrmEmail } from "./outbox";
-import { priceListFrom } from "./price-list";
 import type { Reader } from "./reader";
 import { fillTemplate, getSettings, type CrmSettings } from "./settings";
 import { chaseSupplier } from "./sourcing";
@@ -19,7 +11,8 @@ import { chaseSupplier } from "./sourcing";
 /**
  * Brings new mail into the CRM from the connected mailboxes that are switched on for scanning
  * (the shared contact@ mailbox, and team members who opted in). Inbox only; promotions and social
- * tabs are skipped, and sent mail is never scanned. Runs at most every two minutes per mailbox:
+ * tabs are skipped. Older mail from a chosen date (sent mail optional) comes in through
+ * mail-import.ts. Runs at most every two minutes per mailbox:
  * when someone opens the CRM, from "Sync now", or from the cron route.
  */
 
@@ -66,21 +59,14 @@ export async function syncAccount(
     // Oldest first, so a reply is stored after the message it answers.
     for (const item of [...list].reverse()) {
       if (known.has(item.id)) continue;
-      const raw = await gmailRaw(token, item.id, options.fetchImpl);
-      const message = await parseEml(raw.bytes);
-      const result = await ingestMessage(db, message, {
-        origin: "gmail",
-        accountId: account.id,
-        mailbox: account.email,
-        externalId: item.id,
-        threadKey: item.threadId,
-        actor: "Mailbox sync",
-        settings: options.settings,
+      const added = await ingestGmailMessage(db, token, account, item, {
         reader: options.reader,
+        settings: options.settings,
         own,
-        priceList: priceListFrom(message.attachments),
+        actor: "Mailbox sync",
+        fetchImpl: options.fetchImpl,
       });
-      if (!result.duplicate) stored++;
+      if (added) stored++;
     }
     await db.query(sql`UPDATE mail_accounts SET last_error = '' WHERE id = ${account.id}`);
     return { account: account.email, fetched: list.length, stored };
@@ -100,7 +86,12 @@ export async function syncAccount(
 export async function syncDue(
   db: Db,
   reader: Reader,
-  options: { force?: boolean; minutes?: number; fetchImpl?: typeof fetch } = {},
+  options: {
+    force?: boolean;
+    minutes?: number;
+    fetchImpl?: typeof fetch;
+    skipImport?: boolean;
+  } = {},
 ): Promise<SyncResult[]> {
   if (!googleConfig()) return [];
   const accounts = (await listAccounts(db)).filter((a) => a.scan);
@@ -123,6 +114,10 @@ export async function syncDue(
     );
   }
   if (settings.autoReminder) await sendDueReminders(db, settings);
+  // Older mail being brought in from a chosen date: a short step in the background too, so the
+  // import carries on when nobody has Settings open.
+  if (!options.skipImport)
+    await importDue(db, { reader, settings, fetchImpl: options.fetchImpl, budgetMs: 8_000 });
   return results;
 }
 

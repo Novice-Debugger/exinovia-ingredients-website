@@ -17,7 +17,15 @@ import {
   recordOutcome,
   type CatalogLookup,
 } from "./enquiries";
-import { decryptToken, encryptToken, googleConfig, saveAccount } from "./google";
+import {
+  cleanEnvValue,
+  decryptToken,
+  encryptToken,
+  googleConfig,
+  listAccounts,
+  saveAccount,
+} from "./google";
+import { importQuery, importStep, startImport, validImportDate } from "./mail-import";
 import type { ParsedMessage } from "./mail/parse";
 import { syncAccount } from "./mail-sync";
 import type { CrmMailer } from "./outbox";
@@ -643,7 +651,8 @@ describe("Gmail", () => {
       scan: true,
       lastError: "",
       connectedAt: new Date(),
-    };
+      import: { state: "none", includeSent: true, total: 0, done: 0, stored: 0, error: "" },
+    } as const;
     const settings = await getSettings(db);
     const first = await syncAccount(db, account, undefined, { reader, settings, fetchImpl });
     expect(first).toMatchObject({ fetched: 1, stored: 1 });
@@ -653,6 +662,113 @@ describe("Gmail", () => {
       sql`SELECT category, thread_key FROM emails WHERE external_id = 'g1'`,
     );
     expect(row).toMatchObject({ category: "potential", thread_key: "t1" });
+    vi.unstubAllEnvs();
+  });
+});
+
+describe("bringing in older mail", () => {
+  it("checks dates and cleans pasted Google values", () => {
+    const now = new Date("2026-12-26T06:00:00Z");
+    expect(validImportDate("2026-04-01", now)).toBe(true);
+    expect(validImportDate("2026-12-27", now)).toBe(false);
+    expect(validImportDate("2026-02-30", now)).toBe(false);
+    expect(validImportDate("2003-12-31", now)).toBe(false);
+    expect(importQuery("2026-04-01", now, true)).toContain("{in:inbox in:sent}");
+    expect(importQuery("2026-04-01", now, false)).toMatch(/^in:inbox after:1774981800 before:/);
+    expect(cleanEnvValue(' "http://123-abc.apps.googleusercontent.com/" ')).toBe(
+      "123-abc.apps.googleusercontent.com",
+    );
+  });
+
+  it("lists every page, reads oldest first so replies link, resumes, and skips known mail", async () => {
+    vi.stubEnv("GOOGLE_CLIENT_ID", "id");
+    vi.stubEnv("GOOGLE_CLIENT_SECRET", "secret");
+    vi.stubEnv("MAIL_TOKEN_KEY", "a-long-random-test-key-1234567890");
+    const config = googleConfig()!;
+    const accountId = await saveAccount(db, config, {
+      userId: String((await db.query(sql`SELECT id FROM admin_users LIMIT 1`))[0]!.id),
+      email: "team@exinovia.com",
+      refreshToken: "r",
+      accessToken: "a",
+      expiresIn: 3600,
+    });
+    const eml = (id: string, extra: string[], body: string) =>
+      Buffer.from(
+        [
+          "From: Old Buyer <old@buyer.in>",
+          "To: team@exinovia.com",
+          `Message-ID: <${id}@buyer.in>`,
+          "Date: Wed, 01 Apr 2026 10:00:00 +0530",
+          "Content-Type: text/plain; charset=utf-8",
+          ...extra,
+          "",
+          body,
+        ].join("\r\n"),
+      ).toString("base64url");
+    // Gmail lists newest first: page 1 has the reply, page 2 the original.
+    const messages: Record<string, string> = {
+      reply: eml(
+        "old-2",
+        ["Subject: Re: Need Allantoin 50 kg", "In-Reply-To: <old-1@buyer.in>"],
+        "Any update on the price?",
+      ),
+      original: eml(
+        "old-1",
+        ["Subject: Need Allantoin 50 kg"],
+        "Please quote Allantoin 50 kg, delivery to Vadodara.",
+      ),
+    };
+    const queries: string[] = [];
+    const fetchImpl = (async (url: string) => {
+      if (url.includes("/messages?")) {
+        queries.push(decodeURIComponent(url));
+        return url.includes("pageToken=p2")
+          ? Response.json({ messages: [{ id: "original", threadId: "old-t" }] })
+          : Response.json({ messages: [{ id: "reply", threadId: "old-t" }], nextPageToken: "p2" });
+      }
+      const id = url.split("/messages/")[1]!.split("?")[0]!;
+      if (!messages[id]) return new Response("gone", { status: 404 });
+      return Response.json({ id, threadId: "old-t", raw: messages[id] });
+    }) as typeof fetch;
+    const settings = await getSettings(db);
+
+    await startImport(db, accountId, "2026-03-01", true);
+    // A budget of 0 still does one unit of work per step, so this walks it step by step.
+    const steps = [];
+    for (let i = 0; i < 6; i++) {
+      const r = await importStep(db, accountId, { reader, settings, fetchImpl, budgetMs: 0 });
+      if (!r) break;
+      steps.push(r.state);
+      if (r.state === "done") break;
+    }
+    expect(steps[0]).toBe("listing");
+    expect(steps.at(-1)).toBe("done");
+    expect(queries[0]).toContain("{in:inbox+in:sent}");
+    const rows = await db.query(sql`
+      SELECT external_id, category FROM emails WHERE account_id = ${accountId} ORDER BY id`);
+    expect(rows.map((r) => r.external_id)).toEqual(["original", "reply"]);
+    const account = (await listAccounts(db)).find((a) => a.id === accountId)!;
+    expect(account.import).toMatchObject({
+      state: "done",
+      total: 2,
+      done: 2,
+      stored: 2,
+      from: "2026-03-01",
+    });
+
+    // Again from an earlier date: both are known, nothing is stored twice.
+    await startImport(db, accountId, "2026-01-01", false);
+    for (let i = 0; i < 6; i++) {
+      const r = await importStep(db, accountId, { reader, settings, fetchImpl });
+      if (!r || r.state === "done") break;
+    }
+    const again = (await listAccounts(db)).find((a) => a.id === accountId)!;
+    expect(again.import).toMatchObject({ state: "done", stored: 0 });
+    expect(
+      (
+        await db.query(sql`SELECT count(*)::int AS n FROM emails WHERE account_id = ${accountId}`)
+      )[0]!.n,
+    ).toBe(2);
     vi.unstubAllEnvs();
   });
 });
