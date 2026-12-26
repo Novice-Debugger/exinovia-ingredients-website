@@ -557,7 +557,7 @@ export async function listEmails(
     sql`(m.capture_id IS NULL OR m.id = (SELECT max(x.id) FROM emails x WHERE x.capture_id = m.capture_id))`,
   );
   const where = joinSql(parts, " AND ");
-  const limit = Math.min(filter.limit ?? 50, 200);
+  const limit = Math.min(filter.limit ?? 50, 1000);
   const [rows, [count]] = await Promise.all([
     db.query(sql`
       SELECT ${fragment(emailColumns)} FROM emails m ${fragment(emailJoins)}

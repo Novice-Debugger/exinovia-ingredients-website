@@ -6,7 +6,7 @@ import { categoryChip, readTerms } from "@/components/crm/email-view";
 import { composeMode, MailReader, type ComposeMode } from "@/components/crm/mail-reader";
 import { RegisterPanel } from "@/components/crm/register-panel";
 import { SupplierCapture } from "@/components/crm/supplier-capture";
-import { ButtonLink, Card, Chip, EmptyState, field, PageHeader } from "@/components/crm/ui";
+import { btn, ButtonLink, Card, Chip, EmptyState, field, PageHeader } from "@/components/crm/ui";
 import { getDb, sql } from "@/lib/admin/db";
 import { requireUser } from "@/lib/admin/session";
 import { catalogLookup, catalogueIngredients } from "@/lib/crm/catalog";
@@ -37,6 +37,9 @@ const tabs: [EmailTab, string][] = [
   ["flagged", "Flagged"],
 ];
 
+const PAGE = 60;
+const MAX_SHOWN = 1000;
+
 const href = (params: Record<string, string | undefined>) => {
   const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v) as [string, string][]);
   return `/admin/email${q.size ? `?${q}` : ""}`;
@@ -47,9 +50,15 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
   const params = await searchParams;
   const tab = (tabs.find(([t]) => t === params.tab)?.[0] ?? "all") as EmailTab;
   const q = typeof params.q === "string" ? params.q.trim().slice(0, 100) : "";
+  // How many emails the list shows: 60 at first, 60 more each time "Show more" is clicked.
+  const shown = Math.min(
+    MAX_SHOWN,
+    Math.max(PAGE, Math.ceil((Number(params.n) || PAGE) / PAGE) * PAGE),
+  );
+  const n = shown > PAGE ? String(shown) : undefined;
   const db = await getDb();
   const [list, counts, account] = await Promise.all([
-    listEmails(db, { tab, query: q || undefined, limit: 60 }),
+    listEmails(db, { tab, query: q || undefined, limit: shown }),
     emailCounts(db),
     googleConfig() ? sharedAccount(db) : Promise.resolve(undefined),
   ]);
@@ -89,6 +98,7 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
     href({
       tab: tab === "all" ? undefined : tab,
       q: q || undefined,
+      n,
       id: selected?.id,
       compose: mode,
     });
@@ -115,7 +125,13 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
       />
 
       <div className="grid grid-cols-1 gap-5 crm:grid-cols-[minmax(0,300px)_minmax(0,1fr)_minmax(0,340px)]">
-        <Card className={cn("self-start", hasChoice && "max-crm:hidden")} aria-label="Mail">
+        <Card
+          className={cn(
+            "self-start crm:sticky crm:top-5 crm:flex crm:max-h-[calc(100dvh-2.5rem)] crm:flex-col",
+            hasChoice && "max-crm:hidden",
+          )}
+          aria-label="Mail"
+        >
           <form action="/admin/email" role="search" className="px-3 pt-3">
             <input type="hidden" name="tab" value={tab === "all" ? "" : tab} />
             <label htmlFor="mail-search" className="sr-only">
@@ -159,65 +175,89 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
               {q ? "Try another word." : "Captured and synced emails appear here."}
             </EmptyState>
           ) : (
-            <ul className="border-t border-crm-row">
-              {list.rows.map((e) => (
-                <li key={e.id}>
+            <div className="border-t border-crm-row crm:min-h-0 crm:flex-1 crm:overflow-y-auto">
+              <ul>
+                {list.rows.map((e) => (
+                  <li key={e.id}>
+                    <Link
+                      href={href({
+                        tab: tab === "all" ? undefined : tab,
+                        q: q || undefined,
+                        n,
+                        id: e.id,
+                      })}
+                      aria-current={e.id === selected?.id ? "true" : undefined}
+                      className={cn(
+                        "block border-b border-l-[3px] border-crm-row border-l-transparent px-3.5 py-3 hover:bg-crm-hover hover:no-underline",
+                        e.id === selected?.id && "border-l-primary bg-crm-blue-soft/50",
+                      )}
+                    >
+                      <span className="flex items-baseline justify-between gap-2">
+                        <span
+                          className={cn(
+                            "flex min-w-0 items-center gap-1.5 text-[13.5px] text-ink",
+                            e.unread ? "font-extrabold" : "font-bold",
+                          )}
+                        >
+                          {e.unread && (
+                            <span
+                              aria-hidden="true"
+                              className="size-2 shrink-0 rounded-full bg-primary"
+                            />
+                          )}
+                          <span className="truncate">
+                            {e.direction === "out"
+                              ? `To ${e.to[0] ?? ""}`
+                              : e.supplierName || e.fromName || e.fromEmail}
+                          </span>
+                          {e.unread && <span className="sr-only">(unread)</span>}
+                          {e.flagged && (
+                            <Flag
+                              aria-label="Flagged"
+                              className="size-3.5 shrink-0 fill-current text-crm-red"
+                            />
+                          )}
+                        </span>
+                        <span className="shrink-0 text-xs text-crm-muted">
+                          {dateTime(e.sentAt)}
+                        </span>
+                      </span>
+                      <span className="block truncate text-[13px] font-semibold text-crm-navy">
+                        {e.subject || "(no subject)"}
+                      </span>
+                      <span className="line-clamp-2 text-xs text-crm-muted">
+                        {e.body.slice(0, 160)}
+                      </span>
+                      <span className="mt-1.5 block">{categoryChip(e)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="flex flex-col items-center gap-2 px-3 py-3 text-xs text-crm-muted">
+                Showing {list.rows.length} of {list.total}
+                {list.total > list.rows.length && shown < MAX_SHOWN && (
                   <Link
                     href={href({
                       tab: tab === "all" ? undefined : tab,
                       q: q || undefined,
-                      id: e.id,
+                      n: String(shown + PAGE),
+                      id: selected?.id,
                     })}
-                    aria-current={e.id === selected?.id ? "true" : undefined}
-                    className={cn(
-                      "block border-b border-l-[3px] border-crm-row border-l-transparent px-3.5 py-3 hover:bg-crm-hover hover:no-underline",
-                      e.id === selected?.id && "border-l-primary bg-crm-blue-soft/50",
-                    )}
+                    scroll={false}
+                    className={cn(btn.base, btn.outline, btn.small)}
                   >
-                    <span className="flex items-baseline justify-between gap-2">
-                      <span
-                        className={cn(
-                          "flex min-w-0 items-center gap-1.5 text-[13.5px] text-ink",
-                          e.unread ? "font-extrabold" : "font-bold",
-                        )}
-                      >
-                        {e.unread && (
-                          <span
-                            aria-hidden="true"
-                            className="size-2 shrink-0 rounded-full bg-primary"
-                          />
-                        )}
-                        <span className="truncate">
-                          {e.direction === "out"
-                            ? `To ${e.to[0] ?? ""}`
-                            : e.supplierName || e.fromName || e.fromEmail}
-                        </span>
-                        {e.unread && <span className="sr-only">(unread)</span>}
-                        {e.flagged && (
-                          <Flag
-                            aria-label="Flagged"
-                            className="size-3.5 shrink-0 fill-current text-crm-red"
-                          />
-                        )}
-                      </span>
-                      <span className="shrink-0 text-xs text-crm-muted">{dateTime(e.sentAt)}</span>
-                    </span>
-                    <span className="block truncate text-[13px] font-semibold text-crm-navy">
-                      {e.subject || "(no subject)"}
-                    </span>
-                    <span className="line-clamp-2 text-xs text-crm-muted">
-                      {e.body.slice(0, 160)}
-                    </span>
-                    <span className="mt-1.5 block">{categoryChip(e)}</span>
+                    Show {Math.min(PAGE, list.total - list.rows.length)} more
                   </Link>
-                </li>
-              ))}
-            </ul>
+                )}
+              </p>
+            </div>
           )}
         </Card>
 
         {selected ? (
-          <div className="flex min-w-0 flex-col gap-4">
+          // The open email stays in view while the panels beside it scroll; a long email scrolls
+          // inside its own column.
+          <div className="flex min-w-0 flex-col gap-4 crm:sticky crm:top-5 crm:max-h-[calc(100dvh-2.5rem)] crm:self-start crm:overflow-y-auto">
             {hasChoice && (
               <Link
                 href={href({ tab: tab === "all" ? undefined : tab })}
