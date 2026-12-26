@@ -89,8 +89,15 @@ function describe(job: MailImport): string {
     return job.total
       ? `Finding emails… ${formatter.format(job.total)} found so far`
       : "Finding emails…";
-  return `Bringing in emails: ${formatter.format(job.done)} of ${formatter.format(job.total)} checked · ${formatter.format(job.stored)} new`;
+  return `Bringing in emails: ${formatter.format(job.done)} of ${formatter.format(job.total)} checked · ${formatter.format(job.stored)} new${skippedText(job)}`;
 }
+
+function skippedText(job: MailImport): string {
+  return job.skipped ? ` · ${formatter.format(job.skipped)} could not be read` : "";
+}
+
+/** Why the bar is not moving, when it is not: shown instead of a bar that sits still. */
+type Waiting = "" | "held" | "failed";
 
 /**
  * The import on a connected mailbox: a progress bar that keeps the import moving while Settings is
@@ -115,6 +122,7 @@ export function MailboxImport({
   const router = useRouter();
   const [job, setJob] = useState(initial);
   const [problem, setProblem] = useState("");
+  const [waiting, setWaiting] = useState<Waiting>("");
   const running = job.state === "listing" || job.state === "importing";
   const alive = useRef(true);
 
@@ -122,9 +130,11 @@ export function MailboxImport({
     alive.current = true;
     if (!running) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let misses = 0;
     const step = async () => {
       try {
         const response = await fetch("/api/admin/google/import", { method: "POST" });
+        if (!response.ok) throw new Error(String(response.status));
         const data = (await response.json()) as {
           results?: {
             accountId: string;
@@ -132,11 +142,14 @@ export function MailboxImport({
             total: number;
             done: number;
             stored: number;
+            skipped: number;
             error?: string;
           }[];
         };
         const mine = data.results?.find((r) => r.accountId === accountId);
         if (!alive.current) return;
+        misses = mine ? 0 : misses + 1;
+        setWaiting(misses >= 3 ? "held" : "");
         if (mine) {
           setProblem(mine.error ?? "");
           setJob((j) => ({ ...j, ...mine, error: mine.error ?? "" }));
@@ -148,7 +161,9 @@ export function MailboxImport({
         // Another step may hold this mailbox (another tab, or the background sync): wait a little.
         timer = setTimeout(step, mine?.error ? 15_000 : mine ? 300 : 4_000);
       } catch {
-        if (alive.current) timer = setTimeout(step, 10_000);
+        if (!alive.current) return;
+        setWaiting("failed");
+        timer = setTimeout(step, 10_000);
       }
     };
     timer = setTimeout(step, 200);
@@ -185,6 +200,13 @@ export function MailboxImport({
             style={job.state === "importing" ? { width: `${Math.max(pct, 2)}%` } : undefined}
           />
         </div>
+        {waiting && !(problem || job.error) && (
+          <p className="mt-2 text-xs font-semibold text-crm-amber">
+            {waiting === "failed"
+              ? "The last step did not finish. Trying again in a few seconds."
+              : "Waiting for the step already running to finish (up to a minute)."}
+          </p>
+        )}
         {(problem || job.error) && (
           <p className="mt-2 text-xs font-semibold text-crm-red">
             Paused: {problem || job.error}. It retries by itself.
@@ -214,7 +236,9 @@ export function MailboxImport({
       {job.state === "done" && (
         <p className="text-xs text-teal-text">
           Brought in {formatter.format(job.stored)} emails
-          {fromLabel ? ` from ${fromLabel}` : ""} ({formatter.format(job.total)} checked).
+          {fromLabel ? ` from ${fromLabel}` : ""} ({formatter.format(job.total)} checked
+          {skippedText(job)}).
+          {job.skipped > 0 && " Emails that could not be read are still in Gmail."}
         </p>
       )}
       {job.state === "stopped" && (

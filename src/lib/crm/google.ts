@@ -163,6 +163,8 @@ export async function exchangeCode(
 
 const GMAIL = "https://gmail.googleapis.com/gmail/v1/users/me";
 
+const GMAIL_TIMEOUT_MS = 25_000;
+
 async function gmailFetch<T>(
   token: string,
   path: string,
@@ -170,6 +172,8 @@ async function gmailFetch<T>(
   fetchImpl: typeof fetch = fetch,
 ): Promise<T> {
   const response = await fetchImpl(`${GMAIL}${path}`, {
+    // A Gmail call that hangs would otherwise hold a step until the host stops it.
+    signal: AbortSignal.timeout(GMAIL_TIMEOUT_MS),
     ...init,
     headers: {
       Authorization: `Bearer ${token}`,
@@ -322,6 +326,8 @@ export interface MailImport {
   total: number;
   done: number;
   stored: number;
+  /** Messages skipped after several tries (too large or unreadable); they stay in Gmail. */
+  skipped: number;
   error: string;
   finishedAt?: Date;
 }
@@ -348,6 +354,7 @@ const toAccount = (row: Row): MailAccount => ({
     total: Number(row.import_total ?? 0),
     done: Number(row.import_done ?? 0),
     stored: Number(row.import_stored ?? 0),
+    skipped: Number(row.import_skipped ?? 0),
     error: String(row.import_error ?? ""),
     finishedAt: row.import_finished_at ? new Date(row.import_finished_at as string) : undefined,
   },

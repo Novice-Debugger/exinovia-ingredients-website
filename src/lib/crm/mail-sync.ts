@@ -117,7 +117,13 @@ export async function syncDue(
   // Older mail being brought in from a chosen date: a short step in the background too, so the
   // import carries on when nobody has Settings open.
   if (!options.skipImport)
-    await importDue(db, { reader, settings, fetchImpl: options.fetchImpl, budgetMs: 8_000 });
+    await importDue(db, {
+      reader,
+      settings,
+      fetchImpl: options.fetchImpl,
+      budgetMs: 8_000,
+      background: true,
+    });
   return results;
 }
 

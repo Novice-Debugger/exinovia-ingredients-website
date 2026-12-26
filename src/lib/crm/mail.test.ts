@@ -26,7 +26,14 @@ import {
   listAccounts,
   saveAccount,
 } from "./google";
-import { importQuery, importStep, startImport, validImportDate } from "./mail-import";
+import {
+  IMPORT_MAX_ATTEMPTS,
+  importDue,
+  importQuery,
+  importStep,
+  startImport,
+  validImportDate,
+} from "./mail-import";
 import { changeEmailState } from "./mail-labels";
 import type { ParsedMessage } from "./mail/parse";
 import { syncAccount } from "./mail-sync";
@@ -654,7 +661,15 @@ describe("Gmail", () => {
       lastError: "",
       connectedAt: new Date(),
       canModify: false,
-      import: { state: "none", includeSent: true, total: 0, done: 0, stored: 0, error: "" },
+      import: {
+        state: "none",
+        includeSent: true,
+        total: 0,
+        done: 0,
+        stored: 0,
+        skipped: 0,
+        error: "",
+      },
     } as const;
     const settings = await getSettings(db);
     const first = await syncAccount(db, account, undefined, { reader, settings, fetchImpl });
@@ -772,6 +787,84 @@ describe("bringing in older mail", () => {
         await db.query(sql`SELECT count(*)::int AS n FROM emails WHERE account_id = ${accountId}`)
       )[0]!.n,
     ).toBe(2);
+    vi.unstubAllEnvs();
+  });
+});
+
+describe("Mailbox import that cannot get stuck", () => {
+  it("saves progress as it goes and skips a message that keeps failing", async () => {
+    vi.stubEnv("GOOGLE_CLIENT_ID", "id");
+    vi.stubEnv("GOOGLE_CLIENT_SECRET", "secret");
+    vi.stubEnv("MAIL_TOKEN_KEY", "a-long-random-test-key-1234567890");
+    const config = googleConfig()!;
+    const accountId = await saveAccount(db, config, {
+      userId: String((await db.query(sql`SELECT id FROM admin_users LIMIT 1`))[0]!.id),
+      email: "import@exinovia.com",
+      refreshToken: "r",
+      accessToken: "a",
+      expiresIn: 3600,
+    });
+    const eml = (n: number) =>
+      Buffer.from(
+        [
+          "From: Some Buyer <buyer" + n + "@example.in>",
+          "To: import@exinovia.com",
+          `Message-ID: <imp-${n}@example.in>`,
+          "Date: Tue, 01 Dec 2026 10:00:00 +0530",
+          `Subject: Need Urea ${n}`,
+          "Content-Type: text/plain; charset=utf-8",
+          "",
+          "Please quote Urea 25 kg.",
+        ].join("\r\n"),
+      ).toString("base64url");
+    const fetchImpl = (async (url: string) => {
+      if (url.includes("/messages?"))
+        return Response.json({
+          messages: ["m3", "bad", "m1"].map((id) => ({ id, threadId: "t-" + id })),
+        });
+      const id = url.split("/messages/")[1]!.split("?")[0]!;
+      // A message Gmail sends back broken every time: it must not hold up the rest.
+      if (id === "bad") return Response.json({ id, threadId: "t-bad" });
+      return Response.json({ id, threadId: "t-" + id, raw: eml(Number(id.slice(1))) });
+    }) as typeof fetch;
+    const settings = await getSettings(db);
+    await startImport(db, accountId, "2026-12-01", true);
+
+    const first = await importStep(db, accountId, { reader, settings, fetchImpl, budgetMs: 0 });
+    expect(first).toMatchObject({ state: "importing", total: 3 });
+    // Saved straight away, so the page shows the count even if a later step is stopped.
+    expect((await listAccounts(db)).find((a) => a.id === accountId)!.import).toMatchObject({
+      state: "importing",
+      total: 3,
+    });
+
+    let last;
+    for (let i = 0; i < 12; i++) {
+      last = await importStep(db, accountId, { reader, settings, fetchImpl, budgetMs: 0 });
+      if (!last || last.state === "done") break;
+    }
+    expect(last).toMatchObject({ state: "done", total: 3, done: 3, stored: 2, skipped: 1 });
+    const rows = await db.query(
+      sql`SELECT external_id FROM emails WHERE account_id = ${accountId} ORDER BY external_id`,
+    );
+    expect(rows.map((r) => r.external_id)).toEqual(["m1", "m3"]);
+
+    // A step stopped part way leaves a try on the message; after three it is skipped unread.
+    await startImport(db, accountId, "2026-12-01", true);
+    await importStep(db, accountId, { reader, settings, fetchImpl, budgetMs: 0 });
+    await db.query(sql`UPDATE mail_import_queue SET attempts = ${IMPORT_MAX_ATTEMPTS}
+      WHERE account_id = ${accountId} AND external_id = 'bad'`);
+    for (let i = 0; i < 6; i++) {
+      last = await importStep(db, accountId, { reader, settings, fetchImpl, budgetMs: 0 });
+      if (!last || last.state === "done") break;
+    }
+    expect(last).toMatchObject({ state: "done", skipped: 1, stored: 0 });
+
+    // The background step leaves an import alone while Settings is moving it along.
+    await startImport(db, accountId, "2026-12-01", true);
+    await importStep(db, accountId, { reader, settings, fetchImpl, budgetMs: 0 });
+    const background = await importDue(db, { reader, settings, fetchImpl, background: true });
+    expect(background.find((r) => r.accountId === accountId)).toBeUndefined();
     vi.unstubAllEnvs();
   });
 });
