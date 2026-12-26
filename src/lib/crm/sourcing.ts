@@ -625,6 +625,14 @@ export async function recordQuote(
       meta: { quoteId, status: input.status },
     }),
   ]);
+  if (priced) {
+    const [row] = await db.query(sql`SELECT status FROM enquiries WHERE id = ${enquiryId}`);
+    if (row?.status === "registered" || row?.status === "sourcing")
+      await setStage(db, enquiryId, "quotes_in", actor, {
+        automatic: true,
+        note: "First supplier price in",
+      });
+  }
   return true;
 }
 

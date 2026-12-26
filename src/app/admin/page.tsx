@@ -1,224 +1,292 @@
 import { Bell } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  Card,
-  CardHeader,
-  Chip,
-  EmptyState,
-  FollowUpText,
-  mono,
-  PageHeader,
-  StageChip,
-  table,
-} from "@/components/crm/ui";
+import { EnquiryCards, EnquiryTable } from "@/components/crm/enquiry-list";
+import { Card, EmptyState, PageHeader } from "@/components/crm/ui";
 import { getDb } from "@/lib/admin/db";
 import { requireUser } from "@/lib/admin/session";
-import { getDashboard, nextStep, periods, type Period } from "@/lib/crm/dashboard";
-import { dateTime, todayIso } from "@/lib/crm/dates";
-import { sourceLabel } from "@/lib/crm/values";
-import { cn } from "@/lib/utils";
-import { quantityText } from "@/lib/crm/rfq-email";
-import { emailCounts } from "@/lib/crm/emails";
+import { getDashboard } from "@/lib/crm/dashboard";
+import { addDays, todayIso } from "@/lib/crm/dates";
+import { listEnquiries, type EnquiryFilter } from "@/lib/crm/enquiries";
 import { listQuotations } from "@/lib/crm/quotations";
 import { pendingThankYous } from "@/lib/crm/register";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
-const longDate = () =>
+const longDate = (iso: string) =>
   new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Kolkata",
+    timeZone: "UTC",
     weekday: "long",
     day: "numeric",
     month: "long",
     year: "numeric",
-  }).format(new Date());
+  }).format(new Date(`${iso}T00:00:00Z`));
+
+const shortDate = (iso: string) =>
+  new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "numeric", month: "short" }).format(
+    new Date(`${iso}T00:00:00Z`),
+  );
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
+const cards = ["registered", "today", "pending", "overdue"] as const;
+type CardId = (typeof cards)[number];
+
 export default async function DashboardPage({ searchParams }: PageProps<"/admin">) {
   await requireUser();
-  const { period: raw } = await searchParams;
-  const period: Period = periods.some((p) => p.id === raw) ? (raw as Period) : "week";
-  const periodName = periods.find((p) => p.id === period)!.label.toLowerCase();
+  const params = await searchParams;
+  const card: CardId = cards.includes(params.card as CardId) ? (params.card as CardId) : "today";
+  const today = todayIso();
+  const yesterday = addDays(today, -1);
   const db = await getDb();
-  const [d, mail, thanks, quotes] = await Promise.all([
-    getDashboard(db, period),
-    emailCounts(db),
+  const filter: EnquiryFilter =
+    card === "registered" ? { stage: "registered", sort: "created_asc" } : { followUp: card };
+  const [d, list, thanks, drafts] = await Promise.all([
+    getDashboard(db),
+    listEnquiries(db, { ...filter, sort: filter.sort ?? "follow_up", limit: 50 }),
     pendingThankYous(db),
     listQuotations(db, { status: "draft", limit: 20 }),
   ]);
-  const todo = [
-    mail.potential > 0 && {
+  const p = d.pipeline;
+  const potentialNote = [
+    plural(p.potential.buyers, "buyer"),
+    plural(p.potential.suppliers, "supplier"),
+    plural(p.potential.manufacturers, "manufacturer"),
+  ].join(", ");
+
+  const pipeline = [
+    {
+      n: 1,
+      label: "Potential New",
+      value: p.potential.count,
+      note: p.potential.count ? `from scanned email · ${potentialNote}` : "from scanned email",
+      className: "bg-crm-amber-soft border-crm-amber-edge",
       href: "/admin/enquiries/potential",
-      text: `${plural(mail.potential, "potential enquiry")} to register or dismiss`.replace(
-        "enquirys",
-        "enquiries",
-      ),
     },
-    quotes.rows.length > 0 && {
+    {
+      n: 2,
+      label: "New Registered",
+      value: p.registered,
+      note: "code generated · no RFQ sent yet",
+      className: "bg-crm-blue-soft border-primary",
+      href: "/admin/enquiries?stage=registered",
+    },
+    {
+      n: 3,
+      label: "Sourcing",
+      value: p.sourcing.count,
+      note: "RFQs out · waiting on suppliers",
+      due: p.sourcing.followUpsDue,
+      className: "bg-crm-teal-soft border-accent",
+      href: "/admin/enquiries?stage=sourcing",
+    },
+    {
+      n: 4,
+      label: "Quotes Received",
+      value: p.quotesIn,
+      note: "supplier prices in · build the quote",
+      className: "bg-crm-mint-soft border-crm-mint-edge",
+      href: "/admin/enquiries?stage=quotes_in",
+    },
+    {
+      n: 5,
+      label: "Quoted to Buyer",
+      value: p.quoted.count,
+      note: p.quoted.poToConfirm
+        ? `waiting on the buyer · ${plural(p.quoted.poToConfirm, "PO")} to confirm`
+        : "waiting on the buyer",
+      due: p.quoted.followUpsDue,
+      className: "bg-crm-purple-soft border-crm-purple-edge",
+      href: "/admin/enquiries?stage=quoted",
+    },
+    {
+      n: 6,
+      label: "Won",
+      value: p.won,
+      note: "this month",
+      className: "bg-crm-green-soft border-crm-green-edge",
+      href: "/admin/enquiries?stage=won",
+    },
+    {
+      n: 7,
+      label: "Lost",
+      value: p.lost.count,
+      note: `this month${p.lost.topReason ? ` · top reason: ${p.lost.topReason.toLowerCase()}` : ""}`,
+      className: "bg-crm-grey-soft border-crm-grey-edge",
+      href: "/admin/enquiries?stage=lost",
+    },
+  ];
+
+  const work: Record<
+    CardId,
+    { title: string; value: number; note: string; edge: string; on: string; listNote: string }
+  > = {
+    registered: {
+      title: "New Registered",
+      value: d.work.newRegistered,
+      note: "Registered, first RFQ not sent yet",
+      edge: "border-l-primary",
+      on: "border-primary bg-crm-blue-soft",
+      listNote: "Registered enquiries with no request for prices sent yet, oldest first.",
+    },
+    today: {
+      title: "Today's follow-ups",
+      value: d.work.today,
+      note: `Due today · ${shortDate(today)}`,
+      edge: "border-l-accent",
+      on: "border-accent bg-crm-blue-soft",
+      listNote: `Buyer and supplier follow-ups due today, ${shortDate(today)}.`,
+    },
+    pending: {
+      title: "Pending follow-ups",
+      value: d.work.pending,
+      note: `Due yesterday · ${shortDate(yesterday)} · not done`,
+      edge: "border-l-crm-amber-edge",
+      on: "border-crm-amber-edge bg-crm-amber-soft",
+      listNote: `Follow-ups that were due yesterday, ${shortDate(yesterday)}, and are still open.`,
+    },
+    overdue: {
+      title: "Overdue",
+      value: d.work.overdue,
+      note: `Due before ${shortDate(yesterday)} · not done or updated`,
+      edge: "border-l-crm-red",
+      on: "border-crm-red bg-crm-red-soft",
+      listNote: `Follow-ups due before ${shortDate(yesterday)} that nobody has done or moved.`,
+    },
+  };
+  const selected = work[card];
+  const todo = [
+    drafts.rows.length > 0 && {
       href: "/admin/quotations?status=draft",
-      text: `${plural(quotes.rows.length, "draft quotation")} not sent yet`,
+      text: `${plural(drafts.rows.length, "draft quotation")} not sent yet`,
     },
     ...thanks.map((t) => ({
       href: `/admin/enquiries/${t.reference}`,
       text: `Thank-you to ${t.to} for ${t.reference} is ready to send`,
     })),
   ].filter((x): x is { href: string; text: string } => Boolean(x));
-  const today = todayIso();
-  const winRate = d.won.closed ? Math.round((d.won.count / d.won.closed) * 100) : undefined;
-
-  const kpis = [
-    {
-      label: "New enquiries",
-      value: d.newEnquiries.total,
-      note: `${d.newEnquiries.website} from the website · ${d.newEnquiries.other} added in the CRM`,
-      tone: "text-crm-green",
-      href: "/admin/enquiries",
-    },
-    {
-      label: "Waiting on suppliers",
-      value: d.waitingOnSuppliers.suppliers,
-      note: d.waitingOnSuppliers.olderThan48h
-        ? `${plural(d.waitingOnSuppliers.olderThan48h, "RFQ")} older than 48 h`
-        : "No RFQ older than 48 h",
-      tone: d.waitingOnSuppliers.olderThan48h ? "text-crm-amber" : "text-crm-body",
-      href: "/admin/enquiries?waiting=1",
-    },
-    {
-      label: "Quotes to send",
-      value: d.quotesToSend,
-      note: "Supplier prices received",
-      tone: "text-crm-body",
-      href: "/admin/enquiries?stage=sourcing",
-    },
-    {
-      label: `Won ${periodName}`,
-      value: d.won.count,
-      note: d.won.closed ? `of ${d.won.closed} closed · ${winRate}% win rate` : "None closed yet",
-      tone: "text-crm-body",
-      href: "/admin/enquiries?stage=won",
-    },
-  ];
-
-  const pipeline = [
-    {
-      label: "Registered",
-      value: d.pipeline.registered,
-      note: "code generated",
-      className: "bg-crm-blue-soft border-primary",
-      href: "/admin/enquiries?stage=registered",
-    },
-    {
-      label: "Sourcing",
-      value: d.pipeline.sourcing.count,
-      note: `waiting on ${plural(d.pipeline.sourcing.waitingSuppliers, "supplier")}`,
-      due: d.pipeline.sourcing.followUpsDue,
-      className: "bg-crm-teal-soft border-accent",
-      href: "/admin/enquiries?stage=sourcing",
-    },
-    {
-      label: "Quoted to buyer",
-      value: d.pipeline.quoted.count,
-      note: d.pipeline.quoted.poToConfirm
-        ? `${plural(d.pipeline.quoted.poToConfirm, "PO")} to confirm`
-        : `waiting on ${plural(d.pipeline.quoted.waitingBuyers, "buyer")}`,
-      due: d.pipeline.quoted.followUpsDue,
-      className: "bg-crm-amber-soft border-crm-amber-edge",
-      href: "/admin/enquiries?stage=quoted",
-    },
-    {
-      label: "Won",
-      value: d.pipeline.won,
-      note: periodName,
-      className: "bg-crm-green-soft border-crm-green-edge",
-      href: "/admin/enquiries?stage=won",
-    },
-    {
-      label: "Lost",
-      value: d.pipeline.lost.count,
-      note: `${periodName}${d.pipeline.lost.topReason ? ` · top reason: ${d.pipeline.lost.topReason.toLowerCase()}` : ""}`,
-      className: "bg-crm-grey-soft border-crm-grey-edge",
-      href: "/admin/enquiries?stage=lost",
-    },
-  ];
 
   return (
     <>
-      <PageHeader
-        title="Dashboard"
-        description={`${longDate()} · what needs your attention today`}
-        actions={
-          <nav aria-label="Period" className="flex gap-1.5 text-[13px] font-semibold">
-            {periods.map((p) => (
-              <Link
-                key={p.id}
-                href={p.id === "week" ? "/admin" : `/admin?period=${p.id}`}
-                aria-current={p.id === period ? "true" : undefined}
-                className={cn(
-                  "rounded-[8px] px-3 py-[7px] hover:no-underline",
-                  p.id === period
-                    ? "bg-primary text-white"
-                    : "border border-crm-line bg-canvas text-crm-body hover:bg-crm-hover",
-                )}
-              >
-                {p.label}
-              </Link>
-            ))}
-          </nav>
-        }
-      />
-
-      <div className="grid grid-cols-2 gap-3.5 crm:grid-cols-4">
-        {kpis.map((k) => (
-          <Link
-            key={k.label}
-            href={k.href}
-            className="flex flex-col gap-1.5 rounded-[14px] border border-crm-line bg-canvas px-[18px] py-4 text-inherit hover:border-crm-outline hover:no-underline"
-          >
-            <span className="text-[12.5px] font-semibold text-crm-muted">{k.label}</span>
-            <b className="font-display text-[30px] leading-none font-extrabold text-crm-navy">
-              {k.value}
-            </b>
-            <span className={cn("text-[12.5px]", k.tone)}>{k.note}</span>
-          </Link>
-        ))}
-      </div>
+      <PageHeader title="Dashboard" description={longDate(today)} />
 
       <Card aria-labelledby="pipeline-title" className="flex flex-col gap-3 px-[18px] py-4">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           <h2 id="pipeline-title" className="font-display text-base font-bold text-crm-navy">
             Enquiry pipeline
           </h2>
-          <Link href="/admin/enquiries?view=board" className="text-[13px] font-semibold">
-            Open board →
+          <Link href="/admin/enquiries" className="text-[13px] font-semibold">
+            All enquiries →
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 crm:grid-cols-5">
-          {pipeline.map((p) => (
-            <Link
-              key={p.label}
-              href={p.href}
-              className={cn(
-                "flex min-w-0 flex-col gap-1 rounded-[12px] border-t-[3px] px-3.5 py-3 text-inherit hover:no-underline hover:brightness-[0.98]",
-                p.className,
-              )}
-            >
-              <span className="text-[13px] font-bold text-crm-body">{p.label}</span>
-              <b className="font-display text-[26px] leading-none font-extrabold text-crm-navy">
-                {p.value}
-              </b>
-              <span className="text-xs font-semibold text-crm-muted">{p.note}</span>
-              {p.due ? (
-                <Chip tone="red" className="mt-0.5 self-start text-[11.5px]">
-                  <Bell aria-hidden="true" className="size-3" />
-                  {plural(p.due, "follow-up")} due
-                </Chip>
-              ) : null}
-            </Link>
+        <p className="-mt-1 text-[12.5px] text-crm-muted">
+          Each enquiry is in one stage. It moves on by itself (code generated, first RFQ sent, first
+          supplier price in, quote emailed) or by hand from the enquiry page.
+        </p>
+        <ol className="-mr-[18px] grid auto-cols-[150px] grid-flow-col gap-2 overflow-x-auto pr-[18px] pb-1.5 sm:mr-0 sm:grid-flow-row sm:grid-cols-4 sm:overflow-visible sm:pr-0 sm:pb-0 crm:grid-cols-7">
+          {pipeline.map((s) => (
+            <li key={s.label} className="flex">
+              <Link
+                href={s.href}
+                className={cn(
+                  "flex w-full min-w-0 flex-col gap-1 rounded-[12px] border-t-[3px] px-3 py-3 text-inherit hover:no-underline hover:brightness-[0.98]",
+                  s.className,
+                )}
+              >
+                <span className="text-[10.5px] font-bold tracking-[0.1em] text-crm-muted uppercase">
+                  Stage {s.n}
+                </span>
+                <span className="text-[13px] font-bold text-crm-navy">{s.label}</span>
+                <b className="font-display text-[26px] leading-none font-extrabold text-crm-navy">
+                  {s.value}
+                </b>
+                <span className="text-xs text-crm-muted">{s.note}</span>
+                {s.due ? (
+                  <span className="mt-0.5 inline-flex items-center gap-1 self-start rounded-full bg-crm-red-soft px-2 py-0.5 text-[11.5px] font-bold text-crm-red">
+                    <Bell aria-hidden="true" className="size-3" />
+                    {plural(s.due, "follow-up")}
+                  </span>
+                ) : null}
+              </Link>
+            </li>
           ))}
-        </div>
+        </ol>
       </Card>
+
+      <section aria-labelledby="work-title" className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="work-title" className="font-display text-lg font-bold text-crm-navy">
+            Today&apos;s work
+          </h2>
+          <p className="text-[12.5px] text-crm-muted">Pick a card to see its list below</p>
+        </div>
+        <nav aria-label="Today's work" className="grid grid-cols-2 gap-3 crm:grid-cols-4">
+          {cards.map((id) => {
+            const c = work[id];
+            const on = id === card;
+            return (
+              <Link
+                key={id}
+                href={id === "today" ? "/admin" : `/admin?card=${id}`}
+                aria-current={on ? "true" : undefined}
+                scroll={false}
+                className={cn(
+                  "flex min-w-0 flex-col gap-1 rounded-[12px] border border-l-4 border-crm-line bg-canvas px-4 py-3.5 text-inherit hover:no-underline",
+                  c.edge,
+                  on && cn("border-2 border-l-4", c.on),
+                )}
+              >
+                <span className="text-[13.5px] font-bold text-crm-navy">{c.title}</span>
+                <b
+                  className={cn(
+                    "font-display text-[28px] leading-none font-extrabold",
+                    id === "overdue" && c.value > 0 ? "text-crm-red" : "text-crm-navy",
+                  )}
+                >
+                  {c.value}
+                </b>
+                <span className="text-xs text-crm-muted">{c.note}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        <Card aria-labelledby="list-title" className="overflow-hidden">
+          <div className="px-[18px] pt-4 pb-3">
+            <h3 id="list-title" className="font-display text-base font-bold text-crm-navy">
+              {selected.title} · {list.total}
+            </h3>
+            <p className="text-[13px] text-crm-muted">{selected.listNote}</p>
+          </div>
+          {list.rows.length === 0 ? (
+            <EmptyState title="Nothing here">
+              {card === "registered"
+                ? "Every registered enquiry has had its requests for prices sent."
+                : "No follow-ups in this group."}
+            </EmptyState>
+          ) : (
+            <>
+              <EnquiryTable rows={list.rows} today={today} className="max-sm:hidden" compact />
+              <EnquiryCards rows={list.rows} today={today} className="sm:hidden" />
+              {list.total > list.rows.length && (
+                <p className="border-t border-crm-row px-[18px] py-3 text-[13px]">
+                  <Link
+                    href={
+                      card === "registered"
+                        ? "/admin/enquiries?stage=registered"
+                        : `/admin/enquiries?fu=${card}`
+                    }
+                    className="font-semibold"
+                  >
+                    See all {list.total} in Enquiries →
+                  </Link>
+                </p>
+              )}
+            </>
+          )}
+        </Card>
+      </section>
 
       {todo.length > 0 && (
         <Card aria-labelledby="to-sort" className="px-[18px] py-3.5">
@@ -236,173 +304,6 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
           </ul>
         </Card>
       )}
-
-      <div className="flex flex-wrap items-start gap-5">
-        <Card aria-labelledby="needs-action" className="min-w-0 flex-[999_1_520px] overflow-hidden">
-          <CardHeader
-            id="needs-action"
-            title="Needs action"
-            action={
-              <Link href="/admin/enquiries" className="text-[13px] font-semibold">
-                All enquiries →
-              </Link>
-            }
-          />
-          {d.needsAction.length === 0 ? (
-            <EmptyState title="Nothing waiting">
-              New enquiries from the website appear here.
-            </EmptyState>
-          ) : (
-            <div className={table.wrap}>
-              <table className={cn(table.table, "min-w-[620px]")}>
-                <thead>
-                  <tr className={table.headRow}>
-                    <th className={table.th}>Reference</th>
-                    <th className={table.th}>Customer</th>
-                    <th className={table.th}>Ingredients</th>
-                    <th className={table.th}>Stage</th>
-                    <th className={table.th}>Next step</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {d.needsAction.map((e) => {
-                    const step = nextStep(e, today);
-                    return (
-                      <tr key={e.id} className={table.row}>
-                        <td className={cn(table.td, "whitespace-nowrap")}>
-                          <Link href={`/admin/enquiries/${e.reference}`} className={mono}>
-                            {e.reference}
-                          </Link>
-                        </td>
-                        <td className={table.td}>
-                          <b className="font-semibold">
-                            {e.customer.name || e.customer.organisation || "Unnamed"}
-                          </b>
-                          <br />
-                          <span className="text-[12.5px] text-crm-muted">
-                            {sourceLabel(e.source)}
-                            {e.type === "reference" ? " · reference" : ""}
-                          </span>
-                        </td>
-                        <td className={table.td}>
-                          {e.products[0] ? (
-                            <>
-                              {e.products[0].name}
-                              {e.products[0].quantity !== undefined &&
-                                ` · ${quantityText(e.products[0].quantity, e.products[0].unit)}`}
-                              {e.products.length > 1 && (
-                                <>
-                                  <br />
-                                  <span className="text-[12.5px] text-crm-muted">
-                                    + {plural(e.products.length - 1, "more product")}
-                                  </span>
-                                </>
-                              )}
-                            </>
-                          ) : (
-                            <span className="text-crm-muted">Not added yet</span>
-                          )}
-                        </td>
-                        <td className={table.td}>
-                          <StageChip stage={e.stage} />
-                        </td>
-                        <td
-                          className={cn(
-                            table.td,
-                            step.tone === "success" && "font-semibold text-crm-green",
-                            step.tone === "danger" && "font-semibold text-crm-red",
-                            step.tone === "neutral" && "text-crm-body",
-                          )}
-                        >
-                          {step.text}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </Card>
-
-        <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-5">
-          <Card id="follow-ups" aria-labelledby="follow-ups-title" className="scroll-mt-24">
-            <CardHeader id="follow-ups-title" title="Follow-ups" className="pb-1" />
-            <p className="px-[18px] pb-2 text-[12.5px] text-crm-muted">
-              Each follow-up belongs to the buyer or to one supplier. It clears itself when that
-              party replies.
-            </p>
-            {d.followUps.length === 0 ? (
-              <EmptyState title="No follow-ups set" />
-            ) : (
-              <ul className="px-[18px] pb-2">
-                {d.followUps.map((f) => (
-                  <li
-                    key={`${f.reference}-${f.side}-${f.on}`}
-                    className="border-t border-crm-row py-3 first:border-t-0"
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <Link
-                          href={`/admin/enquiries/${f.reference}`}
-                          className={cn(mono, "text-xs")}
-                        >
-                          {f.reference}
-                        </Link>
-                        <p className="text-[13px] font-bold text-ink">
-                          {f.side === "buyer" ? "Buyer side" : "Supplier side"} ·{" "}
-                          {f.side === "supplier" && f.count > 1
-                            ? plural(f.count, "supplier")
-                            : f.who}
-                        </p>
-                        <p className="text-[12.5px] text-crm-muted">
-                          {[f.product, f.reason].filter(Boolean).join(" · ")}
-                        </p>
-                      </div>
-                      <span className="shrink-0 rounded-full bg-crm-grey-soft px-2 py-0.5 text-xs">
-                        <FollowUpText on={f.on} />
-                      </span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Card>
-
-          <Card aria-labelledby="replies-title">
-            <CardHeader id="replies-title" title="Supplier replies" />
-            {d.replies.length === 0 ? (
-              <EmptyState title="No replies recorded yet">
-                Prices you record on an enquiry show here.
-              </EmptyState>
-            ) : (
-              <ul className="px-[18px] pb-3">
-                {d.replies.map((r) => (
-                  <li
-                    key={`${r.reference}-${r.at.toISOString()}`}
-                    className="flex gap-3 border-t border-crm-row py-3 first:border-t-0"
-                  >
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-crm-teal-soft text-[11px] font-bold text-crm-teal">
-                      {r.supplierName.slice(0, 2).toUpperCase()}
-                    </span>
-                    <div className="min-w-0 text-[12.5px]">
-                      <p className="text-[13px] font-bold text-ink">
-                        {r.supplierName}
-                        {r.city ? ` · ${r.city}` : ""}
-                      </p>
-                      <p className="text-crm-body">
-                        <Link href={`/admin/enquiries/${r.reference}`}>{r.reference}</Link> ·{" "}
-                        {r.note}
-                      </p>
-                      <p className="text-crm-muted">{dateTime(r.at)}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Card>
-        </div>
-      </div>
     </>
   );
 }

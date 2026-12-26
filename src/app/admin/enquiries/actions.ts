@@ -23,10 +23,12 @@ import {
   addEntry,
   addProduct,
   createEnquiry,
+  deleteEnquiry,
   enquiryIdOf,
   productInput,
   recordOutcome,
   removeProduct,
+  restoreEnquiry,
   setBuyerFollowUp,
   setBuyerStep,
   setOwner,
@@ -85,6 +87,23 @@ async function context(data: FormData) {
 }
 
 const GONE = "This enquiry no longer exists. Reload the page.";
+
+/* ---------- Delete and restore ---------- */
+
+/** Hides the enquiry (Deleted tab). Nothing is removed, so it can be restored. */
+export async function deleteEnquiryAction(_: FormState, data: FormData): Promise<FormState> {
+  const { user, db, enquiryId } = await context(data);
+  if (!enquiryId) return fail(GONE);
+  if (!(await deleteEnquiry(db, enquiryId, user.name))) return fail("Already deleted.");
+  return done(`${text(data, "reference", 40)} deleted. Restore it from the Deleted tab.`);
+}
+
+export async function restoreEnquiryAction(_: FormState, data: FormData): Promise<FormState> {
+  const { user, db, enquiryId } = await context(data);
+  if (!enquiryId) return fail(GONE);
+  if (!(await restoreEnquiry(db, enquiryId, user.name))) return fail("It is not deleted.");
+  return done(`${text(data, "reference", 40)} restored.`);
+}
 
 /* ---------- Stage, owner, buyer side ---------- */
 

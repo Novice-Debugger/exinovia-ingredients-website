@@ -17,6 +17,7 @@ import {
   Settings,
   Users,
   X,
+  ChartColumn,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -47,6 +48,7 @@ const items = [
   { href: "/admin/capture", label: "Capture from email", icon: Download },
   { href: "/admin/quotations", label: "Quotations", icon: FileText },
   { href: "/admin/rfqs", label: "Price requests", icon: Send },
+  { href: "/admin/reports", label: "Reports", icon: ChartColumn },
 ];
 
 const isActive = (pathname: string, href: string, exact?: boolean) =>
@@ -356,7 +358,7 @@ export function CrmChrome({
           <form
             action="/admin/search"
             role="search"
-            className="flex h-[42px] min-w-[200px] flex-[1_1_280px] items-center gap-2.5 rounded-[10px] border border-crm-line bg-crm-page px-3.5"
+            className="flex h-[42px] min-w-[160px] flex-[1_1_180px] items-center gap-2.5 rounded-[10px] border border-crm-line bg-crm-page px-3.5"
           >
             <Search aria-hidden="true" className="size-4 shrink-0 text-crm-muted" />
             <label htmlFor="crm-search" className="sr-only">
@@ -383,7 +385,7 @@ export function CrmChrome({
             <Plus aria-hidden="true" className="size-4" strokeWidth={2.4} /> New enquiry
           </Link>
           <Link
-            href="/admin#follow-ups"
+            href="/admin?card=overdue"
             aria-label={followUpsDue ? `Follow-ups due: ${followUpsDue}` : "Follow-ups: none due"}
             className="relative flex size-[42px] items-center justify-center rounded-[10px] border border-crm-line bg-canvas text-crm-body"
           >

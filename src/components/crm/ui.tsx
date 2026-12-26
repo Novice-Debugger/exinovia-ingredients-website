@@ -96,11 +96,13 @@ export function PageHeader({
   );
 }
 
-export type Tone = "blue" | "teal" | "amber" | "green" | "grey" | "red";
+export type Tone = "blue" | "teal" | "mint" | "purple" | "amber" | "green" | "grey" | "red";
 
 export const toneClass: Record<Tone, string> = {
   blue: "bg-crm-blue-soft text-primary",
   teal: "bg-crm-teal-soft text-crm-teal",
+  mint: "bg-crm-mint-soft text-crm-mint",
+  purple: "bg-crm-purple-soft text-crm-purple",
   amber: "bg-crm-amber-soft text-crm-amber",
   green: "bg-crm-green-soft text-crm-green",
   grey: "bg-crm-grey-soft text-crm-muted",
@@ -132,7 +134,8 @@ export function Chip({
 export const stageTone: Record<Stage, Tone> = {
   registered: "blue",
   sourcing: "teal",
-  quoted: "amber",
+  quotes_in: "mint",
+  quoted: "purple",
   won: "green",
   lost: "grey",
 };

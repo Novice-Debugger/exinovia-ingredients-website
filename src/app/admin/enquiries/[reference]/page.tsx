@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Timeline } from "@/components/crm/timeline";
-import { Card, CardHeader, Chip } from "@/components/crm/ui";
+import { ActionButton } from "@/components/crm/crm-form";
+import { btn, Card, CardHeader, Chip } from "@/components/crm/ui";
+import { restoreEnquiryAction } from "@/app/admin/enquiries/actions";
 import { getDb, sql } from "@/lib/admin/db";
 import { formatMoney } from "@/lib/admin/supplier-values";
 import { rfqCompany } from "@/lib/admin/rfq-mail";
@@ -157,6 +159,25 @@ export default async function EnquiryPage({
           below.
         </p>
       )}
+      {enquiry.deletedAt && (
+        <div
+          role="status"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] bg-crm-amber-soft px-3 py-2 text-[13px] text-crm-amber"
+        >
+          <span>
+            This enquiry was deleted{enquiry.deletedBy ? ` by ${enquiry.deletedBy}` : ""}. It is
+            hidden from lists, the dashboard and reports until it is restored.
+          </span>
+          <ActionButton
+            action={restoreEnquiryAction}
+            fields={{ reference: enquiry.reference }}
+            className={cn(btn.base, btn.outline, btn.small)}
+            pendingLabel="Restoring…"
+          >
+            Restore
+          </ActionButton>
+        </div>
+      )}
       <EnquiryHeader enquiry={enquiry} team={team} earliestFollowUp={earliestFollowUp} />
 
       {enquiry.productRows.length > 0 && (
@@ -291,6 +312,8 @@ export default async function EnquiryPage({
                 <>
                   {enquiry.customer.email && (
                     <EmailComposer
+                      id="compose"
+                      open={query.compose === "1"}
                       reference={enquiry.reference}
                       to={enquiry.customer.email}
                       latest={buyerEmails.find((m) => m.direction === "in") ?? buyerEmails[0]}

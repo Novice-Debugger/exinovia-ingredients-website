@@ -22,7 +22,9 @@ import {
   linkEmail,
   linkEmailToSupplier,
   markPotential,
+  setSenderKind,
 } from "@/lib/crm/emails";
+import { changeEmailState } from "@/lib/crm/mail-labels";
 import { enquiryIdOf, validId } from "@/lib/crm/enquiries";
 import {
   customerFromForm,
@@ -196,21 +198,46 @@ export async function restorePotentialAction(_: FormState, data: FormData): Prom
 }
 
 /** Replies from the CRM, in the same thread. */
+/**
+ * Reply, Reply all or Forward. A reply stays in the same thread; a forward starts a new one with
+ * the original message quoted below (attachments are not forwarded).
+ */
 export async function replyEmailAction(_: FormState, data: FormData): Promise<FormState> {
   const user = await requireUser();
   const db = await getDb();
   const email = await getEmail(db, formText(data, "emailId", 20));
   if (!email) return fail("This email is no longer here. Reload the page.");
-  const text = formParagraph(data, "text", 20_000);
-  if (!text) return fail("Write your reply first.");
+  const forward = data.get("mode") === "forward";
+  const typed = formParagraph(data, "text", 20_000);
+  if (!typed && !forward) return fail("Write your reply first.");
   const to = splitEmails(formText(data, "to", 500));
   if (to.length === 0 || to.some((t) => !EMAIL_PATTERN.test(t)))
     return fail("Check the To address.");
+  const cc = splitEmails(formText(data, "cc", 500));
+  if (cc.some((t) => !EMAIL_PATTERN.test(t))) return fail("Check the Cc address.");
+  const text = forward
+    ? [
+        typed,
+        "",
+        "---------- Forwarded message ---------",
+        `From: ${email.fromName ? `${email.fromName} <${email.fromEmail}>` : email.fromEmail}`,
+        `Date: ${email.sentAt.toUTCString()}`,
+        `Subject: ${email.subject}`,
+        `To: ${email.to.join(", ")}`,
+        "",
+        email.body,
+      ]
+        .join("\n")
+        .trim()
+    : typed;
   const result = await sendCrmEmail(db, {
     to,
-    subject: replySubject(email.subject),
+    cc: cc.length ? cc : undefined,
+    subject: forward
+      ? `Fwd: ${email.subject.replace(/^(fwd?|fw):\s*/i, "")}`
+      : replySubject(email.subject),
     text,
-    replyTo: email,
+    replyTo: forward ? undefined : email,
     category: email.category === "potential" ? "customer" : email.category,
     enquiryId: email.enquiryId,
     supplierId: email.supplierId,
@@ -219,7 +246,41 @@ export async function replyEmailAction(_: FormState, data: FormData): Promise<Fo
   });
   if (!result.ok)
     return fail(`The reply could not be sent: ${result.error ?? "check the mail settings"}.`);
-  return done(result.viaGmail ? "Reply sent from Gmail." : "Reply sent.");
+  const what = forward ? "Forwarded" : "Reply sent";
+  return done(result.viaGmail ? `${what} from Gmail.` : `${what}.`);
+}
+
+/** Flag or Mark unread (and back), in the CRM and, when the mailbox allows it, in Gmail. */
+export async function emailStateAction(_: FormState, data: FormData): Promise<FormState> {
+  await requireUser();
+  const db = await getDb();
+  const email = await getEmail(db, formText(data, "emailId", 20));
+  if (!email) return fail("This email is no longer here. Reload the page.");
+  const what = data.get("what");
+  const on = data.get("on") === "1";
+  if (what !== "flagged" && what !== "unread") return fail("Choose Flag or Mark unread.");
+  const result = await changeEmailState(db, email, { [what]: on });
+  const label =
+    what === "flagged" ? (on ? "Flagged" : "Flag removed") : on ? "Marked unread" : "Marked read";
+  if (result.gmail === "updated") return done(`${label}, in Gmail too.`);
+  if (result.gmail === "not-allowed")
+    return done(`${label} in the CRM. Reconnect the mailbox in Settings to change Gmail too.`);
+  if (result.gmail === "failed")
+    return done(`${label} in the CRM. Gmail could not be updated: ${result.error ?? "try again"}.`);
+  return done(`${label}.`);
+}
+
+/** "Sorted as": corrects the scan when it took a buyer for a supplier, or the other way round. */
+export async function setSenderKindAction(_: FormState, data: FormData): Promise<FormState> {
+  await requireUser();
+  const db = await getDb();
+  const email = await getEmail(db, formText(data, "emailId", 20));
+  if (!email) return fail("This email is no longer here. Reload the page.");
+  const kind = data.get("kind");
+  if (kind !== "buyer" && kind !== "supplier" && kind !== "manufacturer")
+    return fail("Choose buyer, supplier or manufacturer.");
+  await setSenderKind(db, email.id, kind);
+  return done(kind === "buyer" ? "Sorted as a new buyer." : `Sorted as a new ${kind}.`);
 }
 
 /**

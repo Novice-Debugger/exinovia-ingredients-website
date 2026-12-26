@@ -777,3 +777,29 @@ export function createReader(catalog: ReaderCatalog): Reader {
 
   return { readEnquiry, readSupplierReply };
 }
+
+/* ---------- Who a new sender is ---------- */
+
+const MANUFACTURER_PATTERN =
+  /\b(we\s+(?:are\s+)?(?:a\s+|an\s+|the\s+)?(?:leading\s+)?manufactur(?:e|er|ers|ing)|manufacturers?\s+(?:and\s+\w+\s+)?of|our\s+(?:manufacturing\s+)?(?:plant|factory|facility|unit)|we\s+produce|producers?\s+of)\b/i;
+const SUPPLIER_PATTERN =
+  /\b(we\s+(?:are\s+)?(?:a\s+|an\s+|the\s+)?(?:leading\s+)?(?:supply|supplier|suppliers|distributor|distributors|dealer|dealers|stockist|stockists|importer|importers|exporter|exporters|trader|traders)|we\s+deal\s+in|(?:please\s+find\s+)?(?:attached|enclosed)\s+(?:is\s+)?our\s+(?:latest\s+)?(?:price\s*list|product\s*list|catalogue|catalog|offer|rate\s*list)|our\s+(?:latest\s+)?(?:price\s*list|product\s*list|rate\s*list|product\s+range)|introduction\b)/i;
+const BUYER_PATTERN =
+  /\b(kindly\s+quote|please\s+quote|quote\s+(?:for|us)|send\s+(?:us\s+)?(?:your|the)\s+(?:best\s+)?(?:price|quote|quotation|rates?)|our\s+requirement|we\s+(?:need|require|are\s+looking\s+for)|requirement\s+(?:of|for)|request\s+for\s+quotation)\b/i;
+
+/**
+ * Sorts an email from an unknown sender as a buyer (an enquiry), a supplier or a manufacturer,
+ * from what it says about itself ("we manufacture", "we supply", "please find attached our price
+ * list") and whether a price list is attached. A request for prices always reads as a buyer.
+ */
+export function readSenderKind(input: {
+  subject: string;
+  text: string;
+  hasPriceList?: boolean;
+}): "buyer" | "supplier" | "manufacturer" {
+  const text = `${input.subject}\n${input.text.slice(0, 4000)}`;
+  if (BUYER_PATTERN.test(text)) return "buyer";
+  if (MANUFACTURER_PATTERN.test(text)) return "manufacturer";
+  if (SUPPLIER_PATTERN.test(text) || input.hasPriceList) return "supplier";
+  return "buyer";
+}

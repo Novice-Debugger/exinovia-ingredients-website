@@ -9,6 +9,9 @@ import { addDays, followUpLabel, todayIso } from "./dates";
 import {
   addEntry,
   createEnquiry,
+  deleteEnquiry,
+  listCounts,
+  restoreEnquiry,
   ensureProducts,
   getEnquiry,
   listEnquiries,
@@ -21,6 +24,7 @@ import {
   type CatalogLookup,
 } from "./enquiries";
 import { listIngredients } from "./ingredients";
+import { durationText, getReport, periodDates, reportPeriod, reportTables } from "./reports";
 import { enquiryRfqSubject, renderEnquiryRfq } from "./rfq-email";
 import { getSettings, saveSettings } from "./settings";
 import {
@@ -349,7 +353,10 @@ describe("sourcing an enquiry", () => {
       notes: "",
     });
 
+    expect((await getEnquiry(db, reference))!.stage).toBe("sourcing");
     await recordQuote(db, id, quote(ids.s27, nia!.id), priced(900), "x");
+    // The first supplier price moves the enquiry to Quotes Received by itself.
+    expect((await getEnquiry(db, reference))!.stage).toBe("quotes_in");
     let s27 = (await getSourcing(db, id)).suppliers.find((s) => s.supplierId === ids.s27)!;
     // Hyaluronic acid is still waiting on Supplier 027, so its follow-up stays.
     expect(s27.followUpOn).toBeDefined();
@@ -479,11 +486,14 @@ describe("lists, counts and dashboard", () => {
   });
 
   it("builds the dashboard", async () => {
-    const dashboard = await getDashboard(db, "month");
-    expect(dashboard.pipeline.sourcing.count).toBeGreaterThan(0);
-    expect(dashboard.needsAction.length).toBeGreaterThan(0);
-    expect(dashboard.replies[0]?.supplierName).toBeTruthy();
-    expect(nextStep(dashboard.needsAction[0]!).text).toBeTruthy();
+    const dashboard = await getDashboard(db);
+    const counts = await stageCounts(db);
+    expect(dashboard.pipeline.sourcing.count).toBe(counts.byStage.sourcing);
+    expect(dashboard.pipeline.quotesIn).toBe(counts.byStage.quotes_in);
+    expect(dashboard.pipeline.registered).toBe(counts.byStage.registered);
+    const { rows } = await listEnquiries(db, { stage: "active" });
+    expect(rows.length).toBeGreaterThan(0);
+    expect(nextStep(rows[0]!).text).toBeTruthy();
   });
 
   it("lists catalogue and unlisted ingredients with supplier counts", async () => {
@@ -536,3 +546,74 @@ describe("RFQ email", () => {
 
 // Keeps the quote type import used for clarity in the helpers above.
 export type { SourcingQuote };
+
+describe("delete, list counts and reports", () => {
+  it("soft-deletes and restores an enquiry, keeping it out of lists and counts", async () => {
+    const { id, reference } = await newEnquiry([["Niacinamide", 2]]);
+    const before = await stageCounts(db);
+    expect(await deleteEnquiry(db, id, "Founder")).toBe(true);
+    expect(await deleteEnquiry(db, id, "Founder")).toBe(false);
+    expect((await stageCounts(db)).total).toBe(before.total - 1);
+    expect((await listEnquiries(db, {})).rows.some((r) => r.id === id)).toBe(false);
+    const deleted = await listEnquiries(db, { view: "deleted" });
+    expect(deleted.rows.map((r) => r.reference)).toContain(reference);
+    expect(deleted.rows.find((r) => r.id === id)?.deletedBy).toBe("Founder");
+    expect(await restoreEnquiry(db, id, "Founder")).toBe(true);
+    expect((await stageCounts(db)).total).toBe(before.total);
+    const types = (await listEvents(db, id)).map((e) => e.type);
+    expect(types.slice(0, 2)).toEqual(["restored", "deleted"]);
+  });
+
+  it("counts views and follow-up groups (today, pending yesterday, overdue older)", async () => {
+    const now = new Date("2026-12-26T10:00:00+05:30");
+    const today = todayIso(now);
+    const make = async (on: string) => {
+      const { id } = await newEnquiry([["Ceramide NP", 1]]);
+      await db.query(sql`UPDATE enquiries SET buyer_follow_up_on = ${on} WHERE id = ${id}`);
+      return id;
+    };
+    const base = await listCounts(db, "all", "1", now);
+    await make(today);
+    await make(addDays(today, -1));
+    await make(addDays(today, -5));
+    const after = await listCounts(db, "all", "1", now);
+    expect(after.followUps.today - base.followUps.today).toBe(1);
+    expect(after.followUps.pending - base.followUps.pending).toBe(1);
+    expect(after.followUps.overdue - base.followUps.overdue).toBe(1);
+    expect(after.views.all - base.views.all).toBe(3);
+    const pending = await listEnquiries(db, { stage: "active", followUp: "pending" }, now);
+    expect(pending.rows.length).toBeGreaterThan(0);
+  });
+
+  it("builds the business report for a period", async () => {
+    const period = periodDates("fy");
+    const report = await getReport(db, period);
+    expect(report.summary.received).toBeGreaterThan(5);
+    expect(report.funnel[0]!.count).toBe(report.summary.received);
+    expect(report.funnel[2]!.count).toBeGreaterThan(0);
+    expect(report.funnel.every((f, i, all) => i === 0 || f.count <= all[i - 1]!.count)).toBe(true);
+    expect(report.lostReasons.find((r) => r.reason === "Price")).toBeDefined();
+    expect(report.suppliers.find((s) => s.name === "Supplier 027")?.asked).toBeGreaterThan(0);
+    expect(report.ingredients.find((i) => i.name === "Niacinamide")?.enquiries).toBeGreaterThan(0);
+    expect(report.trend).toHaveLength(12);
+    expect(report.timings[0]!.count).toBeGreaterThan(0);
+    const tables = reportTables(report);
+    expect(tables.suppliers!.rows[0]![0]).toBe("Supplier");
+    expect(durationText(0.5)).toBe("30 min");
+    expect(durationText(5)).toBe("5 h");
+    expect(durationText(72)).toBe("3 days");
+    expect(durationText(undefined)).toBe("–");
+  });
+
+  it("works out report periods in India time, with April to March years", () => {
+    const now = new Date("2027-02-10T10:00:00+05:30");
+    expect(periodDates("month", now)).toEqual({ from: "2027-02-01", to: "2027-02-10" });
+    expect(periodDates("last-month", now)).toEqual({ from: "2027-01-01", to: "2027-01-31" });
+    expect(periodDates("quarter", now)).toEqual({ from: "2027-01-01", to: "2027-02-10" });
+    expect(periodDates("fy", now)).toEqual({ from: "2026-04-01", to: "2027-02-10" });
+    expect(reportPeriod({ period: "custom", from: "2026-12-31", to: "2026-12-01" }).period).toEqual(
+      { from: "2026-12-01", to: "2026-12-31" },
+    );
+    expect(reportPeriod({ period: "custom", from: "bad" }).choice).toBe("month");
+  });
+});

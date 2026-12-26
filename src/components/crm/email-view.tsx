@@ -1,4 +1,4 @@
-import { Paperclip } from "lucide-react";
+import { Download, Paperclip } from "lucide-react";
 import type { ReactNode } from "react";
 import type { CrmEmail } from "@/lib/crm/emails";
 import { dateTime } from "@/lib/crm/dates";
@@ -41,13 +41,26 @@ const initials = (name: string) =>
     .map((w) => w[0]!.toUpperCase())
     .join("") || "?";
 
-export function Avatar({ name, tone = "blue" }: { name: string; tone?: "blue" | "amber" }) {
+export function Avatar({
+  name,
+  tone = "blue",
+  small,
+}: {
+  name: string;
+  tone?: "blue" | "amber" | "navy";
+  small?: boolean;
+}) {
   return (
     <span
       aria-hidden="true"
       className={cn(
-        "flex size-9 shrink-0 items-center justify-center rounded-full text-xs font-bold",
-        tone === "amber" ? "bg-crm-amber-soft text-crm-amber" : "bg-crm-blue-soft text-primary",
+        "flex shrink-0 items-center justify-center rounded-full font-bold",
+        small ? "size-7 text-[10.5px]" : "size-9 text-xs",
+        tone === "amber"
+          ? "bg-crm-amber-soft text-crm-amber"
+          : tone === "navy"
+            ? "bg-crm-navy text-white"
+            : "bg-crm-blue-soft text-primary",
       )}
     >
       {initials(name)}
@@ -69,8 +82,97 @@ export function categoryChip(email: CrmEmail): ReactNode {
   return <Chip tone="grey">Not linked</Chip>;
 }
 
-/** One message: who from, to whom, when, and the text with read words highlighted. */
-export function EmailMessage({ email, terms = [] }: { email: CrmEmail; terms?: string[] }) {
+/** "Thu 24-12-2026 08:50", in India time, as Outlook shows it. */
+export function outlookDate(date: Date) {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    weekday: "short",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(date);
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
+  return `${get("weekday")} ${get("day")}-${get("month")}-${get("year")} ${get("hour")}:${get("minute")}`;
+}
+
+const kb = (size: number) =>
+  size >= 1024 * 1024
+    ? `${(size / 1024 / 1024).toFixed(1)} MB`
+    : `${Math.max(1, Math.round(size / 1024))} KB`;
+
+const extension = (name: string) =>
+  (name.split(".").pop() ?? "").slice(0, 4).toUpperCase() || "FILE";
+
+/** Attachment cards; Gmail emails can be downloaded (fetched from Gmail again). */
+export function Attachments({ email }: { email: CrmEmail }) {
+  if (email.attachments.length === 0) return null;
+  const downloadable = email.origin === "gmail" && Boolean(email.externalId);
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="flex items-center gap-1.5 text-xs text-crm-muted">
+        <Paperclip aria-hidden="true" className="size-3.5" />
+        {email.attachments.length} attachment{email.attachments.length === 1 ? "" : "s"}
+        {!downloadable && " · names only, the file is not kept"}
+      </p>
+      <ul className="flex flex-wrap gap-2">
+        {email.attachments.map((a, i) => {
+          const inner = (
+            <>
+              <span className="flex h-8 w-9 shrink-0 items-center justify-center rounded-[6px] bg-crm-red-soft text-[10px] font-bold text-crm-red">
+                {extension(a.name)}
+              </span>
+              <span className="min-w-0">
+                <span className="block truncate text-[13px] font-semibold text-ink">{a.name}</span>
+                <span className="block text-[11.5px] text-crm-muted">{kb(a.size)}</span>
+              </span>
+              {downloadable && (
+                <Download aria-hidden="true" className="size-4 shrink-0 text-crm-muted" />
+              )}
+            </>
+          );
+          const box =
+            "flex max-w-[260px] items-center gap-2.5 rounded-[10px] border border-crm-line bg-canvas px-2.5 py-2";
+          return (
+            <li key={i}>
+              {downloadable ? (
+                <a
+                  href={`/api/admin/emails/${email.id}/attachments/${i}`}
+                  className={cn(box, "hover:border-crm-outline hover:no-underline")}
+                  aria-label={`Download ${a.name}`}
+                >
+                  {inner}
+                </a>
+              ) : (
+                <span className={box}>{inner}</span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+/**
+ * One message, Outlook style: sender, To and Cc, when, attachments, then the text with read words
+ * highlighted. A forwarded customer's message is read and shown separately.
+ */
+export function EmailMessage({
+  email,
+  terms = [],
+  chip,
+  actions,
+}: {
+  email: CrmEmail;
+  terms?: string[];
+  /** A label next to the sender, e.g. "Enquiry" or "Reference". */
+  chip?: ReactNode;
+  /** Reply / Forward buttons under the message. */
+  actions?: ReactNode;
+}) {
   const forward = email.reading.forward;
   const original = forward?.forwarded ? forward.original : undefined;
   const ownText =
@@ -86,54 +188,96 @@ export function EmailMessage({ email, terms = [] }: { email: CrmEmail; terms?: s
   return (
     <article className="flex flex-col gap-3">
       <div className="flex items-start gap-3">
-        <Avatar name={email.fromName || email.fromEmail} />
-        <div className="min-w-0 text-[13px]">
-          <p className="font-bold break-words text-ink">
-            {email.fromName || email.fromEmail}{" "}
-            <span className="font-normal text-crm-muted">
-              &lt;{email.fromEmail || "unknown"}&gt;
-            </span>
-          </p>
-          <p className="text-crm-muted">
-            to {email.to.join(", ") || "—"} · {dateTime(email.sentAt)}
-          </p>
-        </div>
-      </div>
-      <div className="text-[14px] leading-relaxed break-words whitespace-pre-wrap text-crm-body">
-        <Highlighted text={ownText.slice(0, 20_000)} terms={original ? [] : terms} />
-      </div>
-      {original && (
-        <div className="rounded-[10px] border border-crm-amber-edge/40 bg-crm-amber-soft/50 p-3">
-          <p className="text-[11.5px] font-bold tracking-[0.08em] text-crm-amber uppercase">
-            Original message · from the customer
-          </p>
-          <p className="mt-1 text-xs text-crm-muted">
-            From: <b className="text-ink">{original.name || original.email}</b>
-            {original.email ? ` <${original.email}>` : ""}
-            {original.date ? ` · ${original.date}` : ""}
-          </p>
-          <div className="mt-2 text-[14px] leading-relaxed break-words whitespace-pre-wrap text-crm-body">
-            <Highlighted text={original.text.slice(0, 20_000)} terms={terms} />
+        <Avatar
+          name={email.fromName || email.fromEmail}
+          tone={email.direction === "out" ? "navy" : "blue"}
+        />
+        <div className="min-w-0 flex-1 text-[13px]">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+            <p className="min-w-0 break-words">
+              <b className="text-ink">
+                {email.direction === "out"
+                  ? `You · ${email.fromName || "Exinovia Ingredients"}`
+                  : email.fromName || email.fromEmail}
+              </b>{" "}
+              <span className="text-crm-muted">&lt;{email.fromEmail || "unknown"}&gt;</span>
+              {chip ? <span className="ml-1.5 inline-block align-middle">{chip}</span> : null}
+            </p>
+            <span className="shrink-0 text-xs text-crm-muted">{outlookDate(email.sentAt)}</span>
           </div>
+          <p className="text-crm-muted">To: {email.to.join(", ") || "—"}</p>
+          {email.cc.length > 0 && <p className="text-crm-muted">Cc: {email.cc.join(", ")}</p>}
         </div>
-      )}
-      {original && (
-        <p className="rounded-[10px] bg-crm-head px-3 py-2 text-xs text-crm-muted">
-          The forwarded part was found and read separately: the customer is the person in the
-          original message, not the business that forwarded it.
-        </p>
-      )}
-      {email.attachments.length > 0 && (
-        <ul className="flex flex-wrap gap-2 text-xs">
-          {email.attachments.map((a, i) => (
-            <li key={i} className="rounded-full border border-crm-line px-2.5 py-1 text-crm-body">
-              <Paperclip aria-hidden="true" className="mr-1 inline size-3" />
-              {a.name} · {Math.max(1, Math.round(a.size / 1024))} KB
-            </li>
-          ))}
-        </ul>
-      )}
+      </div>
+      <div className="flex flex-col gap-3 sm:pl-12">
+        <Attachments email={email} />
+        <div className="text-[14px] leading-relaxed break-words whitespace-pre-wrap text-crm-body">
+          <Highlighted text={ownText.slice(0, 20_000)} terms={original ? [] : terms} />
+        </div>
+        {original && (
+          <div className="rounded-[10px] border border-crm-amber-edge/40 bg-crm-amber-soft/50 p-3">
+            <p className="inline-block rounded-[4px] bg-crm-amber-soft px-1.5 text-[11px] font-bold tracking-[0.08em] text-crm-amber uppercase">
+              Customer&apos;s original message · read separately
+            </p>
+            <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-2 text-[12.5px] text-crm-body">
+              <dt className="font-bold">From:</dt>
+              <dd className="break-words">
+                {original.name || original.email}
+                {original.email && original.name ? ` <${original.email}>` : ""}
+              </dd>
+              {original.date && (
+                <>
+                  <dt className="font-bold">Sent:</dt>
+                  <dd>{original.date}</dd>
+                </>
+              )}
+            </dl>
+            <div className="mt-2 text-[14px] leading-relaxed break-words whitespace-pre-wrap text-crm-body">
+              <Highlighted text={original.text.slice(0, 20_000)} terms={terms} />
+            </div>
+          </div>
+        )}
+        {actions}
+        {original && (
+          <p className="rounded-[10px] bg-crm-head px-3 py-2 text-xs text-crm-muted">
+            The forwarded part was found and read separately: the real customer is the person in the
+            original message, not the business that forwarded it.
+          </p>
+        )}
+      </div>
     </article>
+  );
+}
+
+/** An older message folded to one line; open it to read it in full. */
+export function FoldedMessage({ email }: { email: CrmEmail }) {
+  return (
+    <details className="group rounded-[10px] border border-crm-line bg-canvas">
+      <summary className="flex cursor-pointer list-none items-center gap-3 px-3 py-2.5 [&::-webkit-details-marker]:hidden">
+        <Avatar
+          name={email.fromName || email.fromEmail}
+          tone={email.direction === "out" ? "navy" : "blue"}
+          small
+        />
+        <span className="min-w-0 flex-1">
+          <span className="flex items-baseline justify-between gap-2 text-[13px]">
+            <b className="truncate text-ink">
+              {email.direction === "out"
+                ? "You · Exinovia Ingredients"
+                : email.fromName || email.fromEmail}
+            </b>
+            <span className="shrink-0 text-xs text-crm-muted">{dateTime(email.sentAt)}</span>
+          </span>
+          <span className="block truncate text-xs text-crm-muted group-open:hidden">
+            {email.subject ? `${email.subject} · ` : ""}
+            {email.body.replace(/\s+/g, " ").slice(0, 160)}
+          </span>
+        </span>
+      </summary>
+      <div className="border-t border-crm-row p-3">
+        <EmailMessage email={email} />
+      </div>
+    </details>
   );
 }
 

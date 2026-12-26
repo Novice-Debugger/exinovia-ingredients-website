@@ -21,11 +21,13 @@ import {
   cleanEnvValue,
   decryptToken,
   encryptToken,
+  GMAIL_MODIFY_SCOPE,
   googleConfig,
   listAccounts,
   saveAccount,
 } from "./google";
 import { importQuery, importStep, startImport, validImportDate } from "./mail-import";
+import { changeEmailState } from "./mail-labels";
 import type { ParsedMessage } from "./mail/parse";
 import { syncAccount } from "./mail-sync";
 import type { CrmMailer } from "./outbox";
@@ -651,6 +653,7 @@ describe("Gmail", () => {
       scan: true,
       lastError: "",
       connectedAt: new Date(),
+      canModify: false,
       import: { state: "none", includeSent: true, total: 0, done: 0, stored: 0, error: "" },
     } as const;
     const settings = await getSettings(db);
@@ -770,5 +773,47 @@ describe("bringing in older mail", () => {
       )[0]!.n,
     ).toBe(2);
     vi.unstubAllEnvs();
+  });
+});
+
+describe("Flag and Mark unread", () => {
+  it("changes the CRM, and Gmail too once the mailbox allows it", async () => {
+    vi.stubEnv("GOOGLE_CLIENT_ID", "id");
+    vi.stubEnv("GOOGLE_CLIENT_SECRET", "secret");
+    vi.stubEnv("MAIL_TOKEN_KEY", "a-long-random-test-key-1234567890");
+    const config = googleConfig()!;
+    const [row] = await db.query(sql`SELECT id FROM emails WHERE external_id = 'g1'`);
+    const email = (await getEmail(db, String(row!.id)))!;
+    expect(email.origin).toBe("gmail");
+    const calls: { url: string; body: string }[] = [];
+    const fetchImpl = (async (url: string, init?: RequestInit) => {
+      calls.push({ url, body: String(init?.body ?? "") });
+      return Response.json({ id: "g1" });
+    }) as typeof fetch;
+
+    // Connected before the new permission: the CRM changes, Gmail is left alone.
+    expect(await changeEmailState(db, email, { flagged: true }, fetchImpl)).toEqual({
+      gmail: "not-allowed",
+    });
+    expect((await getEmail(db, email.id))?.flagged).toBe(true);
+    expect(calls).toHaveLength(0);
+
+    // Reconnected with gmail.modify: the same change reaches Gmail as labels.
+    await saveAccount(db, config, {
+      userId: String((await db.query(sql`SELECT id FROM admin_users LIMIT 1`))[0]!.id),
+      email: "contact@exinovia.com",
+      refreshToken: "r",
+      accessToken: "a",
+      expiresIn: 3600,
+      scope: `openid ${GMAIL_MODIFY_SCOPE}`,
+    });
+    const result = await changeEmailState(db, email, { unread: true, flagged: false }, fetchImpl);
+    expect(result).toEqual({ gmail: "updated" });
+    expect(calls[0]!.url).toContain("/messages/g1/modify");
+    expect(JSON.parse(calls[0]!.body)).toEqual({
+      addLabelIds: ["UNREAD"],
+      removeLabelIds: ["STARRED"],
+    });
+    expect(await getEmail(db, email.id)).toMatchObject({ unread: true, flagged: false });
   });
 });

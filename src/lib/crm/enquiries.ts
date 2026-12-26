@@ -83,6 +83,19 @@ export interface EnquirySummary {
   suppliersReplied: number;
   quotesIn: number;
   productsPriced: number;
+  /** For a returning buyer: this is their nth enquiry (1 for the first). */
+  repeatNo: number;
+  /** The latest thing that happened on the enquiry, for the list's last-note column. */
+  lastNote?: LastNote;
+  deletedAt?: Date;
+  deletedBy?: string;
+}
+
+export interface LastNote {
+  text: string;
+  at: Date;
+  /** email_in, email_out, call, note, system */
+  kind: "email_in" | "email_out" | "call" | "note" | "system";
 }
 
 export interface EnquiryDetail extends EnquirySummary {
@@ -101,8 +114,24 @@ export interface EnquiryDetail extends EnquirySummary {
   productRows: CrmProduct[];
 }
 
+/** Whose enquiries: everyone's, mine, the rest of the team's, nobody's, or the deleted ones. */
+export type EnquiryView = "all" | "mine" | "team" | "unassigned" | "deleted";
+export type FollowUpGroup = "today" | "pending" | "overdue";
+export type EnquirySort = "created_desc" | "created_asc" | "follow_up" | "reference";
+
 export interface EnquiryFilter {
-  stage?: Stage;
+  /** A stage, or "active" for every open stage. */
+  stage?: Stage | "active";
+  view?: EnquiryView;
+  /** The signed-in user, for "mine" and "team". */
+  userId?: string;
+  /** Today's follow-ups, yesterday's not done (pending), or older (overdue). */
+  followUp?: FollowUpGroup;
+  /** Which date the from / to range applies to. */
+  dateField?: "created" | "follow_up";
+  from?: string;
+  to?: string;
+  sort?: EnquirySort;
   source?: Source;
   /** A user id, or "none" for enquiries nobody owns. */
   owner?: string;
@@ -188,7 +217,29 @@ function toSummary(row: Row): EnquirySummary {
     suppliersReplied: Number(row.suppliers_replied ?? 0),
     quotesIn: Number(row.quotes_in ?? 0),
     productsPriced: Number(row.products_priced ?? 0),
+    repeatNo: Number(row.repeat_no ?? 1) || 1,
+    lastNote: toLastNote(json<Record<string, unknown> | null>(row.last_event, null)),
+    deletedAt: row.deleted_at ? new Date(row.deleted_at as string) : undefined,
+    deletedBy: row.deleted_at ? str(row.deleted_by) : undefined,
   };
+}
+
+function toLastNote(v: Record<string, unknown> | null): LastNote | undefined {
+  if (!v || !v.at) return undefined;
+  const type = str(v.type);
+  const kind: LastNote["kind"] =
+    type === "email"
+      ? v.direction === "out"
+        ? "email_out"
+        : "email_in"
+      : type === "rfq_sent" || type === "quotation" || type === "thank_you_draft"
+        ? "email_out"
+        : type === "call"
+          ? "call"
+          : type === "note"
+            ? "note"
+            : "system";
+  return { text: str(v.note), at: new Date(str(v.at)), kind };
 }
 
 /** Columns every list and detail query adds to enquiries e. */
@@ -201,7 +252,16 @@ const summaryColumns = sql`
   (SELECT count(*) FROM enquiry_suppliers s WHERE s.enquiry_id = e.id AND s.status = 'replied') AS suppliers_replied,
   (SELECT count(*) FROM enquiry_quotes q WHERE q.enquiry_id = e.id AND q.status = 'quoted') AS quotes_in,
   (SELECT count(DISTINCT q.product_id) FROM enquiry_quotes q WHERE q.enquiry_id = e.id AND q.status = 'quoted') AS products_priced,
-  f.follow_up_on::text AS supplier_follow_up_on, f.n AS supplier_follow_up_count, f.name AS supplier_follow_up_name`;
+  f.follow_up_on::text AS supplier_follow_up_on, f.n AS supplier_follow_up_count, f.name AS supplier_follow_up_name,
+  CASE WHEN e.customer_id IS NULL THEN 1 ELSE (SELECT count(*) FROM enquiries e2
+    WHERE e2.customer_id = e.customer_id AND e2.deleted_at IS NULL
+      AND (e2.created_at, e2.id) <= (e.created_at, e.id)) END AS repeat_no,
+  (SELECT json_build_object('type', v.type, 'note', v.note, 'at', v.created_at,
+      'direction', v.meta->>'direction')
+    FROM enquiry_events v WHERE v.enquiry_id = e.id
+      AND v.type NOT IN ('product', 'products_cleared', 'owner', 'follow_up', 'selected',
+        'supplier_added', 'supplier_removed', 'deleted', 'restored')
+    ORDER BY v.created_at DESC, v.id DESC LIMIT 1) AS last_event`;
 
 /** The earliest open supplier follow-up per enquiry. */
 const followUpJoin = sql`
@@ -217,9 +277,40 @@ const followUpJoin = sql`
     WHERE s.enquiry_id = e.id AND s.follow_up_on IS NOT NULL AND s.status <> 'removed'
   ) f ON TRUE`;
 
+/** An open enquiry's next follow-up: the buyer's or the earliest supplier's, whichever is first. */
+const nextFollowUp = sql`least(e.buyer_follow_up_on, f.follow_up_on)`;
+const openSql = sql`e.status IN ('registered', 'sourcing', 'quotes_in', 'quoted')`;
+
 function filterSql(filter: EnquiryFilter, today: string): Query {
-  const parts: Query[] = [sql`TRUE`];
-  if (filter.stage) parts.push(sql`e.status = ${filter.stage}`);
+  const parts: Query[] = [
+    filter.view === "deleted" ? sql`e.deleted_at IS NOT NULL` : sql`e.deleted_at IS NULL`,
+  ];
+  if (filter.stage === "active") parts.push(openSql);
+  else if (filter.stage) parts.push(sql`e.status = ${filter.stage}`);
+  if (filter.view === "mine" && validId(filter.userId))
+    parts.push(sql`e.owner_id = ${filter.userId}`);
+  if (filter.view === "team" && validId(filter.userId))
+    parts.push(sql`e.owner_id IS NOT NULL AND e.owner_id <> ${filter.userId}`);
+  if (filter.view === "unassigned") parts.push(sql`e.owner_id IS NULL`);
+  if (filter.followUp) {
+    const yesterday = addDays(today, -1);
+    parts.push(openSql);
+    parts.push(
+      filter.followUp === "today"
+        ? sql`${fragment(nextFollowUp)} = ${today}`
+        : filter.followUp === "pending"
+          ? sql`${fragment(nextFollowUp)} = ${yesterday}`
+          : sql`${fragment(nextFollowUp)} < ${yesterday}`,
+    );
+  }
+  const dateColumn =
+    filter.dateField === "follow_up"
+      ? nextFollowUp
+      : sql`(e.created_at AT TIME ZONE ${CRM_TIME_ZONE})::date`;
+  if (filter.from && /^\d{4}-\d{2}-\d{2}$/.test(filter.from))
+    parts.push(sql`${fragment(dateColumn)} >= ${filter.from}`);
+  if (filter.to && /^\d{4}-\d{2}-\d{2}$/.test(filter.to))
+    parts.push(sql`${fragment(dateColumn)} <= ${filter.to}`);
   if (filter.source) parts.push(sql`e.source = ${filter.source}`);
   if (filter.owner === "none") parts.push(sql`e.owner_id IS NULL`);
   else if (validId(filter.owner)) parts.push(sql`e.owner_id = ${filter.owner}`);
@@ -232,8 +323,7 @@ function filterSql(filter: EnquiryFilter, today: string): Query {
         AND (p.name ILIKE ${like} OR p.cas ILIKE ${like})))`);
   }
   if (filter.followUpsDue)
-    parts.push(sql`(e.buyer_follow_up_on <= ${today} OR f.follow_up_on <= ${today})
-      AND e.status IN ('registered', 'sourcing', 'quoted')`);
+    parts.push(sql`${fragment(nextFollowUp)} <= ${today} AND ${fragment(openSql)}`);
   if (filter.waitingOnSuppliers)
     parts.push(
       sql`EXISTS (SELECT 1 FROM enquiry_suppliers s WHERE s.enquiry_id = e.id AND s.status = 'asked')`,
@@ -253,12 +343,21 @@ export async function listEnquiries(
     db.query(sql`
       SELECT ${fragment(summaryColumns)} FROM enquiries e ${fragment(followUpJoin)}
       WHERE ${fragment(where)}
-      ORDER BY e.created_at DESC, e.id DESC LIMIT ${limit} OFFSET ${filter.offset ?? 0}`),
+      ORDER BY ${fragment(orderSql(filter.sort))} LIMIT ${limit} OFFSET ${filter.offset ?? 0}`),
     db.query(sql`
       SELECT count(*)::int AS n FROM enquiries e ${fragment(followUpJoin)} WHERE ${fragment(where)}`),
   ]);
   return { rows: rows.map(toSummary), total: Number(count?.n ?? 0) };
 }
+
+const orderSql = (sort: EnquirySort | undefined): Query =>
+  sort === "created_asc"
+    ? sql`e.created_at ASC, e.id ASC`
+    : sort === "follow_up"
+      ? sql`${fragment(nextFollowUp)} ASC NULLS LAST, e.created_at DESC, e.id DESC`
+      : sort === "reference"
+        ? sql`e.reference DESC`
+        : sql`e.created_at DESC, e.id DESC`;
 
 export interface StageCounts {
   byStage: Record<Stage, number>;
@@ -266,12 +365,79 @@ export interface StageCounts {
   total: number;
 }
 
+export interface ListCounts {
+  byStage: Record<Stage, number>;
+  active: number;
+  views: Record<EnquiryView, number>;
+  followUps: Record<FollowUpGroup, number>;
+}
+
+const emptyStages = (): Record<Stage, number> => ({
+  registered: 0,
+  sourcing: 0,
+  quotes_in: 0,
+  quoted: 0,
+  won: 0,
+  lost: 0,
+});
+
+/**
+ * Counts for the enquiry list's tabs: stages within the chosen view, the views themselves, and the
+ * follow-up groups (today, pending = due yesterday, overdue = older), all within the chosen view.
+ */
+export async function listCounts(
+  db: Db,
+  view: EnquiryView,
+  userId: string,
+  now = new Date(),
+): Promise<ListCounts> {
+  const today = todayIso(now);
+  const yesterday = addDays(today, -1);
+  const where = filterSql({ view, userId }, today);
+  const [stageRows, [v], [fu]] = await Promise.all([
+    db.query(sql`
+      SELECT e.status, count(*)::int AS n FROM enquiries e ${fragment(followUpJoin)}
+      WHERE ${fragment(where)} GROUP BY e.status`),
+    db.query(sql`
+      SELECT count(*) FILTER (WHERE e.deleted_at IS NULL)::int AS all_n,
+        count(*) FILTER (WHERE e.deleted_at IS NULL AND e.owner_id = ${userId})::int AS mine,
+        count(*) FILTER (WHERE e.deleted_at IS NULL AND e.owner_id IS NOT NULL
+          AND e.owner_id <> ${userId})::int AS team,
+        count(*) FILTER (WHERE e.deleted_at IS NULL AND e.owner_id IS NULL)::int AS unassigned,
+        count(*) FILTER (WHERE e.deleted_at IS NOT NULL)::int AS deleted
+      FROM enquiries e`),
+    db.query(sql`
+      SELECT count(*) FILTER (WHERE ${fragment(nextFollowUp)} = ${today})::int AS today,
+        count(*) FILTER (WHERE ${fragment(nextFollowUp)} = ${yesterday})::int AS pending,
+        count(*) FILTER (WHERE ${fragment(nextFollowUp)} < ${yesterday})::int AS overdue
+      FROM enquiries e ${fragment(followUpJoin)} WHERE ${fragment(where)} AND ${fragment(openSql)}`),
+  ]);
+  const byStage = emptyStages();
+  for (const row of stageRows) if (isStage(row.status)) byStage[row.status] += Number(row.n);
+  return {
+    byStage,
+    active: openStages.reduce((n, s) => n + byStage[s], 0),
+    views: {
+      all: Number(v?.all_n ?? 0),
+      mine: Number(v?.mine ?? 0),
+      team: Number(v?.team ?? 0),
+      unassigned: Number(v?.unassigned ?? 0),
+      deleted: Number(v?.deleted ?? 0),
+    },
+    followUps: {
+      today: Number(fu?.today ?? 0),
+      pending: Number(fu?.pending ?? 0),
+      overdue: Number(fu?.overdue ?? 0),
+    },
+  };
+}
+
 export async function stageCounts(db: Db, now = new Date()): Promise<StageCounts> {
   const today = todayIso(now);
   const rows = await db.query(
-    sql`SELECT status, count(*)::int AS n FROM enquiries GROUP BY status`,
+    sql`SELECT status, count(*)::int AS n FROM enquiries WHERE deleted_at IS NULL GROUP BY status`,
   );
-  const byStage = { registered: 0, sourcing: 0, quoted: 0, won: 0, lost: 0 };
+  const byStage = emptyStages();
   let total = 0;
   for (const row of rows) {
     if (isStage(row.status)) byStage[row.status] += Number(row.n);
@@ -556,6 +722,25 @@ export async function setStage(
   return true;
 }
 
+/** Deleting hides the enquiry: it moves to the Deleted tab, keeps everything, and can be restored. */
+export async function deleteEnquiry(db: Db, enquiryId: string, actor: string) {
+  const rows = await db.query(sql`
+    UPDATE enquiries SET deleted_at = now(), deleted_by = ${actor}, updated_at = now()
+    WHERE id = ${enquiryId} AND deleted_at IS NULL RETURNING id`);
+  if (rows.length === 0) return false;
+  await db.query(eventQuery(enquiryId, { type: "deleted", note: "Enquiry deleted", actor }));
+  return true;
+}
+
+export async function restoreEnquiry(db: Db, enquiryId: string, actor: string) {
+  const rows = await db.query(sql`
+    UPDATE enquiries SET deleted_at = NULL, deleted_by = '', updated_at = now()
+    WHERE id = ${enquiryId} AND deleted_at IS NOT NULL RETURNING id`);
+  if (rows.length === 0) return false;
+  await db.query(eventQuery(enquiryId, { type: "restored", note: "Enquiry restored", actor }));
+  return true;
+}
+
 export async function setOwner(
   db: Db,
   enquiryId: string,
@@ -609,7 +794,7 @@ export async function setBuyerStep(
   ];
   await db.batch(queries);
   if (step === "quote_sent" && on) {
-    if (row.status === "registered" || row.status === "sourcing")
+    if (row.status === "registered" || row.status === "sourcing" || row.status === "quotes_in")
       await setStage(db, enquiryId, "quoted", actor, { automatic: true });
     if (!row.buyer_follow_up_on) {
       const { buyerFollowUpDays } = await getSettings(db);

@@ -73,6 +73,12 @@
   --color-crm-grey-edge: #8a94a3;
   --color-crm-red-soft: #fdecea;
   --color-crm-red: #a8231b;
+  --color-crm-mint-soft: #e4f4f0; /* Quotes Received */
+  --color-crm-mint: #146c5a;
+  --color-crm-mint-edge: #2a9d86;
+  --color-crm-purple-soft: #f2eefb; /* Quoted to Buyer */
+  --color-crm-purple: #5b3a9e; /* 7.6:1 on white */
+  --color-crm-purple-edge: #8b6fd1;
   /* The CRM shows its full sidebar from 1101 px; below that an icon rail, below 640 px a top bar. */
   --breakpoint-crm: 68.8125rem;
 

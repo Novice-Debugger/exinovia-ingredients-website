@@ -1,7 +1,7 @@
 import { fragment, joinSql, sql, type Db, type Query, type Row } from "@/lib/admin/db";
 import { splitThread, type ParsedMessage } from "./mail/parse";
 import type { EnquiryReading, ForwardInfo, Reader, SupplierReading } from "./reader";
-import { findForward, findReferences, isAutomated, readCompany } from "./reader";
+import { findForward, findReferences, isAutomated, readCompany, readSenderKind } from "./reader";
 import { eventQuery, validId } from "./enquiries";
 import type { CrmSettings } from "./settings";
 
@@ -29,7 +29,11 @@ export interface EmailReading {
   automated?: boolean;
   supplierSuggestion?: boolean;
   priceList?: { name: string; cas: string; price?: number; unit: string }[];
+  /** Who the scan thinks a new sender is: a buyer (enquiry), a supplier or a manufacturer. */
+  senderKind?: SenderKind;
 }
+
+export type SenderKind = "buyer" | "supplier" | "manufacturer";
 
 export interface EmailAttachmentInfo {
   name: string;
@@ -69,6 +73,8 @@ export interface CrmEmail {
   handledBy: string;
   handledAt?: Date;
   createdBy: string;
+  flagged: boolean;
+  unread: boolean;
 }
 
 const str = (v: unknown) => (v === null || v === undefined ? "" : String(v));
@@ -112,6 +118,8 @@ const toEmail = (row: Row): CrmEmail => ({
   handledBy: str(row.handled_by),
   handledAt: row.handled_at ? new Date(row.handled_at as string) : undefined,
   createdBy: str(row.created_by),
+  flagged: row.flagged === true,
+  unread: row.unread === true,
 });
 
 const emailColumns = sql`
@@ -289,11 +297,25 @@ export async function ingestMessage(
       reading.enquiry = ctx.reader.readEnquiry({ subject: message.subject, text: original });
       reading.company = readCompany(message);
       if (!enquiryId) {
+        // A new supplier or manufacturer introducing itself (or sending a price list) is sorted
+        // into Potential New too, to be added to Suppliers.
+        reading.senderKind = customerId
+          ? "buyer"
+          : readSenderKind({
+              subject: message.subject,
+              text: original,
+              hasPriceList: Boolean(ctx.priceList?.length),
+            });
         const looksLikeEnquiry =
           reading.enquiry.likelihood !== "low" || reading.enquiry.products.length > 0;
-        if (ctx.captureOnly || (ctx.settings.draftEnquiries && looksLikeEnquiry))
+        const looksLikeSupplier = reading.senderKind !== "buyer";
+        if (
+          ctx.captureOnly ||
+          (ctx.settings.draftEnquiries && (looksLikeEnquiry || looksLikeSupplier))
+        )
           category = "potential";
         else if (customerId) category = "customer";
+        if (looksLikeSupplier) reading.supplierSuggestion = true;
       }
       if (ctx.priceList?.length && ctx.settings.suggestSuppliers && category !== "enquiry") {
         reading.priceList = ctx.priceList.slice(0, 300);
@@ -452,12 +474,36 @@ export async function logSent(
   );
 }
 
+/* ---------- Flag and unread ---------- */
+
+/** Records Flag or Mark unread in the CRM. Gmail is updated separately (mail-labels.ts). */
+export async function setEmailState(
+  db: Db,
+  emailId: string,
+  change: { flagged?: boolean; unread?: boolean },
+) {
+  const rows = await db.query(sql`
+    UPDATE emails SET flagged = coalesce(${change.flagged ?? null}::boolean, flagged),
+      unread = coalesce(${change.unread ?? null}::boolean, unread)
+    WHERE id = ${emailId} RETURNING id`);
+  return rows.length > 0;
+}
+
+export async function setSenderKind(db: Db, emailId: string, kind: SenderKind) {
+  await db.query(sql`
+    UPDATE emails SET reading = reading || jsonb_build_object('senderKind', ${kind}::text,
+      'supplierSuggestion', ${kind !== "buyer"}::boolean)
+    WHERE id = ${emailId}`);
+}
+
 /* ---------- Reading the list ---------- */
 
-export type EmailTab = "all" | "unlinked" | "customers" | "suppliers" | "potential";
+export type EmailTab = "all" | "unlinked" | "customers" | "suppliers" | "potential" | "flagged";
 
 export interface EmailFilter {
   tab?: EmailTab;
+  /** Potential emails from one kind of sender. */
+  senderKind?: SenderKind;
   query?: string;
   limit?: number;
   offset?: number;
@@ -473,6 +519,8 @@ function tabSql(tab: EmailTab): Query {
       return sql`m.supplier_id IS NOT NULL`;
     case "potential":
       return sql`m.category = 'potential' AND m.handled_at IS NULL`;
+    case "flagged":
+      return sql`m.flagged AND m.category <> 'ignored'`;
     default:
       return sql`m.category <> 'ignored'`;
   }
@@ -483,6 +531,8 @@ export async function listEmails(
   filter: EmailFilter = {},
 ): Promise<{ rows: CrmEmail[]; total: number }> {
   const parts: Query[] = [tabSql(filter.tab ?? "all"), sql`m.status <> 'draft'`];
+  if (filter.senderKind)
+    parts.push(sql`coalesce(m.reading->>'senderKind', 'buyer') = ${filter.senderKind}`);
   if (filter.query) {
     const like = `%${filter.query.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
     parts.push(sql`(m.subject ILIKE ${like} OR m.from_name ILIKE ${like} OR m.from_email ILIKE ${like}
@@ -511,6 +561,13 @@ export async function emailCounts(db: Db) {
       count(*) FILTER (WHERE m.category <> 'ignored' AND m.status <> 'draft') AS all_count,
       count(*) FILTER (WHERE m.enquiry_id IS NULL AND m.supplier_id IS NULL AND m.category <> 'ignored' AND m.status <> 'draft') AS unlinked,
       count(*) FILTER (WHERE m.category = 'potential' AND m.handled_at IS NULL) AS potential,
+      count(*) FILTER (WHERE m.category = 'potential' AND m.handled_at IS NULL
+        AND coalesce(m.reading->>'senderKind', 'buyer') = 'buyer') AS potential_buyers,
+      count(*) FILTER (WHERE m.category = 'potential' AND m.handled_at IS NULL
+        AND m.reading->>'senderKind' = 'supplier') AS potential_suppliers,
+      count(*) FILTER (WHERE m.category = 'potential' AND m.handled_at IS NULL
+        AND m.reading->>'senderKind' = 'manufacturer') AS potential_manufacturers,
+      count(*) FILTER (WHERE m.flagged AND m.category <> 'ignored') AS flagged,
       count(*) FILTER (WHERE m.direction = 'in' AND m.category <> 'ignored' AND m.sent_at > now() - interval '1 day') AS today
     FROM emails m
     WHERE m.capture_id IS NULL OR m.id = (SELECT max(x.id) FROM emails x WHERE x.capture_id = m.capture_id)`);
@@ -518,6 +575,10 @@ export async function emailCounts(db: Db) {
     all: Number(row?.all_count ?? 0),
     unlinked: Number(row?.unlinked ?? 0),
     potential: Number(row?.potential ?? 0),
+    potentialBuyers: Number(row?.potential_buyers ?? 0),
+    potentialSuppliers: Number(row?.potential_suppliers ?? 0),
+    potentialManufacturers: Number(row?.potential_manufacturers ?? 0),
+    flagged: Number(row?.flagged ?? 0),
     today: Number(row?.today ?? 0),
   };
 }

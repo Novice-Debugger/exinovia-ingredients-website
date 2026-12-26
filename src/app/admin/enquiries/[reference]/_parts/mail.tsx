@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EmailMessage, FoldedMessage } from "@/components/crm/email-view";
 import {
   recordQuoteAction,
   sendEnquiryEmailAction,
@@ -28,15 +29,24 @@ export function EmailComposer({
   supplierId,
   latest,
   defaultSubject,
+  open,
+  id,
 }: {
   reference: string;
   to: string;
   supplierId?: string;
   latest?: CrmEmail;
   defaultSubject: string;
+  /** Opened from the list's Email action. */
+  open?: boolean;
+  id?: string;
 }) {
   return (
-    <details className="rounded-[12px] border border-crm-line px-3 py-2">
+    <details
+      id={id}
+      open={open || undefined}
+      className="scroll-mt-24 rounded-[12px] border border-crm-line px-3 py-2"
+    >
       <summary className="cursor-pointer text-[13px] font-semibold text-primary">
         Send an email
       </summary>
@@ -80,34 +90,41 @@ export function EmailComposer({
   );
 }
 
-/** Recent emails on one side, newest first, with a link to read each in full. */
+/**
+ * Emails on one side, newest first: the newest shown in full (Outlook style), older ones folded
+ * to one line. Each links to the Email page to reply, forward or flag.
+ */
 export function EmailList({ emails, empty }: { emails: CrmEmail[]; empty?: string }) {
   if (emails.length === 0)
     return empty ? <p className="text-[13px] text-crm-muted">{empty}</p> : null;
+  const [newest, ...older] = emails;
   return (
-    <ul className="flex flex-col gap-2">
-      {emails.slice(0, 8).map((m) => (
-        <li key={m.id} className="rounded-[10px] border border-crm-line px-3 py-2 text-[13px]">
-          <Link href={`/admin/email?id=${m.id}`} className="block hover:no-underline">
-            <span className="flex items-baseline justify-between gap-2">
-              <b className="truncate text-ink">
-                {m.direction === "out" ? `You → ${m.to[0] ?? ""}` : m.fromName || m.fromEmail}
-              </b>
-              <span className="shrink-0 text-xs text-crm-muted">{dateTime(m.sentAt)}</span>
-            </span>
-            <span className="block truncate font-semibold text-crm-navy">
-              {m.subject || "(no subject)"}
-            </span>
-            <span className="line-clamp-2 text-xs text-crm-muted">{m.body.slice(0, 220)}</span>
-            {m.status === "failed" && <Chip tone="red">Not sent</Chip>}
-          </Link>
-        </li>
+    <div className="flex flex-col gap-2">
+      <div className="rounded-[12px] border border-crm-line bg-canvas p-3.5">
+        <EmailMessage
+          email={newest!}
+          actions={
+            <p className="flex flex-wrap items-center gap-3 text-[13px]">
+              {newest!.status === "failed" && <Chip tone="red">Not sent</Chip>}
+              <Link href={`/admin/email?id=${newest!.id}`} className="font-semibold">
+                Open in Email to reply or forward →
+              </Link>
+            </p>
+          }
+        />
+      </div>
+      {older.slice(0, 12).map((m) => (
+        <FoldedMessage key={m.id} email={m} />
       ))}
-    </ul>
+      {older.length > 12 && (
+        <p className="text-xs text-crm-muted">
+          {older.length - 12} older emails are on the Email page.
+        </p>
+      )}
+    </div>
   );
 }
 
-/** The quotation block on the buyer side. */
 export function QuotationSection({
   enquiry,
   quotations,

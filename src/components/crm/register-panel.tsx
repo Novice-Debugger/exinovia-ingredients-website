@@ -46,6 +46,7 @@ export function RegisterPanel({
 }) {
   const [type, setType] = useState(defaults.type);
   const [sendAck, setSendAck] = useState(defaults.ackDefault && Boolean(defaults.customer.email));
+  const [editingAck, setEditingAck] = useState(false);
   const [customerEmail, setCustomerEmail] = useState(defaults.customer.email);
   const [customerName, setCustomerName] = useState(defaults.customer.name);
   const [referrerName, setReferrerName] = useState(defaults.referrer.business);
@@ -359,29 +360,47 @@ export function RegisterPanel({
               Send acknowledgement to the customer
             </label>
             {sendAck && (
-              <div className="mt-2 rounded-[10px] border border-crm-line bg-crm-head p-3 text-[13px] text-crm-body">
-                <p>
-                  <span className="text-crm-muted">To:</span> {customerName || "Customer"} &lt;
-                  {customerEmail || "add the email above"}&gt;
+              <div className="mt-2 overflow-hidden rounded-[10px] border border-crm-line text-[13px] text-crm-body">
+                <p className="flex items-center justify-between border-b border-crm-line bg-crm-head px-3 py-2 text-[11px] font-bold tracking-[0.08em] text-crm-muted uppercase">
+                  Draft reply · same thread
                 </p>
-                <p className="break-words">
-                  <span className="text-crm-muted">Subject:</span> {ackSubject(defaults.subject)}
-                </p>
-                <details className="mt-1">
-                  <summary className="cursor-pointer text-xs font-semibold text-primary">
-                    Edit message
-                  </summary>
+                <dl className="grid grid-cols-[64px_1fr] gap-y-1.5 border-b border-crm-row px-3 py-2">
+                  <dt className="text-crm-muted">To</dt>
+                  <dd className="break-words">
+                    {customerName || "Customer"} &lt;{customerEmail || "add the email above"}&gt;
+                  </dd>
+                  <dt className="text-crm-muted">Subject</dt>
+                  <dd className="break-words">{ackSubject(defaults.subject)}</dd>
+                </dl>
+                {editingAck ? (
                   <textarea
                     name="ackText"
                     key={ackBody}
                     defaultValue={ackBody}
-                    rows={7}
-                    className={cn(field.textarea, "mt-2")}
+                    rows={8}
+                    aria-label="Acknowledgement message"
+                    className={cn(field.textarea, "m-0 rounded-none border-0")}
                   />
-                </details>
-                <p className="mt-1 text-xs text-crm-muted">
-                  Sent as a reply in the same email thread. [code on registering] becomes the new
-                  code.
+                ) : (
+                  <>
+                    <input type="hidden" name="ackText" value={ackBody} />
+                    <p className="px-3 py-2.5 leading-relaxed whitespace-pre-wrap">{ackBody}</p>
+                  </>
+                )}
+                <p className="flex flex-wrap items-center justify-between gap-2 border-t border-crm-row px-3 py-2 text-xs text-crm-muted">
+                  <span>
+                    Sent as a reply in the same email thread · [code on registering] becomes the new
+                    code.
+                  </span>
+                  {!editingAck && (
+                    <button
+                      type="button"
+                      onClick={() => setEditingAck(true)}
+                      className="font-semibold text-primary hover:underline"
+                    >
+                      Edit message
+                    </button>
+                  )}
                 </p>
               </div>
             )}

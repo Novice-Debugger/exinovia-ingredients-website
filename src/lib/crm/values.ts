@@ -3,15 +3,21 @@
  * the team sees; ids are stored in the database.
  */
 
+/**
+ * Enquiry stages in order. Potential New comes before these: an email that reads like an enquiry
+ * has no code and no stage until it is registered. Each enquiry moves on by itself (code generated,
+ * first RFQ sent, first supplier price in, quote emailed) or by hand from the enquiry page.
+ */
 export const stages = [
-  { id: "registered", label: "Registered", hint: "code generated" },
-  { id: "sourcing", label: "Sourcing", hint: "asking suppliers" },
-  { id: "quoted", label: "Quoted to buyer", hint: "waiting on buyers" },
+  { id: "registered", label: "New Registered", hint: "code generated · no RFQ sent yet" },
+  { id: "sourcing", label: "Sourcing", hint: "RFQs out · waiting on suppliers" },
+  { id: "quotes_in", label: "Quotes Received", hint: "supplier prices in · build the quote" },
+  { id: "quoted", label: "Quoted to Buyer", hint: "waiting on the buyer" },
   { id: "won", label: "Won", hint: "ordered" },
   { id: "lost", label: "Lost", hint: "closed" },
 ] as const;
 export type Stage = (typeof stages)[number]["id"];
-export const openStages: readonly Stage[] = ["registered", "sourcing", "quoted"];
+export const openStages: readonly Stage[] = ["registered", "sourcing", "quotes_in", "quoted"];
 export const isStage = (value: unknown): value is Stage => stages.some((s) => s.id === value);
 export const stageLabel = (id: string) => stages.find((s) => s.id === id)?.label ?? id;
 

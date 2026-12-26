@@ -88,7 +88,7 @@ export async function listCustomers(
         (SELECT count(*) FROM enquiries e WHERE e.customer_id = c.id OR e.referrer_id = c.id) AS enquiries,
         (SELECT count(*) FROM enquiries e WHERE (e.customer_id = c.id OR e.referrer_id = c.id) AND e.status = 'won') AS won,
         (SELECT count(*) FROM enquiries e WHERE (e.customer_id = c.id OR e.referrer_id = c.id)
-          AND e.status IN ('registered', 'sourcing', 'quoted')) AS open,
+          AND e.status IN ('registered', 'sourcing', 'quotes_in', 'quoted')) AS open,
         (SELECT max(e.created_at) FROM enquiries e WHERE e.customer_id = c.id OR e.referrer_id = c.id) AS last_enquiry_at,
         (SELECT coalesce(sum(e.order_value), 0) FROM enquiries e WHERE e.customer_id = c.id AND e.status = 'won') AS order_value
       FROM customers c WHERE ${fragment(where)}

@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CrmForm } from "@/components/crm/crm-form";
-import { categoryChip, EmailMessage, readTerms } from "@/components/crm/email-view";
+import { Flag } from "lucide-react";
+import { after } from "next/server";
+import { categoryChip, readTerms } from "@/components/crm/email-view";
+import { composeMode, MailReader, type ComposeMode } from "@/components/crm/mail-reader";
 import { RegisterPanel } from "@/components/crm/register-panel";
+import { SupplierCapture } from "@/components/crm/supplier-capture";
 import { ButtonLink, Card, Chip, EmptyState, field, PageHeader } from "@/components/crm/ui";
 import { getDb, sql } from "@/lib/admin/db";
 import { requireUser } from "@/lib/admin/session";
-import { supplierTypes } from "@/lib/admin/supplier-values";
 import { catalogLookup, catalogueIngredients } from "@/lib/crm/catalog";
 import { dateTime } from "@/lib/crm/dates";
 import {
   emailCounts,
   getEmail,
+  setEmailState,
   listEmails,
   ownAddresses,
   threadOf,
@@ -22,7 +25,7 @@ import { googleConfig, sharedAccount } from "@/lib/crm/google";
 import { registerDefaults } from "@/lib/crm/register-defaults";
 import { getSettings } from "@/lib/crm/settings";
 import { cn } from "@/lib/utils";
-import { addToEnquiryAction, createSupplierFromEmailAction, replyEmailAction } from "./actions";
+import { changeEmailState } from "@/lib/crm/mail-labels";
 
 export const metadata: Metadata = { title: "Email" };
 
@@ -31,6 +34,7 @@ const tabs: [EmailTab, string][] = [
   ["unlinked", "Not linked"],
   ["customers", "Customers"],
   ["suppliers", "Suppliers"],
+  ["flagged", "Flagged"],
 ];
 
 const href = (params: Record<string, string | undefined>) => {
@@ -52,6 +56,16 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
   const selectedId = typeof params.id === "string" ? params.id : list.rows[0]?.id;
   const selected = selectedId ? await getEmail(db, selectedId) : undefined;
   const thread = selected ? await threadOf(db, selected) : [];
+  // Opening an email marks it read, in Gmail too when the mailbox allows it.
+  if (selected?.unread && typeof params.id === "string") {
+    await setEmailState(db, selected.id, { unread: false });
+    selected.unread = false;
+    const email = selected;
+    after(async () => {
+      await changeEmailState(await getDb(), email, { unread: false });
+    });
+  }
+  const compose = composeMode(params.compose);
   const [settings, team, own] = await Promise.all([
     getSettings(db),
     teamMembers(db),
@@ -68,15 +82,16 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
       )
     : [];
   const categories = [...new Set(catalogueIngredients().map((i) => i.categoryLabel))].sort();
-  const company = selected?.reading.company;
   const priceList = selected?.reading.priceList ?? [];
   const looksLikeSupplier = Boolean(selected?.reading.supplierSuggestion || priceList.length);
   const hasChoice = typeof params.id === "string";
-  const replyTo = selected
-    ? selected.direction === "in"
-      ? selected.fromEmail
-      : selected.to.join(", ")
-    : "";
+  const readerHref = (mode?: ComposeMode) =>
+    href({
+      tab: tab === "all" ? undefined : tab,
+      q: q || undefined,
+      id: selected?.id,
+      compose: mode,
+    });
 
   return (
     <>
@@ -129,7 +144,13 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
                 )}
               >
                 {label}
-                {t === "all" ? ` · ${counts.all}` : t === "unlinked" ? ` · ${counts.unlinked}` : ""}
+                {t === "all"
+                  ? ` · ${counts.all}`
+                  : t === "unlinked"
+                    ? ` · ${counts.unlinked}`
+                    : t === "flagged"
+                      ? ` · ${counts.flagged}`
+                      : ""}
               </Link>
             ))}
           </nav>
@@ -154,11 +175,31 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
                     )}
                   >
                     <span className="flex items-baseline justify-between gap-2">
-                      <b className="truncate text-[13.5px] text-ink">
-                        {e.direction === "out"
-                          ? `To ${e.to[0] ?? ""}`
-                          : e.supplierName || e.fromName || e.fromEmail}
-                      </b>
+                      <span
+                        className={cn(
+                          "flex min-w-0 items-center gap-1.5 text-[13.5px] text-ink",
+                          e.unread ? "font-extrabold" : "font-bold",
+                        )}
+                      >
+                        {e.unread && (
+                          <span
+                            aria-hidden="true"
+                            className="size-2 shrink-0 rounded-full bg-primary"
+                          />
+                        )}
+                        <span className="truncate">
+                          {e.direction === "out"
+                            ? `To ${e.to[0] ?? ""}`
+                            : e.supplierName || e.fromName || e.fromEmail}
+                        </span>
+                        {e.unread && <span className="sr-only">(unread)</span>}
+                        {e.flagged && (
+                          <Flag
+                            aria-label="Flagged"
+                            className="size-3.5 shrink-0 fill-current text-crm-red"
+                          />
+                        )}
+                      </span>
                       <span className="shrink-0 text-xs text-crm-muted">{dateTime(e.sentAt)}</span>
                     </span>
                     <span className="block truncate text-[13px] font-semibold text-crm-navy">
@@ -185,99 +226,32 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
                 ← All mail
               </Link>
             )}
-            <Card className="p-[18px]">
-              <h2 className="font-display text-lg font-bold break-words text-crm-navy">
-                {selected.subject || "(no subject)"}
-              </h2>
-              <div className="mt-1 mb-3 flex flex-wrap gap-2">
-                {categoryChip(selected)}
-                {selected.enquiryReference && (
-                  <ButtonLink
-                    href={`/admin/enquiries/${selected.enquiryReference}?view=all`}
-                    small
-                    tone="quiet"
-                  >
-                    Open {selected.enquiryReference}
-                  </ButtonLink>
-                )}
-                {selected.supplierId && (
-                  <ButtonLink href={`/admin/suppliers/${selected.supplierId}`} small tone="quiet">
-                    Supplier profile
-                  </ButtonLink>
-                )}
-              </div>
-              <div className="flex flex-col divide-y divide-crm-row">
-                {thread.map((m) => (
-                  <div key={m.id} className="py-4 first:pt-0 last:pb-0">
-                    <EmailMessage email={m} terms={m.id === selected.id ? readTerms(m) : []} />
-                    {m.status === "failed" && (
-                      <p role="alert" className="mt-2 text-xs font-semibold text-crm-red">
-                        Not sent: {m.error}
-                      </p>
-                    )}
-                  </div>
-                ))}
-              </div>
-              {selected.reading.prices &&
+            <MailReader
+              email={selected}
+              thread={thread}
+              compose={compose}
+              href={readerHref}
+              own={own}
+              terms={readTerms(selected)}
+              chips={categoryChip(selected)}
+              sentFrom={account?.email}
+              canModify={Boolean(account?.canModify)}
+              note={
+                selected.reading.prices &&
                 (selected.reading.prices.overall.price !== undefined ||
-                  selected.reading.prices.perProduct.length > 0) && (
-                  <p className="mt-3 rounded-[10px] bg-crm-teal-soft px-3 py-2 text-[13px] text-crm-teal">
+                  selected.reading.prices.perProduct.length > 0) ? (
+                  <p className="rounded-[10px] bg-crm-teal-soft px-3 py-2 text-[13px] text-crm-teal">
                     Prices were read from this reply. Confirm them on the supplier&apos;s panel in
                     the enquiry.
                   </p>
-                )}
-            </Card>
-
-            <Card className="p-[18px]" aria-labelledby="reply-heading">
-              <h2
-                id="reply-heading"
-                className="mb-2 font-display text-base font-bold text-crm-navy"
-              >
-                Reply
-              </h2>
-              <CrmForm
-                action={replyEmailAction}
-                submitLabel="Send reply"
-                pendingLabel="Sending…"
-                resetOnSuccess
-              >
-                <input type="hidden" name="emailId" value={selected.id} />
-                <label className="block">
-                  <span className={field.label}>To</span>
-                  <input name="to" defaultValue={replyTo} className={field.input} />
-                </label>
-                <label className="mt-2 block">
-                  <span className={field.label}>Message</span>
-                  <textarea name="text" rows={6} className={field.textarea} />
-                </label>
-                <p className={field.hint}>
-                  Sent in the same thread{account ? `, from ${account.email}` : ""}.
-                </p>
-              </CrmForm>
-            </Card>
-
-            {!selected.enquiryId && (
-              <Card className="p-[18px]" aria-labelledby="link-heading">
-                <h2
-                  id="link-heading"
-                  className="mb-2 font-display text-base font-bold text-crm-navy"
-                >
-                  Link to enquiry
-                </h2>
-                <CrmForm action={addToEnquiryAction} submitLabel="Link" small inline>
-                  <input type="hidden" name="emailId" value={selected.id} />
-                  <label className="min-w-[220px] flex-1">
-                    <span className={field.label}>Enquiry code</span>
-                    <input
-                      name="reference"
-                      required
-                      placeholder="EI-ENQ-2026-10023"
-                      className={field.input}
-                    />
-                  </label>
-                </CrmForm>
-              </Card>
-            )}
+                ) : (
+                  <p className="rounded-[10px] border border-crm-line bg-canvas px-3 py-2 text-xs text-crm-muted">
+                    Highlighted words were read into the capture panel. Check them before
+                    registering.
+                  </p>
+                )
+              }
+            />
           </div>
         ) : (
           <Card className="self-start crm:col-span-2">
@@ -289,16 +263,32 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
           <div className="flex min-w-0 flex-col gap-4">
             {defaults && (
               <Card className="p-[18px]" aria-labelledby="reg-heading">
-                <h2 id="reg-heading" className="font-display text-base font-bold text-crm-navy">
-                  Register as enquiry
-                </h2>
-                <p className="mb-3 text-xs text-crm-teal">Auto-filled from this email</p>
-                <RegisterPanel defaults={defaults} team={team} ownerId={user.id} compact />
+                <details open={(selected.reading.senderKind ?? "buyer") === "buyer" || undefined}>
+                  <summary className="cursor-pointer">
+                    <span
+                      id="reg-heading"
+                      className="font-display text-base font-bold text-crm-navy"
+                    >
+                      Register as enquiry
+                    </span>
+                    <span className="block text-xs text-crm-teal">Auto-filled from this email</span>
+                  </summary>
+                  <div className="mt-3">
+                    <RegisterPanel defaults={defaults} team={team} ownerId={user.id} compact />
+                  </div>
+                </details>
               </Card>
             )}
             {!selected.enquiryId && selected.direction === "in" && (
               <Card className="p-[18px]" aria-labelledby="sup-heading">
-                <details open={looksLikeSupplier || Boolean(selected.supplierId) || undefined}>
+                <details
+                  open={
+                    looksLikeSupplier ||
+                    Boolean(selected.supplierId) ||
+                    (selected.reading.senderKind ?? "buyer") !== "buyer" ||
+                    undefined
+                  }
+                >
                   <summary className="cursor-pointer">
                     <span
                       id="sup-heading"
@@ -314,153 +304,16 @@ export default async function EmailPage({ searchParams }: PageProps<"/admin/emai
                           : "For emails from a new supplier, e.g. with a price list"}
                     </span>
                   </summary>
-                  <CrmForm
-                    action={createSupplierFromEmailAction}
-                    submitLabel="Create supplier"
-                    className="mt-3"
-                  >
-                    <input type="hidden" name="emailId" value={selected.id} />
-                    <div className="grid gap-2.5">
-                      <label>
-                        <span className={field.label}>Company name</span>
-                        <input
-                          name="name"
-                          defaultValue={company?.company ?? ""}
-                          className={field.input}
-                        />
-                      </label>
-                      <div className="grid grid-cols-2 gap-2.5">
-                        <label>
-                          <span className={field.label}>Type</span>
-                          <select name="type" defaultValue="manufacturer" className={field.input}>
-                            {supplierTypes.map((t) => (
-                              <option key={t.id} value={t.id}>
-                                {t.label}
-                              </option>
-                            ))}
-                          </select>
-                        </label>
-                        <label>
-                          <span className={field.label}>City</span>
-                          <input
-                            name="city"
-                            defaultValue={company?.city ?? ""}
-                            className={field.input}
-                          />
-                        </label>
-                      </div>
-                      <input type="hidden" name="state" value={company?.state ?? ""} />
-                      <div className="grid grid-cols-2 gap-2.5">
-                        <label>
-                          <span className={field.label}>Contact person</span>
-                          <input
-                            name="contactName"
-                            defaultValue={company?.contact || selected.fromName}
-                            className={field.input}
-                          />
-                        </label>
-                        <label>
-                          <span className={field.label}>Phone</span>
-                          <input
-                            name="phone"
-                            defaultValue={company?.phone ?? ""}
-                            className={field.input}
-                          />
-                        </label>
-                      </div>
-                      <label>
-                        <span className={field.label}>Email</span>
-                        <input
-                          name="email"
-                          type="email"
-                          defaultValue={selected.fromEmail}
-                          className={field.input}
-                        />
-                      </label>
-                      <label>
-                        <span className={field.label}>GSTIN</span>
-                        <input
-                          name="gstin"
-                          defaultValue={company?.gstin ?? ""}
-                          className={field.input}
-                        />
-                      </label>
-                      <fieldset>
-                        <legend className={field.label}>Categories</legend>
-                        <div className="flex flex-wrap gap-1.5">
-                          {categories.map((c) => (
-                            <label
-                              key={c}
-                              className="flex items-center gap-1.5 rounded-full border border-crm-line px-2.5 py-1 text-xs"
-                            >
-                              <input
-                                type="checkbox"
-                                name="category"
-                                value={c}
-                                className="size-3.5 accent-primary"
-                              />
-                              {c}
-                            </label>
-                          ))}
-                        </div>
-                      </fieldset>
-                      <div className="rounded-[10px] border border-dashed border-crm-line p-3 text-xs text-crm-muted">
-                        {priceList.length ? (
-                          <>
-                            <p className="font-semibold text-ink">
-                              Product list from attachments · {priceList.length} products
-                            </p>
-                            <ul className="mt-1 max-h-40 overflow-y-auto">
-                              {priceList.slice(0, 30).map((p, i) => (
-                                <li key={i}>
-                                  {p.name}
-                                  {p.cas ? ` · CAS ${p.cas}` : ""}
-                                  {p.price !== undefined ? ` · ₹ ${p.price}/${p.unit}` : ""}
-                                </li>
-                              ))}
-                            </ul>
-                            <label className="mt-2 flex items-center gap-2 text-[13px] text-ink">
-                              <input
-                                type="checkbox"
-                                name="importPriceList"
-                                value="yes"
-                                defaultChecked
-                                className="size-4 accent-primary"
-                              />
-                              Add these products to the supplier
-                            </label>
-                          </>
-                        ) : (
-                          "No price list in this email. An attached Excel or CSV list is read for products, CAS numbers and prices."
-                        )}
-                      </div>
-                    </div>
-                  </CrmForm>
-                  <CrmForm
-                    action={createSupplierFromEmailAction}
-                    submitLabel="Add to this supplier"
-                    tone="outline"
-                    small
-                    className="mt-3"
-                  >
-                    <input type="hidden" name="emailId" value={selected.id} />
-                    {priceList.length > 0 && (
-                      <input type="hidden" name="importPriceList" value="yes" />
-                    )}
-                    <label className="block">
-                      <span className={field.label}>Or add to an existing supplier</span>
-                      <select name="supplierId" required className={field.input} defaultValue="">
-                        <option value="" disabled>
-                          Choose a supplier
-                        </option>
-                        {suppliers.map((s) => (
-                          <option key={String(s.id)} value={String(s.id)}>
-                            {String(s.name)}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  </CrmForm>
+                  <div className="mt-3">
+                    <SupplierCapture
+                      selected={selected}
+                      categories={categories}
+                      suppliers={suppliers.map((r) => ({ id: String(r.id), name: String(r.name) }))}
+                      defaultType={
+                        selected.reading.senderKind === "supplier" ? "distributor" : "manufacturer"
+                      }
+                    />
+                  </div>
                 </details>
               </Card>
             )}

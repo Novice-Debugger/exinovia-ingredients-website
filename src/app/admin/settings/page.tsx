@@ -284,6 +284,19 @@ export default async function SettingsPage({ searchParams }: PageProps<"/admin/s
                               {a.lastError}
                             </p>
                           )}
+                          {!a.canModify && canChange && (
+                            <p className="mt-1.5 rounded-[8px] bg-crm-amber-soft px-2.5 py-1.5 text-xs text-crm-amber">
+                              Flag and Mark unread change the CRM only.{" "}
+                              <a
+                                href={`/api/admin/google/connect?hint=${encodeURIComponent(a.email)}`}
+                                className="font-semibold text-crm-amber underline"
+                              >
+                                Reconnect {a.email}
+                              </a>{" "}
+                              and allow the new permission to change Gmail too. Nothing else
+                              changes.
+                            </p>
+                          )}
                           <MailboxImport
                             key={`${a.import.state}-${a.import.from ?? ""}-${a.import.total}`}
                             accountId={a.id}

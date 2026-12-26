@@ -113,6 +113,13 @@ export async function ingestGmailMessage(
     own: options.own,
     priceList: priceListFrom(message.attachments),
   });
+  if (!result.duplicate && result.id) {
+    // Keep Gmail's read and starred state, so Mark unread and Flag start in step with Gmail.
+    const labels = raw.labelIds ?? [];
+    await db.query(sql`
+      UPDATE emails SET unread = ${labels.includes("UNREAD")}, flagged = ${labels.includes("STARRED")}
+      WHERE id = ${result.id}`);
+  }
   return !result.duplicate;
 }
 

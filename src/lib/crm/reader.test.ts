@@ -5,6 +5,7 @@ import {
   findReferences,
   isAutomated,
   readCompany,
+  readSenderKind,
   validCas,
 } from "./reader";
 
@@ -251,5 +252,32 @@ describe("readCompany", () => {
     const c = readCompany({ fromName: "", fromEmail: "info@herbal-oils.example", text: "Hi" });
     expect(c.company).toBe("Herbal Oils");
     expect(readCompany({ fromName: "A", fromEmail: "a@gmail.com", text: "Hi" }).company).toBe("");
+  });
+});
+
+describe("readSenderKind", () => {
+  it("sorts buyers, suppliers and manufacturers, with requests for prices as buyers", () => {
+    expect(
+      readSenderKind({ subject: "Requirement", text: "Kindly quote for 25 kg Niacinamide." }),
+    ).toBe("buyer");
+    expect(
+      readSenderKind({
+        subject: "Introduction",
+        text: "We are a leading manufacturer of amino acids.",
+      }),
+    ).toBe("manufacturer");
+    expect(
+      readSenderKind({ subject: "Offer", text: "Please find attached our latest price list." }),
+    ).toBe("supplier");
+    expect(readSenderKind({ subject: "Hello", text: "See attached.", hasPriceList: true })).toBe(
+      "supplier",
+    );
+    expect(readSenderKind({ subject: "Hello", text: "Do you have this in stock?" })).toBe("buyer");
+    expect(
+      readSenderKind({
+        subject: "We are manufacturers of",
+        text: "Please quote for HA, we need 5 kg.",
+      }),
+    ).toBe("buyer");
   });
 });

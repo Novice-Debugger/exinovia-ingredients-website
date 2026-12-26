@@ -137,7 +137,7 @@ export async function sendDueReminders(db: Db, settings: CrmSettings, now = new 
     LEFT JOIN emails m ON m.id = es.email_id
     WHERE es.status = 'asked' AND es.follow_up_on <= ${todayIso(now)}
       AND (es.reminded_at IS NULL OR es.reminded_at::date < es.follow_up_on)
-      AND e.status IN ('registered', 'sourcing', 'quoted')
+      AND e.status IN ('registered', 'sourcing', 'quotes_in', 'quoted')
     LIMIT 20`);
   if (due.length === 0) return 0;
   const mailer = await crmMailer(db);

@@ -15,10 +15,17 @@ import type { MailMessage, Mailer, SentMail } from "@/lib/mail";
 
 type Env = Record<string, string | undefined>;
 
+/** Lets Flag and Mark unread in the CRM change the same email in Gmail (labels only). */
+export const GMAIL_MODIFY_SCOPE = "https://www.googleapis.com/auth/gmail.modify";
+
 export const GMAIL_SCOPES = [
   "https://www.googleapis.com/auth/gmail.readonly",
   "https://www.googleapis.com/auth/gmail.send",
+  GMAIL_MODIFY_SCOPE,
 ];
+
+/** Whether the permissions Google granted include changing labels (read, starred). */
+export const canModify = (scopes: string) => scopes.split(/\s+/).includes(GMAIL_MODIFY_SCOPE);
 
 export interface GoogleConfig {
   clientId: string;
@@ -195,6 +202,27 @@ export async function gmailListPage(
   return { messages: data.messages ?? [], nextPageToken: data.nextPageToken || undefined };
 }
 
+/** Adds and removes labels on one message: UNREAD for Mark unread, STARRED for Flag. */
+export async function gmailModify(
+  token: string,
+  id: string,
+  change: { add?: string[]; remove?: string[] },
+  fetchImpl?: typeof fetch,
+) {
+  await gmailFetch<{ id: string }>(
+    token,
+    `/messages/${encodeURIComponent(id)}/modify`,
+    {
+      method: "POST",
+      body: JSON.stringify({
+        addLabelIds: change.add ?? [],
+        removeLabelIds: change.remove ?? [],
+      }),
+    },
+    fetchImpl,
+  );
+}
+
 export const gmailProfile = (token: string, fetchImpl?: typeof fetch) =>
   gmailFetch<{ emailAddress: string; historyId: string }>(token, "/profile", {}, fetchImpl);
 
@@ -281,6 +309,8 @@ export interface MailAccount {
   lastError: string;
   connectedAt: Date;
   import: MailImport;
+  /** Flag and Mark unread also change Gmail (the mailbox granted gmail.modify). */
+  canModify: boolean;
 }
 
 export type MailImportState = "none" | "listing" | "importing" | "done" | "stopped";
@@ -308,6 +338,7 @@ const toAccount = (row: Row): MailAccount => ({
   lastSyncedAt: row.last_synced_at ? new Date(row.last_synced_at as string) : undefined,
   lastError: String(row.last_error ?? ""),
   connectedAt: new Date(row.connected_at as string),
+  canModify: canModify(String(row.scopes ?? "")),
   import: {
     state: importStates.includes(row.import_state as MailImportState)
       ? (row.import_state as MailImportState)
@@ -346,6 +377,8 @@ export async function saveAccount(
     refreshToken: string;
     accessToken: string;
     expiresIn: number;
+    /** The permissions Google granted, space separated. */
+    scope?: string;
   },
 ) {
   const email = input.email.toLowerCase();
@@ -353,12 +386,13 @@ export async function saveAccount(
   const sealed = encryptToken(input.refreshToken, config.tokenKey);
   const expires = new Date(Date.now() + (input.expiresIn - 60) * 1000).toISOString();
   const [row] = await db.query(sql`
-    INSERT INTO mail_accounts (user_id, email, refresh_token, access_token, access_expires_at, shared, scan)
+    INSERT INTO mail_accounts (user_id, email, refresh_token, access_token, access_expires_at, shared, scan,
+      scopes)
     VALUES (${input.userId}, ${email}, ${sealed}, ${encryptToken(input.accessToken, config.tokenKey)},
-      ${expires}, ${shared}, ${shared})
+      ${expires}, ${shared}, ${shared}, ${input.scope ?? ""})
     ON CONFLICT (email) DO UPDATE SET user_id = EXCLUDED.user_id, refresh_token = EXCLUDED.refresh_token,
       access_token = EXCLUDED.access_token, access_expires_at = EXCLUDED.access_expires_at,
-      shared = EXCLUDED.shared, last_error = '', connected_at = now()
+      shared = EXCLUDED.shared, scopes = EXCLUDED.scopes, last_error = '', connected_at = now()
     RETURNING id`);
   return String(row!.id);
 }
@@ -420,7 +454,9 @@ export async function accessToken(
     const expires = new Date(Date.now() + (data.expires_in - 60) * 1000).toISOString();
     await db.query(sql`
       UPDATE mail_accounts SET access_token = ${encryptToken(data.access_token, config.tokenKey)},
-        access_expires_at = ${expires}, last_error = '' WHERE id = ${accountId}`);
+        access_expires_at = ${expires}, last_error = '',
+        scopes = CASE WHEN ${data.scope ?? ""} = '' THEN scopes ELSE ${data.scope ?? ""} END
+      WHERE id = ${accountId}`);
     return data.access_token;
   } catch (error) {
     const message =

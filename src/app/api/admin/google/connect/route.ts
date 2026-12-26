@@ -25,6 +25,7 @@ export async function GET(request: NextRequest) {
   const from = params.get("from") ?? "";
   const importFrom = validImportDate(from) ? from : "";
   const sent = params.get("sent") === "yes" ? "1" : "0";
+  const hint = (params.get("hint") ?? "").trim().toLowerCase().slice(0, 200);
   (await cookies()).set(OAUTH_STATE_COOKIE, `${state}.${user.id}.${importFrom}.${sent}`, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -36,7 +37,8 @@ export async function GET(request: NextRequest) {
     authUrl(config, {
       redirectUri: new URL("/api/admin/google/callback", request.url).toString(),
       state,
-      loginHint: user.email,
+      // Reconnecting a mailbox suggests that mailbox's Google account (e.g. contact@).
+      loginHint: hint && hint.endsWith(`@${config.allowedDomain}`) ? hint : user.email,
     }),
   );
 }

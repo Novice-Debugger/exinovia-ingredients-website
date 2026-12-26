@@ -147,7 +147,12 @@ export function EnquiryHeader({
         </div>
       </div>
 
-      <ol aria-label="Stages" className="grid grid-cols-3 gap-1.5 sm:grid-cols-5">
+      <ol aria-label="Stages" className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 crm:grid-cols-7">
+        <li className="flex min-h-9 items-center gap-1.5 rounded-[9px] border border-crm-navy bg-crm-navy px-2.5 py-1.5 text-[12.5px] font-semibold text-white">
+          <Check aria-hidden="true" className="size-3.5" strokeWidth={3} />
+          Potential New
+          <span className="sr-only">(done)</span>
+        </li>
         {stages.map((s, i) => {
           const done = i < reached && !(e.stage === "lost" && s.id === "won");
           const current = s.id === e.stage;
@@ -168,7 +173,7 @@ export function EnquiryHeader({
               {done ? (
                 <Check aria-hidden="true" className="size-3.5" strokeWidth={3} />
               ) : (
-                <span aria-hidden="true">{i + 1} ·</span>
+                <span aria-hidden="true">{i + 2} ·</span>
               )}
               {s.label}
               {done && <span className="sr-only">(done)</span>}

@@ -500,10 +500,12 @@ export function BuyerPanel({
       <Card aria-labelledby="buyer-conversation">
         <CardHeader id="buyer-conversation" title="Buyer conversation" className="pb-2" />
         <div className="flex flex-col gap-4 px-[18px] pb-[18px]">
-          <Composer
-            reference={e.reference}
-            label="Write a note about the buyer, or what was said on a call"
-          />
+          <div id="note" className="scroll-mt-24">
+            <Composer
+              reference={e.reference}
+              label="Write a note about the buyer, or what was said on a call"
+            />
+          </div>
           {mail}
           <Timeline
             events={events.filter((ev) => ev.side !== "supplier")}

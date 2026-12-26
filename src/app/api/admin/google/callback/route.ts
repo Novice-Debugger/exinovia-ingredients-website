@@ -46,6 +46,7 @@ export async function GET(request: NextRequest) {
       refreshToken: tokens.refresh_token,
       accessToken: tokens.access_token,
       expiresIn: tokens.expires_in,
+      scope: tokens.scope,
     });
     if (validImportDate(importFrom)) {
       await startImport(db, accountId, importFrom, sent === "1");

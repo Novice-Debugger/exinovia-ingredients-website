@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ActionButton } from "@/components/crm/crm-form";
-import { Highlighted } from "@/components/crm/email-view";
+import { Attachments, Avatar, Highlighted } from "@/components/crm/email-view";
 import { RegisterPanel } from "@/components/crm/register-panel";
 import { btn, Card, Chip, PageHeader } from "@/components/crm/ui";
 import { getDb } from "@/lib/admin/db";
@@ -89,37 +89,55 @@ export default async function CapturePage({ searchParams }: PageProps<"/admin/ca
             <Chip className="mt-1.5">
               {defaults.parts?.length ?? 1} {defaults.parts?.length === 1 ? "message" : "messages"}
             </Chip>
+            <div className="mt-3 rounded-[10px] bg-crm-head px-3 py-2">
+              <p className="text-[13.5px] font-semibold break-words text-crm-navy">
+                {email.subject || "(no subject)"}
+              </p>
+              <p className="text-xs text-crm-muted">
+                Conversation · {defaults.parts?.length ?? 1}{" "}
+                {defaults.parts?.length === 1 ? "message" : "messages"} · latest first
+              </p>
+            </div>
             <input type="hidden" name="partsShown" value="yes" form="register-form" />
             <ul className="mt-3 flex flex-col gap-2">
               {(defaults.parts ?? []).map((part, i) => (
-                <li key={i} className="rounded-[12px] border border-crm-line p-3">
-                  <label className="flex items-start gap-3">
-                    <input
-                      type="checkbox"
-                      name="part"
-                      value={i}
-                      defaultChecked
-                      form="register-form"
-                      className="mt-1 size-[18px] shrink-0 accent-primary"
-                    />
-                    <span className="min-w-0 text-[13px]">
-                      <b className="text-ink">{part.ours ? `You (${part.from})` : part.from}</b>
-                      {part.date && (
-                        <span className="text-crm-muted"> · {partDate(part.date)}</span>
-                      )}
-                      <span className="mt-1 block break-words whitespace-pre-wrap text-crm-body">
-                        <Highlighted
-                          text={part.text.slice(0, 6000)}
-                          terms={part.ours ? [] : terms}
-                        />
-                      </span>
-                    </span>
-                  </label>
+                <li key={i} className="flex items-start gap-2.5">
+                  <input
+                    type="checkbox"
+                    name="part"
+                    value={i}
+                    defaultChecked
+                    form="register-form"
+                    aria-label={`Keep the message from ${part.ours ? "you" : part.from}`}
+                    className="mt-3 size-[18px] shrink-0 accent-primary"
+                  />
+                  <div className="min-w-0 flex-1 rounded-[12px] border border-crm-line p-3 text-[13px]">
+                    <div className="flex items-start gap-2.5">
+                      <Avatar name={part.from} tone={part.ours ? "navy" : "blue"} small />
+                      <div className="min-w-0">
+                        <b className="block break-words text-ink">
+                          {part.ours ? `You · ${part.from}` : part.from}
+                        </b>
+                        {part.date && (
+                          <span className="text-xs text-crm-muted">{partDate(part.date)}</span>
+                        )}
+                      </div>
+                    </div>
+                    {i === 0 && email.attachments.length > 0 && (
+                      <div className="mt-2">
+                        <Attachments email={email} />
+                      </div>
+                    )}
+                    <p className="mt-2 break-words whitespace-pre-wrap text-crm-body">
+                      <Highlighted text={part.text.slice(0, 6000)} terms={part.ours ? [] : terms} />
+                    </p>
+                  </div>
                 </li>
               ))}
             </ul>
             <p className="mt-3 text-xs text-crm-muted">
-              Untick a message to leave it out. The ticked messages are saved on the enquiry.
+              Untick a message to leave it out. All ticked messages are saved on the enquiry&apos;s
+              email tab.
             </p>
           </Card>
 
