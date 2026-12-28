@@ -1,6 +1,7 @@
 import { getIngredientMatcher } from "@/lib/admin/supplier-query";
 import { createReader, type Reader } from "./reader";
 import { getCatalog } from "@/lib/catalog";
+import { allNames } from "@/lib/catalog/crm-names";
 import type { CatalogLookup } from "./enquiries";
 import type { CatalogueIngredient } from "./ingredients";
 
@@ -24,7 +25,7 @@ export function catalogueIngredients(): CatalogueIngredient[] {
     name: p.name,
     cas: p.cas,
     inci: p.inci,
-    aka: p.aka,
+    aka: allNames(p),
     categoryId: p.category,
     categoryLabel: catalog.getSegment(p.category)?.label ?? p.category,
   }));
@@ -41,7 +42,7 @@ export function crmReader(): Reader {
         slug: p.slug,
         name: p.name,
         cas: p.cas,
-        aka: p.aka,
+        aka: allNames(p),
         category: p.category,
       })),
     });

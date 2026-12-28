@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import {
+  aliasesFileSchema,
   categoriesFileSchema,
   productFileSchema,
   type Industry,
@@ -33,6 +34,39 @@ export interface Catalog {
 export interface CatalogSource {
   categories: unknown;
   productFiles: { file: string; data: unknown }[];
+  /** aliases.json (optional): alternative names kept apart from the product files. */
+  aliases?: unknown;
+}
+
+const nameKey = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "");
+
+/** Adds the public alternative names from aliases.json to each product's "Also known as". */
+function withPublicAliases(products: Product[], aliases: unknown, problems: string[]) {
+  if (aliases === undefined) return;
+  const result = aliasesFileSchema.safeParse(aliases);
+  if (!result.success) {
+    problems.push(...formatZodIssues("aliases.json", result.error));
+    return;
+  }
+  const bySlug = new Map(products.map((p, i) => [p.slug, i]));
+  for (const [slug, names] of Object.entries(result.data)) {
+    const index = bySlug.get(slug);
+    if (index === undefined) {
+      problems.push(`aliases.json: unknown product "${slug}"`);
+      continue;
+    }
+    const product = products[index]!;
+    const seen = new Set(
+      [product.name, product.inci ?? "", ...(product.aka ?? [])].map(nameKey).filter(Boolean),
+    );
+    const added = (names.public ?? []).filter((name) => {
+      const key = nameKey(name);
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+    if (added.length) products[index] = { ...product, aka: [...(product.aka ?? []), ...added] };
+  }
 }
 
 export class CatalogValidationError extends Error {
@@ -115,6 +149,8 @@ export function createCatalog(source: CatalogSource): Catalog {
       }
     }
   }
+
+  withPublicAliases(products, source.aliases, problems);
 
   if (problems.length > 0) throw new CatalogValidationError(problems);
 

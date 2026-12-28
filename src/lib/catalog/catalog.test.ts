@@ -132,3 +132,25 @@ describe("ingredient page text", () => {
     expect(sentenceList(["a", "b", "c"])).toBe("a, b and c");
   });
 });
+
+describe("alternative names from aliases.json", () => {
+  it("adds public names as Also known as, skipping repeats, and leaves CRM-only names out", () => {
+    const catalog = createCatalog(
+      source({
+        aliases: {
+          niacinamide: { public: ["Vitamin B3", "vitamin b3", "Niacinamide"], crm: ["Niacinamid"] },
+          allantoin: { crm: ["Alantoin"] },
+        },
+      }),
+    );
+    expect(catalog.getProduct("niacinamide")?.aka).toEqual(["Vitamin B3"]);
+    expect(catalog.getProduct("allantoin")?.aka ?? []).toEqual([]);
+    expect(JSON.stringify(catalog.products)).not.toContain('Niacinamid"');
+  });
+
+  it("reports names for a product that does not exist", () => {
+    expect(() => createCatalog(source({ aliases: { "no-such": { public: ["X"] } } }))).toThrow(
+      /aliases\.json: unknown product "no-such"/,
+    );
+  });
+});

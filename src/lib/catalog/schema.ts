@@ -80,6 +80,17 @@ export const productFileSchema = z.strictObject({
   products: z.array(productSchema),
 });
 
+/**
+ * aliases.json: alternative names per product slug, kept apart from the product files so a new
+ * workbook import does not remove them. "public" names are shown as "Also known as" and used in
+ * search; "crm" names are only used by the CRM to recognise ingredients (misspellings, strengths,
+ * plain herb names) and are never shown on the website.
+ */
+export const aliasesFileSchema = z.record(
+  slugSchema,
+  z.strictObject({ public: z.array(text).optional(), crm: z.array(text).optional() }),
+);
+
 export type SegmentData = z.output<typeof segmentSchema>;
 export type Industry = z.output<typeof industrySchema>;
 export type ProductData = z.output<typeof productSchema>;

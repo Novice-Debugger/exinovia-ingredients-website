@@ -1,4 +1,5 @@
 import type { CatalogSource } from "@/lib/catalog/catalog";
+import aliases from "./aliases.json";
 import categories from "./categories.json";
 import cosmetics from "./products/cosmetics.json";
 import essentialOils from "./products/essential-oils.json";
@@ -12,10 +13,14 @@ import vitamins from "./products/vitamins.json";
  * master workbook by `npm run catalog:import` (one file per category); edit the workbook, not the
  * JSON. A test fails if a file in `products/` is not registered here.
  *
+ * Alternative names live in aliases.json, which the import does not touch: "public" names show as
+ * "Also known as"; "crm" names only help the CRM recognise ingredients.
+ *
  * Files are bundled through static imports so they are always included in serverless builds.
  */
 export const catalogSource: CatalogSource = {
   categories,
+  aliases,
   productFiles: [
     { file: "cosmetics.json", data: cosmetics },
     { file: "essential-oils.json", data: essentialOils },

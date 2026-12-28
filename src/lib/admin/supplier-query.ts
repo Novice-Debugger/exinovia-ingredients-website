@@ -1,4 +1,5 @@
 import { getCatalog } from "@/lib/catalog";
+import { allNames } from "@/lib/catalog/crm-names";
 import { productHref } from "@/lib/catalog/links";
 import { createIngredientMatcher, type IngredientMatcher } from "./ingredient-match";
 import type { SupplierFilter } from "./suppliers";
@@ -7,7 +8,10 @@ let matcher: IngredientMatcher | undefined;
 
 /** Links typed ingredient names to the website catalogue. */
 export function getIngredientMatcher(): IngredientMatcher {
-  matcher ??= createIngredientMatcher(getCatalog().products);
+  // Public alternative names and the CRM-only ones (misspellings, strengths, plain herb names).
+  matcher ??= createIngredientMatcher(
+    getCatalog().products.map((p) => ({ slug: p.slug, name: p.name, aka: allNames(p) })),
+  );
   return matcher;
 }
 
