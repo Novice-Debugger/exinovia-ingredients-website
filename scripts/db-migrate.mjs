@@ -15,6 +15,12 @@ if (!url) {
   console.error("DATABASE_URL is not set.");
   process.exit(1);
 }
+// When the website and the CRM are two Vercel projects sharing one database, both build on every
+// push. Only the CRM project applies migrations, so the two builds never race on the same one.
+if (process.argv.includes("--if-configured") && process.env.SITE_PART?.trim() === "website") {
+  console.log("db:migrate skipped (the CRM project applies migrations)");
+  process.exit(0);
+}
 const sql = neon(url);
 const dir = join(process.cwd(), "db", "migrations");
 

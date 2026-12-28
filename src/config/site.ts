@@ -26,10 +26,33 @@ export function resolveAllowIndexing(env: Env = process.env): boolean {
 }
 
 /**
+ * Which half of the app this deployment serves. The website and the CRM are two Vercel projects
+ * built from the same code, each on its own domain (SITE_PART=website / SITE_PART=crm). Unset
+ * means both halves on one domain: local development, and the single-project setup.
+ */
+export type SitePart = "website" | "crm" | "all";
+
+export function resolveSitePart(env: Env = process.env): SitePart {
+  const part = env.SITE_PART?.trim().toLowerCase();
+  return part === "website" || part === "crm" ? part : "all";
+}
+
+/**
+ * Base URL of the CRM, used for links that lead into it (password resets, enquiry notifications).
+ * CRM_URL when set (e.g. https://exinoviacrm.com), otherwise the same domain as the website.
+ */
+export function resolveCrmUrl(env: Env = process.env): string {
+  const explicit = env.CRM_URL?.trim();
+  return explicit ? explicit.replace(/\/+$/, "") : resolveSiteUrl(env);
+}
+
+/**
  * Site-level technical settings. Business details live in `content/company.ts`.
  */
 export const siteConfig = {
   url: resolveSiteUrl(),
+  crmUrl: resolveCrmUrl(),
+  part: resolveSitePart(),
   allowIndexing: resolveAllowIndexing(),
   locale: "en_IN",
   features: {

@@ -62,6 +62,7 @@ export async function handleEnquiryRequest(
       mail,
       company: { name: company.name, email: company.contact.email, phone: company.contact.phone },
       siteUrl: siteConfig.url,
+      crmUrl: siteConfig.crmUrl,
       ipHash: hashClientIp(request.headers, process.env.IP_HASH_SALT ?? "exinovia-enquiries"),
     });
     if (result.ok) return json({ ok: true, reference: result.reference }, 200);

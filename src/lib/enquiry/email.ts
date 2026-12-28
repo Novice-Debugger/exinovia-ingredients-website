@@ -43,6 +43,8 @@ function describeLine(line: ResolvedLine) {
 interface EmailContext {
   companyName: string;
   siteUrl: string;
+  /** Base URL of the CRM (its own domain when the website and CRM are split). */
+  crmUrl?: string;
   timeZone: string;
 }
 
@@ -57,7 +59,7 @@ export function renderTeamEmail(
   const subject = `${kind.label}: ${record.reference} · ${who}${lineCount > 1 ? ` (${lineCount} ingredients)` : ""}`;
   const received = formatTimestamp(record.createdAt, context.timeZone);
   const described = record.lines.map(describeLine);
-  const inboxUrl = `${context.siteUrl}/admin/enquiries/${record.reference}`;
+  const inboxUrl = `${context.crmUrl ?? context.siteUrl}/admin/enquiries/${record.reference}`;
 
   const sections = [
     { heading: "Contact", rows: fieldRows(contactFields, record.contact) },

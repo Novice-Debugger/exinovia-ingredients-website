@@ -28,6 +28,8 @@ export interface EnquiryServiceDeps {
   mail: { from: string; recipients: string[] };
   company: { name: string; email: string; phone: string };
   siteUrl: string;
+  /** Base URL of the CRM, for the team email's inbox link. Defaults to siteUrl. */
+  crmUrl?: string;
   ipHash?: string;
   now?: () => Date;
 }
@@ -181,6 +183,7 @@ async function deliver(
   const context = {
     companyName: deps.company.name,
     siteUrl: deps.siteUrl,
+    crmUrl: deps.crmUrl ?? deps.siteUrl,
     timeZone: quantityConfig.timeZone,
   };
 

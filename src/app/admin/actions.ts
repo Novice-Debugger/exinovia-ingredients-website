@@ -259,7 +259,7 @@ export async function requestPasswordReset(_: FormState, data: FormData): Promis
   const found = await getCredentials(db, address);
   if (found?.user.active) {
     const token = await createPasswordReset(db, found.user.id, now);
-    const link = `${siteConfig.url}/admin/reset?token=${encodeURIComponent(token)}`;
+    const link = `${siteConfig.crmUrl}/admin/reset?token=${encodeURIComponent(token)}`;
     try {
       const settings = readMailSettings();
       await createMailer(settings.provider).send({

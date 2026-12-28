@@ -4,6 +4,7 @@ import {
   legacyCategoryRedirects,
   retiredPageRedirects,
 } from "./src/config/legacy-redirects";
+import { siteSplitRedirects } from "./src/config/site-split";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -30,7 +31,12 @@ const nextConfig: NextConfig = {
     },
   },
   async redirects() {
-    return [...catalogueRedirects(), ...legacyCategoryRedirects(), ...retiredPageRedirects()];
+    return [
+      ...siteSplitRedirects(),
+      ...catalogueRedirects(),
+      ...legacyCategoryRedirects(),
+      ...retiredPageRedirects(),
+    ];
   },
   async headers() {
     // Until ALLOW_INDEXING=true (founder release authorisation), every response carries noindex.
