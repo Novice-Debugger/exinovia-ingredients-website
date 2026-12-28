@@ -72,6 +72,9 @@ const registry: Record<string, LucideIcon> = {
   wind: Wind,
 };
 
+/** Every icon name content can use, brand icons first (the catalogue editor offers these). */
+export const iconNames: string[] = [...Object.keys(brandIconPaths), ...Object.keys(registry)];
+
 export function hasIcon(name: string): boolean {
   return name in brandIconPaths || name in registry;
 }

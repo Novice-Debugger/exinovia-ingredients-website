@@ -6,3 +6,5 @@ package-lock.json
 AGENTS.md
 # Catalog data is generated/edited as data; keep its own formatting
 content/catalog/products/*.json
+content/catalog/*.json
+content/catalog/index.ts

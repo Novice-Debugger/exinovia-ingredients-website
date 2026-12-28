@@ -7,20 +7,23 @@ import herbalExtracts from "./products/herbal-extracts.json";
 import minerals from "./products/minerals.json";
 import nutraceuticals from "./products/nutraceuticals.json";
 import vitamins from "./products/vitamins.json";
+import removed from "./removed.json";
 
 /**
- * Registry of catalog data files. The product files are generated from the founder's ingredient
- * master workbook by `npm run catalog:import` (one file per category); edit the workbook, not the
- * JSON. A test fails if a file in `products/` is not registered here.
+ * Registry of catalog data files, one product file per category. The catalogue is edited in the CRM
+ * (Website catalogue), which writes these files and this registry when it publishes. A test fails
+ * if a file in `products/` is not registered here.
  *
- * Alternative names live in aliases.json, which the import does not touch: "public" names show as
- * "Also known as"; "crm" names only help the CRM recognise ingredients.
+ * Alternative names live in aliases.json: "public" names show as "Also known as"; "crm" names only
+ * help the CRM recognise ingredients. removed.json lists removed ingredients and categories, whose
+ * old addresses redirect.
  *
  * Files are bundled through static imports so they are always included in serverless builds.
  */
 export const catalogSource: CatalogSource = {
   categories,
   aliases,
+  removed,
   productFiles: [
     { file: "cosmetics.json", data: cosmetics },
     { file: "essential-oils.json", data: essentialOils },

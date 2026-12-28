@@ -91,6 +91,16 @@ export const aliasesFileSchema = z.record(
   z.strictObject({ public: z.array(text).optional(), crm: z.array(text).optional() }),
 );
 
+/**
+ * removed.json: ingredients (slug → the category they were in) and categories removed from the
+ * catalogue. Their old web addresses redirect to the category, or to the catalogue.
+ */
+export const removedFileSchema = z.strictObject({
+  products: z.record(slugSchema, slugSchema),
+  categories: z.array(slugSchema),
+});
+
+export type RemovedFile = z.output<typeof removedFileSchema>;
 export type SegmentData = z.output<typeof segmentSchema>;
 export type Industry = z.output<typeof industrySchema>;
 export type ProductData = z.output<typeof productSchema>;

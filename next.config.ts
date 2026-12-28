@@ -4,6 +4,7 @@ import {
   legacyCategoryRedirects,
   retiredPageRedirects,
 } from "./src/config/legacy-redirects";
+import { removedCatalogueRedirects } from "./src/config/catalogue-removed";
 import { siteSplitRedirects } from "./src/config/site-split";
 
 const securityHeaders = [
@@ -33,6 +34,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       ...siteSplitRedirects(),
+      ...removedCatalogueRedirects(),
       ...catalogueRedirects(),
       ...legacyCategoryRedirects(),
       ...retiredPageRedirects(),

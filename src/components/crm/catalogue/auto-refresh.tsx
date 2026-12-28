@@ -1,0 +1,14 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+
+/** Reloads the page's data every `seconds` while mounted (used while an update goes live). */
+export function AutoRefresh({ seconds = 20 }: { seconds?: number }) {
+  const router = useRouter();
+  useEffect(() => {
+    const timer = window.setInterval(() => router.refresh(), seconds * 1000);
+    return () => window.clearInterval(timer);
+  }, [router, seconds]);
+  return null;
+}

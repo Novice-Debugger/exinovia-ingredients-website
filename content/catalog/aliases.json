@@ -1,167 +1,294 @@
 {
   "aloe-extract-100x-200x-dried": {
-    "crm": ["Aloe Vera Extract (Aloen) 100X"],
-    "public": ["Aloe Vera Extract 200:1"]
+    "public": [
+      "Aloe Vera Extract 200:1"
+    ],
+    "crm": [
+      "Aloe Vera Extract (Aloen) 100X"
+    ]
   },
   "aloe-leaf-powder": {
-    "public": ["Aloe Vera Powder"]
+    "public": [
+      "Aloe Vera Powder"
+    ]
   },
   "amla-extract-40-50": {
-    "crm": ["Amla Extract 40%"]
+    "crm": [
+      "Amla Extract 40%"
+    ]
   },
   "argan-oil": {
-    "public": ["Moroccan Argan Oil"]
+    "public": [
+      "Moroccan Argan Oil"
+    ]
   },
   "arjuna-extract-30-tannins": {
-    "crm": ["Arjuna Extract", "Arjuna Extract 30%"]
+    "crm": [
+      "Arjuna Extract",
+      "Arjuna Extract 30%"
+    ]
   },
   "ashwagandha-extract": {
-    "crm": ["Ashwagandha"]
+    "crm": [
+      "Ashwagandha"
+    ]
   },
   "beetroot-extract-5-nitrate": {
-    "crm": ["Beetroot"]
+    "crm": [
+      "Beetroot"
+    ]
   },
   "bht-butylated-hydroxytoluene": {
-    "public": ["BHT"]
+    "public": [
+      "BHT"
+    ]
   },
   "bitter-melon-extract-2": {
-    "crm": ["Bitter Melon Extract"]
+    "crm": [
+      "Bitter Melon Extract"
+    ]
   },
   "black-pepper-extract-95-piperine": {
-    "crm": ["Black Pepper Extract 95%"]
+    "crm": [
+      "Black Pepper Extract 95%"
+    ]
   },
   "bromelain-2400-gdu-g": {
-    "crm": ["Bromelain 2400 GDU"]
+    "crm": [
+      "Bromelain 2400 GDU"
+    ]
   },
   "btms-25": {
-    "public": ["Behentrimonium Methosulfate 25"]
+    "public": [
+      "Behentrimonium Methosulfate 25"
+    ]
   },
   "btms-50": {
-    "public": ["Behentrimonium Methosulfate 50"]
+    "public": [
+      "Behentrimonium Methosulfate 50"
+    ]
   },
   "calcium-cissus-quadrangularis-extract": {
-    "public": ["Cissus Extract"]
+    "public": [
+      "Cissus Extract"
+    ]
   },
   "caprylic-capric-triglyceride-cctg": {
-    "public": ["CCTG"]
+    "public": [
+      "CCTG"
+    ]
   },
   "carbopol-940": {
-    "public": ["Carbomer 940"]
+    "public": [
+      "Carbomer 940"
+    ]
   },
   "ceto-stearyl-alcohol": {
-    "crm": ["Cetosteryl Alcohol"],
-    "public": ["Cetearyl Alcohol"]
+    "public": [
+      "Cetearyl Alcohol"
+    ],
+    "crm": [
+      "Cetosteryl Alcohol"
+    ]
   },
   "coco-diethanolamide": {
-    "public": ["Cocamide DEA"]
+    "public": [
+      "Cocamide DEA"
+    ]
   },
   "coco-monoethanolamide": {
-    "public": ["Cocamide MEA"]
+    "public": [
+      "Cocamide MEA"
+    ]
   },
   "d-panthenol-liquid": {
-    "public": ["D Panthenol"]
+    "public": [
+      "D Panthenol"
+    ]
   },
   "disodium-edta": {
-    "public": ["2Na EDTA"]
+    "public": [
+      "2Na EDTA"
+    ]
   },
   "egds-ethylene-glycol-distearate": {
-    "public": ["Ethylene Glycol Distearate"]
+    "public": [
+      "Ethylene Glycol Distearate"
+    ]
   },
   "ethyl-ascorbic-acid": {
-    "public": ["3-O-Ethyl Ascorbic Acid"]
+    "public": [
+      "3-O-Ethyl Ascorbic Acid"
+    ]
   },
   "fenugreek-extract": {
-    "crm": ["Fenugreek Ext."]
+    "crm": [
+      "Fenugreek Ext."
+    ]
   },
   "garcinia-cambogia-extract": {
-    "crm": ["Garcinia Combogia Extract"],
-    "public": ["Garcinia Extract"]
+    "public": [
+      "Garcinia Extract"
+    ],
+    "crm": [
+      "Garcinia Combogia Extract"
+    ]
   },
   "giloy-extract-5": {
-    "public": ["Guduchi Extract", "Tippa Theega"],
-    "crm": ["Gudduchi Extract 5%", "Guduchi Extract 5%"]
+    "public": [
+      "Guduchi Extract",
+      "Tippa Theega"
+    ],
+    "crm": [
+      "Gudduchi Extract 5%",
+      "Guduchi Extract 5%"
+    ]
   },
   "ginger-extract": {
-    "crm": ["Ginger"]
+    "crm": [
+      "Ginger"
+    ]
   },
   "glycerine": {
-    "public": ["Glycerin"]
+    "public": [
+      "Glycerin"
+    ]
   },
   "green-coffee-bean-extract-50": {
-    "crm": ["Green Coffee Extract 50%"]
+    "crm": [
+      "Green Coffee Extract 50%"
+    ]
   },
   "green-tea-extract-45-70-95-polyphenols": {
-    "crm": ["Green Tea Extract 95%", "Green Tea"]
+    "crm": [
+      "Green Tea Extract 95%",
+      "Green Tea"
+    ]
   },
   "guar-hydroxypropyltrimonium-chloride": {
-    "public": ["Cationic Guar Gum", "GHTC"]
+    "public": [
+      "Cationic Guar Gum",
+      "GHTC"
+    ]
   },
   "gymnema-sylvestre-extract-25-75": {
-    "crm": ["Gymnema Extract 25%", "Gymnema Sylvestre Extract 75%"]
+    "crm": [
+      "Gymnema Extract 25%",
+      "Gymnema Sylvestre Extract 75%"
+    ]
   },
   "hyaluronic-acid-non-animal": {
-    "crm": ["Hyaluronic Acid"]
+    "crm": [
+      "Hyaluronic Acid"
+    ]
   },
   "hydrolysed-keratin": {
-    "public": ["Keratin Protein Hydrolysed", "Hydrolyzed Keratin"]
+    "public": [
+      "Keratin Protein Hydrolysed",
+      "Hydrolyzed Keratin"
+    ]
   },
   "hydrovance": {
-    "public": ["Hydroxyethyl Urea"]
+    "public": [
+      "Hydroxyethyl Urea"
+    ]
   },
   "licorice-extract": {
-    "crm": ["DGL (Mulethi) Extract"]
+    "crm": [
+      "DGL (Mulethi) Extract"
+    ]
   },
   "licorice-powder": {
-    "public": ["Licorice Root Powder", "Yashtimadhu Powder"]
+    "public": [
+      "Licorice Root Powder",
+      "Yashtimadhu Powder"
+    ]
   },
   "moringa-extract": {
-    "crm": ["Moringa"]
+    "crm": [
+      "Moringa"
+    ]
   },
   "niacinamide-vitamin-b3": {
-    "public": ["Vitamin B3 (Niacinamide)"]
+    "public": [
+      "Vitamin B3 (Niacinamide)"
+    ]
   },
   "octyl-methoxycinnamate-omc": {
-    "crm": ["OM-Cinnamate"],
-    "public": ["Octyl Methoxycinnamate"]
+    "public": [
+      "Octyl Methoxycinnamate"
+    ],
+    "crm": [
+      "OM-Cinnamate"
+    ]
   },
   "phyllanthus-niruri-extract-2-5": {
-    "public": ["Bhui Amla Extract"]
+    "public": [
+      "Bhui Amla Extract"
+    ]
   },
   "pomegranate-extract-40-ellagic-acid": {
-    "crm": ["Pomegranate Extract 40%"]
+    "crm": [
+      "Pomegranate Extract 40%"
+    ]
   },
   "pterocarpus-marsupium-extract-5-90": {
-    "public": ["Indian Kino Extract", "Vijaysar Extract"]
+    "public": [
+      "Indian Kino Extract",
+      "Vijaysar Extract"
+    ]
   },
   "rosemary-oil": {
-    "crm": ["Rosemary Oil 3% Rosavins"]
+    "crm": [
+      "Rosemary Oil 3% Rosavins"
+    ]
   },
   "saw-palmetto-90-oil-and-45-powder": {
-    "crm": ["Saw Palmetto Powder"]
+    "crm": [
+      "Saw Palmetto Powder"
+    ]
   },
   "saw-palmetto-oil": {
-    "crm": ["Saw Palmetto Oil GLA 45%"]
+    "crm": [
+      "Saw Palmetto Oil GLA 45%"
+    ]
   },
   "sodium-lactate-60": {
-    "crm": ["Sodium Lactate"]
+    "crm": [
+      "Sodium Lactate"
+    ]
   },
   "sodium-lauroyl-sarcosinate-liquid": {
-    "crm": ["Sodium Lauryl Sarcosinate"]
+    "crm": [
+      "Sodium Lauryl Sarcosinate"
+    ]
   },
   "titanium-dioxide-rutile": {
-    "crm": ["Titanium Dioxide"]
+    "crm": [
+      "Titanium Dioxide"
+    ]
   },
   "tribulus-terrestris-extract-50-saponins": {
-    "public": ["Tribulus Extract"]
+    "public": [
+      "Tribulus Extract"
+    ]
   },
   "tulsi-extract-2-5": {
-    "public": ["Holy Basil Extract"],
-    "crm": ["Holy Basil Extract 2.5%"]
+    "public": [
+      "Holy Basil Extract"
+    ],
+    "crm": [
+      "Holy Basil Extract 2.5%"
+    ]
   },
   "vitamin-a-oil-retinyl-palmitate": {
-    "crm": ["Retinol Palmitate"]
+    "crm": [
+      "Retinol Palmitate"
+    ]
   },
   "white-carnauba-wax": {
-    "crm": ["Carnauba Wax"]
+    "crm": [
+      "Carnauba Wax"
+    ]
   }
 }

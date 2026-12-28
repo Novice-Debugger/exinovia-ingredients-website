@@ -36,6 +36,8 @@ export interface CatalogSource {
   productFiles: { file: string; data: unknown }[];
   /** aliases.json (optional): alternative names kept apart from the product files. */
   aliases?: unknown;
+  /** removed.json (optional): removed ingredients and categories, for redirects. */
+  removed?: unknown;
 }
 
 const nameKey = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "");

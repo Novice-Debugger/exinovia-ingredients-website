@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { hasIcon } from "@/components/ui/icon";
 import { createCatalog } from "@/lib/catalog/catalog";
+import { HEALTH_CLAIM, SUPPLIER_NAME, WORKING_NOTE } from "@/lib/catalog/content-rules";
 import { catalogSource } from "./index";
 
 /** Guards the real catalog data so editing a JSON file can't silently break the site. */
@@ -35,19 +36,15 @@ describe("catalog data", () => {
   });
 
   it("publishes no working notes from the workbook", () => {
-    expect(
-      productText.match(/[^"]*(confirm|verify|verified|to report|supplier)[^"]*/gi),
-    ).toBeNull();
+    expect(productText.match(new RegExp(`[^"]*(${WORKING_NOTE.source})[^"]*`, "gi"))).toBeNull();
   });
 
   it("makes no health claims", () => {
-    const claims =
-      /\bpain\b|immunity|blood.?sugar|weight (loss|management)|joint|heart|liver|cures?\b/i;
-    const found = catalog.products.flatMap((p) => p.uses.filter((use) => claims.test(use)));
+    const found = catalog.products.flatMap((p) => p.uses.filter((use) => HEALTH_CLAIM.test(use)));
     expect(found).toEqual([]);
   });
 
   it("does not mention supplier names", () => {
-    expect(productText).not.toMatch(/shreeji|pioneer|silvoneer/i);
+    expect(productText).not.toMatch(SUPPLIER_NAME);
   });
 });
